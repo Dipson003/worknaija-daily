@@ -1,0 +1,31 @@
+.ivMain{max-width:1180px;margin:0 auto;padding:28px 18px 90px}
+.ivHero{background:linear-gradient(135deg,#071A33,#065F46);color:#fff;border-radius:28px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.ivHero h1{font-family:Fraunces,serif;font-size:clamp(34px,5vw,58px);line-height:1.02;margin:8px 0}
+.ivHero p{color:#D1FAE5;max-width:620px}.ivHero .eyebrow{color:#6EE7B7}
+.ivBadges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ivBadges span{background:#ffffff22;border:1px solid #ffffff44;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.ivHeroCard{background:#fff;color:#071A33;border-radius:22px;padding:20px;box-shadow:0 18px 40px #0003}
+.ivHeroCard b{font-size:18px}.ivHeroCard ul{margin:10px 0;padding-left:18px;color:#334155}
+.ivGrid{display:grid;grid-template-columns:280px 1fr 300px;gap:16px;margin-top:18px;align-items:start}
+.ivPanel{background:#fff;border:1px solid #E2E8F0;border-radius:22px;padding:18px;box-shadow:0 8px 24px #071a330d}
+.ivPanel h2,.ivPanel h3{margin-top:0;color:#071A33}
+.qItem{display:flex;gap:10px;width:100%;text-align:left;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:11px;margin:8px 0;cursor:pointer;font:inherit}
+.qItem.active{border-color:#059669;background:#ECFDF5}.qItem.done{opacity:.75}
+.qNum{flex:0 0 28px;height:28px;border-radius:50%;background:#071A33;color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.qItem.active .qNum{background:#059669}.qItem small{display:block;color:#64748B;margin-top:2px}
+.timeline{border-left:3px solid #A7F3D0;margin:14px 0 0 12px;padding-left:16px;color:#475569}
+.timeline div{position:relative;margin:12px 0}.timeline div:before{content:"";position:absolute;left:-23px;top:4px;width:11px;height:11px;border-radius:50%;background:#059669}
+.modeRow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.modeBtn{border:2px solid #CBD5E1;background:#fff;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}
+.modeBtn.active{border-color:#059669;background:#ECFDF5;color:#065F46}
+.ivQuestion{font-family:Fraunces,serif;font-size:clamp(24px,3vw,34px);line-height:1.15;color:#071A33}
+.ivHint{background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:12px;color:#92400E}
+.ivMain textarea,.ivMain input,.ivMain select{width:100%;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:12px;padding:12px;font:inherit;margin:6px 0 12px;background:#fff;color:#0F172A}
+.ivMain label{font-weight:800;color:#1E293B;font-size:14px}
+.timer{font-size:28px;font-weight:900;color:#065F46}
+.summaryBox{background:#071A33;color:#ECFDF5;border-radius:16px;padding:16px;min-height:120px}
+.summaryBox b{color:#6EE7B7}
+.packGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.pack{background:#fff;border:1px solid #E2E8F0;border-radius:22px;padding:20px}.pack.featured{border:2px solid #059669;background:#ECFDF5}
+.pack .price{font-size:30px;font-weight:900;color:#071A33}.pack ul{padding-left:18px;color:#475569}
+.ivCtas{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:900px){.ivHero,.ivGrid,.packGrid{grid-template-columns:1fr}.ivHero{padding:24px}.ivMain{padding:16px 12px 96px}}

@@ -230,7 +230,7 @@ function render(j) {
       category:j.category,
       description:[j.summary, 'Responsibilities:', ...(j.responsibilities || []), 'Requirements:', ...(j.requirements || [])].join('\n')
     }));
-    location.href = 'index.html#cv-studio';
+    location.href = 'cv-studio.html';
   };
   document.querySelector('#tailorCv')?.addEventListener('click', tailor);
   document.querySelector('#tailorCvSide')?.addEventListener('click', tailor);

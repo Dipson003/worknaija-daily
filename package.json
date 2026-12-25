@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "python3 -m http.server 3000",
-    "test": "node --check assets/app.js && node --check assets/job.js && node --check assets/post-job.js && node --check assets/supabase-client.js && node --check api/public-config.js && test -f job.html && test -f post-job.html && node --check assets/data.js && node --check assets/auth-config.js && node --check assets/admin.js && test -f admin.html && python3 -m json.tool vercel.json >/dev/null && echo WorkNaija checks passed"
+    "test": "node --check assets/app.js && node --check assets/job.js && node --check assets/post-job.js && node --check assets/cv-studio.js && node --check assets/interview.js && node --check assets/supabase-client.js && node --check api/public-config.js && test -f job.html && test -f post-job.html && test -f cv-studio.html && test -f prepare-interview.html && node --check assets/data.js && node --check assets/auth-config.js && node --check assets/admin.js && test -f admin.html && python3 -m json.tool vercel.json >/dev/null && echo WorkNaija checks passed"
   }
 }
