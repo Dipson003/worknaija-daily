@@ -1,0 +1,110 @@
+/* Interview Calm: less colour, less AI look.
+   One ink, one paper, one green accent used sparingly.
+   Loaded last on prepare-interview.html only. Function untouched. */
+:root{--calm-ink:#16233c;--calm-grey:#5d6675;--calm-line:#e6e1d6;--calm-paper:#faf8f4;--calm-soft:#f4f2ec;--calm-green:#047857}
+body{background:var(--calm-paper)}
+.ivMain{max-width:1080px}
+
+/* Hero: plain white card, no gradient, no glow, no ring */
+.ivHero,.ivHeroCompact{background:#fff!important;color:var(--calm-ink);border:1px solid var(--calm-line);border-radius:20px;box-shadow:none}
+.ivHero::after{display:none!important}
+.ivHero h1{color:var(--calm-ink);font-size:clamp(28px,3.6vw,40px)!important;line-height:1.12;letter-spacing:-.01em}
+.ivHero p,.ivLead{color:var(--calm-grey)}
+.ivHero .eyebrow{display:inline-block;padding:0;border:0;background:none;color:var(--calm-green)!important;letter-spacing:.14em;font-size:12px;font-weight:800;text-transform:uppercase}
+.ivBadges span{background:#fff;border:1px solid var(--calm-line);color:var(--calm-grey);font-weight:700}
+.ivHero .ivFold{background:var(--calm-soft);border-color:var(--calm-line);color:var(--calm-ink)}
+.ivHeroCompact .ivFold>summary{color:var(--calm-ink)}
+
+/* Steps: quiet numbered row */
+.ivSteps li{background:transparent;border:0;color:var(--calm-grey);font-weight:700}
+.ivSteps b{background:#fff;border:1.5px solid var(--calm-ink);color:var(--calm-ink)}
+
+/* Panels and setup */
+.coachSetup,.ivPanel{background:#fff;border:1px solid var(--calm-line);border-top:1px solid var(--calm-line);border-radius:16px;box-shadow:none}
+.coachSetup label,.coachMore label,.ivMain label{color:var(--calm-grey)}
+.coachNote{color:var(--calm-grey)}.coachNote b{color:var(--calm-ink)}
+.ivMain textarea,.ivMain input,.ivMain select{border:1px solid #d9d4c8;border-radius:10px;background:#fff}
+.ivMain textarea:focus,.ivMain input:focus,.ivMain select:focus{outline:2px solid #04785733;border-color:var(--calm-green)}
+.ivPanel h2,.ivPanel h3{color:var(--calm-ink);font-family:Fraunces,serif}
+
+/* Question */
+.ivQuestion{color:var(--calm-ink)}
+#qMeta{color:var(--calm-green)}
+.ivHint{background:var(--calm-soft);border:1px solid var(--calm-line);color:var(--calm-grey);border-radius:10px}
+
+/* Voice row */
+.micBtn{background:var(--calm-ink);box-shadow:none;border-radius:999px}
+.micBtn:hover{background:#22335a;transform:none}
+.micBtn.live{background:#b91c1c;box-shadow:none}
+.hearBtn,.smallBtn{border:1px solid #d9d4c8;color:var(--calm-ink);font-weight:700}
+.hearBtn:hover,.smallBtn:hover{border-color:var(--calm-ink)}
+.wave i{background:var(--calm-green)}
+.timer{color:var(--calm-ink);font-size:24px}
+.timer.warn{color:#b45309}.timer.done{color:#b91c1c}
+#elapsed{color:var(--calm-grey)}
+#voiceNote{background:var(--calm-soft);border:1px solid var(--calm-line);color:var(--calm-grey);border-radius:10px}
+.answerMeta{color:var(--calm-grey)}
+
+/* Buttons: navy primary, white secondary, no lift shadow */
+.ivMain .btn{background:var(--calm-ink);border-radius:999px;box-shadow:none}
+.ivMain .btn:hover{transform:none;box-shadow:none;background:#22335a}
+.ivMain .btn.accent{background:var(--calm-green)}
+.ivMain .btn.accent:hover{background:#065f46}
+.ivMain .btn.ghost{background:#fff;color:var(--calm-ink);border:1px solid #d9d4c8}
+.ivMain .btn.ghost:hover{border-color:var(--calm-ink);background:#fff}
+
+/* Feedback: light panel, ink text, one green */
+#feedback{background:var(--calm-soft);color:var(--calm-ink);border:1px solid var(--calm-line);border-radius:14px}
+#feedback h4{color:var(--calm-ink);font-family:Fraunces,serif}
+.confHead small{color:var(--calm-grey)}
+.confRing{background:conic-gradient(var(--calm-green) calc(var(--p)*1%),#e6e1d6 0)}
+.confRing:before{background:#fff}
+.confRing span{color:var(--calm-ink)}
+.confRing small{color:var(--calm-grey)}
+.scoreTrack{background:#e6e1d6}
+.scoreTrack i{background:var(--calm-green)}
+.tenseRow span{background:#fff;border:1px solid var(--calm-line);color:var(--calm-grey)}
+.coachFine{color:var(--calm-grey);border-top:1px solid var(--calm-line)}
+.summaryBox{background:var(--calm-soft)!important;color:var(--calm-ink);border:1px solid var(--calm-line)}
+.summaryBox b{color:var(--calm-ink)}
+
+/* Question list and timeline */
+.qItem{background:#fff;border:1px solid var(--calm-line);border-radius:12px}
+.qItem.active{border-color:var(--calm-green);background:#f3f8f5}
+.qNum{background:var(--calm-ink)}
+.qItem.active .qNum{background:var(--calm-green)}
+.qItem small{color:var(--calm-grey)}
+.timeline{border-left:2px solid var(--calm-line);color:var(--calm-grey)}
+.timeline div:before{background:#fff;border:2px solid var(--calm-green);left:-23px}
+.modeBtn{border:1px solid #d9d4c8;font-weight:700;color:var(--calm-ink)}
+.modeBtn.active{border-color:var(--calm-green);background:#f3f8f5;color:var(--calm-ink)}
+
+/* Folds and packages */
+.ivFold{border:1px solid var(--calm-line);background:#fff;border-radius:14px}
+.ivFold>summary{color:var(--calm-ink);font-weight:800}
+.pack{background:#fff;border:1px solid var(--calm-line);border-radius:16px;box-shadow:none}
+.pack.featured{border:1.5px solid var(--calm-green);background:#fff;box-shadow:none}
+.pack .price{color:var(--calm-ink);font-family:Fraunces,serif}
+.pack ul{color:var(--calm-grey)}
+.pack h3{color:var(--calm-ink)}
+.checkline{color:var(--calm-grey)}
+
+/* Tablet */
+@media(max-width:1023px){
+ .ivGridCompact{grid-template-columns:1fr!important}
+ .packGrid{grid-template-columns:1fr 1fr}
+}
+/* Phone */
+@media(max-width:640px){
+ .ivMain{padding:14px 12px 96px}
+ .ivHeroCompact{padding:20px 18px!important;border-radius:16px}
+ .ivHero h1{font-size:27px!important}
+ .ivLead{font-size:15px}
+ .ivSteps{gap:4px}
+ .ivSteps li{font-size:12px;padding:8px 4px}
+ .packGrid{grid-template-columns:1fr}
+ .confRing{flex-basis:72px;height:72px}
+ .timer{font-size:22px}
+}
+@media(max-width:380px){.ivSteps li{font-size:11px}.ivSteps b{width:19px;height:19px;margin-right:4px}}
+@media(prefers-reduced-motion:reduce){.scoreTrack i{transition:none}.micBtn{transition:none}}
