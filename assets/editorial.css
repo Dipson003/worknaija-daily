@@ -155,3 +155,17 @@ main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.n
  #roadmap-tools .toolGrid{gap:8px!important}
  #roadmap-tools .toolCard{padding:12px!important}
 }
+/* Journey carousel: compact continuous strip, paused by interaction. */
+main#home>.wnJourney{padding:clamp(24px,4vw,40px) clamp(16px,4vw,56px)!important;margin:0!important;overflow:hidden}
+.wnJourneyHead{align-items:end!important;gap:8px 24px!important;margin:0 0 14px!important}
+.wnJourneyHead h2{margin:2px 0 0!important;font-size:clamp(25px,3vw,36px)!important;line-height:1.08!important}
+.wnJourneyHead>p{margin:0!important;color:#46566b!important;font-size:14px!important}
+.wnCarousel{overflow:hidden;outline-offset:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.wnTrack{--wn-gap:12px;display:flex!important;gap:var(--wn-gap);width:max-content;animation:wnJourneyMove 30s linear infinite;will-change:transform}
+.wnTrackClone{display:flex;gap:var(--wn-gap)}
+.wnJourney .wnStep{flex:0 0 clamp(220px,24vw,270px);min-height:138px;box-sizing:border-box}
+.wnCarousel:hover .wnTrack,.wnCarousel:focus-within .wnTrack,.wnCarousel:active .wnTrack{animation-play-state:paused}
+@keyframes wnJourneyMove{to{transform:translateX(calc(-50% - var(--wn-gap) / 2))}}
+@media(max-width:900px){main#home>.wnJourney{padding:24px 16px!important}.wnJourney .wnStep{flex-basis:min(72vw,250px);min-height:132px}}
+@media(max-width:640px){.wnJourneyHead{display:block!important}.wnJourneyHead>p{margin-top:5px!important}.wnTrack{--wn-gap:10px;animation-duration:26s}.wnJourney .wnStep{flex-basis:min(76vw,240px);min-height:128px}}
+@media(prefers-reduced-motion:reduce){.wnCarousel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.wnTrack{animation:none!important;transform:none!important}}
