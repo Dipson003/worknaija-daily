@@ -183,6 +183,16 @@ $('#categoryFilter').addEventListener('change', e => {
 });
 if (new URLSearchParams(location.search).get('drawer') === '1') openCategoryDrawer();
 
+document.querySelectorAll('[data-footer-category]').forEach(link => {
+  link.addEventListener('click', () => selectCategory(link.dataset.footerCategory));
+});
+const requestedFooterCategory = new URLSearchParams(location.search).get('category');
+if (requestedFooterCategory && cats.some(c => c.name === requestedFooterCategory)) {
+  $('#categoryFilter').value = requestedFooterCategory;
+  renderCategories();
+  render();
+}
+
 const CV_PACKAGES = { free: 'Free Basic review', premium: 'Premium tailored CV ₦3,000', pack: 'Application pack ₦5,000', interview: 'Interview prep ₦7,500' };
 
 function saveCvDraft() {
