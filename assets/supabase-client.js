@@ -1,0 +1,450 @@
+/* WorkNaija Daily browser Supabase helper.
+   Public config comes from /api/public-config (Vercel env vars). Only the anon
+   key ever reaches the browser; Row Level Security is the access control.
+   Inserts use return=minimal with client-generated UUIDs so anonymous
+   pending_review / private rows never need a public SELECT policy. */
+(function () {
+  'use strict';
+
+  var configPromise = null;
+  var CV_BUCKET = 'cv-uploads';
+  var MAX_CV_BYTES = 5 * 1024 * 1024;
+
+  var EMPLOYER_PACKAGES = {
+    free: { label: 'Free Basic', amountKobo: 0 },
+    featured: { label: 'Featured', amountKobo: 1500000 },
+    urgent: { label: 'Urgent', amountKobo: 2500000 },
+    branding: { label: 'Employer Branding (monthly)', amountKobo: 5000000 }
+  };
+
+  function uuid() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    var bytes = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    var hex = Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+  }
+
+  function isUuid(value) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(value || ''));
+  }
+
+  function getConfig() {
+    if (!configPromise) {
+      configPromise = fetch('/api/public-config', { headers: { Accept: 'application/json' } })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && data.configured && data.supabaseUrl && data.supabaseAnonKey) {
+            return { configured: true, url: String(data.supabaseUrl).replace(/\/+$/, ''), anonKey: data.supabaseAnonKey };
+          }
+          return { configured: false, url: null, anonKey: null };
+        })
+        .catch(function () { return { configured: false, url: null, anonKey: null }; });
+    }
+    return configPromise;
+  }
+
+  function isConfigured() {
+    return getConfig().then(function (c) { return c.configured; });
+  }
+
+  function headers(config, extra) {
+    var h = {
+      apikey: config.anonKey,
+      Authorization: 'Bearer ' + config.anonKey,
+      Accept: 'application/json'
+    };
+    Object.assign(h, extra || {});
+    return h;
+  }
+
+  function restError(status, body) {
+    var message = (body && (body.message || body.error_description || body.error || body.hint)) || ('Request failed (' + status + ')');
+    var err = new Error(message);
+    err.status = status;
+    err.code = body && body.code;
+    err.body = body;
+    return err;
+  }
+
+  function parseBody(res) {
+    return res.text().then(function (text) {
+      if (!text) return null;
+      try { return JSON.parse(text); } catch (e) { return { message: text }; }
+    });
+  }
+
+  function restGet(config, path) {
+    return fetch(config.url + '/rest/v1/' + path, { headers: headers(config) }).then(function (res) {
+      return parseBody(res).then(function (body) {
+        if (!res.ok) throw restError(res.status, body);
+        return body;
+      });
+    });
+  }
+
+  function restInsert(config, table, payload) {
+    return fetch(config.url + '/rest/v1/' + table, {
+      method: 'POST',
+      headers: headers(config, { 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return parseBody(res).then(function (body) {
+        if (!res.ok) throw restError(res.status, body);
+        return payload;
+      });
+    });
+  }
+
+  /* Try the richest payload first; if the deployed schema lacks some optional
+     columns, PostgREST rejects the whole insert (nothing is written), so it is
+     safe to retry with progressively smaller payloads. Any other error
+     (RLS, validation, network) is surfaced immediately. */
+  function isMissingColumnError(err) {
+    return err && (err.code === 'PGRST204' || err.code === '42703' ||
+      /column .* does not exist|could not find the .* column/i.test(err.message || ''));
+  }
+
+  function insertWithFallbacks(config, table, payloads) {
+    var attempt = function (index) {
+      return restInsert(config, table, payloads[index]).catch(function (err) {
+        if (isMissingColumnError(err) && index + 1 < payloads.length) return attempt(index + 1);
+        throw err;
+      });
+    };
+    return attempt(0);
+  }
+
+  function requireConfig() {
+    return getConfig().then(function (config) {
+      if (!config.configured) {
+        var err = new Error('Supabase is not configured yet.');
+        err.code = 'NOT_CONFIGURED';
+        throw err;
+      }
+      return config;
+    });
+  }
+
+  /* ---------- Job mapping: database row -> current UI shape ---------- */
+
+  function slugify(text) {
+    return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
+  }
+
+  function toList(value) {
+    if (Array.isArray(value)) return value.map(String).filter(Boolean);
+    if (!value) return [];
+    return String(value).split(/\r?\n|;/).map(function (s) { return s.replace(/^[-•*\s]+/, '').trim(); }).filter(Boolean);
+  }
+
+  function dateOnly(value) {
+    if (!value) return '';
+    return String(value).slice(0, 10);
+  }
+
+  function salaryDisplay(row) {
+    if (row.salary_display) return row.salary_display;
+    if (row.salary_text) return row.salary_text;
+    var min = Number(row.salary_min || 0), max = Number(row.salary_max || 0);
+    var fmt = function (n) { return '₦' + n.toLocaleString('en-NG'); };
+    if (min && max && max !== min) return fmt(min) + ' – ' + fmt(max) + ' per month';
+    if (min || max) return fmt(min || max) + ' per month';
+    return 'Salary not stated';
+  }
+
+  function mapJob(row, categoryNames) {
+    var type = row.work_type || row.type || row.employment_type || 'Full time';
+    var description = row.description || '';
+    var summary = row.summary || (description.length > 220 ? description.slice(0, 217).trim() + '…' : description);
+    var category = row.category || row.category_name ||
+      (row.category_id && categoryNames ? categoryNames[row.category_id] : '') || 'General Jobs';
+    var requirements = toList(row.requirements);
+    return {
+      id: row.id,
+      dbId: isUuid(row.id) ? row.id : null,
+      slug: row.slug || slugify(row.title + ' ' + row.company) || String(row.id),
+      title: row.title || 'Untitled role',
+      company: row.company || 'Employer',
+      location: row.location || 'Nigeria',
+      category: category,
+      type: type,
+      workMode: row.work_mode || row.workMode || (/remote/i.test(type) ? 'Remote' : /hybrid/i.test(type) ? 'Hybrid' : 'On site'),
+      salary: Number(row.salary_min || row.salary_max || row.salary || 0),
+      salaryDisplay: salaryDisplay(row),
+      deadline: dateOnly(row.deadline),
+      posted: dateOnly(row.posted_at || row.posted || row.created_at),
+      licence: row.licence_gate || row.licence || '',
+      experience: row.experience || 'See requirements',
+      education: row.education || '',
+      summary: summary,
+      description: description || summary,
+      responsibilities: toList(row.responsibilities).length ? toList(row.responsibilities) : ['See the full job description and the official employer advert.'],
+      requirements: requirements.length ? requirements : ['See the official employer advert for full requirements.'],
+      benefits: toList(row.benefits).length ? toList(row.benefits) : ['Benefits as stated by the employer in the official advert.'],
+      qualifications: toList(row.qualifications).length ? toList(row.qualifications) : requirements,
+      howToApply: toList(row.how_to_apply || row.howToApply).length
+        ? toList(row.how_to_apply || row.howToApply)
+        : ['Open the official employer application page.', 'Complete the application honestly with your real qualifications.', 'Never pay any application fee.'],
+      applyUrl: row.apply_url || row.applyUrl || '',
+      sourceUrl: row.source_url || row.sourceUrl || row.apply_url || '',
+      featured: Boolean(row.featured),
+      verifiedEmployer: row.verified_employer !== false && row.verifiedEmployer !== false,
+      verifiedDate: dateOnly(row.verified_at || row.verified_date || row.updated_at || row.created_at || row.posted_at),
+      legacyId: row.legacy_id || null,
+      employmentType: row.employment_type || type,
+      verificationNote: row.verification_note || 'Published on WorkNaija Daily after editorial review of the official employer application route.',
+      status: row.status || 'published'
+    };
+  }
+
+  function fetchCategoryNames(config) {
+    return restGet(config, 'categories?select=id,name')
+      .then(function (rows) {
+        var map = {};
+        (rows || []).forEach(function (r) { map[r.id] = r.name; });
+        return map;
+      })
+      .catch(function () { return {}; });
+  }
+
+  function fetchPublishedJobs() {
+    return requireConfig().then(function (config) {
+      var path = 'jobs?select=*&status=eq.published' +
+        '&order=featured.desc,posted_at.desc.nullslast,created_at.desc&limit=200';
+      return Promise.all([restGet(config, path), fetchCategoryNames(config)]).then(function (parts) {
+        return (parts[0] || []).map(function (row) { return mapJob(row, parts[1]); });
+      });
+    });
+  }
+
+  function fetchPublishedJob(idOrSlug) {
+    if (!idOrSlug) return Promise.resolve(null);
+    return requireConfig().then(function (config) {
+      var filter = isUuid(idOrSlug)
+        ? 'id=eq.' + encodeURIComponent(idOrSlug)
+        : 'slug=eq.' + encodeURIComponent(idOrSlug);
+      return Promise.all([
+        restGet(config, 'jobs?select=*&status=eq.published&' + filter + '&limit=1'),
+        fetchCategoryNames(config)
+      ]).then(function (parts) {
+        return parts[0] && parts[0][0] ? mapJob(parts[0][0], parts[1]) : null;
+      }).catch(function (err) {
+        if (isMissingColumnError(err)) {
+          return fetchPublishedJobs().then(function (jobs) {
+            return jobs.find(function (j) { return String(j.id) === String(idOrSlug) || j.slug === idOrSlug; }) || null;
+          });
+        }
+        throw err;
+      });
+    });
+  }
+
+  /* ---------- Analytics events (fire and forget) ---------- */
+
+  function trackEvent(eventType, job, metadata) {
+    return getConfig().then(function (config) {
+      if (!config.configured) return false;
+      var meta = Object.assign({
+        page: location.pathname,
+        job_title: job ? job.title : undefined,
+        company: job ? job.company : undefined,
+        static_job_id: job && !job.dbId ? job.id : undefined,
+        slug: job ? job.slug : undefined
+      }, metadata || {});
+      Object.keys(meta).forEach(function (k) { if (meta[k] === undefined) delete meta[k]; });
+      var allowed = {page_view:1,job_view:1,apply_click:1,search:1,category_view:1,share_click:1,save_job:1,cv_request_started:1,cv_request_submitted:1,employer_lead:1,post_job_started:1,post_job_submitted:1,report_submitted:1};
+      var typeMap = {cv_request:'cv_request_submitted', employer_submission:'post_job_submitted', scam_report:'report_submitted'};
+      var type = allowed[eventType] ? eventType : typeMap[eventType];
+      if (!type) return false;
+      var sessionId = sessionStorage.getItem('worknaijaSessionId');
+      if (!sessionId) { sessionId = uuid(); sessionStorage.setItem('worknaijaSessionId', sessionId); }
+      var payload = { event_type: type, job_id: job && job.dbId ? job.dbId : null, session_id: sessionId, path: location.pathname.slice(0,512), referrer: document.referrer ? document.referrer.slice(0,512) : null, metadata: meta };
+      return restInsert(config, 'events', payload)
+        .then(function () { return true; })
+        .catch(function () { return false; });
+    }).catch(function () { return false; });
+  }
+
+  /* ---------- CV Studio requests + private storage upload ---------- */
+
+  function safeFileName(name) {
+    return String(name || 'cv').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+/, '').slice(0, 80) || 'cv';
+  }
+
+  function uploadCvFile(config, requestId, file) {
+    var ext = (String(file.name || '').match(/\.(pdf|doc|docx)$/i) || [,'pdf'])[1].toLowerCase();
+    var path = 'requests/' + requestId + '/original.' + ext;
+    var encoded = path.split('/').map(encodeURIComponent).join('/');
+    return fetch(config.url + '/storage/v1/object/' + CV_BUCKET + '/' + encoded, {
+      method: 'POST',
+      headers: headers(config, {
+        'Content-Type': file.type || 'application/octet-stream',
+        'x-upsert': 'false',
+        'cache-control': '3600'
+      }),
+      body: file
+    }).then(function (res) {
+      return parseBody(res).then(function (body) {
+        if (!res.ok) throw restError(res.status, body);
+        return path;
+      });
+    });
+  }
+
+  var CV_PACKAGES = {
+    free: { packageType: 'free_basic', purpose: null, amountKobo: 0 },
+    premium: { packageType: 'premium_tailored', purpose: 'cv_premium', amountKobo: 300000 },
+    application: { packageType: 'application_pack', purpose: 'cv_application_pack', amountKobo: 500000 },
+    interview: { packageType: 'interview_prep', purpose: 'cv_interview_prep', amountKobo: 750000 }
+  };
+
+  function submitCvRequest(input) {
+    return requireConfig().then(function (config) {
+      var requestId = uuid();
+      var file = input.file || null;
+      if (file && file.size > MAX_CV_BYTES) throw new Error('CV file is larger than 5MB. Please upload a smaller PDF or DOCX.');
+      var pkg = CV_PACKAGES[input.packageKey] || CV_PACKAGES.free;
+      var payload = {
+        id: requestId,
+        contact_name: input.fullName,
+        contact_email: String(input.email || '').trim().toLowerCase(),
+        profession: input.profession || null,
+        package_type: pkg.packageType,
+        status: 'queued',
+        cv_text: input.cvText || null,
+        job_description: input.jobDescription || null,
+        target_job_id: isUuid(input.targetJobId) ? input.targetJobId : null,
+        original_filename: file ? safeFileName(file.name) : null,
+        consent_at: new Date().toISOString(),
+        consent_version: 'v1'
+      };
+      return restInsert(config, 'cv_requests', payload).then(function () {
+        var upload = file ? uploadCvFile(config, requestId, file) : Promise.resolve(null);
+        return upload.then(function (storagePath) {
+          var result = { id: requestId, storagePath: storagePath, payment: null };
+          trackEvent('cv_request_submitted', null, { package: pkg.packageType, has_file: Boolean(file) });
+          if (!pkg.amountKobo) return result;
+          var reference = 'WN-CV-' + requestId.replace(/-/g, '').slice(0, 14).toUpperCase();
+          return restInsert(config, 'payments', {
+            id: uuid(), payer_name: input.fullName, payer_email: payload.contact_email,
+            cv_request_id: requestId, purpose: pkg.purpose, amount_kobo: pkg.amountKobo,
+            currency: 'NGN', provider: 'bank_transfer', reference: reference,
+            status: 'pending', metadata: { method: 'bank_transfer_manual_review', package_type: pkg.packageType }
+          }).then(function () {
+            result.payment = { reference: reference, amountKobo: pkg.amountKobo, status: 'pending', provider: 'bank_transfer' };
+            return result;
+          }).catch(function (err) { result.paymentError = err.message; return result; });
+        });
+      });
+    });
+  }
+
+  /* ---------- Employer job submission + manual payment record ---------- */
+
+  function parseSalary(text) {
+    var numbers = String(text || '').replace(/,/g, '').match(/\d+(?:\.\d+)?/g);
+    if (!numbers) return { min: null, max: null };
+    var values = numbers.map(function (n) {
+      var v = parseFloat(n);
+      if (/k\b/i.test(text) && v < 10000) v *= 1000;
+      return Math.round(v);
+    }).filter(function (v) { return v >= 1000; });
+    if (!values.length) return { min: null, max: null };
+    return { min: Math.min.apply(null, values), max: Math.max.apply(null, values) };
+  }
+
+  function lookupCategoryId(config, categoryName) {
+    if (!categoryName) return Promise.resolve(null);
+    return restGet(config, 'categories?select=id&name=eq.' + encodeURIComponent(categoryName) + '&limit=1')
+      .then(function (rows) { return rows && rows[0] ? rows[0].id : null; })
+      .catch(function () { return null; });
+  }
+
+  function submitEmployerJob(input) {
+    return requireConfig().then(function (config) {
+      var pkg = EMPLOYER_PACKAGES[input.packageKey] || EMPLOYER_PACKAGES.free;
+      var packageType = input.packageKey === 'branding' ? 'employer_branding' : (input.packageKey || 'free');
+      var purpose = input.packageKey === 'featured' ? 'featured_job' : input.packageKey === 'urgent' ? 'urgent_job' : input.packageKey === 'branding' ? 'employer_branding' : null;
+      var jobId = uuid();
+      var salary = parseSalary(input.salaryText);
+      return lookupCategoryId(config, input.category).then(function (categoryId) {
+        if (!categoryId) throw new Error('Please choose a valid job category.');
+        var payload = {
+          id: jobId, category_id: categoryId, title: input.title, company: input.company,
+          location: input.location, work_type: input.workType || 'Full time',
+          work_mode: /remote/i.test(input.workType || '') ? 'Remote' : /hybrid/i.test(input.workType || '') ? 'Hybrid' : 'On site',
+          salary_min: salary.min, salary_max: salary.max,
+          salary_currency: salary.min ? 'NGN' : null, salary_period: salary.min ? 'month' : null,
+          salary_display: input.salaryText || 'Salary not stated',
+          summary: String(input.description || '').slice(0, 500),
+          description: input.description, requirements: input.requirements ? [input.requirements] : [],
+          licence_gate: input.licenceGate || null, apply_url: input.applyUrl,
+          source_url: input.applyUrl, deadline: input.deadline || null,
+          status: 'pending_review', featured: false, urgent: false,
+          package_type: packageType, submission_source: 'employer',
+          slug: (slugify(input.title + ' ' + input.company) || 'job') + '-' + jobId.slice(0, 8)
+        };
+        return restInsert(config, 'jobs', payload).then(function () {
+          return restInsert(config, 'job_submission_contacts', {
+            job_id: jobId, contact_name: input.contactName || null,
+            contact_email: String(input.contactEmail || '').trim().toLowerCase(),
+            contact_phone: input.contactPhone || null
+          }).then(function () {
+            var result = { jobId: jobId, packageLabel: pkg.label, amountKobo: pkg.amountKobo, payment: null };
+            trackEvent('post_job_submitted', null, { package: packageType });
+            if (!pkg.amountKobo) return result;
+            var reference = 'WN-' + jobId.replace(/-/g, '').slice(0, 16).toUpperCase();
+            return restInsert(config, 'payments', {
+              id: uuid(), job_id: jobId, payer_name: input.contactName || null,
+              payer_email: String(input.contactEmail || '').trim().toLowerCase(),
+              purpose: purpose, amount_kobo: pkg.amountKobo, currency: 'NGN',
+              provider: 'bank_transfer', reference: reference, status: 'pending',
+              metadata: { company: input.company, method: 'bank_transfer_manual_review', package_type: packageType }
+            }).then(function () {
+              result.payment = { reference: reference, amountKobo: pkg.amountKobo, status: 'pending', provider: 'bank_transfer' };
+              return result;
+            }).catch(function (err) { result.paymentError = err.message; return result; });
+          });
+        });
+      });
+    });
+  }
+
+  /* ---------- Scam reports ---------- */
+
+  function reportScam(job, details) {
+    return requireConfig().then(function (config) {
+      var resolveJobId = job && job.dbId ? Promise.resolve(job.dbId) :
+        (job && (job.legacyId || Number.isInteger(Number(job.id))) ?
+          restGet(config, 'jobs?select=id&legacy_id=eq.' + encodeURIComponent(job.legacyId || job.id) + '&limit=1')
+            .then(function (rows) { return rows && rows[0] ? rows[0].id : null; }) : Promise.resolve(null));
+      return resolveJobId.then(function (jobId) {
+        if (!jobId) throw new Error('This listing is not in the live database yet, so the report could not be sent.');
+        var text = details || ('Scam report for "' + (job ? job.title : 'job') + '" at ' + (job ? job.company : 'employer') + '.');
+        var payload = { id: uuid(), job_id: jobId, reason: 'scam_fee', details: text, status: 'open' };
+        return restInsert(config, 'reports', payload).then(function () {
+          trackEvent('report_submitted', job, {});
+          return { id: payload.id };
+        });
+      });
+    });
+  }
+
+  window.WorkNaijaSupabase = {
+    getConfig: getConfig,
+    isConfigured: isConfigured,
+    fetchPublishedJobs: fetchPublishedJobs,
+    fetchPublishedJob: fetchPublishedJob,
+    trackEvent: trackEvent,
+    submitCvRequest: submitCvRequest,
+    submitEmployerJob: submitEmployerJob,
+    reportScam: reportScam,
+    mapJob: mapJob,
+    isUuid: isUuid,
+    employerPackages: EMPLOYER_PACKAGES,
+    cvBucket: CV_BUCKET
+  };
+})();

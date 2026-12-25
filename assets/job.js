@@ -1,9 +1,14 @@
-const jobs = window.WORKNAIJA_JOBS || [];
+const staticJobs = window.WORKNAIJA_JOBS || [];
+let jobs = staticJobs;
+const db = window.WorkNaijaSupabase || null;
 const main = document.querySelector('#jobMain');
 const params = new URLSearchParams(location.search);
-const requestedId = Number(params.get('id'));
+const requestedId = params.get('id');
 const requestedSlug = params.get('slug');
-const job = jobs.find(j => j.id === requestedId) || jobs.find(j => j.slug === requestedSlug) || jobs[0];
+const findStatic = () => staticJobs.find(j => String(j.id) === String(requestedId)) ||
+  staticJobs.find(j => j.slug === requestedSlug) || null;
+let currentJob = null;
+let viewedJobKey = '';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '₦' + Number(n || 0).toLocaleString('en-NG');
@@ -18,8 +23,8 @@ const daysLeft = value => {
   return Math.ceil((deadline - today) / 86400000);
 };
 const list = items => `<ul class="detailList">${(items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
-const detailUrl = j => `job.html?id=${encodeURIComponent(j.id)}`;
-const isExternalApply = j => /^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer === true;
+const detailUrl = j => `job.html?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
+const isExternalApply = j => /^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer !== false;
 
 function setMeta(j) {
   const title = `${j.title} at ${j.company} in ${j.location} | WorkNaija Daily`;
@@ -60,12 +65,13 @@ function setMeta(j) {
 }
 
 function similarJobs(j) {
-  const sameCategory = jobs.filter(x => x.id !== j.id && x.category === j.category);
-  const fallback = jobs.filter(x => x.id !== j.id && x.category !== j.category);
+  const sameCategory = jobs.filter(x => String(x.id) !== String(j.id) && x.category === j.category);
+  const fallback = jobs.filter(x => String(x.id) !== String(j.id) && x.category !== j.category);
   return [...sameCategory, ...fallback].slice(0, 3);
 }
 
 function render(j) {
+  currentJob = j || null;
   if (!j) {
     main.innerHTML = `<section class="jobEmpty"><p class="eyebrow">Job not found</p><h1>This job is no longer available.</h1><p>Browse the latest verified jobs across every profession.</p><a class="btn" href="index.html#jobs">Browse latest jobs</a></section>`;
     return;
@@ -74,9 +80,9 @@ function render(j) {
   setMeta(j);
   const left = j.deadline ? daysLeft(j.deadline) : null;
   const deadlineText = left === null ? 'Open until filled' : left < 0 ? 'Deadline passed' : left === 0 ? 'Closes today' : `${left} day${left === 1 ? '' : 's'} left`;
-  const saved = JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]').includes(j.id);
+  const saved = JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]').map(String).includes(String(j.id));
   const applyButton = isExternalApply(j)
-    ? `<a class="btn accent applyPrimary" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on employer site ↗</a>`
+    ? `<a class="btn accent applyPrimary applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on employer site ↗</a>`
     : `<button class="btn accent applyPrimary" type="button" disabled>Apply link being verified</button>`;
 
   main.innerHTML = `
@@ -94,7 +100,7 @@ function render(j) {
       <div class="jobBadges">
         <span class="tag">${esc(j.category)}</span>
         ${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}
-        '<span class="tag verifiedTag">✓ Verified route</span>'
+        <span class="tag verifiedTag">✓ Verified route</span>
       </div>
       <h1>${esc(j.title)}</h1>
       <p class="jobCompany">${esc(j.company)} <span>• ${esc(j.location)}</span></p>
@@ -212,7 +218,7 @@ function render(j) {
   <div class="mobileApplyBar">
     <div><b>${esc(salaryText(j))}</b><span>${esc(deadlineText)}</span></div>
     ${isExternalApply(j)
-      ? `<a class="btn accent" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply now ↗</a>`
+      ? `<a class="btn accent applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply now ↗</a>`
       : '<button class="btn accent" type="button" id="mobileTailor">Tailor CV</button>'}
   </div>`;
 
@@ -232,10 +238,10 @@ function render(j) {
   document.querySelector('#mobileTailor')?.addEventListener('click', tailor);
 
   document.querySelector('#saveJob')?.addEventListener('click', event => {
-    const savedJobs = new Set(JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]'));
-    if (savedJobs.has(j.id)) savedJobs.delete(j.id); else savedJobs.add(j.id);
+    const savedJobs = new Set(JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]').map(String));
+    if (savedJobs.has(String(j.id))) savedJobs.delete(String(j.id)); else savedJobs.add(String(j.id));
     localStorage.setItem('worknaijaSavedJobs', JSON.stringify([...savedJobs]));
-    const isSaved = savedJobs.has(j.id);
+    const isSaved = savedJobs.has(String(j.id));
     event.currentTarget.textContent = isSaved ? '♥ Saved' : '♡ Save job';
     event.currentTarget.setAttribute('aria-pressed', String(isSaved));
     msg.textContent = isSaved ? 'Job saved on this device.' : 'Job removed from saved jobs.';
@@ -251,18 +257,67 @@ function render(j) {
     }
   });
 
-  const report = () => {
-    const reports = JSON.parse(localStorage.getItem('worknaijaReports') || '[]');
-    reports.push({jobId:j.id, title:j.title, company:j.company, reportedAt:new Date().toISOString(), status:'pending review'});
-    localStorage.setItem('worknaijaReports', JSON.stringify(reports));
-    msg.textContent = 'Report recorded for review. Do not pay any fee or send sensitive details.';
+  const report = async () => {
+    msg.textContent = 'Sending your report…';
+    const configured = db ? await db.isConfigured() : false;
+    if (configured) {
+      try {
+        await db.reportScam(j);
+        msg.textContent = 'Report sent to WorkNaija Daily for review. Do not pay any fee or send sensitive details.';
+      } catch (err) {
+        msg.textContent = `Your report could not be sent (${err.message || 'network error'}). Do not pay any fee or send sensitive details, and please try again.`;
+      }
+    } else {
+      const reports = JSON.parse(localStorage.getItem('worknaijaReports') || '[]');
+      reports.push({jobId:j.id, title:j.title, company:j.company, reportedAt:new Date().toISOString(), localOnly:true});
+      localStorage.setItem('worknaijaReports', JSON.stringify(reports));
+      msg.textContent = 'Setup required: scam reports are not open yet, so this report was saved on this browser only and NOT sent. Do not pay any fee or send sensitive details.';
+    }
     document.querySelector('.safetyCard')?.scrollIntoView({behavior:'smooth', block:'center'});
   };
   document.querySelector('#reportJob')?.addEventListener('click', report);
   document.querySelector('#reportJobSide')?.addEventListener('click', report);
 }
 
-render(job);
+/* Apply clicks are recorded as analytics events without delaying the
+   employer application page opening in a new tab. */
+main.addEventListener('click', event => {
+  if (event.target.closest('.applyLink') && currentJob && db) {
+    db.trackEvent('apply_click', currentJob, { apply_url: currentJob.applyUrl });
+  }
+});
+
+function showJob(j) {
+  render(j);
+  const key = j ? String(j.dbId || j.id) : '';
+  if (j && db && key !== viewedJobKey) {
+    viewedJobKey = key;
+    db.trackEvent('job_view', j, {});
+  }
+}
+
+/* Static verified listing renders instantly when it matches. When Supabase is
+   configured, the published database version (and database similar jobs)
+   replaces it; database-only jobs load straight from the database. */
+const staticJob = findStatic();
+if (staticJob) showJob(staticJob);
+if (db && (requestedId || requestedSlug)) {
+  db.fetchPublishedJob(requestedId && db.isUuid(requestedId) ? requestedId : (requestedSlug || requestedId))
+    .then(async dbJob => {
+      if (dbJob) {
+        try {
+          const dbJobs = await db.fetchPublishedJobs();
+          if (dbJobs.length) jobs = dbJobs;
+        } catch (e) { /* similar jobs stay static */ }
+        showJob(dbJob);
+      } else if (!staticJob) {
+        showJob(null);
+      }
+    })
+    .catch(() => { if (!staticJob) showJob(null); });
+} else if (!staticJob) {
+  showJob(null);
+}
 
 const menu = document.querySelector('#menu');
 menu?.addEventListener('click', () => {

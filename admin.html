@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/admin.css">
 </head>
-<body class="adminPage">
+<body>
 <header class="top">
   <a class="brand" href="index.html"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a>
   <nav class="adminNav" aria-label="Admin navigation">
@@ -25,22 +25,58 @@
 </header>
 
 <main>
-  <section id="loginView" class="adminLoginShell" aria-labelledby="adminLoginTitle">
+  <!-- Shown only when Supabase public config is absent. No dashboard exists until setup is done. -->
+  <section id="setupView" class="setupShell hidden" aria-labelledby="setupTitle">
+    <div class="setupCard">
+      <p class="eyebrow">Admin not live yet</p>
+      <h1 id="setupTitle">Setup required</h1>
+      <p class="lead">Supabase is not configured for this deployment, so staff login is disabled and there is no dashboard to enter. Nothing here is simulated: connect the real backend using the owner steps below, redeploy, then reload this page.</p>
+      <ol class="setupSteps">
+        <li><b>Create the Supabase project</b> at supabase.com, then open <b>SQL Editor</b> and run the full contents of <code>supabase/schema.sql</code> from this repo. This creates <code>profiles</code>, <code>categories</code>, <code>employers</code>, <code>jobs</code>, <code>cv_requests</code>, <code>payments</code>, <code>events</code>, <code>reports</code> and <code>audit_logs</code> with Row Level Security.</li>
+        <li><b>Create the private CV bucket:</b> Supabase Dashboard &rarr; Storage &rarr; New bucket named <code>cv-uploads</code>, with <b>Public bucket OFF</b>. Add storage policies so only owner, admin and editor profiles can read objects. CV files are only ever opened through short-lived signed URLs from this panel.</li>
+        <li><b>Add the public keys in Vercel:</b> Project &rarr; Settings &rarr; Environment Variables, then set <code>NEXT_PUBLIC_SUPABASE_URL</code> (Project Settings &rarr; API &rarr; Project URL), <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> (the anon / publishable key) and <code>NEXT_PUBLIC_SITE_URL</code> (this site&rsquo;s production URL, no trailing slash). The <code>/api/public-config</code> endpoint reads these and returns them to this page. <b>Never</b> put the <code>service_role</code> key in browser code, in <code>assets/auth-config.js</code>, or in any <code>NEXT_PUBLIC_</code> variable.</li>
+        <li><b>Configure Supabase Auth URLs:</b> Authentication &rarr; URL Configuration &rarr; Site URL = your production URL, and add <code>&lt;production URL&gt;/admin</code> to Redirect URLs so magic links and password resets return here. Keep public sign-ups off for staff: Authentication &rarr; Providers &rarr; Email, and invite staff instead of letting anyone register.</li>
+        <li><b>Invite the owner:</b> Authentication &rarr; Users &rarr; Invite user with the owner email, accept the invite, then in SQL Editor grant the role (replace the UUID with the new user&rsquo;s id from Authentication &rarr; Users):
+          <pre>insert into public.profiles (id, email, role)
+values ('&lt;auth user uuid&gt;', '&lt;owner email&gt;', 'owner')
+on conflict (id) do update set role = 'owner';</pre>
+        </li>
+        <li><b>Invite the rest of the team the same way</b> and set each profile role to <code>admin</code>, <code>muse_poster</code> or <code>editor</code>. One account per person, never a shared password. Enable MFA for owner and admin accounts.</li>
+        <li><b>Redeploy on Vercel</b> so the new environment variables take effect, then reload this page. Login unlocks only when <code>/api/public-config</code> reports <code>configured: true</code> (or real keys are present in the <code>window.WORKNAIJA_AUTH_CONFIG</code> fallback).</li>
+      </ol>
+      <p class="setupNote">Until then, public job listings continue to come from the verified static data on the homepage. No staff action can be taken from this page.</p>
+    </div>
+
+    <div class="panel loginPanel" aria-disabled="true">
+      <h2>Staff login</h2>
+      <p class="muted">Disabled until Supabase setup above is complete.</p>
+      <fieldset disabled>
+        <label>Work email
+          <input type="email" placeholder="you@worknaija.example" autocomplete="username">
+        </label>
+        <label>Password
+          <input type="password" placeholder="Minimum 8 characters" autocomplete="current-password">
+        </label>
+        <button class="btn loginSubmit" type="button" disabled>Sign in securely</button>
+      </fieldset>
+    </div>
+  </section>
+
+  <section id="loginView" class="adminLoginShell hidden" aria-labelledby="adminLoginTitle">
     <div class="adminLoginIntro">
       <p class="eyebrow">Protected owner control</p>
       <h1 id="adminLoginTitle">Admin login</h1>
-      <p>Monitor jobs, users, CV requests, traffic, apply clicks, revenue, reports and the Muse daily posting queue from one secure place.</p>
+      <p>Monitor jobs, CV requests, traffic, apply clicks, revenue, reports and the Muse daily posting queue from one secure place.</p>
       <div class="securityCard">
         <h2>Security standard</h2>
         <ul>
           <li>Supabase Auth email and password, magic link and password recovery.</li>
-          <li>Role checked again in Supabase profiles and Row Level Security. Role selection here never grants access by itself.</li>
-          <li>Owner and Admin should enable MFA or passkeys in Supabase before launch.</li>
-          <li>Every approve, edit, reject, publish, payment and CV action writes an audit log.</li>
-          <li>Service role key stays server side only. Never paste it into browser code.</li>
+          <li>Your role is read from <code>public.profiles</code> after sign-in and enforced again by Row Level Security. Choosing a role here is not possible and would grant nothing.</li>
+          <li>Owner and Admin should enable MFA or passkeys in Supabase.</li>
+          <li>Approve, edit, reject, publish, payment and CV actions are written to the audit log.</li>
+          <li>The service role key stays server side only. It is never used in this browser code.</li>
         </ul>
       </div>
-      <p id="demoNotice" class="notice adminNotice"><b>Demo mode:</b> Supabase keys are not configured yet. Use “Enter demo dashboard” to preview roles and permissions. Demo sessions stay in this browser tab and cannot publish live jobs.</p>
     </div>
 
     <div class="panel loginPanel">
@@ -51,34 +87,45 @@
       </div>
 
       <form id="adminLoginForm" novalidate>
-        <label>Workspace role
-          <select id="roleSelect" name="role" required>
-            <option value="owner">Owner, full monitoring and control</option>
-            <option value="admin">Admin, manage jobs users CV revenue reports</option>
-            <option value="muse_poster">Muse Poster, draft verified jobs for approval</option>
-            <option value="editor">Editor, review and improve listings</option>
-          </select>
-        </label>
-        <div id="rolePreview" class="rolePreview" aria-live="polite"></div>
-        <label>Work email
-          <input id="adminEmail" name="email" type="email" autocomplete="username" placeholder="you@worknaija.example" required>
-        </label>
-        <label id="passwordField">Password
-          <span class="passwordWrap">
-            <input id="adminPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Minimum 8 characters">
-            <button id="togglePassword" type="button" aria-label="Show password">Show</button>
-          </span>
-        </label>
-        <label class="checkline"><input id="rememberSession" type="checkbox"> Remember this device for Supabase session</label>
-        <button id="loginSubmit" class="btn loginSubmit" type="submit">Sign in securely</button>
-        <button id="demoLogin" class="btn accent loginSubmit" type="button">Enter demo dashboard</button>
-        <p id="loginMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <fieldset id="loginFieldset">
+          <label>Work email
+            <input id="adminEmail" name="email" type="email" autocomplete="username" placeholder="you@worknaija.example" required>
+          </label>
+          <label id="passwordField">Password
+            <span class="passwordWrap">
+              <input id="adminPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Minimum 8 characters">
+              <button id="togglePassword" type="button" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <label class="checkline"><input id="rememberSession" type="checkbox"> Remember this device for the Supabase session</label>
+          <button id="loginSubmit" class="btn loginSubmit" type="submit">Sign in securely</button>
+          <p id="loginMessage" class="loginMessage" role="status" aria-live="polite">Checking secure configuration&hellip;</p>
+        </fieldset>
       </form>
-      <p class="loginHelp">No public admin signup. Owner invites Admin, Muse Poster and Editor accounts in Supabase, then assigns role in <code>public.profiles</code>.</p>
+      <p class="loginHelp">No public admin signup. The Owner invites Admin, Muse Poster and Editor accounts in Supabase Auth, then assigns each role in <code>public.profiles</code>. Accounts without a staff profile are refused after sign-in.</p>
     </div>
   </section>
 
-  <section id="dashboardView" class="section adminDashboard hidden" aria-labelledby="dashboardTitle">
+  <section id="recoveryView" class="adminLoginShell hidden" aria-labelledby="recoveryTitle">
+    <div class="panel loginPanel recoveryPanel">
+      <p class="eyebrow">Password recovery</p>
+      <h1 id="recoveryTitle">Set a new password</h1>
+      <p class="muted">You arrived from a Supabase password reset link. Choose a new password to finish, then you will enter the dashboard with your verified staff role.</p>
+      <form id="recoveryForm" novalidate>
+        <label>New password
+          <input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Minimum 8 characters" required>
+        </label>
+        <label>Confirm new password
+          <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Repeat the new password" required>
+        </label>
+        <button id="recoverySubmit" class="btn loginSubmit" type="submit">Save password and continue</button>
+        <button id="recoveryCancel" class="btn ghost loginSubmit" type="button">Cancel and log out</button>
+        <p id="recoveryMessage" class="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="dashboardView" class="adminDashboard hidden" aria-labelledby="dashboardTitle">
     <div class="head">
       <div>
         <p class="eyebrow">Protected dashboard</p>
@@ -86,79 +133,241 @@
         <p id="dashboardIdentity"></p>
       </div>
       <div class="dashboardActions">
-        <button id="refreshDashboard" class="btn ghost" type="button">Refresh</button>
+        <button id="refreshDashboard" class="btn ghost" type="button">Refresh data</button>
         <button id="logoutBtn2" class="btn" type="button">Log out</button>
       </div>
     </div>
 
-    <div id="permissionBanner" class="notice adminNotice"></div>
+    <div id="permissionBanner" class="notice"></div>
+    <p id="dashboardMessage" class="loginMessage" role="status" aria-live="polite"></p>
 
-    <div class="metrics adminMetrics">
-      <article><b id="adminLiveJobs">0</b><span>Live jobs</span></article>
-      <article><b>10+</b><span>Daily verified target</span></article>
-      <article><b id="adminQueueCount">0</b><span>Review queue</span></article>
-      <article><b id="adminCvCount">0</b><span>CV requests</span></article>
-      <article><b>₦0</b><span>Revenue today</span></article>
-      <article><b>0</b><span>Apply clicks</span></article>
+    <div class="dashTabs" role="tablist" aria-label="Dashboard sections">
+      <button class="dashTab active" type="button" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+      <button class="dashTab" type="button" data-tab="jobs" role="tab" aria-selected="false">Jobs</button>
+      <button class="dashTab" type="button" data-tab="cv" role="tab" aria-selected="false">CV</button>
+      <button class="dashTab" type="button" data-tab="payments" role="tab" aria-selected="false">Payments</button>
+      <button class="dashTab" type="button" data-tab="analytics" role="tab" aria-selected="false">Analytics</button>
+      <button class="dashTab" type="button" data-tab="audit" role="tab" aria-selected="false">Audit</button>
+      <button class="dashTab" type="button" data-tab="staff" role="tab" aria-selected="false">Staff / Setup</button>
     </div>
 
-    <div class="two adminGrid">
+    <section class="tabPanel" data-panel="overview" aria-label="Overview">
+      <div id="overviewMetrics" class="metrics"></div>
+      <div id="overviewErrors"></div>
+      <div class="two">
+        <div class="panel">
+          <div class="panelHead"><div><p class="eyebrow">Review queue</p><h3>Jobs needing attention</h3></div></div>
+          <div id="overviewJobs"></div>
+        </div>
+        <div class="panel">
+          <div class="panelHead"><div><p class="eyebrow">Audit log</p><h3>Recent staff actions</h3></div></div>
+          <div id="overviewAudit"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" data-panel="jobs" aria-label="Jobs">
       <div class="panel">
         <div class="panelHead">
-          <div><p class="eyebrow">Muse posting access</p><h3>Daily verified job queue</h3></div>
-          <button id="loadQueue" class="btn accent small" type="button">Load 10 drafts</button>
+          <div><p class="eyebrow">Listings</p><h3>Jobs</h3></div>
+          <button id="newJobBtn" class="btn accent small" type="button">New job</button>
         </div>
-        <p>Muse Poster searches at least 10 jobs across at least 6 categories, verifies official route, salary, deadline, licence gate and scam signs, dedupes, then drafts. Owner or Admin approves before publish. Editor can request edits. Muse Poster cannot approve own drafts.</p>
-        <div id="adminQueue"></div>
+        <p class="muted">Muse Poster drafts verified jobs and submits them for review; only Owner or Admin can approve and publish. Editor can edit and reject. Every change is audit logged.</p>
+        <div class="filters">
+          <input id="jobSearch" type="search" placeholder="Search title, company, location" aria-label="Search jobs">
+          <select id="jobStatusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="draft">Draft</option>
+            <option value="pending_review">Pending review</option>
+            <option value="approved">Approved</option>
+            <option value="published">Published</option>
+            <option value="rejected">Rejected</option>
+            <option value="expired">Expired</option>
+          </select>
+          <select id="jobCategoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+        </div>
+        <p id="jobsMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <div id="jobsList"></div>
       </div>
 
-      <div class="panel">
-        <p class="eyebrow">Role permissions</p>
-        <h3 id="permissionTitle">What this role can do</h3>
-        <ul id="permissionList" class="permissionList"></ul>
-        <h3>Owner monitors everything</h3>
-        <ul>
-          <li>Jobs, categories, employers and expired listings</li>
-          <li>Users, CV Studio queue and completion status</li>
-          <li>Traffic, searches, apply clicks and conversion</li>
-          <li>Revenue, invoices, coupons and pending payments</li>
-          <li>Scam reports, audit log and staff actions</li>
-        </ul>
+      <div id="jobFormWrap" class="panel hidden">
+        <div class="panelHead">
+          <div><p class="eyebrow">Listing editor</p><h3 id="jobFormTitle">New job</h3></div>
+          <button id="cancelJobEdit" class="btn ghost small" type="button">Close form</button>
+        </div>
+        <form id="jobForm" novalidate>
+          <input id="jf_id" type="hidden">
+          <div class="formGrid">
+            <label>Job title *<input id="jf_title" required maxlength="220" placeholder="e.g. Registered Nurse"></label>
+            <label>Company *<input id="jf_company" required maxlength="180" placeholder="Employer name exactly as published"></label>
+            <label>Location *<input id="jf_location" required maxlength="180" placeholder="e.g. Ikeja, Lagos or Remote, Nigeria"></label>
+            <label>Category<select id="jf_category"><option value="">No category selected</option></select></label>
+            <label>Employer record<select id="jf_employer"><option value="">Not linked</option></select></label>
+            <label>Job type
+              <select id="jf_type">
+                <option value="">Not stated</option><option>Full-time</option><option>Part-time</option>
+                <option>Contract</option><option>Internship</option><option>Freelance</option>
+                <option>Temporary</option><option>NYSC</option><option>Graduate Trainee</option>
+              </select>
+            </label>
+            <label>Work mode
+              <select id="jf_work_mode">
+                <option value="">Not stated</option><option>On site</option><option>Hybrid</option><option>Remote</option>
+              </select>
+            </label>
+            <label>Salary minimum (₦ / month)<input id="jf_salary_min" type="number" min="0" step="1" inputmode="numeric" placeholder="Leave blank if not stated"></label>
+            <label>Salary maximum (₦ / month)<input id="jf_salary_max" type="number" min="0" step="1" inputmode="numeric" placeholder="Leave blank if not stated"></label>
+            <label>Salary text<input id="jf_salary_text" maxlength="180" placeholder="Exactly as stated, e.g. ₦250,000 to ₦350,000 monthly"></label>
+            <label>Experience<input id="jf_experience" maxlength="220" placeholder="e.g. Minimum 3 years"></label>
+            <label>Education<input id="jf_education" maxlength="220" placeholder="e.g. B.Sc Nursing"></label>
+            <label>Licence gate<input id="jf_licence_gate" maxlength="220" placeholder="e.g. Valid NMCN licence required"></label>
+            <label>Posted date<input id="jf_posted_at" type="date"></label>
+            <label>Deadline<input id="jf_deadline" type="date"></label>
+            <label>Employer verified date<input id="jf_verified_date" type="date"></label>
+            <label class="wide">Summary<textarea id="jf_summary" rows="3" maxlength="1200" placeholder="Two or three honest lines a job seeker reads first"></textarea></label>
+            <label class="wide">Description *<textarea id="jf_description" rows="6" required placeholder="Full role description from the official listing"></textarea></label>
+            <label class="wide">Responsibilities (one per line)<textarea id="jf_responsibilities" rows="5"></textarea></label>
+            <label class="wide">Requirements (one per line)<textarea id="jf_requirements" rows="5"></textarea></label>
+            <label class="wide">Qualifications (one per line)<textarea id="jf_qualifications" rows="4"></textarea></label>
+            <label class="wide">Benefits (one per line)<textarea id="jf_benefits" rows="4"></textarea></label>
+            <label>Official apply URL *<input id="jf_apply_url" type="url" required placeholder="https://employer.example/careers/apply"></label>
+            <label>Source URL<input id="jf_source_url" type="url" placeholder="Page where the vacancy was verified"></label>
+            <label>Status
+              <select id="jf_status">
+                <option value="draft">Draft</option>
+                <option value="pending_review">Pending review</option>
+                <option value="approved">Approved</option>
+                <option value="published">Published</option>
+                <option value="rejected">Rejected</option>
+                <option value="expired">Expired</option>
+              </select>
+            </label>
+            <div class="checkGroup">
+              <label class="checkline"><input id="jf_featured" type="checkbox"> Featured</label>
+              <label class="checkline"><input id="jf_urgent" type="checkbox"> Urgent</label>
+              <label class="checkline"><input id="jf_verified_employer" type="checkbox"> Verified employer</label>
+            </div>
+          </div>
+          <p class="muted">Salary, deadline and licence must match the official listing. If the employer did not state them, leave them blank and say so in the salary text. Never invent pay.</p>
+          <div class="formActions">
+            <button id="saveJobBtn" class="btn" type="submit">Save job</button>
+            <button id="submitJobBtn" class="btn accent" type="button">Save and submit for review</button>
+          </div>
+          <p id="jobFormMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        </form>
       </div>
-    </div>
+    </section>
 
-    <div class="two adminGrid">
+    <section class="tabPanel hidden" data-panel="cv" aria-label="CV requests">
       <div class="panel">
-        <p class="eyebrow">Audit log</p>
-        <h3>Recent staff actions</h3>
-        <div id="auditLog"></div>
-        <button id="clearAudit" class="btn ghost small" type="button">Clear demo audit log</button>
+        <div class="panelHead"><div><p class="eyebrow">Muse CV Studio</p><h3>CV request queue</h3></div></div>
+        <p class="muted">CV files live in the private <code>cv-uploads</code> bucket. Download links are signed and expire after 5 minutes. Never share a customer CV outside the team.</p>
+        <div class="filters twoFilters">
+          <input id="cvSearch" type="search" placeholder="Search name, email, profession" aria-label="Search CV requests">
+          <select id="cvStatusFilter" aria-label="Filter CV requests by status">
+            <option value="">All statuses</option>
+            <option value="queued">Queued</option>
+            <option value="in_progress">In progress</option>
+            <option value="completed">Completed</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="deleted">Deleted</option>
+          </select>
+        </div>
+        <p id="cvMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <div id="cvList"></div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" data-panel="payments" aria-label="Payments">
+      <div class="panel" id="paymentFormWrap">
+        <div class="panelHead"><div><p class="eyebrow">Revenue</p><h3>Record a manual payment</h3></div></div>
+        <p class="muted">For bank transfer or other manual payments confirmed outside Paystack or Flutterwave. Approving here marks the record approved; it does not move money.</p>
+        <form id="paymentForm" novalidate>
+          <div class="formGrid">
+            <label>Payer name<input id="pf_payer_name" maxlength="180" placeholder="Employer or customer name"></label>
+            <label>Payer email<input id="pf_payer_email" type="email" placeholder="payer@example.com"></label>
+            <label>Purpose / package<select id="pf_purpose" required><option value="featured_job">Featured job ₦15,000</option><option value="urgent_job">Urgent job ₦25,000</option><option value="employer_branding">Employer branding ₦50,000</option><option value="cv_premium">CV Premium ₦3,000</option><option value="cv_application_pack">CV Application Pack ₦5,000</option><option value="cv_interview_prep">CV Interview Prep ₦7,500</option><option value="other">Other</option></select></label>
+            <label>Amount (₦) *<input id="pf_amount" type="number" min="1" step="1" inputmode="numeric" required placeholder="15000"></label>
+            <label>Provider
+              <select id="pf_provider">
+                <option value="bank_transfer">Manual bank transfer</option><option value="manual">Manual</option>
+                <option value="paystack">Paystack</option>
+                <option value="flutterwave">Flutterwave</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label>Reference<input id="pf_reference" maxlength="120" placeholder="Bank or provider reference, blank to auto-generate"></label>
+            <label>Linked job id (optional)<input id="pf_job_id" maxlength="64" placeholder="UUID from the Jobs tab"></label>
+            <label>Status
+              <select id="pf_status">
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </label>
+          </div>
+          <div class="formActions"><button class="btn" type="submit">Create payment record</button></div>
+          <p id="paymentFormMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        </form>
       </div>
       <div class="panel">
-        <p class="eyebrow">Launch security checklist</p>
-        <h3>Before live admin access</h3>
-        <ul>
-          <li>Add Supabase URL and anon key to auth config or deploy environment.</li>
-          <li>Disable demo mode.</li>
-          <li>Invite owner first, set profile role to owner, enable MFA.</li>
-          <li>Invite Admin, Muse Poster and Editor separately. Never share one password.</li>
-          <li>Confirm RLS blocks job seekers and employers from admin tables.</li>
-          <li>Keep CV bucket private and service role key server side only.</li>
+        <div class="panelHead"><div><p class="eyebrow">Payments</p><h3>Payment records</h3></div></div>
+        <p id="paymentsMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <div id="paymentsList"></div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" data-panel="analytics" aria-label="Analytics">
+      <div class="panel">
+        <div class="panelHead"><div><p class="eyebrow">Traffic and revenue</p><h3>Analytics</h3></div></div>
+        <p id="analyticsMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <div id="analyticsContent"></div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" data-panel="audit" aria-label="Audit log">
+      <div class="panel">
+        <div class="panelHead"><div><p class="eyebrow">Accountability</p><h3>Audit log</h3></div></div>
+        <div class="filters oneFilter">
+          <input id="auditSearch" type="search" placeholder="Search action, actor, detail" aria-label="Search audit log">
+        </div>
+        <p id="auditMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <div id="auditList"></div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" data-panel="staff" aria-label="Staff and setup">
+      <div class="panel">
+        <div class="panelHead"><div><p class="eyebrow">Team</p><h3>Staff profiles</h3></div></div>
+        <p class="muted">New staff are invited in Supabase Auth first; this panel cannot create accounts because that needs the server-side service role key, which must never reach the browser. Once a person has a profile row, the Owner can change their role here.</p>
+        <p id="staffMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <div id="staffList"></div>
+      </div>
+      <div class="panel">
+        <div class="panelHead"><div><p class="eyebrow">Configuration</p><h3>Setup status</h3></div></div>
+        <div id="setupStatus"></div>
+        <h4>Launch checklist</h4>
+        <ul class="checkList">
+          <li>Supabase schema applied and RLS verified with a job seeker account that must see no admin data.</li>
+          <li><code>cv-uploads</code> bucket private, signed downloads tested.</li>
+          <li>Owner and Admin MFA enabled, one account per person.</li>
+          <li>Auth Site URL and <code>/admin</code> redirect URL set for magic links and resets.</li>
+          <li>Service role key only in server environment variables, never in browser code.</li>
         </ul>
       </div>
-    </div>
+    </section>
   </section>
 </main>
 
 <footer>
   <b>WorkNaija Daily</b>
   <p>Verified jobs daily. Every good job, anywhere.</p>
-  <p><a href="index.html">Home</a> • <a href="index.html#jobs">Jobs</a> • <a href="admin.html">Admin login</a></p>
-  <small>Admin area is noindex. Demo data is labelled and cannot publish live jobs.</small>
+  <p><a href="index.html">Home</a> &bull; <a href="index.html#jobs">Jobs</a> &bull; <a href="admin.html">Admin login</a></p>
+  <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
 <script src="assets/auth-config.js"></script>
-<script src="assets/data.js"></script>
 <script src="assets/admin.js"></script>
 </body>
 </html>

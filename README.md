@@ -5,14 +5,17 @@ Verified Nigerian, remote and relocation jobs updated daily. Every good job, any
 ## Features
 - 23 profession categories: medicine, law, engineering, finance, tech, AI, education, government, NGO, creative, sales, HR, logistics, hospitality, agriculture, energy, real estate, customer service, operations, remote, relocation, internships, freelance and executive.
 - Search and filters by keyword, location, category, type, salary and licence.
-- Job detail with official apply route and scam warning.
-- Employer post a job, Featured ₦15,000, Urgent ₦25,000, Employer Branding ₦50,000 monthly.
-- Muse CV Studio: upload or paste CV, paste job description, free basic and premium tailored CV, privacy consent and delete request.
-- Owner Admin dashboard: jobs, users, CV requests, traffic, apply clicks, revenue, reports.
-- Muse Poster queue: draft 10 verified jobs daily, owner approve edit reject.
+- Job detail pages with full description, requirements, salary, deadline, licence gate, official apply route, save/share, scam reporting and JobPosting structured data.
+- Employer job posting with editorial review: Free Basic, Featured ₦15,000, Urgent ₦25,000, Employer Branding ₦50,000 monthly. Paid packages create a pending manual bank transfer payment record; placement starts after payment confirmation and approval.
+- Muse CV Studio: name and email, upload a CV (PDF/DOCX, max 5MB) to private storage or paste CV text, paste the job description, choose a package, consent based processing and deletion on request.
+- Owner Admin dashboard and Muse Poster queue: draft verified jobs daily, owner/admin approve, edit or reject before publishing.
+- Analytics events for search, job views, apply clicks, CV requests, employer submissions and scam reports.
 - SEO metadata, sitemap, robots, mobile first Emerald Authority Navy Emerald White design.
 
-Live listings are real vacancies verified on official employer careers pages or trusted ATS. Checked 25 Dec 2026: 27 jobs across 21 categories. Salary, deadline and licence are shown exactly as stated; unstated items say so plainly.
+## How listings work
+When Supabase is configured, the homepage and job pages show published database jobs (`status = 'published'`) from Supabase. When it is not configured, or the database returns no published jobs, the site shows the real verified listings in `assets/data.js` (checked 25 Dec 2026: 27 jobs across 21 categories) with their checked date. Salary, deadline and licence are shown exactly as stated; unstated items say so plainly.
+
+Forms never pretend to succeed without a database. If Supabase is not configured, CV and employer submissions say setup is required, nothing is queued or submitted, and only a clearly labelled local draft is kept in the visitor's browser.
 
 ## Run locally
 ```bash
@@ -20,30 +23,29 @@ npm run dev
 ```
 Open http://localhost:3000
 
+Note: the plain static server has no `/api/public-config` function, so locally the site uses the verified static listings and forms report setup required. Use `vercel dev` with environment variables set to exercise the Supabase flows locally.
+
 ## Test
 ```bash
 npm test
 ```
 
-## Deploy on Vercel
-1. Import GitHub repo `Dipson003/worknaija-daily` in Vercel.
-2. Framework preset: Other.
-3. Build command: leave empty.
-4. Output directory: `.`
-5. Add environment variables from `.env.example`.
-6. Deploy, then connect custom domain when ready.
+## Production setup
+Follow **`docs/SUPABASE_SETUP.md`** for the full production checklist: creating the Supabase project, running `supabase/schema.sql`, the private `cv-uploads` storage bucket, Row Level Security policies, staff accounts and roles, and seeding published jobs.
 
-## Supabase
-Run `supabase/schema.sql` in Supabase SQL editor. Create private storage bucket `cv-uploads`. Roles: owner, admin, muse_poster, editor, employer, job_seeker. Never expose service role key in browser. Never make CV bucket public.
+Summary:
+1. Create the Supabase project and run `supabase/schema.sql` in the SQL editor.
+2. Create the private storage bucket `cv-uploads`. Never make it public.
+3. In Vercel, add the environment variables from `.env.example`. The browser only ever receives `SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_ANON_KEY` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`, served by `api/public-config.js`. `SUPABASE_SERVICE_ROLE_KEY` is server only and is never sent to the browser.
+4. Deploy on Vercel: framework preset Other, no build command, output directory `.`.
+5. Invite staff in Supabase Auth, assign `public.profiles.role` (`owner`, `admin`, `muse_poster`, `editor`), and enable MFA or passkeys for Owner and Admin.
+6. Publish jobs through the admin workflow, then connect the custom domain.
 
 ## Payments
-Paystack or Flutterwave keys go in Vercel environment variables only. No live payment is enabled until owner adds credentials and webhook verification.
-
-## Daily workflow
-See `docs/DAILY_WORKFLOW.md`.
+Employer paid packages use manual bank transfer review: the job enters `pending_review`, a `payments` record is created with provider `manual` and status `pending`, and the employer is emailed transfer instructions with the payment reference. Paystack or Flutterwave online checkout can be added later with server-side webhook verification; provider secrets stay in Vercel environment variables only. Job seekers never pay to apply.
 
 ## Admin login and roles
-Open `admin.html` locally or `/admin` on Vercel by direct URL only. There is no public admin link on the homepage or job pages. The page is noindex and route guarded in the browser, with Supabase Auth and RLS as production source of truth.
+Open `admin.html` locally or `/admin` on Vercel by direct URL only. There is no public admin link on the homepage or job pages. The page is noindex; Supabase Auth and Row Level Security are the production source of truth.
 
 Roles:
 - Owner: full monitoring, staff, revenue, publishing, CV queue, reports and audit log.
@@ -51,15 +53,5 @@ Roles:
 - Muse Poster: search, verify and draft at least 10 jobs daily; cannot approve own drafts or view revenue/private CVs.
 - Editor: review, edit and reject unsafe listings; cannot publish without Owner or Admin approval.
 
-Login methods: email password, magic link and forgot password through Supabase Auth REST placeholders in `assets/auth-config.js`. Add Supabase URL and anon key there or inject public config at deploy. Never put service role key in browser code.
-
-Demo mode is enabled in `assets/auth-config.js` until Supabase is configured. Demo sessions are labelled, stored in browser storage only and cannot publish live jobs. Disable demo mode before launch, invite staff separately, assign `public.profiles.role`, and enable MFA or passkeys for Owner and Admin.
-
-Audit actions for login, logout, queue load, approve, edit and reject are shown in dashboard. Production writes go to `public.audit_logs` in `supabase/schema.sql`.
-
-
-## Professional job detail pages
-
-Homepage job cards open `job.html?id=<job-id>`. Each detail page includes breadcrumbs, salary, location, type, posted date, deadline, licence gate, full description, responsibilities, requirements, qualifications, benefits, how to apply, employer verification status, save/share/report actions, similar jobs, Muse CV Studio tailoring and JobPosting structured data.
-
-Every live listing sets `verifiedEmployer:true` with an external official `applyUrl` and `sourceUrl`; the apply button opens the employer site in a new tab. Expired jobs must be removed in the daily update.
+## Daily workflow
+See `docs/DAILY_WORKFLOW.md`. Architecture notes: `docs/ARCHITECTURE.md`.
