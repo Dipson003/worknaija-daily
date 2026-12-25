@@ -1,0 +1,93 @@
+/* WorkNaija all-pages compact layer: short heroes, packed cards, folded detail.
+   Existing navy/emerald/paper design preserved. Loaded last. */
+/* --- short heroes everywhere --- */
+.subHero{padding:22px clamp(18px,3.4vw,36px) 20px!important;margin-top:14px!important;border-radius:22px!important}
+.subHero h1{font-size:clamp(27px,3.6vw,40px)!important;line-height:1.08!important;margin:.25em 0 .3em!important}
+.subHero p{font-size:15px!important;line-height:1.5!important;margin:.35em 0!important;max-width:720px}
+.subHero .subBack{margin-top:12px!important}
+.subHero .subBack a{padding:6px 12px!important;font-size:13px!important}
+.tpChips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-top:12px!important;padding-bottom:2px}
+.tpChips::-webkit-scrollbar{display:none}
+.tpChips span{white-space:nowrap;padding:5px 10px!important;font-size:11.5px!important}
+.cvPageHero,.postJobHero,.ivHero,.govHero,.jobHero{padding-top:26px!important;padding-bottom:22px!important}
+.cvPageHero h1,.postJobHero h1,.ivHero h1,.govHero h1,.jobHero h1{font-size:clamp(27px,3.6vw,42px)!important;line-height:1.08!important}
+.cvPageHero p,.postJobHero p,.ivLead,.govHero .lead,.jobSummary{font-size:15px!important;line-height:1.5!important}
+/* homepage hero stays first and a touch tighter */
+.hero{padding-top:34px!important;padding-bottom:30px!important}
+/* --- tighter sections and heads --- */
+.section{padding-top:26px!important;padding-bottom:26px!important}
+.subPage .section{padding-top:20px!important}
+.section .head,.subPage .head{margin-bottom:14px!important;padding-bottom:10px!important}
+.section .head h2,.subPage .head h2{font-size:clamp(23px,3vw,32px)!important;line-height:1.1!important}
+.section .head p{font-size:14.5px!important;line-height:1.5!important}
+.eyebrow{font-size:11px!important;letter-spacing:.13em!important}
+/* --- packed cards --- */
+.rmCard,.rmJob,.intelCard,.intelStat,.empCard,.pathCard,.toolCard,.trust .card,.priceCard,.panel{padding:16px!important;border-radius:18px!important}
+.rmCard h3,.intelCard h3,.empCard h3,.pathCard h3,.toolCard h3{font-size:17px!important;line-height:1.25!important;margin:.2em 0 .35em!important}
+.rmCard p,.intelCard p,.empCard p,.pathCard p,.toolCard p{font-size:14px!important;line-height:1.5!important;margin:.3em 0!important}
+.rmGrid,.intelGrid,.empGrid,.rmResults{gap:12px!important}
+.rmJob{padding:14px 16px!important}
+.rmFilters,.rmForm{padding:16px!important;border-radius:18px!important;gap:12px!important}
+.intelStat b{font-size:30px!important}
+.checkItem{padding:12px 14px!important}
+.checkList{gap:10px!important}
+.riskBox{padding:16px!important}
+.priceMini{padding:10px 12px!important}
+.honestStat{padding:14px!important}
+.toolCard{min-height:0!important}
+/* --- accordion folds (footer/government/interview pattern) --- */
+.acFold{border:1px solid #dbe7df;border-radius:18px;background:#fff;margin:14px max(16px,4vw);box-shadow:0 6px 18px rgba(16,35,59,.05);overflow:hidden}
+aside .acFold,.jobSide .acFold,.cvPageLayout .acFold,.postJobLayout .acFold{margin-left:0;margin-right:0}
+.section>.acFold,.subPage>.acFold{margin-left:max(16px,4vw);margin-right:max(16px,4vw)}
+.acFold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:15px 18px;font-family:Fraunces,serif;font-weight:900;font-size:18px;color:#10233b;min-height:52px}
+.acFold>summary::-webkit-details-marker{display:none}
+.acFold>summary::after{content:"⌄";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+ background:#ecfdf5;color:#047857;font-size:18px;transition:transform .25s ease}
+.acFold[open]>summary::after{transform:rotate(180deg)}
+.acFold>summary:focus-visible{outline:3px solid #a7f3d0;outline-offset:-3px}
+.acFoldBody{padding:2px 18px 18px}
+.acFoldBody>.section{padding:6px 0!important}
+.acFoldBody .head h2{display:none}
+.acFoldBody .head{border:0!important;margin-bottom:8px!important;padding-bottom:0!important}
+/* folds inside filter grids / prose */
+.rmFilters .acFold{grid-column:1/-1;margin:0;box-shadow:none}
+.privacyProse{padding:clamp(16px,3vw,28px)!important}
+.privacyProse .acFold{margin:10px 0;box-shadow:none}
+.privacyProse .acFold>summary{font-size:16.5px;padding:13px 16px}
+.privacyProse p,.privacyProse li{font-size:14.5px!important;line-height:1.6!important}
+/* job detail: compact facts and side cards */
+.jobFacts{gap:10px!important}
+.jobFacts>div,.sideCard,.eligCard,.applyCard{padding:14px 16px!important;border-radius:16px!important}
+.jobArticle h2{font-size:21px!important;margin:1em 0 .4em!important}
+.jobArticle p,.jobArticle li{font-size:15px!important;line-height:1.6!important}
+.detailList{gap:8px!important}
+/* admin: compact panels, dashboard logic untouched */
+.adminLoginShell .panel,.loginPanel,.setupCard{padding:20px!important;border-radius:20px!important}
+.tabPanel .panel{padding:16px!important;border-radius:18px!important}
+.panelHead h2,.panelHead h3{font-size:19px!important}
+.dashTab{padding:8px 13px!important;font-size:13.5px!important}
+/* homepage long sections folded by JS keep their inner spacing tight */
+#how .acFoldBody,#career-tips .acFoldBody,#sales-kit .acFoldBody,#legal .acFoldBody{padding-bottom:8px}
+@media(max-width:760px){
+ .subHero{padding:18px 16px 16px!important;margin:10px 12px 2px!important}
+ .subHero h1{font-size:26px!important}
+ .subHero p{font-size:14px!important}
+ .section{padding-top:20px!important;padding-bottom:20px!important}
+ .section .head h2,.subPage .head h2{font-size:23px!important}
+ .rmCard,.intelCard,.empCard,.pathCard,.toolCard{padding:13px!important}
+ .acFold{margin:12px 12px;border-radius:16px}
+ aside .acFold,.jobSide .acFold,.cvPageLayout .acFold,.postJobLayout .acFold{margin-left:0;margin-right:0}
+ .section>.acFold,.subPage>.acFold{margin-left:12px;margin-right:12px}
+ .acFold>summary{font-size:16.5px;padding:13px 15px}
+ .acFoldBody{padding:2px 15px 15px}
+ .hero{padding-top:24px!important;padding-bottom:22px!important}
+}
+@media(prefers-reduced-motion:reduce){.acFold>summary::after{transition:none}}
+/* consent / checkbox rows: global input width:100% + min-height stretched the
+   CV consent box huge on mobile; keep a small fixed box beside its text */
+.checkline{display:flex!important;align-items:flex-start;gap:10px}
+.checkline input[type=checkbox],.panel input[type=checkbox],input[type=checkbox],
+.checkline input[type=radio],.panel input[type=radio],input[type=radio]{
+ width:22px!important;height:22px!important;min-height:22px!important;max-width:22px;
+ flex:0 0 22px;padding:0!important;margin:2px 0 0!important;accent-color:#047857;vertical-align:top}
