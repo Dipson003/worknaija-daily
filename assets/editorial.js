@@ -66,3 +66,18 @@ document.addEventListener("click",function(e){if(isOpen()&&!nav.contains(e.targe
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&isOpen())setOpen(false,true)});
 window.addEventListener("resize",function(){if(window.innerWidth>820&&isOpen())setOpen(false,false)});
 })();
+/* Trust and safety carousel, matching the journey strip. */
+(function(){
+"use strict";
+var trust=document.querySelector("#trust .trust");
+if(!trust||trust.closest(".trustCarousel"))return;
+var cards=Array.prototype.slice.call(trust.children);
+if(!cards.length)return;
+var carousel=document.createElement("div");carousel.className="trustCarousel";carousel.tabIndex=0;carousel.setAttribute("aria-label","Trust and safety");
+var track=document.createElement("div");track.className="trustTrack";
+var group=document.createElement("div");group.className="trustGroup";
+cards.forEach(function(card){group.appendChild(card)});
+var clone=group.cloneNode(true);clone.setAttribute("aria-hidden","true");
+track.appendChild(group);track.appendChild(clone);carousel.appendChild(track);
+trust.replaceWith(carousel);
+})();
