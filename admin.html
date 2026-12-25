@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/admin.css?v=20261225-mobilefix2">
+<link rel="stylesheet" href="assets/admin.css?v=20261225-admincompact">
 </head>
 <body>
 <header class="top">
@@ -63,27 +63,14 @@ on conflict (id) do update set role = 'owner';</pre>
   </section>
 
   <section id="loginView" class="adminLoginShell hidden" aria-labelledby="adminLoginTitle">
-    <div class="adminLoginIntro">
+    <div class="panel loginPanel">
       <p class="eyebrow">Protected owner control</p>
       <h1 id="adminLoginTitle">Admin login</h1>
-      <p>Monitor jobs, CV requests, traffic, apply clicks, revenue, reports and the Muse daily posting queue from one secure place.</p>
-      <div class="securityCard">
-        <h2>Security standard</h2>
-        <ul>
-          <li>Supabase Auth email and password, magic link and password recovery.</li>
-          <li>Your role is read from <code>public.profiles</code> after sign-in and enforced again by Row Level Security. Choosing a role here is not possible and would grant nothing.</li>
-          <li>Owner and Admin should enable MFA or passkeys in Supabase.</li>
-          <li>Approve, edit, reject, publish, payment and CV actions are written to the audit log.</li>
-          <li>The service role key stays server side only. It is never used in this browser code.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="panel loginPanel">
+      <p class="loginSub">Jobs, CV requests, revenue and the Muse posting queue.</p>
       <div class="loginTabs" role="tablist" aria-label="Login method">
-        <button class="loginTab active" type="button" data-method="password" role="tab" aria-selected="true">Email password</button>
+        <button class="loginTab active" type="button" data-method="password" role="tab" aria-selected="true">Email</button>
         <button class="loginTab" type="button" data-method="magic" role="tab" aria-selected="false">Magic link</button>
-        <button class="loginTab" type="button" data-method="forgot" role="tab" aria-selected="false">Forgot password</button>
+        <button class="loginTab" type="button" data-method="forgot" role="tab" aria-selected="false">Forgot</button>
       </div>
 
       <form id="adminLoginForm" novalidate>
@@ -102,7 +89,18 @@ on conflict (id) do update set role = 'owner';</pre>
           <p id="loginMessage" class="loginMessage" role="status" aria-live="polite">Checking secure configuration&hellip;</p>
         </fieldset>
       </form>
-      <p class="loginHelp">No public admin signup. The Owner invites Admin, Muse Poster and Editor accounts in Supabase Auth, then assigns each role in <code>public.profiles</code>. Accounts without a staff profile are refused after sign-in.</p>
+      <p class="loginHelp">Invite-only. No public admin signup.</p>
+      <details class="securityDetails">
+        <summary>Security standard</summary>
+        <ul>
+          <li>Supabase Auth: email and password, magic link and password recovery.</li>
+          <li>Your role is read from <code>public.profiles</code> after sign-in and enforced again by Row Level Security. Choosing a role here is not possible and would grant nothing.</li>
+          <li>Owner invites Admin, Muse Poster and Editor accounts, then assigns each role. Accounts without a staff profile are refused after sign-in.</li>
+          <li>Owner and Admin should enable MFA or passkeys in Supabase.</li>
+          <li>Approve, edit, reject, publish, payment and CV actions are written to the audit log.</li>
+          <li>The service role key stays server side only. It is never used in this browser code.</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -367,7 +365,7 @@ on conflict (id) do update set role = 'owner';</pre>
   <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
-<script src="assets/auth-config.js?v=20261225-mobilefix2"></script>
-<script src="assets/admin.js?v=20261225-mobilefix2"></script>
+<script src="assets/auth-config.js?v=20261225-admincompact"></script>
+<script src="assets/admin.js?v=20261225-admincompact"></script>
 </body>
 </html>
