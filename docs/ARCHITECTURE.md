@@ -1,6 +1,6 @@
 # WorkNaija Daily architecture, Editorial Authority chosen
 
-Status: Editorial Authority premium Navy Amber chosen by Adeyemi on 2026-12-25. Final build approved for GitHub push and Vercel deploy.
+Status: Emerald Authority premium Navy Emerald chosen by Adeyemi on 2026-12-25, replacing the earlier gold accent. Final build approved for GitHub push and Vercel deploy. Admin login is direct URL only with no public homepage link.
 
 ## Product
 Verified jobs across 23 categories, daily 10 jobs, employer posting, Muse CV Studio, owner admin, Muse Poster queue, commercial pricing.

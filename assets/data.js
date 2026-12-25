@@ -432,4 +432,51 @@ window.WORKNAIJA_JOBS=[
   "sample": true,
   "featured": false
  }
-]
+];
+
+/* Professional job-detail content for seed listings.
+   Seed roles remain preview listings until replaced by verified vacancies
+   through the admin workflow. Real postings should supply these fields
+   directly from Supabase and set sample:false plus an external applyUrl. */
+(function enrichJobs(){
+  const roleProfiles = {
+    'Medical Officer':{experience:'2+ years post NYSC clinical experience',education:'MBBS from a recognised university',summary:'Provide safe, evidence based medical care, review patients, document treatment plans clearly and work with nursing, pharmacy and laboratory teams to deliver timely care.',responsibilities:['Assess, diagnose and manage patients in outpatient and inpatient settings','Order and interpret investigations and review treatment outcomes','Document clinical notes, prescriptions and referrals accurately','Escalate emergencies promptly and support safe handover between shifts','Contribute to clinical audits, ward rounds and quality improvement'],requirements:['Current MDCN practising licence','Strong clinical judgement and calm emergency response','Clear communication with patients, families and colleagues','Respect for confidentiality, safeguarding and infection control'],benefits:['Competitive monthly salary','Structured clinical support and continuing development','Pension and health cover according to employer policy']},
+    'Registered Nurse':{experience:'1+ years nursing experience',education:'RN or BNSc from a recognised institution',summary:'Deliver compassionate nursing care, monitor patient progress, administer medication safely and keep accurate care records.',responsibilities:['Assess patients and implement individual care plans','Administer medication and monitor vital signs','Support doctors during rounds and procedures','Educate patients and families on treatment and recovery','Maintain infection control and accurate nursing notes'],requirements:['Current NMCN licence','Compassionate, observant and dependable approach','Good record keeping and shift handover discipline'],benefits:['Competitive monthly salary','Training and professional development','Health cover according to employer policy']},
+    'Legal Officer':{experience:'2+ years legal practice or in house experience',education:'LL.B and BL, called to the Nigerian Bar',summary:'Provide practical legal advice, review contracts, manage compliance risks and support sound business decisions.',responsibilities:['Draft and review contracts, letters and legal documents','Advise teams on regulatory and compliance obligations','Manage litigation files and external counsel where required','Research legal issues and prepare clear opinions','Maintain contract and document registers'],requirements:['Call to Bar certificate','Excellent drafting, research and negotiation skills','High integrity and attention to detail'],benefits:['Competitive monthly salary','Professional development support','Pension and health cover according to employer policy']},
+    'AI Content Creator':{experience:'Portfolio of published AI assisted content',education:'Degree or equivalent portfolio experience',summary:'Create engaging short form stories, scripts and visual content with AI tools while keeping brand voice, accuracy and originality at the centre.',responsibilities:['Develop content ideas, scripts and storyboards','Produce and edit short videos for social platforms','Adapt one idea into multiple formats and hooks','Track performance and improve based on audience response','Keep source files, captions and publishing calendars organised'],requirements:['Strong CapCut, Canva or equivalent editing workflow','Good storytelling, captions and sound judgement','Portfolio links showing finished published work'],benefits:['Remote friendly workflow','Creative ownership','Performance based growth opportunities']},
+    'Software Developer':{experience:'2+ years building production web applications',education:'Degree in Computer Science or equivalent experience',summary:'Build reliable web products, collaborate with product and design, review code carefully and ship improvements users can feel.',responsibilities:['Build and maintain responsive web applications','Write clean, tested and documented code','Integrate APIs, databases and authentication','Debug production issues and improve performance','Participate in code reviews and technical planning'],requirements:['Strong JavaScript and modern web fundamentals','Experience with Git and API integration','Clear communication in a remote team'],benefits:['Remote work','Learning budget according to employer policy','Modern product team environment']},
+    'HR Generalist':{experience:'2+ years HR or people operations experience',education:'Degree in HR, Business, Social Sciences or related field',summary:'Support recruitment, onboarding, employee records, performance processes and a respectful workplace culture.',responsibilities:['Coordinate recruitment, interviews and onboarding','Maintain accurate employee records and HR reports','Support payroll inputs, leave and attendance processes','Assist with performance reviews and staff development','Handle employee questions professionally and confidentially'],requirements:['Strong organisation and confidentiality','Good interviewing and documentation skills','Knowledge of Nigerian labour practice is an advantage'],benefits:['Competitive monthly salary','People development opportunities','Pension and health cover according to employer policy']},
+    'Procurement Officer':{experience:'2+ years procurement or supply chain experience',education:'Degree in Procurement, Business, Logistics or related field',summary:'Source quality goods and services at fair value, manage suppliers and keep purchasing records transparent and audit ready.',responsibilities:['Prepare purchase requests, quotations and comparisons','Negotiate price, quality, delivery and payment terms','Track orders, deliveries and supplier performance','Maintain procurement files and approval records','Work with operations and finance to control cost'],requirements:['Strong negotiation and vendor management','Good spreadsheet and documentation skills','Integrity and attention to detail'],benefits:['Competitive monthly salary','Supplier and operations exposure','Pension and health cover according to employer policy']},
+    'Customer Success Executive':{experience:'1+ years customer support or success experience',education:'Degree or equivalent customer service experience',summary:'Help customers succeed, resolve issues quickly, document every interaction and turn feedback into product improvement.',responsibilities:['Respond to customer questions across approved channels','Resolve complaints and escalate technical issues clearly','Track cases, follow up and close the loop','Identify recurring issues and share customer insights','Support onboarding and product education'],requirements:['Excellent written and spoken English','Patience, ownership and accurate record keeping','Experience with CRM or helpdesk tools is an advantage'],benefits:['Remote friendly workflow','Training and career growth','Performance recognition']}
+  };
+  const generic = job => ({
+    experience:'Relevant experience for the role',
+    education:'Relevant qualification or equivalent experience',
+    summary:`Join the team as ${job.title} in ${job.location}. This role needs a dependable professional who communicates clearly, owns outcomes, keeps accurate records and delivers quality work on time.`,
+    responsibilities:[`Deliver the core duties of the ${job.title} role to a high professional standard`,'Plan daily priorities and report progress clearly','Work with colleagues, customers and partners respectfully','Keep accurate records and protect confidential information','Identify problems early and contribute practical improvements'],
+    requirements:['Relevant experience and a strong work ethic','Clear communication and good organisation','Integrity, reliability and attention to detail',job.licence ? `Required credential: ${job.licence}` : 'Ability to learn employer systems quickly'],
+    benefits:['Competitive monthly salary','Training and growth opportunities','Benefits according to employer policy']
+  });
+  window.WORKNAIJA_JOBS = window.WORKNAIJA_JOBS.map(job=>{
+    const p = roleProfiles[job.title] || generic(job);
+    const slug = job.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return {...job,
+      slug,
+      summary:p.summary,
+      description:p.summary,
+      responsibilities:p.responsibilities,
+      requirements:p.requirements,
+      qualifications:[p.education,p.experience,job.licence ? job.licence : 'No professional licence stated for this role'],
+      benefits:p.benefits,
+      experience:p.experience,
+      education:p.education,
+      workMode:job.type === 'Remote' ? 'Remote' : job.type === 'Hybrid' ? 'Hybrid' : 'On site',
+      employmentType:job.type,
+      salaryPeriod:'month',
+      currency:'NGN',
+      verifiedEmployer:false,
+      verificationNote:job.sample ? 'Preview listing. Employer verification and the official application link are added before a real vacancy is published.' : 'Employer and official application route checked by WorkNaija Daily.',
+      howToApply:job.sample ? ['Review the role, salary, location and licence requirements carefully.','Use Muse CV Studio to tailor your CV honestly to this type of role.','Applications open when this preview is replaced with a verified vacancy and official employer link.'] : ['Review the requirements and licence gate carefully.','Tailor your CV to the role without inventing experience.','Apply only through the official employer link on this page.','Never pay an application, training or recruitment fee.']
+    };
+  });
+})();

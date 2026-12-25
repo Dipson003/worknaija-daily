@@ -10,9 +10,9 @@ Verified Nigerian, remote and relocation jobs updated daily. Every good job, any
 - Muse CV Studio: upload or paste CV, paste job description, free basic and premium tailored CV, privacy consent and delete request.
 - Owner Admin dashboard: jobs, users, CV requests, traffic, apply clicks, revenue, reports.
 - Muse Poster queue: draft 10 verified jobs daily, owner approve edit reject.
-- SEO metadata, sitemap, robots, mobile first Navy Amber White design.
+- SEO metadata, sitemap, robots, mobile first Emerald Authority Navy Emerald White design.
 
-Seed jobs are labelled SAMPLE and must be replaced with verified official vacancies before launch.
+Seed jobs are labelled Preview and must be replaced with verified official vacancies before launch.
 
 ## Run locally
 ```bash
@@ -43,7 +43,7 @@ Paystack or Flutterwave keys go in Vercel environment variables only. No live pa
 See `docs/DAILY_WORKFLOW.md`.
 
 ## Admin login and roles
-Open `admin.html` locally or `/admin` on Vercel. The page is noindex and route guarded in the browser, with Supabase Auth and RLS as production source of truth.
+Open `admin.html` locally or `/admin` on Vercel by direct URL only. There is no public admin link on the homepage or job pages. The page is noindex and route guarded in the browser, with Supabase Auth and RLS as production source of truth.
 
 Roles:
 - Owner: full monitoring, staff, revenue, publishing, CV queue, reports and audit log.
@@ -56,3 +56,10 @@ Login methods: email password, magic link and forgot password through Supabase A
 Demo mode is enabled in `assets/auth-config.js` until Supabase is configured. Demo sessions are labelled, stored in browser storage only and cannot publish live jobs. Disable demo mode before launch, invite staff separately, assign `public.profiles.role`, and enable MFA or passkeys for Owner and Admin.
 
 Audit actions for login, logout, queue load, approve, edit and reject are shown in dashboard. Production writes go to `public.audit_logs` in `supabase/schema.sql`.
+
+
+## Professional job detail pages
+
+Homepage job cards open `job.html?id=<job-id>`. Each detail page includes breadcrumbs, salary, location, type, posted date, deadline, licence gate, full description, responsibilities, requirements, qualifications, benefits, how to apply, employer verification status, save/share/report actions, similar jobs, Muse CV Studio tailoring and JobPosting structured data.
+
+Preview seed listings are marked clearly, use `noindex,follow`, and do not open applications. A real verified vacancy must set `sample:false`, `verifiedEmployer:true`, and an external official `applyUrl`; the apply button then opens the employer site in a new tab.
