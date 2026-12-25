@@ -86,44 +86,27 @@ function render(j) {
     : `<button class="btn accent applyPrimary" type="button" disabled>Apply link being verified</button>`;
 
   main.innerHTML = `
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="index.html">Home</a><span aria-hidden="true">›</span>
-    <a href="index.html#jobs">Jobs</a><span aria-hidden="true">›</span>
-    <a href="index.html?category=${encodeURIComponent(j.category)}#jobs">${esc(j.category)}</a><span aria-hidden="true">›</span>
-    <span aria-current="page">${esc(j.title)}</span>
-  </nav>
-
-  <a class="backLink" href="index.html#jobs">← Back to latest jobs</a>
+  <a class="backLink" href="index.html#jobs">← Latest jobs</a>
 
   <section class="jobHero">
     <div class="jobHeroText">
-      <div class="jobBadges">
-        <span class="tag">${esc(j.category)}</span>
-        ${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}
-        ${j.sourceUrl&&j.verifiedDate?'<span class="tag verifiedTag">Source checked '+esc(niceDate(j.verifiedDate))+'</span>':'<span class="tag">Source incomplete</span>'}
-      </div>
+      <p class="jobCategory"><a href="index.html?category=${encodeURIComponent(j.category)}#jobs">${esc(j.category)}</a></p>
       <h1>${esc(j.title)}</h1>
       <p class="jobCompany">${esc(j.company)} <span>• ${esc(j.location)}</span></p>
       <p class="jobSummary">${esc(j.summary)}</p>
-      <div class="jobFacts" aria-label="Job facts">
-        <span><b>${esc(salaryText(j))}</b><small>salary</small></span>
-        <span><b>${esc(j.type)}</b><small>${esc(j.workMode)}</small></span>
-        <span><b>${j.deadline ? esc(niceDate(j.deadline)) : 'Not stated'}</b><small>${esc(deadlineText)}</small></span>
-        <span><b>${j.posted ? esc(niceDate(j.posted)) : esc(niceDate(j.verifiedDate))}</b><small>${j.posted ? 'date posted' : 'checked date'}</small></span>
-      </div>
+      <dl class="jobFacts" aria-label="Job facts">
+        <div><dt>Pay</dt><dd>${esc(salaryText(j))}</dd></div>
+        <div><dt>Deadline</dt><dd>${j.deadline ? esc(niceDate(j.deadline)) + ' · ' + esc(deadlineText) : 'Not stated'}</dd></div>
+        <div><dt>Experience</dt><dd>${esc(j.experience || 'Not stated')}</dd></div>
+        <div><dt>Source checked</dt><dd>${j.verifiedDate ? esc(niceDate(j.verifiedDate)) : 'Not recorded'}</dd></div>
+      </dl>
     </div>
     <aside class="applyCard" aria-label="Apply for this job">
-      <p class="eyebrow darkEyebrow">Apply</p>
-      <h2>${esc(salaryText(j))}</h2>
-      <dl>
-        <div><dt>Location</dt><dd>${esc(j.location)}</dd></div>
-        <div><dt>Job type</dt><dd>${esc(j.type)} • ${esc(j.workMode)}</dd></div>
-        <div><dt>Deadline</dt><dd>${j.deadline ? esc(niceDate(j.deadline)) + ' (' + esc(deadlineText) + ')' : 'Deadline not stated by employer'}</dd></div>
-        <div><dt>Experience</dt><dd>${esc(j.experience)}</dd></div>
-        ${j.licence ? `<div><dt>Licence gate</dt><dd>${esc(j.licence)}</dd></div>` : ''}
-      </dl>
+      <h2>Apply</h2>
+      <p class="applyDeadline">${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) + ' · ' + esc(deadlineText) : 'Deadline not stated by employer'}</p>
+      ${j.licence ? `<p class="applyLicence"><b>Licence:</b> ${esc(j.licence)}</p>` : ''}
       ${applyButton}
-      <p class="applyNote">You will continue on the employer application page. ${j.verifiedDate?'Source checked '+esc(niceDate(j.verifiedDate))+'.':'Checked date not recorded.'}</p>
+      <p class="applyNote">Opens the employer application page in a new tab.</p>
       <button class="btn ghost tailorBtn" type="button" id="tailorCv">Tailor my CV with Muse</button>
       <div class="jobActions">
         <button type="button" id="saveJob" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save job'}</button>
@@ -139,28 +122,20 @@ function render(j) {
     <article class="jobArticle">
 
       <section class="rmCard" aria-label="Verification report">
-        <p class="eyebrow darkEyebrow">Verification evidence</p>
         <h2>Verification report</h2>
         <table class="rmTable">
-          <tr><th>Employer</th><td>${esc(j.company)}</td></tr>
-          <tr><th>Vacancy</th><td>${esc(j.title)}</td></tr>
-          <tr><th>Location</th><td>${esc(j.location)}</td></tr>
-          <tr><th>Salary</th><td>${esc(salaryText(j))}</td></tr>
-          <tr><th>Employment</th><td>${esc(j.type)} · ${esc(j.workMode)}</td></tr>
-          <tr><th>Published</th><td>${j.posted ? esc(niceDate(j.posted)) : 'Date not stated by employer'}</td></tr>
-          <tr><th>Deadline</th><td>${j.deadline ? esc(niceDate(j.deadline)) : 'Deadline not stated'}</td></tr>
           <tr><th>Source</th><td>${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc((()=>{try{return new URL(j.sourceUrl).hostname.replace(/^www\./,'')}catch(e){return 'Employer source'}})())} ↗</a>` : 'Source not recorded'}</td></tr>
-          <tr><th>Verification</th><td>${left !== null && left < 0 ? '🔴 Expired' : j.sourceUrl && j.verifiedDate ? '🟢 Source checked' : '🟡 Source incomplete'}</td></tr>
+          <tr><th>Status</th><td>${left !== null && left < 0 ? 'Expired: deadline passed' : j.sourceUrl && j.verifiedDate ? 'Source checked' : 'Source incomplete'}</td></tr>
           <tr><th>Last checked</th><td>${j.verifiedDate?esc(niceDate(j.verifiedDate)):'Not recorded'}</td></tr>
+          <tr><th>Published</th><td>${j.posted ? esc(niceDate(j.posted)) : 'Date not stated by employer'}</td></tr>
           <tr><th>NYSC</th><td>${/nysc/i.test(JSON.stringify(j)) ? 'Mentioned by employer, read requirements carefully' : 'Not mentioned by employer, eligibility unconfirmed'}</td></tr>
         </table>
-        <p>Report suspicious or expired vacancies. Never pay an application, training, medical or visa fee to apply.</p><button class="reportJobBtn" type="button">🚩 Report this listing</button>
+        <p>Pay, deadline and requirements above are shown as the employer stated them. Report this listing if the source page has changed or closed.</p><button class="reportJobBtn" type="button">Report this listing</button>
       </section>
 
       <section class="eligCard" aria-label="Eligibility checker">
-        <p class="eyebrow darkEyebrow">Am I eligible?</p>
-        <h2>Check yourself against the published requirements</h2>
-        <p>Answer five quick questions. The result uses only what this advert actually states. Anything the employer did not state is shown as unconfirmed, never invented. Nothing you enter is sent or stored.</p>
+        <h2>Am I eligible?</h2>
+        <p>Judged only on what this advert states. Anything not stated is shown as unconfirmed. Nothing you enter is sent or stored.</p>
         <form id="eligForm" class="eligGrid">
           <label>Highest qualification
             <select id="eligQual" required>
@@ -194,8 +169,7 @@ function render(j) {
         <div class="eligResult" id="eligResult" role="status" aria-live="polite"></div>
       </section>
       <section>
-        <p class="eyebrow darkEyebrow">About the role</p>
-        <h2>Job description</h2>
+        <h2>About the role</h2>
         <p>${esc(j.description)}</p>
       </section>
 
@@ -221,56 +195,41 @@ function render(j) {
       </section>
 
       <section class="howApply">
-        <p class="eyebrow darkEyebrow">Application route</p>
         <h2>How to apply</h2>
-        <ol>${(j.howToApply || []).map(step => `<li>${esc(step)}</li>`).join('')}</ol>
+        <p>Apply on the employer page${j.deadline ? ' before ' + esc(niceDate(j.deadline)) : ''}. WorkNaija does not receive your application, and applying is free.</p>
         ${applyButton}
       </section>
     </article>
 
     <aside class="jobSide">
       <section class="sideCard employerCard">
-        <div class="employerMark" aria-hidden="true">${esc(j.company.charAt(0) || 'W')}</div>
-        <h2>${esc(j.company)}</h2>
+        <h2>About ${esc(j.company)}</h2>
         <p>${esc(j.verificationNote)}</p>
-        <dl>
-          <div><dt>Listing source</dt><dd>${j.sourceUrl ? 'Employer source recorded' : 'Source not recorded'}</dd></div>
-          <div><dt>Category</dt><dd>${esc(j.category)}</dd></div>
-          <div><dt>Location</dt><dd>${esc(j.location)}</dd></div>
-        </dl>
+        <p class="sideMeta">${esc(j.category)} · ${esc(j.location)}</p>
       </section>
 
       <section class="sideCard museCard">
-        <p class="eyebrow">Muse CV Studio</p>
-        <h2>Make your CV match this job</h2>
-        <p>The review marks missing keywords and weak bullets for ${esc(j.title)}. It does not add qualifications you do not have.</p>
+        <h2>CV help for this job</h2>
+        <p>Free Basic review marks missing keywords and weak bullets. Premium rewrite ₦3,000. Nothing is added that you cannot prove.</p>
         <button class="btn accent" type="button" id="tailorCvSide">Tailor my CV</button>
-        <small>Free Basic review • Premium CV rewrite ₦3,000</small>
-      </section>
-
-      <section class="sideCard safetyCard">
-        <h2>Stay safe</h2>
-        <p>WorkNaija Daily never charges job seekers to apply. Report any employer asking for recruitment fees, BVN, OTP, bank details or ID copies before a proper written offer.</p>
-        <button class="btn ghost" type="button" id="reportJobSide">Report this listing</button>
       </section>
     </aside>
   </div>
 
   <section class="similarJobs">
-    <div class="head"><div><p class="eyebrow darkEyebrow">Same category first</p><h2>Similar jobs</h2></div><a class="btn ghost" href="index.html#jobs">View all jobs</a></div>
+    <div class="head"><h2>Similar jobs</h2><a class="btn ghost" href="index.html#jobs">View all jobs</a></div>
     <div class="jobGrid">
       ${similarJobs(j).map(x => `
         <article class="job">
           <h3><a href="${detailUrl(x)}">${esc(x.title)}</a></h3>
-          <div class="company">${esc(x.company)}</div>
-          <div class="meta"><span class="jobPlace">${esc(x.location)}</span><span class="jobDeadline">${x.deadline ? 'Closes ' + esc(niceDate(x.deadline)) : 'Deadline not stated'}</span></div>
-          <div class="evidenceLine"><span><b>${x.verifiedDate?'Checked '+esc(niceDate(x.verifiedDate)):'Checked date not recorded'}</b></span></div><a class="btn" href="${detailUrl(x)}">View job →</a>
+          <div class="meta"><span class="jobPlace">${esc(x.location)}</span></div>
+          <a class="btn" href="${detailUrl(x)}">View job →</a>
         </article>`).join('')}
     </div>
   </section>
 
   <div class="mobileApplyBar">
-    <div><b>${esc(salaryText(j))}</b><span>${esc(deadlineText)}</span></div>
+    <div><b>${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) : 'Deadline not stated'}</b><span>${esc(deadlineText)}</span></div>
     ${isExternalApply(j)
       ? `<a class="btn accent applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply now ↗</a>`
       : '<button class="btn accent" type="button" id="mobileTailor">Tailor CV</button>'}
@@ -327,10 +286,9 @@ function render(j) {
       localStorage.setItem('worknaijaReports', JSON.stringify(reports));
       msg.textContent = 'Setup required: scam reports are not open yet, so this report was saved on this browser only and NOT sent. Do not pay any fee or send sensitive details.';
     }
-    document.querySelector('.safetyCard')?.scrollIntoView({behavior:'smooth', block:'center'});
+    document.querySelector('.applyCard')?.scrollIntoView({behavior:'smooth', block:'center'});
   };
   document.querySelector('#reportJob')?.addEventListener('click', report);
-  document.querySelector('#reportJobSide')?.addEventListener('click', report);
   document.querySelectorAll('.reportJobBtn').forEach(b => b.addEventListener('click', report));
   const eligBtn = document.querySelector('#eligCheck');
   if (eligBtn) eligBtn.addEventListener('click', () => {

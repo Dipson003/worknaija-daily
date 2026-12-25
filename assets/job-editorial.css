@@ -1,0 +1,185 @@
+/* Job detail editorial: decision facts once, calm paper, one green.
+   Preview layer loaded last on job.html. Main job open, proof folded. */
+body.jobPage{background:#faf8f4}
+.jobMain{max-width:1080px;padding:18px 5vw 64px}
+.backLink{display:inline-block;color:#16233c;font-weight:700;font-size:14px;margin:0 0 14px}
+.backLink:hover{color:#047857}
+
+/* Hero: plain white, title first, no badges, no gradient */
+.jobHero{background:#fff!important;border:1px solid #e6e1d6;border-radius:18px;
+ box-shadow:none!important;padding:28px 30px!important;gap:32px;
+ grid-template-columns:minmax(0,1fr) 300px}
+.jobHero::after{display:none!important}
+.jobCategory{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.06em;
+ text-transform:uppercase}
+.jobCategory a{color:#047857}
+.jobHero h1{color:#16233c;font-size:clamp(30px,4vw,42px)!important;line-height:1.12;
+ letter-spacing:-.015em;margin:0 0 8px}
+.jobCompany{color:#16233c;font-size:16.5px;font-weight:700;margin:0 0 10px}
+.jobCompany span{color:#5d6675;font-weight:600}
+.jobSummary{color:#3d4759;font-size:15.5px!important;line-height:1.65;max-width:620px;margin:0}
+
+/* Facts: one ruled strip, label over value, shown once */
+.jobFacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+ margin:22px 0 0;border-top:1px solid #e6e1d6;padding-top:16px}
+.jobFacts>div{padding:0 16px 0 0;min-width:0}
+.jobFacts dt{color:#5d6675;font-size:11.5px;font-weight:800;letter-spacing:.07em;
+ text-transform:uppercase;margin:0 0 4px}
+.jobFacts dd{color:#16233c;font-size:15px;font-weight:800;line-height:1.35;
+ margin:0;overflow-wrap:anywhere}
+
+/* Apply card: deadline, one green action, quiet secondary row */
+.applyCard{border:1px solid #e6e1d6!important;border-top:3px solid #047857!important;
+ border-radius:16px!important;box-shadow:none!important;padding:20px!important;
+ position:sticky;top:88px;background:#fff}
+.applyCard h2{color:#16233c!important;font-size:20px;margin:0 0 4px}
+.applyDeadline{color:#5d6675;font-size:14px;font-weight:700;margin:0 0 14px}
+.applyLicence{color:#16233c;font-size:14px;background:#f4f2ec;border:1px solid #e6e1d6;
+ border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.jobMain .btn{border-radius:999px;box-shadow:none}
+.jobMain .btn.accent{background:#047857;color:#fff}
+.jobMain .btn.accent:hover{background:#065f46}
+.applyPrimary{display:block;text-align:center;padding:15px 20px;font-size:16px}
+.applyNote{color:#5d6675;font-size:13px;margin:10px 0 0;text-align:center}
+.tailorBtn{display:block;width:100%;background:#fff;color:#16233c;
+ border:1px solid #d9d4c8;margin-top:12px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer}
+.tailorBtn:hover{border-color:#16233c}
+.jobActions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.jobActions button{border:1px solid #e6e1d6;border-radius:999px;padding:10px 4px;
+ color:#16233c;font-size:13px;font-weight:700;background:#fff;cursor:pointer;min-height:44px}
+.jobActions button:hover{border-color:#047857;background:#f3f8f5}
+.jobActionMsg{color:#047857;font-size:13.5px;margin:10px 0 0}
+.jobActionMsg:empty{margin:0}
+.safetyMini{background:#f4f2ec;border:1px solid #e6e1d6!important;border-radius:10px;
+ color:#3d4759;font-size:13px;font-weight:600;padding:10px 12px;margin:12px 0 0}
+
+/* Article: readable measure, plain headings, calm dividers */
+.jobLayout{grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:24px;align-items:start}
+.jobArticle{background:#fff;border:1px solid #e6e1d6;border-radius:18px;
+ box-shadow:none;padding:28px 32px}
+.jobArticle section+section{border-top:1px solid #e6e1d6;margin-top:24px;padding-top:22px}
+.jobArticle h2{color:#16233c;font-size:21px!important;margin:0 0 10px}
+.jobArticle p{color:#333f52;font-size:15.5px!important;line-height:1.7;margin:.4em 0;max-width:68ch}
+.detailList{color:#333f52;font-size:15.5px;line-height:1.65;padding-left:20px;max-width:68ch}
+.detailList li{margin:7px 0}
+.detailList li::marker{color:#047857}
+.licenceCallout{background:#f4f2ec!important;border:1px solid #e6e1d6!important;
+ border-left:4px solid #047857!important;border-radius:10px!important;
+ color:#16233c;font-size:14.5px;padding:14px 16px}
+.howApply .applyPrimary{margin-top:14px;max-width:340px}
+
+/* Folds: verification + eligibility, one quiet line each */
+.jobFold{border:1px solid #e6e1d6;border-radius:14px;background:#fff;margin-top:24px}
+.jobFold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;padding:15px 18px;min-height:54px;
+ font-family:Fraunces,Georgia,serif;font-weight:900;font-size:17.5px;color:#16233c}
+.jobFold>summary::-webkit-details-marker{display:none}
+.jobFold>summary::after{content:"⌄";flex:none;width:30px;height:30px;display:grid;
+ place-items:center;border-radius:50%;background:#f3f8f5;color:#047857;
+ font-size:18px;transition:transform .25s ease}
+.jobFold[open]>summary::after{transform:rotate(180deg)}
+.jobFold>summary:focus-visible{outline:3px solid #a7f3d0;outline-offset:-3px}
+.jobFold .foldMeta{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;
+ font-size:13px;color:#5d6675;margin-top:2px}
+.jobFoldBody{padding:2px 18px 18px}
+.jobFoldBody .rmCard,.jobFoldBody .eligCard{border:0!important;box-shadow:none!important;
+ padding:0!important;margin:0;border-radius:0}
+.jobFoldBody .rmCard h2,.jobFoldBody .eligCard h2{display:none}
+.rmTable{width:100%;border-collapse:collapse;font-size:14.5px}
+.rmTable th{color:#5d6675;text-align:left;width:32%;font-weight:700}
+.rmTable th,.rmTable td{border-bottom:1px solid #e6e1d6;padding:9px 10px;color:#16233c}
+.rmTable a{color:#047857;font-weight:800}
+.reportJobBtn{background:#fff;border:1.5px solid #b91c1c;color:#b91c1c;border-radius:999px;
+ padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;margin-top:14px;min-height:44px}
+.reportJobBtn:hover{background:#fef2f2}
+.eligCard label{color:#3d4759;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700}
+.eligCard input,.eligCard select{border:1px solid #d9d4c8!important;border-radius:10px!important;
+ background:#fff;min-height:48px;color:#16233c}
+.eligCard input:focus,.eligCard select:focus{outline:2px solid #04785733;border-color:#047857!important}
+#eligCheck{background:#047857;color:#fff;margin-top:14px}
+.eligResult{border-radius:12px;font-size:14.5px;line-height:1.6}
+
+/* Side: employer note + CV help, no colour tops, no lift */
+.jobSide{display:grid;gap:16px;position:sticky;top:88px}
+.sideCard{border:1px solid #e6e1d6!important;border-top:1px solid #e6e1d6!important;
+ border-radius:16px!important;box-shadow:none!important;padding:20px!important;background:#fff}
+.sideCard:hover{transform:none;box-shadow:none!important}
+.sideCard h2{color:#16233c;font-size:19px;margin:0 0 8px}
+.sideCard p{color:#3d4759;font-size:14.5px;line-height:1.6}
+.sideMeta{color:#5d6675!important;font-size:13.5px;font-weight:700}
+.museCard{background:#fff!important;color:#16233c!important}
+.museCard h2{color:#16233c!important}
+.museCard p{color:#3d4759!important}
+.jobSide .acFold{border:1px solid #e6e1d6;border-radius:14px;box-shadow:none;margin:0;background:#fff}
+.jobSide .acFold>summary{color:#16233c;font-size:16.5px;padding:14px 18px;cursor:pointer}
+.jobSide .acFoldBody{padding:2px 18px 18px}
+.jobSide .acFold .sideCard{border:0!important;padding:0!important}
+
+/* Similar: title, location, View job */
+.similarJobs{margin-top:32px}
+.similarJobs .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.similarJobs h2{color:#16233c;font-size:24px;margin:0}
+.similarJobs .jobGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.similarJobs .job{border:1px solid #e6e1d6!important;border-top:1px solid #e6e1d6!important;
+ border-radius:14px;box-shadow:none!important;padding:16px;gap:5px;background:#fff;
+ display:flex;flex-direction:column}
+.similarJobs .job:hover{transform:none;box-shadow:none!important;border-color:#cfd8cc!important}
+.similarJobs .job h3{font-size:16.5px;line-height:1.3;color:#16233c;margin:0}
+.similarJobs .meta{color:#5d6675;font-size:13.5px}
+.similarJobs .job .btn{margin-top:auto;background:#fff;color:#16233c;
+ border:1px solid #d9d4c8;padding:9px 14px;text-align:center}
+.similarJobs .job .btn:hover{border-color:#16233c}
+
+/* Mobile apply bar sits above the bottom dock, never under it */
+.mobileApplyBar{background:rgba(255,255,255,.97)!important;color:#16233c;
+ border:1px solid #e6e1d6!important;backdrop-filter:blur(8px);
+ box-shadow:0 -8px 24px rgba(22,35,60,.14);border-radius:16px;padding:10px 12px}
+.mobileApplyBar b{color:#16233c;font-size:14px;line-height:1.3}
+.mobileApplyBar span{color:#5d6675;font-size:12.5px}
+.mobileApplyBar .btn{padding:12px 18px}
+
+@media(max-width:1023px){
+ .jobHero,.jobLayout{grid-template-columns:1fr}
+ .jobHero{gap:20px;padding:24px!important}
+ .applyCard{position:static}
+ .jobSide{position:static;grid-template-columns:1fr 1fr;align-items:start}
+ .similarJobs .jobGrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:980px){
+ .mobileApplyBar{display:flex;position:fixed;left:12px;right:12px;z-index:65;
+  bottom:calc(86px + env(safe-area-inset-bottom));align-items:center;
+  justify-content:space-between;gap:14px}
+ .jobMain{padding-bottom:190px}
+}
+@media(max-width:640px){
+ .jobMain{padding:14px 14px 196px}
+ .jobHero{padding:20px 18px!important;border-radius:16px;gap:16px}
+ .jobHero h1{font-size:28px!important}
+ .jobCompany{font-size:15.5px}
+ .jobSummary{font-size:15px!important}
+ .jobFacts{grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:18px;padding-top:14px}
+ .jobFacts dd{font-size:14.5px}
+ .applyCard{padding:18px!important;border-radius:14px!important}
+ .jobLayout{margin-top:16px;gap:14px}
+ .jobArticle{padding:20px 18px;border-radius:16px}
+ .jobArticle section+section{margin-top:20px;padding-top:18px}
+ .jobArticle h2{font-size:19.5px!important}
+ .jobFold{margin-top:20px}
+ .jobFold>summary{font-size:16px;padding:13px 15px;min-height:52px}
+ .jobFoldBody{padding:2px 15px 15px}
+ .rmTable th{width:38%}
+ .eligGrid{grid-template-columns:1fr}
+ #eligCheck{width:100%}
+ .jobSide{grid-template-columns:1fr}
+ .similarJobs{margin-top:24px}
+ .similarJobs .jobGrid{grid-template-columns:1fr;gap:10px}
+ .howApply .applyPrimary{max-width:none}
+}
+@media(max-width:380px){
+ .jobHero h1{font-size:25px!important}
+ .jobActions button{font-size:12px}
+ .mobileApplyBar b{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .jobFold>summary::after{transition:none}
+}

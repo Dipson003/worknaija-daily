@@ -35,13 +35,13 @@
       var th = row.querySelector("th"), td = row.querySelector("td");
       if (!th || !td) return;
       var key = th.textContent.trim().toLowerCase();
-      if (key === "verification") status = td.textContent.trim();
+      if (key === "status") status = td.textContent.trim();
       if (key === "last checked") checked = td.textContent.trim();
     });
     var parts = [];
     if (status) parts.push(status);
     if (checked) parts.push("Checked " + checked);
-    parts.push("Official source, salary and deadline as stated");
+    parts.push("Official source link inside");
     return parts.join(" · ");
   }
 
