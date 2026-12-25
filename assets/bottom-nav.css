@@ -21,8 +21,8 @@
   }
   .wnDockPill{
     position:absolute;top:7px;bottom:7px;left:0;width:0;border-radius:19px;
-    background:linear-gradient(150deg,#fff8f0,#fde8d7);
-    box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 -3px 0 #047857;
+    background:linear-gradient(150deg,#10b981,#047857);
+    box-shadow:0 10px 22px rgba(4,120,87,.35),inset 0 1px 0 rgba(255,255,255,.35);
     transition:transform .45s cubic-bezier(.34,1.3,.4,1),width .45s cubic-bezier(.34,1.3,.4,1),opacity .25s ease;
     opacity:0;pointer-events:none;
   }
@@ -43,9 +43,9 @@
   }
   nav.mobileBottomNav.wnDock a .wnDockIcon svg{width:23px;height:23px;display:block}
   nav.mobileBottomNav.wnDock a .wnDockLabel{color:#c9b8a6!important;transition:transform .25s ease}
-  nav.mobileBottomNav.wnDock a.wnCurrent{color:#10233b!important;font-weight:800}
-  nav.mobileBottomNav.wnDock a.wnCurrent .wnDockLabel{color:#10233b!important}
-  nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon{color:#10233b!important;transform:translateY(-1px) scale(1.08)}
+  nav.mobileBottomNav.wnDock a.wnCurrent{color:#fff!important;font-weight:800}
+  nav.mobileBottomNav.wnDock a.wnCurrent .wnDockLabel{color:#fff!important}
+  nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon{color:#fff!important;transform:translateY(-1px) scale(1.08)}
   nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon svg .wnFill{fill:currentColor;fill-opacity:.28}
   nav.mobileBottomNav.wnDock a.wnCurrent[data-wn-key="saved"] .wnDockIcon svg .wnFill{fill-opacity:1}
   nav.mobileBottomNav.wnDock a:active .wnDockIcon{transform:scale(.86)}
