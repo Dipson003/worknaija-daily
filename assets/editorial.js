@@ -43,13 +43,19 @@ if(!nav.querySelector(".menuBrand")){
  nav.insertBefore(brand,nav.firstChild);
 }
 btn.setAttribute("aria-controls","mainNav");
-var path=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"");
-var hash=location.hash;
-nav.querySelectorAll("a").forEach(function(a){
- var href=a.getAttribute("href")||"",page=href.split("#")[0].replace(/\.html$/,""),frag=href.indexOf("#")>=0?"#"+href.split("#")[1]:"";
- var current=(page&&page===path)||((path==="index"||path==="")&&frag&&frag===hash);
- if(current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
-});
+function markCurrent(){
+ var path=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"");
+ if(!path)path="index";
+ var hash=location.hash;
+ nav.querySelectorAll("a").forEach(function(a){
+  var href=a.getAttribute("href")||"",page=href.split("#")[0].replace(/\.html$/,""),frag=href.indexOf("#")>=0?"#"+href.split("#")[1]:"";
+  if(!page)page="index";
+  var current=frag?(page===path&&frag===hash):(page===path);
+  if(current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+ });
+}
+markCurrent();
+window.addEventListener("hashchange",markCurrent);
 function isOpen(){return nav.classList.contains("open")}
 function setOpen(open,refocus){
  nav.classList.toggle("open",open);
@@ -61,7 +67,7 @@ function setOpen(open,refocus){
 }
 btn.onclick=function(){setOpen(!isOpen(),false)};
 if(closeBtn)closeBtn.onclick=function(){setOpen(false,true)};
-nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setOpen(false,false)})});
+nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setTimeout(markCurrent,0);setOpen(false,false)})});
 document.addEventListener("click",function(e){if(isOpen()&&!nav.contains(e.target)&&!btn.contains(e.target))setOpen(false,false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&isOpen())setOpen(false,true)});
 window.addEventListener("resize",function(){if(window.innerWidth>820&&isOpen())setOpen(false,false)});

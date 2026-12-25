@@ -218,3 +218,68 @@ main#home>.wnJourney{padding:clamp(24px,4vw,40px) clamp(16px,4vw,56px)!important
 #trust .trustTrack h3{margin:0 0 6px!important;font-size:16px!important;line-height:1.25!important;color:var(--ed-ink)!important}
 #trust .trustTrack p{margin:0!important;font-size:13.5px!important;line-height:1.45!important;color:var(--ed-muted)!important}
 @media(max-width:640px){#trust .trustTrack article{padding:12px!important}#trust .trustTrack h3{font-size:15px!important}#trust .trustTrack p{font-size:12.5px!important}}
+
+/* Hero spacing: remove the tall-image centring gap above and below Popular. */
+main#home>.hero{padding-top:24px!important;padding-bottom:26px!important;gap:clamp(24px,4vw,48px)!important}
+main#home>.hero h1{margin:0 0 18px!important}
+main#home>.hero .search{display:grid!important;grid-template-columns:minmax(190px,1.25fr) minmax(132px,.65fr) auto;gap:0;width:100%;max-width:680px;margin:0!important}
+main#home>.hero .search input{min-width:0!important;padding-inline:14px!important}
+main#home>.hero .search select{min-width:0!important;max-width:none!important;padding-inline:10px!important}
+main#home>.hero .search .btn{padding-inline:18px!important;white-space:nowrap}
+main#home>.hero .popularSearches{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;align-items:center;max-width:680px;margin:10px 0 0!important;overflow-x:auto;overflow-y:hidden;padding:0 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+main#home>.hero .popularSearches::-webkit-scrollbar{display:none}
+main#home>.hero .popularSearches>*{flex:0 0 auto}
+main#home>.hero .popularSearches button{min-height:34px;padding:6px 10px!important;font-size:12.5px!important;line-height:1.2;white-space:nowrap}
+main#home>.hero .heroIllustration img{height:clamp(320px,34vw,390px)!important;object-fit:cover}
+@media(max-width:900px){
+ main#home>.hero{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;padding:18px 24px 20px!important}
+ main#home>.hero>div:first-child{display:contents}
+ main#home>.hero h1{order:3;margin:0!important}
+ main#home>.hero .heroVisual{order:6;width:100%;margin:12px 0 0!important}
+ main#home>.hero .heroIllustration img{height:260px!important}
+ main#home>.hero .search{order:7;max-width:none;margin:12px 0 0!important}
+ main#home>.hero .popularSearches{order:8;max-width:none;margin:8px 0 0!important}
+}
+@media(max-width:640px){
+ main#home>.hero{padding:14px 16px 16px!important}
+ main#home>.hero .heroVisual{margin-top:12px!important}
+ main#home>.hero .heroIllustration img{height:220px!important}
+ main#home>.hero .search{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px!important}
+ main#home>.hero .search input{grid-column:1/-1}
+ main#home>.hero .search select{padding-inline:10px!important}
+ main#home>.hero .search .btn{padding-inline:16px!important}
+ main#home>.hero .popularSearches{margin-top:8px!important}
+}
+@media(max-width:400px){main#home>.hero .heroIllustration img{height:200px!important}}
+
+/* Editorial menu refinement: white and ink first, green only as a quiet active accent. */
+@media(max-width:820px){
+ header.top nav#mainNav.open{background:#fff!important;border-color:#d9dee6!important;border-radius:16px!important;padding:8px!important;box-shadow:0 14px 36px rgba(16,35,59,.16)!important}
+ header.top nav#mainNav.open .menuBrand{padding:5px 6px 10px!important;margin-bottom:4px!important;border-bottom-color:#e6eaee!important}
+ header.top nav#mainNav.open .menuLogo{width:34px!important;height:34px!important;flex-basis:34px!important;border-radius:9px!important;background:#10233b!important;font-size:19px!important;box-shadow:inset 0 -2px 0 #2f8f6b!important}
+ header.top nav#mainNav.open .menuWordmark{font-size:18px!important;color:#10233b!important}
+ header.top nav#mainNav.open .menuWordmark b{color:#176b4d!important}
+ header.top nav#mainNav.open .menuClose{width:34px!important;height:34px!important;flex-basis:34px!important;border-color:#d9dee6!important;border-radius:9px!important;background:#fff!important;color:#334155!important;font-size:20px!important}
+ header.top nav#mainNav.open>a{min-height:42px!important;padding:7px 8px!important;border-bottom:1px solid #eef1f3!important;border-radius:8px!important;color:#1c2b3d!important;font-size:15px!important;font-weight:650!important;letter-spacing:-.01em}
+ header.top nav#mainNav.open>a::before{width:26px!important;height:26px!important;flex-basis:26px!important;border-radius:7px!important;background:transparent!important;color:#64748b!important;font-size:15px!important}
+ header.top nav#mainNav.open>a::after{color:#9aa7b4!important;font-size:18px!important}
+ header.top nav#mainNav.open>a:hover{background:#f7f8f7!important;color:#10233b!important}
+ header.top nav#mainNav.open>a:focus-visible{background:#f7f8f7!important;color:#10233b!important;outline:2px solid rgba(23,107,77,.35)!important;outline-offset:-2px}
+ header.top nav#mainNav.open>a[aria-current="page"]{background:#f3f7f4!important;color:#10233b!important;box-shadow:inset 2px 0 0 #176b4d!important}
+ header.top nav#mainNav.open>a[aria-current="page"]::before{color:#176b4d!important}
+ header.top nav#mainNav.open>a[aria-current="page"]::after{color:#176b4d!important}
+ header.top nav#mainNav.open>a[href="post-job.html"]{min-height:44px!important;margin-top:8px!important;border-radius:11px!important;background:#10233b!important;color:#fff!important;font-weight:750!important}
+ header.top nav#mainNav.open>a[href="post-job.html"]::before{background:transparent!important;color:#fff!important}
+ header.top nav#mainNav.open>a[href="post-job.html"]::after{color:#fff!important}
+ header.top nav#mainNav.open>a[href="post-job.html"]:hover{background:#18304d!important;color:#fff!important}
+}
+
+/* Footer ending: one dock clearance only, no doubled blank navy area. */
+footer.siteFooter{padding-bottom:30px!important}
+footer.siteFooter .footerBottom{margin-top:26px!important;padding-top:16px!important}
+@media(max-width:900px){
+ body{padding-bottom:0!important}
+ footer.siteFooter{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+ footer.siteFooter .footerBottom{margin-top:24px!important}
+}
+@media(max-width:640px){footer.siteFooter .footerBottom{gap:10px!important}}
