@@ -1,0 +1,213 @@
+/* Job detail calm: one paper, white cards, ink text, one green.
+   Loaded last on job.html only. Apply, facts and description stay open;
+   verification and eligibility fold (job-calm.js). Function untouched. */
+:root{--jc-ink:#16233c;--jc-grey:#5d6675;--jc-line:#e6e1d6;--jc-paper:#faf8f4;--jc-soft:#f4f2ec;--jc-green:#047857}
+body.jobPage{background:var(--jc-paper)}
+.jobMain{max-width:1120px;padding:20px 5vw 72px}
+.breadcrumbs{font-size:13px;color:var(--jc-grey);margin-bottom:8px}
+.breadcrumbs [aria-current]{color:var(--jc-ink)}
+.backLink{color:var(--jc-ink);font-size:14px;margin-bottom:14px}
+
+/* Hero: plain white card, no gradient, no glow, no ring */
+.jobHero{background:#fff!important;color:var(--jc-ink);border:1px solid var(--jc-line);
+ border-radius:20px;box-shadow:none;padding:30px 32px 28px!important;
+ grid-template-columns:minmax(0,1fr) 330px;gap:36px}
+.jobHero::after{display:none!important}
+.jobBadges{margin-bottom:14px}
+.jobBadges .tag,.jobHero .tag{background:#fff!important;border:1px solid #d9d4c8;
+ color:var(--jc-grey)!important;font-size:12px;padding:5px 11px}
+.jobBadges .verifiedTag,.jobHero .verifiedTag{background:var(--jc-green)!important;
+ border-color:var(--jc-green);color:#fff!important}
+.jobHero h1{color:var(--jc-ink);font-size:clamp(30px,4vw,44px)!important;line-height:1.1;
+ letter-spacing:-.015em;margin-bottom:10px}
+.jobCompany{color:var(--jc-ink);font-size:17px;margin-bottom:10px}
+.jobCompany span{color:var(--jc-grey);font-weight:600}
+.jobSummary{color:var(--jc-grey);font-size:15.5px!important;line-height:1.65;max-width:640px}
+
+/* Facts: quiet paper tiles, label over value reads at a glance */
+.jobFacts{gap:10px;margin-top:22px}
+.jobFacts span{background:var(--jc-soft);border:1px solid var(--jc-line);
+ border-radius:14px;padding:13px 15px;min-width:0}
+.jobFacts b{color:var(--jc-ink);font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.jobFacts small{color:var(--jc-grey);font-size:12px;text-transform:uppercase;
+ letter-spacing:.07em;margin-top:3px}
+
+/* Apply card: thin border, salary in ink, one green action */
+.applyCard{border:1px solid var(--jc-line)!important;border-top:1px solid var(--jc-line)!important;
+ border-radius:18px!important;box-shadow:none!important;padding:22px!important;top:88px}
+.applyCard .eyebrow{color:var(--jc-green)}
+.applyCard h2{color:var(--jc-ink)!important;font-size:27px;line-height:1.2;margin:2px 0 14px}
+.applyCard dl{margin-bottom:16px}
+.applyCard dl div{padding:9px 0;border-bottom:1px solid var(--jc-line);gap:14px}
+.applyCard dt{color:var(--jc-grey);font-size:13.5px;font-weight:600}
+.applyCard dd{color:var(--jc-ink);font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.jobMain .btn{border-radius:999px;box-shadow:none}
+.jobMain .btn.accent{background:var(--jc-green)}
+.jobMain .btn.accent:hover{background:#065f46}
+.applyPrimary{box-shadow:none;padding:15px 20px;font-size:16px}
+.applyNote{color:var(--jc-grey);font-size:13px;margin:12px 0 0}
+.tailorBtn{background:#fff;color:var(--jc-ink);border:1px solid #d9d4c8;margin-top:12px}
+.tailorBtn:hover{border-color:var(--jc-ink)}
+.jobActions{margin-top:12px}
+.jobActions button{border:1px solid var(--jc-line);border-radius:999px;padding:10px 4px;
+ color:var(--jc-ink);font-size:13.5px;background:#fff}
+.jobActions button:hover{border-color:var(--jc-green);background:#f3f8f5}
+.jobActionMsg{color:var(--jc-green);font-size:13.5px;min-height:0;margin:10px 0 0}
+.safetyMini{background:var(--jc-soft);border:1px solid var(--jc-line)!important;
+ border-radius:12px;color:var(--jc-grey);font-size:13px;font-weight:600;
+ padding:11px 13px;margin:12px 0 0}
+
+/* Article: description first, calm dividers, readable measure */
+.jobLayout{grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:24px}
+.jobArticle{background:#fff;border:1px solid var(--jc-line);border-radius:20px;
+ box-shadow:none;padding:30px 34px}
+.jobArticle section+section{border-top:1px solid var(--jc-line);margin-top:26px;padding-top:24px}
+.jobArticle h2{color:var(--jc-ink);font-size:22px!important;margin:0 0 10px}
+.jobArticle .eyebrow{color:var(--jc-green);margin:0 0 6px}
+.jobArticle p{color:#333f52;font-size:15.5px!important;line-height:1.7;margin:.4em 0}
+.detailList{color:#333f52;font-size:15.5px;line-height:1.65;padding-left:20px}
+.detailList li{margin:7px 0}
+.detailList li::marker{color:var(--jc-green)}
+.licenceCallout{background:var(--jc-soft)!important;border:1px solid var(--jc-line)!important;
+ border-left:4px solid var(--jc-green)!important;border-radius:12px!important;
+ color:var(--jc-ink);font-size:14.5px;padding:14px 16px}
+.howApply ol{color:#333f52;font-size:15.5px;line-height:1.65}
+.howApply .applyPrimary{margin-top:14px}
+
+/* Verification + eligibility folds: one quiet line each until tapped */
+.jobFold{border:1px solid var(--jc-line);border-radius:16px;background:#fff;margin-top:26px}
+.jobFold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;padding:16px 20px;min-height:56px;
+ font-family:Fraunces,Georgia,serif;font-weight:900;font-size:18px;color:var(--jc-ink)}
+.jobFold>summary::-webkit-details-marker{display:none}
+.jobFold>summary::after{content:"⌄";flex:none;width:30px;height:30px;display:grid;
+ place-items:center;border-radius:50%;background:#f3f8f5;color:var(--jc-green);
+ font-size:18px;transition:transform .25s ease}
+.jobFold[open]>summary::after{transform:rotate(180deg)}
+.jobFold>summary:focus-visible{outline:3px solid #a7f3d0;outline-offset:-3px}
+.jobFold .foldMeta{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;
+ font-size:13px;color:var(--jc-grey);margin-top:2px}
+.jobFoldBody{padding:2px 20px 20px}
+.jobFoldBody .rmCard,.jobFoldBody .eligCard{border:0!important;border-top:0!important;
+ box-shadow:none!important;padding:0!important;margin:0;border-radius:0}
+.jobFoldBody .rmCard h2,.jobFoldBody .eligCard h2{display:none}
+.rmTable{font-size:14.5px}
+.rmTable th{color:var(--jc-grey);width:32%}
+.rmTable th,.rmTable td{border-bottom:1px solid var(--jc-line);padding:9px 10px}
+.rmTable a{color:var(--jc-green);font-weight:700}
+.reportJobBtn{background:#fff;border:1.5px solid #b91c1c;color:#b91c1c;
+ padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;margin-top:6px}
+.reportJobBtn:hover{background:#fef2f2}
+.eligCard label{color:var(--jc-grey);text-transform:none;letter-spacing:0;
+ font-size:13.5px;font-weight:700}
+.eligCard input,.eligCard select{border:1px solid #d9d4c8!important;border-radius:10px!important;
+ background:#fff;min-height:48px}
+.eligCard input:focus,.eligCard select:focus{outline:2px solid #04785733;
+ border-color:var(--jc-green)!important}
+#eligCheck{background:var(--jc-green);color:#fff;margin-top:14px}
+.eligResult{border-radius:12px;font-size:14.5px;line-height:1.6}
+
+/* Side cards: white, thin border, no colour tops, no hover lift */
+.jobSide{gap:16px;top:88px}
+.sideCard{border:1px solid var(--jc-line)!important;border-top:1px solid var(--jc-line)!important;
+ border-radius:18px!important;box-shadow:none!important;padding:22px!important}
+.sideCard:hover{transform:none;box-shadow:none!important;border-color:var(--jc-line)!important}
+.sideCard h2{color:var(--jc-ink);font-size:20px;margin:0 0 8px}
+.sideCard p{color:var(--jc-grey);font-size:14.5px;line-height:1.6}
+.employerMark{background:var(--jc-ink);box-shadow:none;width:48px;height:48px;
+ border-radius:13px;font-size:24px;margin-bottom:12px}
+.employerCard dl div{padding:9px 0;border-bottom:1px solid var(--jc-line)}
+.employerCard dt{color:var(--jc-grey);font-size:13.5px;font-weight:600}
+.employerCard dd{color:var(--jc-ink);font-size:14px}
+/* Muse card text: dark and readable on white at every width.
+   !important beats the pale-on-navy colours left in styles.css
+   (#dbeafe body, #cbd5e1 small) from when this card was dark. */
+.museCard{background:#fff!important;color:var(--jc-ink)!important}
+.museCard h2{color:var(--jc-ink)!important}
+.museCard p{color:#3d4759!important;font-size:15px;line-height:1.65}
+.museCard .eyebrow{color:var(--jc-green)!important;background:none!important;
+ border:0!important;padding:0!important}
+.museCard small{display:block;margin-top:14px;color:var(--jc-grey)!important;
+ font-size:13.5px;font-weight:700;line-height:1.5}
+.museCard .btn{color:#fff!important}
+.safetyCard h2{color:var(--jc-ink)}
+/* all-compact folds around side cards match the calm folds */
+.jobSide .acFold{border-color:var(--jc-line);border-radius:16px;box-shadow:none;margin:0}
+.jobSide .acFold>summary{color:var(--jc-ink);font-size:17px;padding:15px 18px}
+.jobSide .acFoldBody{padding:2px 18px 18px}
+.jobSide .acFold .sideCard{border:0!important;padding:0!important}
+
+/* Similar jobs: compact white cards */
+.similarJobs{margin-top:36px}
+.similarJobs .head{margin-bottom:16px}
+.similarJobs h2{color:var(--jc-ink);font-size:26px;margin:2px 0 0}
+.similarJobs .eyebrow{color:var(--jc-green)}
+.similarJobs .job{border:1px solid var(--jc-line)!important;
+ border-top:1px solid var(--jc-line)!important;border-radius:16px;box-shadow:none!important;
+ padding:18px;gap:6px}
+.similarJobs .job:hover{transform:none;box-shadow:none!important;border-color:#cfd8cc!important}
+.similarJobs .job h3{font-size:17.5px;line-height:1.3;color:var(--jc-ink)}
+.similarJobs .company{color:var(--jc-grey);font-size:14px}
+.similarJobs .meta{color:var(--jc-grey);font-size:13.5px}
+.similarJobs .job .btn{background:#fff;color:var(--jc-ink);border:1px solid #d9d4c8;
+ padding:10px 16px;text-align:center}
+.similarJobs .job .btn:hover{border-color:var(--jc-ink)}
+
+/* Mobile apply bar: white glass, ink salary, one green button */
+.mobileApplyBar{background:rgba(255,255,255,.96)!important;color:var(--jc-ink);
+ border:1px solid var(--jc-line);border-top:1px solid var(--jc-line);
+ backdrop-filter:blur(8px);box-shadow:0 -8px 24px rgba(22,35,60,.12);
+ border-radius:16px;padding:10px 12px}
+.mobileApplyBar b{color:var(--jc-ink);font-size:14.5px;line-height:1.3}
+.mobileApplyBar span{color:var(--jc-grey);font-size:12.5px}
+.mobileApplyBar .btn{padding:12px 18px}
+
+/* Tablet: stacked, apply card facts in two columns, nothing duplicated big */
+@media(max-width:1023px){
+ .jobHero,.jobLayout{grid-template-columns:1fr}
+ .jobHero{gap:22px;padding:26px 24px 24px!important}
+ .applyCard{position:static}
+ .applyCard dl{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+ .jobSide{position:static;grid-template-columns:1fr 1fr;align-items:start}
+ .similarJobs .jobGrid{grid-template-columns:1fr 1fr}
+}
+/* Phone: back link only, facts 2x2, apply card drops repeated facts */
+@media(max-width:640px){
+ .jobMain{padding:16px 14px 104px}
+ .breadcrumbs{display:none}
+ .backLink{margin-bottom:12px}
+ .jobHero{padding:22px 18px 20px!important;border-radius:18px;gap:18px}
+ .jobHero h1{font-size:29px!important}
+ .jobCompany{font-size:16px}
+ .jobSummary{font-size:15px!important}
+ .jobFacts{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+ .jobFacts span{padding:11px 13px;border-radius:12px}
+ .jobFacts b{font-size:15px}
+ .applyCard{padding:18px!important;border-radius:16px!important}
+ .applyCard .eyebrow,.applyCard h2,.applyCard dl{display:none}
+ .applyPrimary{padding:15px 18px}
+ .jobActions button{min-height:44px}
+ .jobLayout{margin-top:18px;gap:16px}
+ .jobArticle{padding:22px 18px;border-radius:18px}
+ .jobArticle section+section{margin-top:22px;padding-top:20px}
+ .jobArticle h2{font-size:20px!important}
+ .jobFold{margin-top:22px;border-radius:14px}
+ .jobFold>summary{font-size:16.5px;padding:14px 16px;min-height:54px}
+ .jobFoldBody{padding:2px 16px 16px}
+ .rmTable th{width:38%}
+ .eligGrid{grid-template-columns:1fr}
+ #eligCheck{width:100%}
+ .jobSide{grid-template-columns:1fr}
+ .similarJobs{margin-top:28px}
+ .similarJobs .jobGrid{grid-template-columns:1fr;gap:12px}
+ .similarJobs .head{align-items:center;flex-direction:row}
+}
+@media(max-width:380px){
+ .jobHero h1{font-size:26px!important}
+ .jobFacts b{font-size:14px}
+ .jobActions button{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .jobFold>summary::after{transition:none}
+ .similarJobs .job,.sideCard{transition:none}
+}
