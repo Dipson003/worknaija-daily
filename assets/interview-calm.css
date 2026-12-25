@@ -41,8 +41,10 @@ body{background:var(--calm-paper)}
 .hearBtn,.smallBtn{border:1px solid #d9d4c8;color:var(--calm-ink);font-weight:700}
 .hearBtn:hover,.smallBtn:hover{border-color:var(--calm-ink)}
 .wave i{background:var(--calm-green)}
-.timer{color:var(--calm-ink);font-size:24px}
-.timer.warn{color:#b45309}.timer.done{color:#b91c1c}
+/* Timer pill stays navy (service-pages.css), so text must stay white.
+   Ink text on navy made 01:30 faded and unreadable. */
+.timer{background:#071a33;color:#fff!important;font-size:24px}
+.timer.warn{color:#fbbf24!important}.timer.done{color:#fca5a5!important}
 #elapsed{color:var(--calm-grey)}
 #voiceNote{background:var(--calm-soft);border:1px solid var(--calm-line);color:var(--calm-grey);border-radius:10px}
 .answerMeta{color:var(--calm-grey)}
