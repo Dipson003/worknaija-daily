@@ -12,7 +12,7 @@ Verified Nigerian, remote and relocation jobs updated daily. Every good job, any
 - Muse Poster queue: draft 10 verified jobs daily, owner approve edit reject.
 - SEO metadata, sitemap, robots, mobile first Emerald Authority Navy Emerald White design.
 
-Seed jobs are labelled Preview and must be replaced with verified official vacancies before launch.
+Live listings are real vacancies verified on official employer careers pages or trusted ATS. Checked 25 Dec 2026: 27 jobs across 21 categories. Salary, deadline and licence are shown exactly as stated; unstated items say so plainly.
 
 ## Run locally
 ```bash
@@ -62,4 +62,4 @@ Audit actions for login, logout, queue load, approve, edit and reject are shown 
 
 Homepage job cards open `job.html?id=<job-id>`. Each detail page includes breadcrumbs, salary, location, type, posted date, deadline, licence gate, full description, responsibilities, requirements, qualifications, benefits, how to apply, employer verification status, save/share/report actions, similar jobs, Muse CV Studio tailoring and JobPosting structured data.
 
-Preview seed listings are marked clearly, use `noindex,follow`, and do not open applications. A real verified vacancy must set `sample:false`, `verifiedEmployer:true`, and an external official `applyUrl`; the apply button then opens the employer site in a new tab.
+Every live listing sets `verifiedEmployer:true` with an external official `applyUrl` and `sourceUrl`; the apply button opens the employer site in a new tab. Expired jobs must be removed in the daily update.

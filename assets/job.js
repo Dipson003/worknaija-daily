@@ -7,6 +7,7 @@ const job = jobs.find(j => j.id === requestedId) || jobs.find(j => j.slug === re
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '₦' + Number(n || 0).toLocaleString('en-NG');
+const salaryText = j => j.salaryDisplay || (j.salary ? money(j.salary) + ' per month' : 'Salary not stated');
 const niceDate = value => {
   const d = new Date(value + 'T00:00:00');
   return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString('en-NG', {day:'numeric', month:'short', year:'numeric'});
@@ -18,11 +19,11 @@ const daysLeft = value => {
 };
 const list = items => `<ul class="detailList">${(items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
 const detailUrl = j => `job.html?id=${encodeURIComponent(j.id)}`;
-const isExternalApply = j => /^https?:\/\//i.test(j.applyUrl || '') && !j.sample && j.verifiedEmployer === true;
+const isExternalApply = j => /^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer === true;
 
 function setMeta(j) {
   const title = `${j.title} at ${j.company} in ${j.location} | WorkNaija Daily`;
-  const description = `${j.title} job in ${j.location}. ${money(j.salary)} per month, ${j.type}, deadline ${niceDate(j.deadline)}. View responsibilities, requirements${j.licence ? ', licence gate' : ''} and the official application route.`;
+  const description = `${j.title} job in ${j.location}. ${salaryText(j)}, ${j.type}, ${j.deadline ? 'deadline ' + niceDate(j.deadline) : 'open until filled'}. View responsibilities, requirements${j.licence ? ', licence gate' : ''} and the official application route.`;
   document.title = title;
   const set = (selector, attr, value) => { const el = document.querySelector(selector); if (el) el.setAttribute(attr, value); };
   set('meta[name="description"]', 'content', description);
@@ -30,7 +31,7 @@ function setMeta(j) {
   set('meta[property="og:description"]', 'content', description);
   let robots = document.querySelector('meta[name="robots"]');
   if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
-  robots.content = j.sample ? 'noindex,follow' : 'index,follow';
+  robots.content = 'index,follow';
 
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -41,16 +42,16 @@ function setMeta(j) {
     '@type':'JobPosting',
     title:j.title,
     description:[j.summary, ...(j.responsibilities || []), ...(j.requirements || [])].join(' '),
-    datePosted:j.posted,
-    validThrough:j.deadline,
+    datePosted:j.posted || j.verifiedDate,
     employmentType:String(j.employmentType || j.type).toUpperCase().replace(' ', '_'),
     hiringOrganization:{'@type':'Organization', name:j.company},
     jobLocation:{'@type':'Place', address:{'@type':'PostalAddress', addressLocality:j.location, addressCountry:'NG'}},
-    baseSalary:{'@type':'MonetaryAmount', currency:j.currency || 'NGN', value:{'@type':'QuantitativeValue', value:j.salary, unitText:'MONTH'}},
     qualifications:(j.qualifications || []).join('; '),
     responsibilities:(j.responsibilities || []).join('; '),
     url:canonical.href
   };
+  if (j.deadline) schema.validThrough = j.deadline;
+  if (j.salary) schema.baseSalary = {'@type':'MonetaryAmount', currency:'NGN', value:{'@type':'QuantitativeValue', value:j.salary, unitText:'MONTH'}};
   if (j.workMode === 'Remote') schema.jobLocationType = 'TELECOMMUTE';
   const script = document.createElement('script');
   script.type = 'application/ld+json';
@@ -71,12 +72,12 @@ function render(j) {
   }
 
   setMeta(j);
-  const left = daysLeft(j.deadline);
-  const deadlineText = left < 0 ? 'Deadline passed' : left === 0 ? 'Closes today' : `${left} day${left === 1 ? '' : 's'} left`;
+  const left = j.deadline ? daysLeft(j.deadline) : null;
+  const deadlineText = left === null ? 'Open until filled' : left < 0 ? 'Deadline passed' : left === 0 ? 'Closes today' : `${left} day${left === 1 ? '' : 's'} left`;
   const saved = JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]').includes(j.id);
   const applyButton = isExternalApply(j)
     ? `<a class="btn accent applyPrimary" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on employer site ↗</a>`
-    : `<button class="btn accent applyPrimary" type="button" disabled aria-describedby="previewApplyNote">Applications open after verification</button>`;
+    : `<button class="btn accent applyPrimary" type="button" disabled>Apply link being verified</button>`;
 
   main.innerHTML = `
   <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -93,30 +94,30 @@ function render(j) {
       <div class="jobBadges">
         <span class="tag">${esc(j.category)}</span>
         ${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}
-        ${j.sample ? '<span class="tag previewTag">Preview listing</span>' : '<span class="tag verifiedTag">✓ Verified route</span>'}
+        '<span class="tag verifiedTag">✓ Verified route</span>'
       </div>
       <h1>${esc(j.title)}</h1>
       <p class="jobCompany">${esc(j.company)} <span>• ${esc(j.location)}</span></p>
       <p class="jobSummary">${esc(j.summary)}</p>
       <div class="jobFacts" aria-label="Job facts">
-        <span><b>${money(j.salary)}</b><small>per month</small></span>
+        <span><b>${esc(salaryText(j))}</b><small>salary</small></span>
         <span><b>${esc(j.type)}</b><small>${esc(j.workMode)}</small></span>
-        <span><b>${esc(niceDate(j.deadline))}</b><small>${esc(deadlineText)}</small></span>
-        <span><b>${esc(niceDate(j.posted))}</b><small>date posted</small></span>
+        <span><b>${j.deadline ? esc(niceDate(j.deadline)) : 'Open'}</b><small>${esc(deadlineText)}</small></span>
+        <span><b>${j.posted ? esc(niceDate(j.posted)) : esc(niceDate(j.verifiedDate))}</b><small>${j.posted ? 'date posted' : 'verified'}</small></span>
       </div>
     </div>
     <aside class="applyCard" aria-label="Apply for this job">
       <p class="eyebrow darkEyebrow">Apply</p>
-      <h2>${money(j.salary)}<span>/month</span></h2>
+      <h2>${esc(salaryText(j))}</h2>
       <dl>
         <div><dt>Location</dt><dd>${esc(j.location)}</dd></div>
         <div><dt>Job type</dt><dd>${esc(j.type)} • ${esc(j.workMode)}</dd></div>
-        <div><dt>Deadline</dt><dd>${esc(niceDate(j.deadline))} (${esc(deadlineText)})</dd></div>
+        <div><dt>Deadline</dt><dd>${j.deadline ? esc(niceDate(j.deadline)) + ' (' + esc(deadlineText) + ')' : 'Open until filled, apply early'}</dd></div>
         <div><dt>Experience</dt><dd>${esc(j.experience)}</dd></div>
         ${j.licence ? `<div><dt>Licence gate</dt><dd>${esc(j.licence)}</dd></div>` : ''}
       </dl>
       ${applyButton}
-      ${j.sample ? '<p id="previewApplyNote" class="previewNote">Preview listing for approval. The official employer application link is added when a verified vacancy replaces it.</p>' : '<p class="previewNote">You will continue on the employer official application page.</p>'}
+      <p class="applyNote">You will continue on the employer official application page. Source checked ${esc(niceDate(j.verifiedDate))}.</p>
       <button class="btn ghost tailorBtn" type="button" id="tailorCv">Tailor my CV with Muse</button>
       <div class="jobActions">
         <button type="button" id="saveJob" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save job'}</button>
@@ -134,7 +135,6 @@ function render(j) {
         <p class="eyebrow darkEyebrow">About the role</p>
         <h2>Job description</h2>
         <p>${esc(j.description)}</p>
-        <p>The successful candidate will work in ${esc(j.location)} on a ${esc(j.type.toLowerCase())} basis, communicate clearly, protect confidential information and deliver measurable quality work.</p>
       </section>
 
       <section>
@@ -168,7 +168,7 @@ function render(j) {
 
     <aside class="jobSide">
       <section class="sideCard employerCard">
-        <div class="employerMark" aria-hidden="true">${esc(j.company.replace(/^Sample\s+/i,'').charAt(0) || 'W')}</div>
+        <div class="employerMark" aria-hidden="true">${esc(j.company.charAt(0) || 'W')}</div>
         <h2>${esc(j.company)}</h2>
         <p>${esc(j.verificationNote)}</p>
         <dl>
@@ -199,10 +199,10 @@ function render(j) {
     <div class="jobGrid">
       ${similarJobs(j).map(x => `
         <article class="job">
-          <div class="tags"><span class="tag">${esc(x.category)}</span><span class="tag salary">${money(x.salary)}/month</span>${x.sample ? '<span class="tag previewTag">Preview</span>' : ''}</div>
+          <div class="tags"><span class="tag">${esc(x.category)}</span><span class="tag salary">${esc(salaryText(x))}</span></div>
           <h3><a href="${detailUrl(x)}">${esc(x.title)}</a></h3>
           <div class="company">${esc(x.company)}</div>
-          <div class="meta">${esc(x.location)} • ${esc(x.type)}<br>Deadline ${esc(niceDate(x.deadline))}${x.licence ? `<br>Licence: ${esc(x.licence)}` : ''}</div>
+          <div class="meta">${esc(x.location)} • ${esc(x.type)}<br>${x.deadline ? 'Deadline ' + esc(niceDate(x.deadline)) : 'Open until filled'}${x.licence ? `<br>Licence: ${esc(x.licence)}` : ''}</div>
           <p>${esc(x.summary)}</p>
           <a class="btn" href="${detailUrl(x)}">View full job →</a>
         </article>`).join('')}
@@ -210,7 +210,7 @@ function render(j) {
   </section>
 
   <div class="mobileApplyBar">
-    <div><b>${money(j.salary)}/month</b><span>${esc(deadlineText)}</span></div>
+    <div><b>${esc(salaryText(j))}</b><span>${esc(deadlineText)}</span></div>
     ${isExternalApply(j)
       ? `<a class="btn accent" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply now ↗</a>`
       : '<button class="btn accent" type="button" id="mobileTailor">Tailor CV</button>'}
@@ -242,7 +242,7 @@ function render(j) {
   });
 
   document.querySelector('#shareJob')?.addEventListener('click', async () => {
-    const shareData = {title:`${j.title} at ${j.company}`, text:`${j.title} in ${j.location}, ${money(j.salary)} per month. View full details on WorkNaija Daily.`, url:location.href};
+    const shareData = {title:`${j.title} at ${j.company}`, text:`${j.title} in ${j.location}, ${salaryText(j)}. View full details on WorkNaija Daily.`, url:location.href};
     try {
       if (navigator.share) await navigator.share(shareData);
       else { await navigator.clipboard.writeText(location.href); msg.textContent = 'Job link copied.'; }

@@ -169,12 +169,12 @@
     const queue = readJson(QUEUE_KEY, []);
     $("#adminQueueCount").textContent = queue.length;
     $("#loadQueue").disabled = !info.canDraft;
-    $("#loadQueue").textContent = info.canDraft ? "Load 10 drafts" : "Drafting not allowed";
+    $("#loadQueue").textContent = info.canDraft ? "Load verified drafts" : "Drafting not allowed";
     $("#adminQueue").innerHTML = queue.length ? queue.map((job, index) => `
       <article class="queueItem">
         <b>${job.title || "Draft job"}</b>
         <span>${job.company || ""} • ${job.location || ""}</span>
-        <span>Status: ${job.status || "pending review"}</span>
+        <span>Status: ${job.status || "pending review"}</span>${job.category ? `<span>${job.category} • Deadline: ${job.deadline || "Open until filled"}</span>` : ""}${job.source ? `<span>Source: <a href="${job.source}" target="_blank" rel="noopener noreferrer">official employer page</a></span>` : ""}
         <div class="queueActions">
           <button type="button" data-action="approved" data-index="${index}" ${info.canApprove ? "" : "disabled"}>Approve</button>
           <button type="button" data-action="edit requested" data-index="${index}" ${info.canEdit ? "" : "disabled"}>Edit</button>
@@ -291,11 +291,14 @@
       title: job.title,
       company: job.company,
       location: job.location,
-      status: "Muse draft pending Owner or Admin approval",
-      source: "Demo seed, replace with verified official source before publish"
+      category: job.category,
+      deadline: job.deadline || "Open until filled",
+      applyUrl: job.applyUrl,
+      status: "Muse verified draft pending Owner or Admin approval",
+      source: job.sourceUrl
     }));
     localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
-    audit("muse_queue_loaded", "10 demo drafts loaded for review");
+    audit("muse_queue_loaded", "10 verified job drafts loaded for review");
     renderQueue();
   });
   $("#clearAudit").addEventListener("click", () => {
