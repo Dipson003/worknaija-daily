@@ -1,0 +1,17 @@
+/* Clean category motion: one gentle reveal, then quiet interaction. */
+#categories .catGrid .cat{position:relative;overflow:hidden;transform:translateY(14px);opacity:0;transition:opacity .48s ease,transform .48s cubic-bezier(.22,.61,.36,1),border-color .2s ease,box-shadow .2s ease;transition-delay:calc(var(--cat-i,0)*45ms),calc(var(--cat-i,0)*45ms),0s,0s;will-change:opacity,transform}
+#categories .catGrid.catMotionIn .cat{opacity:1;transform:translateY(0)}
+#categories .catGrid .cat::after{content:"";position:absolute;width:58px;height:58px;right:-27px;bottom:-27px;border:12px solid rgba(4,120,87,.09);border-radius:50%;pointer-events:none;transition:transform .45s cubic-bezier(.22,.61,.36,1),border-color .25s ease}
+#categories .catGrid .catIcon{transition:transform .28s cubic-bezier(.22,.61,.36,1),background-color .2s ease,border-color .2s ease}
+#categories .catGrid .catIcon svg{transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+@media(hover:hover) and (pointer:fine){
+ #categories .catGrid.catMotionIn .cat:hover{transform:translateY(-3px);border-color:#6ee7b7;box-shadow:0 10px 24px rgba(7,26,51,.09);transition-delay:0s}
+ #categories .catGrid .cat:hover::after{transform:scale(1.18) translate(-2px,-2px);border-color:rgba(4,120,87,.16)}
+ #categories .catGrid .cat:hover .catIcon{transform:translateY(-1px) scale(1.05);background:#d1fae5;border-color:#6ee7b7}
+ #categories .catGrid .cat:hover .catIcon svg{transform:scale(1.06)}
+}
+#categories .catGrid.catMotionIn .cat:active{transform:translateY(1px) scale(.985);transition-duration:.12s;transition-delay:0s}
+#categories .catGrid .cat:active::after{transform:scale(1.08)}
+#categories .catGrid .cat:focus-visible{outline:3px solid #34d399;outline-offset:3px}
+@media(max-width:760px){#categories .catGrid .cat{transform:translateY(10px)}#categories .catGrid.catMotionIn .cat{transform:translateY(0)}#categories .catGrid.catMotionIn .cat:active{transform:translateY(1px) scale(.985)}}
+@media(prefers-reduced-motion:reduce){#categories .catGrid .cat,#categories .catGrid.catMotionIn .cat,#categories .catGrid.catMotionIn .cat:hover,#categories .catGrid.catMotionIn .cat:active{opacity:1;transform:none;transition:none}#categories .catGrid .cat::after,#categories .catGrid .catIcon,#categories .catGrid .catIcon svg{transition:none}}
