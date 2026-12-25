@@ -1,0 +1,138 @@
+/* WorkNaija service pages: rich professional layer, existing navy/emerald design.
+   Covers Prepare Interview, Muse CV Studio, Post a Job, job detail, admin login. */
+
+/* ---------- shared hero treatment (matches tool-pages subHero) ---------- */
+.ivHero,.cvPageHero,.postJobHero,.jobHero{position:relative;overflow:hidden;
+ background:radial-gradient(560px 300px at 88% -40px,rgba(52,211,153,.45),transparent 62%),
+ radial-gradient(420px 260px at -60px 115%,rgba(4,120,87,.55),transparent 60%),
+ linear-gradient(125deg,#071a33,#10233b 55%,#064e3b)!important;
+ box-shadow:0 22px 44px rgba(7,26,51,.22)}
+.ivHero::after,.cvPageHero::after,.postJobHero::after,.jobHero::after{content:"";position:absolute;right:-70px;bottom:-110px;width:300px;height:300px;border:34px solid rgba(52,211,153,.16);border-radius:50%;pointer-events:none}
+.ivHero>* ,.cvPageHero>* ,.postJobHero>* ,.jobHero>*{position:relative;z-index:1}
+.cvPageHero,.postJobHero{margin:18px max(16px,4vw) 6px;border-radius:26px;padding:38px clamp(20px,4vw,48px) 34px!important}
+.ivHero .eyebrow,.cvPageHero .eyebrow,.postJobHero .eyebrow,.jobHero .eyebrow{display:inline-flex;padding:6px 12px;border:1px solid rgba(167,243,208,.5);border-radius:999px;color:#a7f3d0!important;background:rgba(4,120,87,.28);letter-spacing:.14em}
+.ivBadges span{background:rgba(236,253,245,.12)!important;border:1px solid rgba(167,243,208,.35);color:#d1fae5!important;font-weight:800}
+.ivHeroCard{border-top:5px solid #34d399;box-shadow:0 24px 50px rgba(0,0,0,.28)!important}
+.ivHeroCard b{font-family:Fraunces,serif;color:#10233b}
+
+/* ---------- panels / cards ---------- */
+.ivPanel,.cvPageMain .panel,.postJobMain .panel,.sideCard,.eligCard,.rmCard{
+ border:1px solid #dbe7df!important;border-top:4px solid #34d399!important;border-radius:20px!important;background:#fff;
+ box-shadow:0 8px 22px rgba(16,35,59,.07)!important;
+ transition:transform .28s cubic-bezier(.2,.9,.3,1.4),box-shadow .28s,border-color .28s}
+.ivPanel:hover,.cvPageAside .panel:hover,.postJobAside .panel:hover,.sideCard:hover{
+ transform:translateY(-3px);box-shadow:0 18px 34px rgba(16,35,59,.13)!important;border-color:#6ee7b7!important}
+.ivPanel h2,.ivPanel h3,.cvPageMain .panel h2,.cvPageMain .panel h3,
+.postJobMain .panel h2,.postJobMain .panel h3,.sideCard h2,.sideCard h3{font-family:Fraunces,serif;color:#10233b}
+.cvPageMain .head h2,.postJobMain .head h2{font-family:Fraunces,serif;font-size:clamp(27px,3.6vw,40px);line-height:1.08;color:#10233b}
+.cvPageMain .head,.postJobMain .head{border-bottom:3px solid #d1fae5;padding-bottom:14px;margin-bottom:20px}
+.cvPageMain .head .eyebrow,.postJobMain .head .eyebrow{color:#047857;letter-spacing:.14em}
+
+/* ---------- forms ---------- */
+.ivPanel label,.cvPageMain label,.postJobMain label,.eligCard label{
+ text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:800;color:#047857}
+.ivPanel input,.ivPanel textarea,.ivPanel select,
+.cvPageMain input,.cvPageMain textarea,.cvPageMain select,
+.postJobMain input,.postJobMain textarea,.postJobMain select,
+.eligCard input,.eligCard select{
+ border:1.5px solid #cbd5e1!important;border-radius:14px!important;background:#f8fafc;font-weight:600;
+ text-transform:none;letter-spacing:0;color:#10233b}
+.ivPanel input:focus,.ivPanel textarea:focus,.ivPanel select:focus,
+.cvPageMain input:focus,.cvPageMain textarea:focus,.cvPageMain select:focus,
+.postJobMain input:focus,.postJobMain textarea:focus,.postJobMain select:focus,
+.eligCard input:focus,.eligCard select:focus{
+ outline:3px solid #a7f3d0;border-color:#047857!important;background:#fff}
+.cvPageMain input[type=file]{border-style:dashed!important;background:#ecfdf5;padding:14px}
+.checkline{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;color:#334155!important;
+ background:#f0fdf4;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px}
+.ivMain .btn,.cvPageMain .btn,.postJobMain .btn,.jobMain .btn{border-radius:999px;font-weight:900}
+
+/* ---------- interview specifics ---------- */
+.ivQuestion{font-family:Fraunces,serif;font-size:clamp(22px,3vw,30px);line-height:1.2;color:#10233b;
+ background:linear-gradient(135deg,#ecfdf5,#fff);border:1px solid #a7f3d0;border-left:6px solid #059669;
+ border-radius:18px;padding:18px 20px;margin:10px 0}
+.modeBtn{border-radius:999px!important;font-weight:900;transition:transform .2s,background .2s,color .2s}
+.modeBtn:hover{transform:translateY(-2px)}
+.modeBtn.active{background:#047857!important;color:#fff!important;border-color:#047857!important}
+.timer{background:#071a33;color:#6ee7b7;font-weight:900;border-radius:999px;padding:7px 14px;font-variant-numeric:tabular-nums}
+.timeline{border-left:3px solid #a7f3d0!important}
+.timeline div::before{background:#059669!important;box-shadow:0 0 0 4px #d1fae5}
+.summaryBox{background:linear-gradient(135deg,#071a33,#064e3b)!important;color:#ecfdf5;border-radius:18px!important;padding:18px}
+.summaryBox b{color:#6ee7b7;font-family:Fraunces,serif}
+.summaryBox p{color:#dbeafe}
+.pack{border:1px solid #dbe7df!important;border-top:4px solid #cbd5e1!important;border-radius:22px!important;
+ box-shadow:0 8px 22px rgba(16,35,59,.07);transition:transform .28s cubic-bezier(.2,.9,.3,1.4),box-shadow .28s,border-color .28s}
+.pack:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(16,35,59,.14)}
+.pack h3{font-family:Fraunces,serif;color:#10233b}
+.pack .price{color:#047857!important}
+.pack.featured{border:2px solid #059669!important;border-top:6px solid #34d399!important;
+ background:linear-gradient(180deg,#ecfdf5,#fff)!important;box-shadow:0 18px 38px rgba(4,120,87,.18)}
+
+/* ---------- CV / employer specifics ---------- */
+.before{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:14px;padding:12px 14px;margin:12px 0;color:#7f1d1d}
+.after{background:#ecfdf5;border:1px solid #a7f3d0;border-left:5px solid #059669;border-radius:14px;padding:12px 14px;margin:12px 0;color:#064e3b}
+.priceMini{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #e2e8f0}
+.priceMini a{color:#10233b;font-weight:800;text-decoration:none}
+.priceMini a:hover{color:#047857}
+.priceMini b{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.cvPageAside ul li,.postJobAside ul li{margin:7px 0}
+.cvPageAside ul li::marker,.postJobAside ul li::marker{color:#059669}
+
+/* ---------- job detail ---------- */
+.jobBadges .tag,.jobHero .tag{background:rgba(236,253,245,.14)!important;border:1px solid rgba(167,243,208,.45);color:#d1fae5!important;border-radius:999px;font-weight:800}
+.jobBadges .verifiedTag,.jobHero .verifiedTag{background:#047857!important;color:#fff!important;border-color:#34d399}
+.applyCard{border-top:6px solid #34d399!important;border-radius:24px!important;box-shadow:0 28px 64px rgba(0,0,0,.32)!important}
+.applyCard h2{color:#047857!important}
+.applyPrimary{box-shadow:0 12px 26px rgba(4,120,87,.35)}
+.jobFacts>div,.jobFacts li{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}
+.licenceCallout{background:#fffbeb!important;border:1px solid #fcd34d!important;border-left:6px solid #d97706!important;border-radius:16px!important}
+.safetyMini,.safetyCard{border-top-color:#dc2626!important}
+.museCard{border-top-color:#f59e0b!important;background:linear-gradient(180deg,#fffbeb,#fff)}
+.eligResult{border-radius:16px}
+.similarJobs .job,.similarJobs article{border:1px solid #dbe7df;border-top:4px solid #34d399;border-radius:18px;background:#fff;
+ box-shadow:0 8px 22px rgba(16,35,59,.07);transition:transform .28s,box-shadow .28s}
+.similarJobs .job:hover,.similarJobs article:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(16,35,59,.13)}
+.mobileApplyBar{background:rgba(7,26,51,.96)!important;backdrop-filter:blur(8px);border-top:2px solid #34d399;
+ box-shadow:0 -12px 30px rgba(7,26,51,.3)}
+.reportJobBtn{border-radius:999px!important;font-weight:900}
+
+/* ---------- admin login (login/setup/recovery only; dashboard untouched) ---------- */
+.adminLoginShell,.setupShell{position:relative;overflow:hidden;
+ background:radial-gradient(640px 340px at 88% -60px,rgba(52,211,153,.4),transparent 62%),
+ radial-gradient(460px 280px at -60px 115%,rgba(4,120,87,.5),transparent 60%),
+ linear-gradient(125deg,#04101f,#071a33 55%,#064e3b)!important}
+.adminLoginShell::after,.setupShell::after{content:"";position:absolute;right:-80px;bottom:-120px;width:320px;height:320px;border:36px solid rgba(52,211,153,.15);border-radius:50%;pointer-events:none}
+.loginPanel{position:relative;z-index:1;border:1px solid #dbe7df!important;border-top:6px solid #34d399!important;
+ border-radius:24px!important;box-shadow:0 32px 80px rgba(0,0,0,.45)!important}
+.loginPanel h1{color:#10233b}
+.loginPanel .eyebrow{display:inline-flex;padding:5px 11px;border:1px solid #a7f3d0;border-radius:999px;
+ color:#047857!important;background:#ecfdf5;letter-spacing:.14em}
+.loginPanel label{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:800;color:#047857}
+.loginPanel input,.loginPanel select{border:1.5px solid #cbd5e1!important;border-radius:14px!important;background:#f8fafc;font-weight:600;text-transform:none;letter-spacing:0}
+.loginPanel input:focus,.loginPanel select:focus{outline:3px solid #a7f3d0;border-color:#047857!important;background:#fff}
+.loginTabs{gap:8px}
+.loginTabs button{border-radius:999px!important;font-weight:900;transition:background .2s,color .2s,transform .2s}
+.loginTabs button:hover{transform:translateY(-1px)}
+.loginPanel .btn{border-radius:999px;font-weight:900}
+.setupCard{position:relative;z-index:1;color:#ecfdf5}
+.setupCard h1,.setupCard h2{font-family:Fraunces,serif;color:#fff}
+.setupCard p,.setupCard li{color:#dbeafe}
+
+/* ---------- reveal motion ---------- */
+.spReveal{opacity:0;transform:translateY(18px) scale(.985)}
+.spReveal.spIn{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1.25)}
+
+@media(max-width:760px){
+ .cvPageHero,.postJobHero{margin:12px 12px 2px;padding:28px 20px 26px!important;border-radius:22px}
+ .ivHero{border-radius:22px;padding:26px 20px!important}
+ .jobHero{border-radius:22px;padding:28px 20px!important}
+ .ivQuestion{font-size:21px;padding:15px 16px}
+ .packGrid{gap:12px}
+ .loginPanel{padding:22px 18px 16px!important;border-radius:20px!important}
+ .adminLoginShell{padding:22px 14px 34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .spReveal{opacity:1;transform:none}
+ .ivPanel,.pack,.sideCard,.similarJobs .job,.modeBtn,.loginTabs button{transition:none}
+ .ivPanel:hover,.pack:hover,.sideCard:hover,.similarJobs .job:hover,.modeBtn:hover{transform:none}
+}

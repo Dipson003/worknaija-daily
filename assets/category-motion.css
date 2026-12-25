@@ -1,17 +1,33 @@
-/* Clean category motion: one gentle reveal, then quiet interaction. */
-#categories .catGrid .cat{position:relative;overflow:hidden;transform:translateY(14px);opacity:0;transition:opacity .48s ease,transform .48s cubic-bezier(.22,.61,.36,1),border-color .2s ease,box-shadow .2s ease;transition-delay:calc(var(--cat-i,0)*45ms),calc(var(--cat-i,0)*45ms),0s,0s;will-change:opacity,transform}
-#categories .catGrid.catMotionIn .cat{opacity:1;transform:translateY(0)}
-#categories .catGrid .cat::after{content:"";position:absolute;width:58px;height:58px;right:-27px;bottom:-27px;border:12px solid rgba(4,120,87,.09);border-radius:50%;pointer-events:none;transition:transform .45s cubic-bezier(.22,.61,.36,1),border-color .25s ease}
-#categories .catGrid .catIcon{transition:transform .28s cubic-bezier(.22,.61,.36,1),background-color .2s ease,border-color .2s ease}
-#categories .catGrid .catIcon svg{transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+/* WorkNaija category motion v2 — Dribbble-informed, clean and purposeful.
+   Anticipation on hover, eased slow-in/slow-out, staging through diagonal
+   stagger, squash-and-stretch tap feedback. No looping decoration. */
+#categories .catGrid{perspective:900px}
+#categories .catGrid .cat{--tilt-x:0deg;--tilt-y:0deg;--glow-x:50%;--glow-y:50%;position:relative;overflow:hidden;isolation:isolate;opacity:0;transform:translate3d(calc((var(--cat-col,0) - 1)*8px),22px,0) scale(.965) rotateX(5deg);transition:opacity .55s ease,transform .62s cubic-bezier(.18,.89,.28,1.18),border-color .22s ease,box-shadow .28s ease,background-color .22s ease;transition-delay:calc(var(--cat-i,0)*58ms),calc(var(--cat-i,0)*58ms),0s,0s,0s;will-change:opacity,transform}
+#categories .catGrid.catMotionIn .cat{opacity:1;transform:translate3d(0,0,0) scale(1) rotateX(0)}
+#categories .catGrid .cat::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(150px circle at var(--glow-x) var(--glow-y),rgba(52,211,153,.20),rgba(52,211,153,0) 68%);transition:opacity .28s ease}
+#categories .catGrid .cat::after{content:"";position:absolute;z-index:0;width:64px;height:64px;right:-30px;bottom:-30px;border:13px solid rgba(4,120,87,.09);border-radius:50%;pointer-events:none;transition:transform .55s cubic-bezier(.18,.89,.28,1.25),border-color .25s ease}
+#categories .catGrid .cat>*{position:relative;z-index:1}
+#categories .catGrid .catIcon{transition:transform .34s cubic-bezier(.18,.89,.28,1.35),background-color .22s ease,border-color .22s ease,box-shadow .28s ease}
+#categories .catGrid .catIcon svg{transition:transform .34s cubic-bezier(.18,.89,.28,1.35)}
+#categories .catGrid .catText b,#categories .catGrid .catCount{transition:transform .28s cubic-bezier(.22,.61,.36,1),color .2s ease}
+#categories .catGrid .catCount .catNum{display:inline-block;min-width:1ch;font-variant-numeric:tabular-nums}
+#categories .catGrid.catMotionIn .catCount .catNum{animation:catCountPop .5s cubic-bezier(.18,.89,.28,1.4) both;animation-delay:calc(var(--cat-i,0)*58ms + 180ms)}
+@keyframes catCountPop{0%{transform:translateY(5px) scale(.75);opacity:.35}65%{transform:translateY(-1px) scale(1.18);opacity:1}100%{transform:none;opacity:1}}
+#categories .catGrid .catRipple{position:absolute;z-index:0;width:14px;height:14px;border-radius:50%;pointer-events:none;background:rgba(52,211,153,.38);transform:translate(-50%,-50%) scale(0);animation:catRipple .55s ease-out forwards}
+@keyframes catRipple{to{transform:translate(-50%,-50%) scale(16);opacity:0}}
 @media(hover:hover) and (pointer:fine){
- #categories .catGrid.catMotionIn .cat:hover{transform:translateY(-3px);border-color:#6ee7b7;box-shadow:0 10px 24px rgba(7,26,51,.09);transition-delay:0s}
- #categories .catGrid .cat:hover::after{transform:scale(1.18) translate(-2px,-2px);border-color:rgba(4,120,87,.16)}
- #categories .catGrid .cat:hover .catIcon{transform:translateY(-1px) scale(1.05);background:#d1fae5;border-color:#6ee7b7}
- #categories .catGrid .cat:hover .catIcon svg{transform:scale(1.06)}
+#categories .catGrid.catMotionIn .cat:hover{transform:translateY(-5px) scale(1.016) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));border-color:#34d399;background:#f4fff9;box-shadow:0 16px 34px rgba(7,26,51,.13),0 3px 0 rgba(52,211,153,.55);transition-delay:0s;z-index:2}
+#categories .catGrid .cat:hover::before{opacity:1}
+#categories .catGrid .cat:hover::after{transform:scale(1.42) translate(-5px,-5px);border-color:rgba(4,120,87,.20)}
+#categories .catGrid .cat:hover .catIcon{transform:translateY(-2px) rotate(-5deg) scale(1.10);background:#a7f3d0;border-color:#34d399;box-shadow:0 8px 16px rgba(4,120,87,.20)}
+#categories .catGrid .cat:hover .catIcon svg{transform:scale(1.10) rotate(4deg)}
+#categories .catGrid .cat:hover .catText b{transform:translateX(2px);color:#065f46}
+#categories .catGrid .cat:hover .catCount{transform:translateX(2px)}
 }
-#categories .catGrid.catMotionIn .cat:active{transform:translateY(1px) scale(.985);transition-duration:.12s;transition-delay:0s}
-#categories .catGrid .cat:active::after{transform:scale(1.08)}
-#categories .catGrid .cat:focus-visible{outline:3px solid #34d399;outline-offset:3px}
-@media(max-width:760px){#categories .catGrid .cat{transform:translateY(10px)}#categories .catGrid.catMotionIn .cat{transform:translateY(0)}#categories .catGrid.catMotionIn .cat:active{transform:translateY(1px) scale(.985)}}
-@media(prefers-reduced-motion:reduce){#categories .catGrid .cat,#categories .catGrid.catMotionIn .cat,#categories .catGrid.catMotionIn .cat:hover,#categories .catGrid.catMotionIn .cat:active{opacity:1;transform:none;transition:none}#categories .catGrid .cat::after,#categories .catGrid .catIcon,#categories .catGrid .catIcon svg{transition:none}}
+#categories .catGrid.catMotionIn .cat:active{transform:translateY(1px) scale(.972);transition-duration:.13s;transition-delay:0s;box-shadow:0 4px 12px rgba(7,26,51,.10)}
+#categories .catGrid .cat:active::before{opacity:1}
+#categories .catGrid .cat:active::after{transform:scale(1.22) translate(-3px,-3px)}
+#categories .catGrid .cat:active .catIcon{transform:scale(.92) rotate(-3deg)}
+#categories .catGrid .cat:focus-visible{outline:3px solid #34d399;outline-offset:3px;border-color:#34d399}
+@media(max-width:760px){#categories .catGrid .cat{transform:translate3d(calc((var(--cat-col,0) - .5)*10px),16px,0) scale(.97)}#categories .catGrid.catMotionIn .cat{transform:none}#categories .catGrid.catMotionIn .cat:active{transform:translateY(1px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){#categories .catGrid .cat,#categories .catGrid.catMotionIn .cat,#categories .catGrid.catMotionIn .cat:hover,#categories .catGrid.catMotionIn .cat:active{opacity:1;transform:none;transition:none}#categories .catGrid .cat::before,#categories .catGrid .cat::after,#categories .catGrid .catIcon,#categories .catGrid .catIcon svg,#categories .catGrid .catText b,#categories .catGrid .catCount{transition:none}#categories .catGrid.catMotionIn .catCount .catNum{animation:none}#categories .catGrid .catRipple{display:none}}
