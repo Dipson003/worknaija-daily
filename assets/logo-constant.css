@@ -1,0 +1,12 @@
+/* Constant WorkNaija Daily logo: exact homepage header treatment on every page. */
+header.top{background:rgba(246,241,231,.94)!important;backdrop-filter:blur(10px);border-bottom:1px solid #ddd3c0!important;box-shadow:none!important}
+header.top .brand,.brand{font-family:Fraunces,Georgia,serif!important;letter-spacing:-.03em!important;color:#0a1f33!important;font-weight:800!important}
+header.top .brand b,.brand b{color:#047857!important}
+header.top .logo,.brand .logo{width:38px!important;height:38px!important;flex:0 0 38px;border-radius:11px!important;background:#0a1f33!important;color:#fff!important;display:grid!important;place-items:center!important;font-family:Fraunces,Georgia,serif!important;font-size:22px!important;font-weight:800!important;box-shadow:inset 0 -3px 0 #34d399!important}
+header.top nav#mainNav.open .menuLogo{background:#0a1f33!important;color:#fff!important;box-shadow:inset 0 -3px 0 #34d399!important}
+header.top nav#mainNav.open .menuWordmark{color:#0a1f33!important}
+header.top nav#mainNav.open .menuWordmark b{color:#047857!important}
+.footerLogo{font-family:Fraunces,Georgia,serif!important;letter-spacing:-.03em!important;color:#fff!important;font-weight:800!important;font-size:19px!important}
+.footerLogo b{color:#34d399!important}
+.footerLogo .logo{width:38px!important;height:38px!important;flex:0 0 38px;border-radius:11px!important;background:#fff!important;color:#0a1f33!important;display:grid!important;place-items:center!important;font-family:Fraunces,Georgia,serif!important;font-size:22px!important;font-weight:800!important;box-shadow:inset 0 -3px 0 #34d399!important}
+@media(max-width:560px){header.top .brand,.brand{font-size:16px!important}}
