@@ -1,0 +1,55 @@
+/* Landing v2 preview — Emerald Authority preserved */
+.hero{padding:56px 5vw 48px}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+.heroSub{max-width:640px}
+.popularSearches{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.popularSearches span{color:#cbd5e1;font-weight:700;font-size:14px}
+.popularSearches button{background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-weight:750;cursor:pointer}
+.popularSearches button:hover{background:var(--emerald-deep);border-color:var(--emerald)}
+.intentPaths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-26px 5vw 0;position:relative;z-index:5}
+.intentPaths a{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 44px #071a3314}
+.intentPaths b{display:block;font-size:19px;color:var(--navy);margin-bottom:6px}
+.intentPaths span{color:var(--muted);line-height:1.55}
+.intentPaths i{font-style:normal;color:var(--emerald-mid);font-weight:900}
+.trustBar{display:flex;gap:10px;flex-wrap:wrap;margin:26px 5vw 0}
+.trustBar span{background:var(--emerald-soft);border:1px solid var(--emerald-border);color:var(--emerald-deep);border-radius:999px;padding:9px 14px;font-weight:850;font-size:14px}
+.closingSoon{display:grid;gap:10px;margin-top:14px}
+.closingSoon a{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:750}
+.closingSoon a:hover{border-color:var(--emerald)}
+.closingSoon em{font-style:normal;color:#b91c1c;font-weight:900;white-space:nowrap}
+.section{padding:52px 5vw}
+#categoryGrid .cat:nth-child(n+10){display:none}
+.categoryAllBtn{display:inline-block!important}
+.salaryBands{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.salaryBands button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;font:inherit;cursor:pointer}
+.salaryBands button:hover{border-color:var(--emerald)}
+.salaryBands b{display:block;font-size:24px;color:var(--navy)}
+.salaryBands span{color:var(--muted)}
+.alertBand{background:radial-gradient(circle at 92% 0,#34d39955,transparent 32%),linear-gradient(135deg,#04101f,#0b2a52);color:#fff;border-radius:24px;margin:0 5vw;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.alertBand h2{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,42px);margin:4px 0 10px}
+.alertBand p{color:#dbeafe;line-height:1.65;margin:0}
+.alertForm{display:grid;gap:10px}
+.alertForm input,.alertForm select{padding:14px;border-radius:12px;border:0;font:inherit;width:100%}
+.alertForm small{color:#cbd5e1;line-height:1.5}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.steps i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--emerald-deep);color:#fff;font-weight:900;margin-bottom:12px}
+.steps p{color:var(--muted);line-height:1.6}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px;background:#fff}
+.faq summary{font-weight:850;color:var(--navy);cursor:pointer}
+.faq p{color:var(--muted);line-height:1.65}
+.seoLinks{display:flex;gap:8px;flex-wrap:wrap}
+.seoLinks a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:750}
+.seoLinks a:hover{border-color:var(--emerald);color:var(--emerald-deep)}
+@media(max-width:900px){
+ .intentPaths{grid-template-columns:1fr;margin-top:18px}
+ .salaryBands,.steps{grid-template-columns:1fr 1fr}
+ .alertBand{grid-template-columns:1fr;padding:26px 20px}
+ .hero{padding:34px 5vw 30px}
+ #categoryGrid .cat:nth-child(n+10){display:block}
+}
+@media(max-width:560px){
+ .salaryBands,.steps{grid-template-columns:1fr}
+ .section{padding:40px 5vw}
+ .intentPaths a{padding:16px}
+}
