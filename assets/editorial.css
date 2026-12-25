@@ -76,3 +76,10 @@ main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.n
  #trust .trust,#legal .trust{gap:7px!important}
  #trust .trust article,#legal .trust article{padding:10px!important}
 }
+/* Hero welcome hierarchy: same copy at every width, sizing only changes. */
+.hero .eyebrow{letter-spacing:.12em}
+.hero h1{max-width:13ch;text-wrap:balance}
+.heroCopy{max-width:46ch!important}
+@media(max-width:900px){.hero h1{font-size:clamp(38px,7vw,52px)!important;line-height:1.02!important}}
+@media(max-width:640px){.hero h1{font-size:clamp(34px,10vw,42px)!important}.hero .eyebrow{font-size:11px!important}}
+@media(max-width:380px){.hero h1{font-size:33px!important}}
