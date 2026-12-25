@@ -209,7 +209,6 @@ function render(j) {
           <h3><a href="${detailUrl(x)}">${esc(x.title)}</a></h3>
           <div class="company">${esc(x.company)}</div>
           <div class="meta">${esc(x.location)} • ${esc(x.type)}<br>${x.deadline ? 'Deadline ' + esc(niceDate(x.deadline)) : 'Open until filled'}${x.licence ? `<br>Licence: ${esc(x.licence)}` : ''}</div>
-          <p>${esc(x.summary)}</p>
           <a class="btn" href="${detailUrl(x)}">View full job →</a>
         </article>`).join('')}
     </div>

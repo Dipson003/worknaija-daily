@@ -40,6 +40,35 @@ const shortCategory = name => ({
   'Executive Leadership':'Executive'
 }[name] || name);
 
+
+const categoryIcons = {
+  'Medicine Healthcare Nursing Pharmacy':'<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>',
+  'Law Legal':'<path d="M12 4v16M6 20h12M12 7l-5 0M12 7l5 0M7 7l-2.5 5a3.5 3.5 0 0 0 5 0L7 7zm10 0l-2.5 5a3.5 3.5 0 0 0 5 0L17 7z"/>',
+  'Engineering Construction':'<path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5"/>',
+  'Finance Accounting Banking':'<path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/>',
+  'Tech Software Data AI':'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/>',
+  'Education':'<path d="M3 9l9-5 9 5-9 5-9-5zM7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5M21 9v6"/>',
+  'Government Public Service':'<path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6H3z"/>',
+  'NGO Development':'<path d="M12 20s-7-4.3-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.7-9 9-9 9z"/>',
+  'Creative Media Design':'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/>',
+  'Sales Marketing':'<path d="M4 11l14-6v14L4 13v-2zM7 13v6h3v-5"/>',
+  'HR Admin':'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 14.8c1.7.8 2.5 2.5 2.5 5.2"/>',
+  'Logistics Procurement Supply Chain':'<path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/>',
+  'Hospitality Tourism':'<path d="M4 20V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v14M3 20h18M8 8h2M8 12h2M13 8h1M13 12h1M10 20v-3h4v3"/>',
+  'Agriculture':'<path d="M12 21V11M12 11C12 7 9 4 5 4c0 4 3 7 7 7zm0-2c0-4 3-6 7-6 0 4-3 6-7 6z"/>',
+  'Energy Oil Gas':'<path d="M13 3L5 13h5l-1 8 8-10h-5l1-8z"/>',
+  'Real Estate':'<path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/>',
+  'Customer Service':'<path d="M5 13a7 7 0 0 1 14 0M5 13v4a2 2 0 0 0 2 2h1v-7H7a2 2 0 0 0-2 1zm14 0v4a2 2 0 0 1-2 2h-1v-7h1a2 2 0 0 1 2 1zM16 19a4 4 0 0 1-4 2"/>',
+  'Operations':'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>',
+  'Remote Worldwide':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/>',
+  'Relocation Sponsorship':'<path d="M3 12l18-7-6 16-3-6-9-3zM12 15l9-10"/>',
+  'Internships Graduate Trainee':'<path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4"/>',
+  'Freelance Contract':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  'Executive Leadership':'<path d="M4 18l-1-9 5 4 4-7 4 7 5-4-1 9H4zM5 21h14"/>'
+};
+const categoryIcon = name => `<span class="catIcon" aria-hidden="true"><svg viewBox="0 0 24 24">${categoryIcons[name] || '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>'}</svg></span>`;
+const featuredCategories = ['Medicine Healthcare Nursing Pharmacy','Law Legal','Engineering Construction','Finance Accounting Banking','Tech Software Data AI','Education','Government Public Service','NGO Development','Sales Marketing','HR Admin','Logistics Procurement Supply Chain','Remote Worldwide'];
+
 function selectCategory(name) {
   $('#categoryFilter').value = name;
   render();
@@ -87,10 +116,14 @@ function renderCategories() {
 
   const selectedCategory = $('#categoryFilter').value;
   const categoryCount = name => jobs.filter(j => j.category === name).length;
-  $('#categoryGrid').innerHTML = `<button class="cat catAll${selectedCategory ? '' : ' active'}" type="button" data-cat="" aria-pressed="${String(!selectedCategory)}"><b class="catShort">All jobs</b><span class="catCount">${jobs.length} live</span></button>` + cats.map(c => {
+  const shownCats = featuredCategories.map(name => cats.find(c => c.name === name)).filter(Boolean);
+  $('#categoryGrid').innerHTML = shownCats.map(c => {
     const n = categoryCount(c.name);
-    return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs"><b class="catFull">${esc(c.name)}</b><b class="catShort">${esc(shortCategory(c.name))}</b><span class="catDesc">${esc(c.desc)}</span><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') : 'New jobs daily'}</span></article>`;
+    return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs">${categoryIcon(c.name)}<span class="catText"><b>${esc(shortCategory(c.name))}</b><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') + ' available' : 'New jobs daily'}</span></span></article>`;
   }).join('');
+  const statJobs = $('#statJobs'); if (statJobs) statJobs.textContent = jobs.length;
+  const statCats = $('#statCategories'); if (statCats) statCats.textContent = cats.length;
+  const statEmployers = $('#statEmployers'); if (statEmployers) statEmployers.textContent = new Set(jobs.map(j => j.company).filter(Boolean)).size;
   const drawerGrid = $('#categoryDrawerGrid');
   if (drawerGrid) {
     drawerGrid.innerHTML = `<button class="drawerCat${selectedCategory ? '' : ' active'}" type="button" data-cat="" aria-pressed="${String(!selectedCategory)}"><b>All jobs</b><span>${jobs.length} live</span></button>` + cats.map(c => {
@@ -131,7 +164,6 @@ function render() {
     <div class="company">${esc(j.company)}</div>
     <div class="jobSalary">${esc(salaryText(j))}</div>
     <div class="meta"><span class="jobPlace">${esc(j.location)}${j.type ? ' • ' + esc(j.type) : ''}${j.workMode && j.workMode !== j.type ? ' • ' + esc(j.workMode) : ''}</span><span class="jobDates"><span class="jobPosted">${esc(postedText(j))} • </span><span class="jobDeadline">${esc(deadlineText(j))}</span></span>${j.licence ? `<span class="jobLicence">Licence: ${esc(j.licence)}</span>` : ''}</div>
-    <p class="jobSummary">${esc(j.summary || j.description)}</p>
     <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">View job →</a>
   </article>`).join('') || '<p>No jobs match. Try another category, or check back tomorrow for fresh verified jobs.</p>';
 }

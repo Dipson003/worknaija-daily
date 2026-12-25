@@ -1,0 +1,60 @@
+/* Professional sections: Browse by Category, Career Tips, honest stats.
+   Emerald Authority. Preview only until approved. */
+.categorySection{background:linear-gradient(180deg,#fff,#f4fbf7)}
+.categoryHead{justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:6px}
+.categoryHead .categoryIntro{margin:0;color:var(--muted)}
+.categoryHead .categoryAllBtn{margin-top:8px}
+.catGrid{grid-template-columns:repeat(4,1fr)}
+.cat{display:flex;align-items:center;gap:13px;text-align:left;box-shadow:0 4px 18px rgba(7,26,51,.05);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.cat:hover{box-shadow:0 12px 28px rgba(7,26,51,.10)}
+.cat.active{border-color:var(--emerald-mid);background:var(--emerald-soft)}
+.catIcon{flex:0 0 46px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--emerald-soft);color:var(--emerald-deep);border:1px solid #bbf7d0}
+.catIcon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.catText{min-width:0}
+.catText b{margin:0 0 2px;font-size:15px;color:var(--navy)}
+.cat .catDesc{display:none}
+.cat .catCount{display:block;font-size:12.5px;color:var(--muted);font-weight:650}
+.catAll .catIcon{background:var(--navy);color:#fff;border-color:var(--navy)}
+.careerTips{background:#fff}
+.careerGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.careerCollage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.careerCollage img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.careerCollage .tall{grid-row:span 2;min-height:420px}
+.careerCollage .small{min-height:202px}
+.careerCopy h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:6px 0 16px;color:var(--navy)}
+.careerCopy h2 em{font-style:normal;color:var(--emerald-mid)}
+.careerCopy>p{color:var(--muted);line-height:1.7;font-size:16.5px}
+.careerList{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:14px}
+.careerList li{display:flex;gap:12px;align-items:flex-start;line-height:1.55;color:#24344d}
+.careerList .tick{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald-deep);display:grid;place-items:center;font-weight:900;font-size:13px;border:1px solid #bbf7d0}
+.careerCtas{display:flex;gap:12px;flex-wrap:wrap}
+.honestStats{padding:0 5vw 64px;background:#fff}
+.honestStatsGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.honestStat{display:flex;align-items:center;gap:15px;border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;box-shadow:0 4px 18px rgba(7,26,51,.05)}
+.honestStat .statIcon{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:var(--emerald-deep);color:#fff;display:grid;place-items:center}
+.honestStat .statIcon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.honestStat b{display:block;font-size:27px;color:var(--navy);line-height:1.05}
+.honestStat span{color:var(--muted);font-size:13.5px;font-weight:650}
+.honestNote{text-align:center;color:var(--muted);font-size:13px;margin:16px 0 0}
+@media(max-width:900px){
+ .careerTips,.honestStats{order:5}
+ .categoryHead{flex-direction:row;justify-content:space-between;text-align:left}
+ .catGrid{display:flex;overflow-x:auto;padding:2px 18px 8px}
+ .cat{flex:0 0 auto;min-width:158px;max-width:190px;min-height:62px;padding:10px 12px;gap:10px}
+ .catIcon{flex-basis:36px;width:36px;height:36px;border-radius:10px}
+ .catIcon svg{width:19px;height:19px}
+ .catText b{font-size:13.5px;white-space:nowrap}
+ .careerGrid{grid-template-columns:1fr;gap:30px}
+ .honestStatsGrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .careerCollage{gap:10px}
+ .careerCollage .tall{min-height:300px}
+ .careerCollage .small{min-height:145px}
+ .honestStats{padding:0 16px 48px}
+ .honestStat{padding:15px;gap:11px}
+ .honestStat .statIcon{flex-basis:42px;width:42px;height:42px}
+ .honestStat b{font-size:21px}
+ .honestStat span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.cat{transition:none}}
