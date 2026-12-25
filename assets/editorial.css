@@ -127,3 +127,13 @@ main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.n
 /* Listing count stays readable on the dark jobs panel. */
 #jobs #resultCount{margin:6px 0 12px!important;color:#e8f0f7!important;font-size:14px!important;font-weight:750!important;line-height:1.45!important;opacity:1!important}
 @media(max-width:640px){#jobs #resultCount{font-size:13.5px!important}}
+/* Hero text contrast: old dark-hero pale rules must not wash out on cream. */
+.hero h1{color:#10233b!important;opacity:1!important}
+.hero .heroSub{color:#24344d!important;opacity:1!important}
+.hero .eyebrow{color:#046c4e!important;opacity:1!important}
+.hero .popularSearches,.hero .popularSearches span{color:#334155!important;opacity:1!important}
+.hero .popularSearches button{color:#10233b!important;background:#fff!important;opacity:1!important}
+.hero .search input,.hero .search select{color:#142033!important;opacity:1!important}
+.hero .search input::placeholder{color:#52657c!important;opacity:1!important}
+.hero .heroClosing{color:#10233b!important;opacity:1!important}
+.hero .heroClosing small{color:#334155!important;opacity:1!important}
