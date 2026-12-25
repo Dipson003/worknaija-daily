@@ -38,7 +38,7 @@
   }
   nav.mobileBottomNav.wnDock a.active{background:transparent;color:#a9bfd4}
   nav.mobileBottomNav.wnDock a .wnDockIcon{
-    position:relative;display:grid;place-items:center;width:26px;height:26px;color:#7dd3b8;
+    position:relative;display:grid;place-items:center;width:26px;height:26px;color:#a9bfd4;
     transition:transform .3s cubic-bezier(.34,1.56,.64,1),color .25s ease;
   }
   nav.mobileBottomNav.wnDock a .wnDockIcon svg{width:23px;height:23px;display:block}

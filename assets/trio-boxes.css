@@ -1,5 +1,5 @@
 /* WorkNaija homepage trio boxes: Muse CV / Prepare Interview / For Employers.
-   Richer, equal-height cards in the existing navy/emerald/amber design.
+   Equal-height warm cream/white cards, ink text, green selection accent only.
    Loaded after all-compact.css on the homepage only. */
 
 /* --- layout: 3 equal columns on PC --- */
@@ -21,38 +21,38 @@
 #paths .pathCard:active{transform:scale(.99)}
 
 /* --- card colours (existing palette) --- */
-#paths .pathCv{background:linear-gradient(150deg,#ffffff 0%,#ecfdf5 58%,#d1fae5 100%)!important;color:#10233b}
-#paths .pathInterview{background:linear-gradient(150deg,#065f46 0%,#047857 55%,#059669 100%)!important;color:#fff}
-#paths .pathEmployer{background:linear-gradient(150deg,#fbbf24 0%,#f59e0b 60%,#d97706 100%)!important;color:#10233b}
-#paths .pathCv::before{border-color:rgba(4,120,87,.12)}
-#paths .pathEmployer::before{border-color:rgba(16,35,59,.10)}
+#paths .pathCv{background:linear-gradient(150deg,#ffffff 0%,#fff8f0 100%)!important;color:#10233b}
+#paths .pathInterview{background:linear-gradient(150deg,#fffdf9 0%,#fdeedd 100%)!important;color:#10233b}
+#paths .pathEmployer{background:linear-gradient(150deg,#ffffff 0%,#fff3e4 100%)!important;color:#10233b}
+#paths .pathCv::before{border-color:rgba(180,120,70,.14)}
+#paths .pathEmployer::before{border-color:rgba(180,120,70,.14)}
 
 /* --- icon + eyebrow row --- */
 #paths .pathTop{display:flex;align-items:center;gap:11px;margin-bottom:14px}
 #paths .pathIcon{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
  transition:transform .3s cubic-bezier(.22,1,.36,1)}
 #paths .pathIcon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#paths .pathCv .pathIcon{background:#047857;color:#fff;box-shadow:0 8px 18px rgba(4,120,87,.32)}
-#paths .pathInterview .pathIcon{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-#paths .pathEmployer .pathIcon{background:#10233b;color:#fbbf24;box-shadow:0 8px 18px rgba(16,35,59,.28)}
+#paths .pathCv .pathIcon{background:#10233b;color:#fdeedd}
+#paths .pathInterview .pathIcon{background:#10233b;color:#fdeedd}
+#paths .pathEmployer .pathIcon{background:#10233b;color:#fdeedd}
 #paths .pathCard small{font-size:11.5px!important;font-weight:900;letter-spacing:.15em;line-height:1.35}
-#paths .pathCv small{color:#047857}
-#paths .pathInterview small{color:#a7f3d0}
-#paths .pathEmployer small{color:#5b4300}
+#paths .pathCv small{color:#9a5b2e}
+#paths .pathInterview small{color:#9a5b2e}
+#paths .pathEmployer small{color:#9a5b2e}
 
 /* --- headline, support line, proof chips --- */
 #paths .pathCard h3{font-family:Fraunces,serif;font-size:clamp(25px,2.3vw,32px)!important;line-height:1.12!important;margin:0 0 9px!important}
 #paths .pathCv h3,#paths .pathEmployer h3{color:#10233b!important}
-#paths .pathInterview h3{color:#fff!important}
+#paths .pathInterview h3{color:#10233b!important}
 #paths .pathCard p{font-size:14.5px!important;line-height:1.5!important;margin:0 0 14px!important}
 #paths .pathCv p{color:#475569!important}
-#paths .pathInterview p{color:#d1fae5!important}
-#paths .pathEmployer p{color:#4a3a05!important}
+#paths .pathInterview p{color:#475569!important}
+#paths .pathEmployer p{color:#475569!important}
 #paths .pathChips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
 #paths .pathChips span{font-size:11.5px;font-weight:800;line-height:1;padding:7px 10px;border-radius:999px;white-space:nowrap}
-#paths .pathCv .pathChips span{background:#fff;color:#047857;box-shadow:inset 0 0 0 1px #a7f3d0}
-#paths .pathInterview .pathChips span{background:rgba(255,255,255,.14);color:#ecfdf5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
-#paths .pathEmployer .pathChips span{background:rgba(255,255,255,.42);color:#5b4300;box-shadow:inset 0 0 0 1px rgba(16,35,59,.14)}
+#paths .pathCv .pathChips span{background:#fff;color:#10233b;box-shadow:inset 0 0 0 1px #ecd9c4}
+#paths .pathInterview .pathChips span{background:#fff;color:#10233b;box-shadow:inset 0 0 0 1px #ecd9c4}
+#paths .pathEmployer .pathChips span{background:#fff;color:#10233b;box-shadow:inset 0 0 0 1px #ecd9c4}
 
 /* --- button pinned to card bottom, arrow in its own circle --- */
 #paths .pathCard a{margin-top:auto!important;display:flex!important;align-items:center;justify-content:space-between;gap:10px;
@@ -61,19 +61,19 @@
 #paths .pathCard a i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
  font-style:normal;font-size:17px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 #paths .pathCv a{background:#10233b!important;color:#fff!important}
-#paths .pathCv a i{background:#34d399;color:#071a33}
-#paths .pathInterview a{background:#fff!important;color:#065f46!important}
-#paths .pathInterview a i{background:#047857;color:#fff}
+#paths .pathCv a i{background:#fdeedd;color:#10233b}
+#paths .pathInterview a{background:#10233b!important;color:#fff!important}
+#paths .pathInterview a i{background:#fdeedd;color:#10233b}
 #paths .pathEmployer a{background:#10233b!important;color:#fff!important}
-#paths .pathEmployer a i{background:#fbbf24;color:#10233b}
-#paths .pathCard a:focus-visible{outline:3px solid #34d399;outline-offset:3px}
+#paths .pathEmployer a i{background:#fdeedd;color:#10233b}
+#paths .pathCard a:focus-visible{outline:3px solid #047857;outline-offset:3px}
 
 /* --- tablet: CV + Interview side by side, Employers wide underneath --- */
 @media(max-width:1023px){
  #paths .pathTrio{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
  #paths .pathCard{min-height:248px!important;padding:21px!important}
  #paths .pathCard h3{font-size:26px!important}
- #paths .pathEmployer{grid-column:1/-1;min-height:0!important}
+ #paths .pathEmployer{background:linear-gradient(150deg,#ffffff 0%,#fff3e4 100%)!important;color:#10233b}
 }
 
 /* --- phone: 2 compact boxes + wide employer box, nothing wraps badly --- */
@@ -90,7 +90,7 @@
  #paths .pathChips span{font-size:10.5px;padding:6px 8px}
  #paths .pathCard a{padding:7px 7px 7px 13px!important;font-size:13px;min-height:46px}
  #paths .pathCard a i{width:30px;height:30px;font-size:15px}
- #paths .pathEmployer{min-height:0!important}
+ #paths .pathEmployer{background:linear-gradient(150deg,#ffffff 0%,#fff3e4 100%)!important;color:#10233b}
  #paths .pathEmployer h3{font-size:23px!important}
  #paths .pathEmployer a{align-self:flex-start;min-width:min(240px,100%)}
 }
