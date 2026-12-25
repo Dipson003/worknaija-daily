@@ -1,0 +1,74 @@
+/* WorkNaija Daily — exceptional redesign screenshot fixes.
+   Root cause: patch layers. exceptional.css loaded last and changed
+   backgrounds/positions without resetting the values earlier layers set:
+   - heroBadge: hero-simple/hero-illustrated set left+bottom, exceptional
+     set top+right -> badge stretched on all four sides = giant navy oval
+     covering the hero photo (border-radius:999px).
+   - heroClosing: landing-a set right, exceptional set left -> full-width pill.
+   - wnPassport: naija-identity dark navy bg + white/pale text, exceptional
+     changed bg to cream only -> white heading, pale stamps on cream.
+   - alertBand: landing-v2 dark gradient + white/#dbeafe text, exceptional
+     changed bg to cream only -> invisible heading and copy.
+   - hero image: hero-fix scale(1.14) + float animation cropped the photo.
+   - overflow: grid/flex children kept min-width:auto, so the search row
+     forced the hero wider than the phone and text was cut at the edge.
+   - pricing: 2-column grid at tablet/desktop-mode widths with 34px price
+     wrapped "₦25,000" mid-number.
+   This file loads after exceptional.css and resets every leaked value. */
+
+/* --- hero badge / closing pill: one corner each, never stretched --- */
+.heroBadge{top:18px;right:18px;bottom:auto;left:auto;width:auto;height:auto;white-space:nowrap;z-index:3}
+.heroClosing{top:18px;left:14px;right:auto;bottom:auto;width:auto;max-width:min(300px,78%);white-space:normal;z-index:3}
+.heroStamp{z-index:3;max-width:calc(100% - 36px)}
+/* photo shown whole: kill the 1.14 zoom + float crop from hero-fix/clean-motion */
+.heroIllustration img{transform:none!important;animation:none!important;object-fit:cover}
+.heroIllustration{max-width:none}
+
+/* --- passport: dark text on the cream card, no mint circle --- */
+.wnPassport{background:var(--paper2);color:var(--ink)}
+.wnPassport:before{display:none}
+.wnPassport h2{color:var(--ink)}
+.wnPassport p{color:#33475c}
+.wnPassport small{color:var(--em)}
+.wnStamp{background:transparent;border:0;border-radius:0}
+.wnStamp b{color:var(--ink)}
+.wnStamp span{color:var(--mut)}
+
+/* --- alerts: dark text on the cream card --- */
+.alertBand{background:var(--paper2);color:var(--ink)}
+.alertBand h2{color:var(--ink)}
+.alertBand p{color:#33475c}
+.alertForm small{color:var(--mut)}
+
+/* --- overflow: nothing may force the page wider than the screen --- */
+html,body{overflow-x:clip;max-width:100%}
+main#home>*{min-width:0;max-width:100%}
+.hero>*{min-width:0}
+.hero h1,.heroQuote,.heroCopy{overflow-wrap:break-word;max-width:100%}
+.hero .search{width:100%;box-sizing:border-box}
+.hero .search input{min-width:0}
+.hero .search select{min-width:0;max-width:42%}
+.popularSearches{max-width:100%}
+img{max-width:100%}
+
+/* --- pricing: numbers never wrap mid-figure --- */
+.priceGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.price{min-width:0}
+.price b{white-space:nowrap;font-size:clamp(23px,2.6vw,34px)}
+.price .btn{white-space:normal;text-align:center;box-sizing:border-box;max-width:100%}
+@media(max-width:1000px){.priceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.price b{font-size:clamp(22px,4.6vw,30px)}}
+@media(max-width:560px){.priceGrid{grid-template-columns:minmax(0,1fr)}.price b{font-size:30px}}
+
+/* --- mobile passport/alerts/hero tidy --- */
+@media(max-width:820px){
+ .wnPassport{grid-template-columns:1fr 1fr}
+ .wnPassport>div:first-child{grid-column:1/-1}
+ .heroBadge{top:12px;right:12px}
+ .heroClosing{top:12px;left:12px;font-size:11px}
+ .alertBand{padding:26px 20px}
+}
+@media(max-width:560px){
+ .hero .search select{max-width:none}
+ .heroStamp span{display:block}
+ .wnPassport>div{padding:16px}
+}
