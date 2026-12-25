@@ -1,0 +1,21 @@
+/* Hero fix preview: no hero stats, readable dark quote/popular, bigger illustration.
+   Root causes fixed here: styles.css `.hero p{color:#dbeafe}` outranked
+   `.heroQuote`, and landing-v2.css made popular-search buttons white on light. */
+.hero{grid-template-columns:1.05fr .95fr;gap:36px;overflow:hidden}
+.hero .heroQuote{color:#065F46;font-weight:800}
+.hero .heroCopy{color:#1E293B}
+.hero .popularSearches{color:#071A33}
+.hero .popularSearches span{color:#071A33;font-weight:800}
+.hero .popularSearches button{background:#fff;border:1.5px solid #047857;color:#071A33;font-weight:800;box-shadow:0 4px 14px rgba(7,26,51,.08)}
+.hero .popularSearches button:hover{background:#071A33;border-color:#071A33;color:#6EE7B7}
+.heroVisual{align-self:center}
+.heroIllustration{max-width:680px;margin-inline:auto}
+.heroIllustration img{width:100%;transform:scale(1.14);animation:heroFloatBig 6s ease-in-out infinite alternate}
+@keyframes heroFloatBig{from{transform:scale(1.14) translateY(0)}to{transform:scale(1.14) translateY(-10px)}}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;gap:10px}
+ .heroIllustration{max-width:520px}
+ .heroIllustration img{max-height:430px;object-fit:contain}
+ .hero .popularSearches button{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.heroIllustration img{animation:none;transform:scale(1.14)}}
