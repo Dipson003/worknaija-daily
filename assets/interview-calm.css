@@ -11,7 +11,9 @@ body{background:var(--calm-paper)}
 .ivHero h1{color:var(--calm-ink);font-size:clamp(28px,3.6vw,40px)!important;line-height:1.12;letter-spacing:-.01em}
 .ivHero p,.ivLead{color:var(--calm-grey)}
 .ivHero .eyebrow{display:inline-block;padding:0;border:0;background:none;color:var(--calm-green)!important;letter-spacing:.14em;font-size:12px;font-weight:800;text-transform:uppercase}
-.ivBadges span{background:#fff;border:1px solid var(--calm-line);color:var(--calm-grey);font-weight:700}
+/* Chips: dark ink on white, green border. !important beats the pale
+   mint-on-dark rule in service-pages.css that made them faded. */
+.ivBadges span{background:#fff!important;border:1.5px solid var(--calm-green);color:var(--calm-ink)!important;font-weight:800}
 .ivHero .ivFold{background:var(--calm-soft);border-color:var(--calm-line);color:var(--calm-ink)}
 .ivHeroCompact .ivFold>summary{color:var(--calm-ink)}
 
