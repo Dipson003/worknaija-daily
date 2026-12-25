@@ -20,6 +20,58 @@ function fillSelect(el, items) {
 fillSelect($('#postCategory'), cats.map(c => c.name));
 fillSelect($('#cvProfession'), cats.map(c => c.name));
 
+const shortCategory = name => ({
+  'Medicine Healthcare Nursing Pharmacy':'Medicine',
+  'Law Legal':'Law',
+  'Engineering Construction':'Engineering',
+  'Finance Accounting Banking':'Finance',
+  'Tech Software Data AI':'Tech & AI',
+  'Government Public Service':'Government',
+  'NGO Development':'NGO',
+  'Creative Media Design':'Creative',
+  'Sales Marketing':'Sales',
+  'HR Admin':'HR & Admin',
+  'Logistics Procurement Supply Chain':'Logistics',
+  'Hospitality Tourism':'Hospitality',
+  'Energy Oil Gas':'Energy',
+  'Remote Worldwide':'Remote',
+  'Relocation Sponsorship':'Relocation',
+  'Internships Graduate Trainee':'Internships',
+  'Freelance Contract':'Freelance',
+  'Executive Leadership':'Executive'
+}[name] || name);
+
+function selectCategory(name) {
+  $('#categoryFilter').value = name;
+  render();
+  document.querySelectorAll('[data-cat]').forEach(el => {
+    const active = el.dataset.cat === name;
+    el.classList.toggle('active', active);
+    if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', String(active));
+  });
+  closeCategoryDrawer();
+  document.querySelector('#jobs').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function openCategoryDrawer() {
+  const drawer = $('#categoryDrawer'), overlay = $('#drawerOverlay');
+  if (!drawer || !overlay) return;
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+  overlay.hidden = false;
+  document.body.classList.add('drawerOpen');
+  $('#closeCategoryDrawer').focus();
+}
+
+function closeCategoryDrawer() {
+  const drawer = $('#categoryDrawer'), overlay = $('#drawerOverlay');
+  if (!drawer || !overlay || !drawer.classList.contains('open')) return;
+  drawer.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  overlay.hidden = true;
+  document.body.classList.remove('drawerOpen');
+}
+
 function renderCategories() {
   const filter = $('#categoryFilter');
   const selected = filter.value;
@@ -34,11 +86,23 @@ function renderCategories() {
   const updatedEl = $('#updatedDate');
   if (updatedEl) updatedEl.textContent = niceDate(usingDatabase && latest ? latest : window.WORKNAIJA_UPDATED);
 
-  $('#categoryGrid').innerHTML = cats.map(c => {
-    const n = jobs.filter(j => j.category === c.name).length;
-    return `<article class="cat" data-cat="${esc(c.name)}"><b>${esc(c.name)}</b><span>${esc(c.desc)}</span><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') : 'New jobs daily'}</span></article>`;
+  const selectedCategory = $('#categoryFilter').value;
+  const categoryCount = name => jobs.filter(j => j.category === name).length;
+  $('#categoryGrid').innerHTML = `<button class="cat catAll${selectedCategory ? '' : ' active'}" type="button" data-cat="" aria-pressed="${String(!selectedCategory)}"><b class="catShort">All jobs</b><span class="catCount">${jobs.length} live</span></button>` + cats.map(c => {
+    const n = categoryCount(c.name);
+    return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs"><b class="catFull">${esc(c.name)}</b><b class="catShort">${esc(shortCategory(c.name))}</b><span class="catDesc">${esc(c.desc)}</span><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') : 'New jobs daily'}</span></article>`;
   }).join('');
-  $$('.cat').forEach(el => el.onclick = () => { $('#categoryFilter').value = el.dataset.cat; render(); location.hash = 'jobs'; });
+  const drawerGrid = $('#categoryDrawerGrid');
+  if (drawerGrid) {
+    drawerGrid.innerHTML = `<button class="drawerCat${selectedCategory ? '' : ' active'}" type="button" data-cat="" aria-pressed="${String(!selectedCategory)}"><b>All jobs</b><span>${jobs.length} live</span></button>` + cats.map(c => {
+      const n = categoryCount(c.name);
+      return `<button class="drawerCat${selectedCategory === c.name ? ' active' : ''}" type="button" data-cat="${esc(c.name)}" aria-pressed="${String(selectedCategory === c.name)}"><b>${esc(shortCategory(c.name))}</b><span>${n ? n + ' live' : 'Daily'}</span></button>`;
+    }).join('');
+  }
+  $$('[data-cat]').forEach(el => {
+    el.onclick = () => selectCategory(el.dataset.cat);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCategory(el.dataset.cat); } };
+  });
 }
 
 function filtered() {
@@ -105,6 +169,18 @@ try {
   }
 } catch (e) {}
 $('#menu').onclick = () => document.querySelector('nav').classList.toggle('open');
+['openCategoryDrawer','bottomCategoryBtn'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = openCategoryDrawer; });
+$('#closeCategoryDrawer').onclick = closeCategoryDrawer;
+$('#drawerOverlay').onclick = closeCategoryDrawer;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCategoryDrawer(); });
+$('#categoryFilter').addEventListener('change', e => {
+  document.querySelectorAll('[data-cat]').forEach(el => {
+    const active = el.dataset.cat === e.target.value;
+    el.classList.toggle('active', active);
+    if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', String(active));
+  });
+});
+if (new URLSearchParams(location.search).get('drawer') === '1') openCategoryDrawer();
 
 const CV_PACKAGES = { free: 'Free Basic review', premium: 'Premium tailored CV ₦3,000', pack: 'Application pack ₦5,000', interview: 'Interview prep ₦7,500' };
 
