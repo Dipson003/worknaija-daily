@@ -15,17 +15,17 @@ function status(j){const d=days(j);if(d!==null&&d<0)return['🔴 Expired','expir
  return j.verifiedEmployer&&j.sourceUrl?['🟢 Verified official route','verified']:['🟡 Unconfirmed','soon'];}
 function card(j){const s=status(j),req=(j.requirements||[]).join(' ');
  const gate=/nysc/i.test(req)?'NYSC mentioned by employer':(j.licence||'See advert');
- return `<article class="govCard"><div class="govBadges"><span class="govBadge">${esc(j._lane)} lane</span><span class="govBadge ${s[1]}">${esc(s[0])}</span><span class="govBadge">${esc(j.category)}</span></div>
+ return `<article class="govCard"><div class="govBadges"><span class="govBadge">${esc(j._lane)} lane</span><span class="govBadge ${s[1]}">${esc(s[0])}</span></div>
  <h4><a href="job.html?id=${encodeURIComponent(j.id)}">${esc(j.title)}</a></h4><p class="govEmployer">${esc(j.company)}</p>
  <p class="govSummary">${esc(j.summary||'')}</p>
  <dl class="govMeta"><div><dt>Location</dt><dd>${esc(j.location)}</dd></div><div><dt>Deadline</dt><dd><b>${esc(nice(j.deadline))}</b></dd></div>
  <div><dt>Pay / grade</dt><dd>${esc(j.salaryDisplay||'Salary not stated')}</dd></div><div><dt>Qualification</dt><dd>${esc(j.education||'See advert')}</dd></div>
- <div><dt>NYSC / licence</dt><dd>${esc(gate)}</dd></div><div><dt>Last checked</dt><dd>${esc(nice(j.verifiedDate))}</dd></div></dl>
- <div class="govActions"><a class="primary" href="job.html?id=${encodeURIComponent(j.id)}">View job and verification →</a>${j.applyUrl?`<a class="ghost" href="${esc(j.applyUrl)}" target="_blank" rel="noopener">Official portal ↗</a>`:''}${j.sourceUrl&&j.sourceUrl!==j.applyUrl?`<a class="ghost" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>`:''}</div></article>`;}
+ <div><dt>NYSC / licence</dt><dd>${esc(gate)}</dd></div></dl>
+ <div class="govActions"><a class="primary" href="job.html?id=${encodeURIComponent(j.id)}">View job →</a>${j.applyUrl?`<a class="ghost" href="${esc(j.applyUrl)}" target="_blank" rel="noopener">Official portal ↗</a>`:''}${j.sourceUrl&&j.sourceUrl!==j.applyUrl?`<a class="ghost" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>`:''}</div></article>`;}
 const lanes={
- Federal:{desc:'Federal Civil Service Commission, federal agencies, federal universities and teaching hospitals. Only listed when an official federal source confirms the vacancy is open.',watch:['Federal Civil Service Commission','Federal agencies','Federal universities','Teaching hospitals','Paramilitary and uniformed services']},
- State:{desc:'State civil service commissions, state agencies, SUBEBs, state universities and hospitals. Lagos, Ogun and Oyo are watched closely, with every other state included when verified.',watch:['Lagos State','Ogun State','Oyo State','Kaduna State','Zamfara State','All 36 states + FCT']},
- Local:{desc:'Local government and LGA recruitment only through official state or LGA routes. This is the lane scammers abuse most, so the bar is highest here.',watch:['LGA service commissions','Primary healthcare','Basic education','Never pay for a slot']}};
+ Federal:{desc:'Civil Service, agencies, federal universities, teaching hospitals',watch:['Federal Civil Service Commission','Federal agencies','Federal universities','Teaching hospitals','Paramilitary and uniformed services']},
+ State:{desc:'State commissions, agencies, SUBEBs, universities, hospitals',watch:['Lagos State','Ogun State','Oyo State','Kaduna State','Zamfara State','All 36 states + FCT']},
+ Local:{desc:'LGA routes only. Highest scam risk, highest bar',watch:['LGA service commissions','Primary healthcare','Basic education','Never pay for a slot']}};
 let activeLane='All';
 const stateSel=$('#govState');[...new Set(gov.map(stateOf))].sort().forEach(v=>stateSel?.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
 function filtered(){const q=($('#govSearch')?.value||'').toLowerCase(),st=stateSel?.value||'',win=$('#govDeadline')?.value||'',sort=$('#govSort')?.value||'deadline';
@@ -33,11 +33,12 @@ function filtered(){const q=($('#govSearch')?.value||'').toLowerCase(),st=stateS
  list.sort((a,b)=>sort==='newest'?String(b.posted||'').localeCompare(String(a.posted||'')):String(a.deadline||'9999').localeCompare(String(b.deadline||'9999')));
  return list;}
 function render(){const list=filtered(),wrap=$('#govLanes');if(!wrap)return;
- $('#govCount').textContent=list.length+' verified government listing'+(list.length===1?'':'s')+' shown from the current checked set. Empty lanes stay empty until an official source confirms an opening.';
+ $('#govCount').textContent=list.length+' verified listing'+(list.length===1?'':'s')+' shown. Tap a lane to open it.';
  wrap.innerHTML=Object.keys(lanes).filter(l=>activeLane==='All'||l===activeLane).map(l=>{const items=list.filter(j=>j._lane===l);
-  return `<section class="govLane" aria-label="${l} government recruitment"><div class="govLaneHead"><div><h3>${l} Government</h3><p>${lanes[l].desc}</p></div><span class="govLaneCount ${items.length?'':'empty'}">${items.length?items.length+' open':'No verified opening'}</span></div>
-  <div class="govWatch">${lanes[l].watch.map(w=>`<span>${esc(w)}</span>`).join('')}</div>
-  ${items.length?`<div class="govCards">${items.map(card).join('')}</div>`:`<div class="govEmpty"><b>No verified ${l.toLowerCase()} opening in the current checked set.</b><br>WorkNaija will not copy rumours or WhatsApp flyers into this lane. When an official ${l.toLowerCase()} portal confirms a vacancy, it will appear here with its deadline and source. <a href="/scam-checker#report">Report a suspicious ${l.toLowerCase()} advert →</a></div>`}</section>`;}).join('');}
+  const open=items.length>0?' open':'';
+  return `<details class="govLane govLaneFold"${open} aria-label="${l} government recruitment"><summary class="govLaneHead"><span class="govLaneTitle"><b>${l} Government</b><small>${lanes[l].desc}</small></span><span class="govLaneCount ${items.length?'':'empty'}">${items.length?items.length+' open':'No verified opening'}</span><span class="govChevron" aria-hidden="true">⌄</span></summary>
+  <div class="govLaneBody"><div class="govWatch">${lanes[l].watch.map(w=>`<span>${esc(w)}</span>`).join('')}</div>
+  ${items.length?`<div class="govCards">${items.map(card).join('')}</div>`:`<div class="govEmpty"><b>No verified ${l.toLowerCase()} opening in the current checked set.</b> WorkNaija will not copy rumours or WhatsApp flyers. <a href="/scam-checker#report">Report a suspicious advert →</a></div>`}</div></details>`;}).join('');}
 $$('.govChip').forEach(b=>b.addEventListener('click',()=>{activeLane=b.dataset.lane;$$('.govChip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
 ['govSearch','govState','govDeadline','govSort'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
 /* Dynamic stats, counted from real listings only */

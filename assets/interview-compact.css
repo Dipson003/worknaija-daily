@@ -1,0 +1,46 @@
+/* Interview coach compact: clear steps, folded detail, mobile first */
+.ivMain{max-width:1120px}
+.ivHeroCompact{grid-template-columns:1fr!important;padding:26px!important}
+.ivHeroCompact h1{font-size:clamp(30px,5vw,46px)!important;line-height:1.05;margin:8px 0}
+.ivLead{font-size:17px;line-height:1.5;margin:0 0 14px;max-width:640px}
+.ivHeroCompact .ivBadges{margin:0 0 16px}
+.ivSteps{display:flex;gap:8px;list-style:none;margin:14px 0 0;padding:0;flex-wrap:wrap}
+.ivSteps li{flex:1 1 0;min-width:0;background:#fff;border:1px solid #dbe7df;border-radius:999px;padding:9px 12px;font-weight:900;color:#065f46;font-size:14px;text-align:center;white-space:nowrap}
+.ivSteps b{display:inline-grid;place-content:center;width:22px;height:22px;border-radius:50%;background:#059669;color:#fff;margin-right:6px;font-size:13px}
+.ivFold{border:1px solid #dbe7df;border-radius:16px;background:#fff;margin-top:12px;overflow:hidden}
+.ivHeroCompact .ivFold{background:#ffffff14;border-color:#ffffff33;color:inherit}
+.ivFold>summary{cursor:pointer;font-weight:900;padding:14px 16px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;color:#065f46}
+.ivHeroCompact .ivFold>summary{color:#a7f3d0}
+.ivFold>summary::-webkit-details-marker{display:none}
+.ivFold>summary:after{content:"▾";font-size:18px;transition:transform .2s}
+.ivFold[open]>summary:after{transform:rotate(180deg)}
+.ivFold>*:not(summary){margin-left:16px;margin-right:16px}
+.ivFold>*:last-child{margin-bottom:16px}
+.ivFold ul{line-height:1.7;padding-left:18px}
+.coachSetupCompact{grid-template-columns:1fr!important;padding:14px!important}
+.coachMore{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.coachMore label{font-weight:900;color:#065f46;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ivGridCompact{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;align-items:start}
+.ivQuestion{font-size:clamp(21px,3.4vw,30px)!important;line-height:1.25}
+.ivActions .btn{min-height:50px}
+.ivFoldSection{margin-top:18px}
+.ivFoldSection .packGrid{margin-top:4px}
+.ivFoldSection .ivPanel{box-shadow:none;border:0;padding:4px 0 8px}
+#qList{display:grid;gap:8px;margin-bottom:14px}
+@media(max-width:900px){
+ .ivGridCompact{grid-template-columns:1fr!important}
+ .coachMore{grid-template-columns:1fr}
+ .ivHeroCompact{padding:20px!important}
+ .ivLead{font-size:15.5px}
+ .ivSteps li{font-size:12.5px;padding:8px 6px}
+ .voiceBar{gap:8px}
+ .micBtn{flex:1 1 100%}
+ .hearBtn{flex:1}
+ .timerWrap{margin-left:0!important;text-align:left!important}
+ .ivActions{display:grid!important;grid-template-columns:1fr 1fr}
+ .ivActions #feedbackBtn{grid-column:1/-1}
+ #answer{min-height:120px}
+ .scoreRow{grid-template-columns:104px 1fr 28px!important}
+}
+@media(max-width:380px){.ivSteps li{font-size:11.5px}.ivHeroCompact h1{font-size:28px!important}}
+@media(prefers-reduced-motion:reduce){.ivFold>summary:after{transition:none}}
