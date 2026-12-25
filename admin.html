@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Login | WorkNaija Daily</title>
+<meta name="description" content="Protected WorkNaija Daily owner, admin, Muse Poster and editor login.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="adminPage">
+<header class="top">
+  <a class="brand" href="index.html"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a>
+  <nav class="adminNav" aria-label="Admin navigation">
+    <a href="index.html#jobs">Jobs</a>
+    <a href="index.html#cv-studio">Muse CV Studio</a>
+    <a href="index.html#pricing">Pricing</a>
+    <span id="sessionBadge" class="sessionBadge hidden"></span>
+    <button id="logoutBtn" class="btn small ghost hidden" type="button">Log out</button>
+  </nav>
+</header>
+
+<main>
+  <section id="loginView" class="adminLoginShell" aria-labelledby="adminLoginTitle">
+    <div class="adminLoginIntro">
+      <p class="eyebrow">Protected owner control</p>
+      <h1 id="adminLoginTitle">Admin login</h1>
+      <p>Monitor jobs, users, CV requests, traffic, apply clicks, revenue, reports and the Muse daily posting queue from one secure place.</p>
+      <div class="securityCard">
+        <h2>Security standard</h2>
+        <ul>
+          <li>Supabase Auth email and password, magic link and password recovery.</li>
+          <li>Role checked again in Supabase profiles and Row Level Security. Role selection here never grants access by itself.</li>
+          <li>Owner and Admin should enable MFA or passkeys in Supabase before launch.</li>
+          <li>Every approve, edit, reject, publish, payment and CV action writes an audit log.</li>
+          <li>Service role key stays server side only. Never paste it into browser code.</li>
+        </ul>
+      </div>
+      <p id="demoNotice" class="notice adminNotice"><b>Demo mode:</b> Supabase keys are not configured yet. Use “Enter demo dashboard” to preview roles and permissions. Demo sessions stay in this browser tab and cannot publish live jobs.</p>
+    </div>
+
+    <div class="panel loginPanel">
+      <div class="loginTabs" role="tablist" aria-label="Login method">
+        <button class="loginTab active" type="button" data-method="password" role="tab" aria-selected="true">Email password</button>
+        <button class="loginTab" type="button" data-method="magic" role="tab" aria-selected="false">Magic link</button>
+        <button class="loginTab" type="button" data-method="forgot" role="tab" aria-selected="false">Forgot password</button>
+      </div>
+
+      <form id="adminLoginForm" novalidate>
+        <label>Workspace role
+          <select id="roleSelect" name="role" required>
+            <option value="owner">Owner, full monitoring and control</option>
+            <option value="admin">Admin, manage jobs users CV revenue reports</option>
+            <option value="muse_poster">Muse Poster, draft verified jobs for approval</option>
+            <option value="editor">Editor, review and improve listings</option>
+          </select>
+        </label>
+        <div id="rolePreview" class="rolePreview" aria-live="polite"></div>
+        <label>Work email
+          <input id="adminEmail" name="email" type="email" autocomplete="username" placeholder="you@worknaija.example" required>
+        </label>
+        <label id="passwordField">Password
+          <span class="passwordWrap">
+            <input id="adminPassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Minimum 8 characters">
+            <button id="togglePassword" type="button" aria-label="Show password">Show</button>
+          </span>
+        </label>
+        <label class="checkline"><input id="rememberSession" type="checkbox"> Remember this device for Supabase session</label>
+        <button id="loginSubmit" class="btn loginSubmit" type="submit">Sign in securely</button>
+        <button id="demoLogin" class="btn amber loginSubmit" type="button">Enter demo dashboard</button>
+        <p id="loginMessage" class="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="loginHelp">No public admin signup. Owner invites Admin, Muse Poster and Editor accounts in Supabase, then assigns role in <code>public.profiles</code>.</p>
+    </div>
+  </section>
+
+  <section id="dashboardView" class="section adminDashboard hidden" aria-labelledby="dashboardTitle">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Protected dashboard</p>
+        <h2 id="dashboardTitle">Owner monitoring centre</h2>
+        <p id="dashboardIdentity"></p>
+      </div>
+      <div class="dashboardActions">
+        <button id="refreshDashboard" class="btn ghost" type="button">Refresh</button>
+        <button id="logoutBtn2" class="btn" type="button">Log out</button>
+      </div>
+    </div>
+
+    <div id="permissionBanner" class="notice adminNotice"></div>
+
+    <div class="metrics adminMetrics">
+      <article><b id="adminLiveJobs">0</b><span>Live jobs</span></article>
+      <article><b>10+</b><span>Daily verified target</span></article>
+      <article><b id="adminQueueCount">0</b><span>Review queue</span></article>
+      <article><b id="adminCvCount">0</b><span>CV requests</span></article>
+      <article><b>₦0</b><span>Revenue today</span></article>
+      <article><b>0</b><span>Apply clicks</span></article>
+    </div>
+
+    <div class="two adminGrid">
+      <div class="panel">
+        <div class="panelHead">
+          <div><p class="eyebrow">Muse posting access</p><h3>Daily verified job queue</h3></div>
+          <button id="loadQueue" class="btn amber small" type="button">Load 10 drafts</button>
+        </div>
+        <p>Muse Poster searches at least 10 jobs across at least 6 categories, verifies official route, salary, deadline, licence gate and scam signs, dedupes, then drafts. Owner or Admin approves before publish. Editor can request edits. Muse Poster cannot approve own drafts.</p>
+        <div id="adminQueue"></div>
+      </div>
+
+      <div class="panel">
+        <p class="eyebrow">Role permissions</p>
+        <h3 id="permissionTitle">What this role can do</h3>
+        <ul id="permissionList" class="permissionList"></ul>
+        <h3>Owner monitors everything</h3>
+        <ul>
+          <li>Jobs, categories, employers and expired listings</li>
+          <li>Users, CV Studio queue and completion status</li>
+          <li>Traffic, searches, apply clicks and conversion</li>
+          <li>Revenue, invoices, coupons and pending payments</li>
+          <li>Scam reports, audit log and staff actions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two adminGrid">
+      <div class="panel">
+        <p class="eyebrow">Audit log</p>
+        <h3>Recent staff actions</h3>
+        <div id="auditLog"></div>
+        <button id="clearAudit" class="btn ghost small" type="button">Clear demo audit log</button>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Launch security checklist</p>
+        <h3>Before live admin access</h3>
+        <ul>
+          <li>Add Supabase URL and anon key to auth config or deploy environment.</li>
+          <li>Disable demo mode.</li>
+          <li>Invite owner first, set profile role to owner, enable MFA.</li>
+          <li>Invite Admin, Muse Poster and Editor separately. Never share one password.</li>
+          <li>Confirm RLS blocks job seekers and employers from admin tables.</li>
+          <li>Keep CV bucket private and service role key server side only.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>WorkNaija Daily</b>
+  <p>Verified jobs daily. Every good job, anywhere.</p>
+  <p><a href="index.html">Home</a> • <a href="index.html#jobs">Jobs</a> • <a href="admin.html">Admin login</a></p>
+  <small>Admin area is noindex. Demo data is labelled and cannot publish live jobs.</small>
+</footer>
+
+<script src="assets/auth-config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

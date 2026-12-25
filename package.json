@@ -1,0 +1,1 @@
+{"name":"worknaija-daily","version":"1.0.0","private":true,"scripts":{"dev":"python3 -m http.server 3000","test":"node --check assets/app.js && node --check assets/data.js && node --check assets/auth-config.js && node --check assets/admin.js && test -f admin.html && python3 -m json.tool vercel.json >/dev/null && echo WorkNaija checks passed"}}
