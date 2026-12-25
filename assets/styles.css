@@ -232,7 +232,7 @@ section[id],main[id]{scroll-margin-top:86px}
   footer{padding-bottom:calc(42px + var(--mobile-nav-height) + env(safe-area-inset-bottom) + 28px)}
 }
 
-/* Mobile compact: shorter hero, two jobs per row on phones.
+/* Mobile compact: shorter hero, two jobs per row on phones. */
 .heroCopyShort{display:none}
 .jobSalary{display:inline-block;align-self:flex-start;background:#d1fae5;color:#065f46;border-radius:999px;padding:6px 9px;font-size:12.5px;font-weight:850;line-height:1.35}
 .job .meta span{display:block}
@@ -330,3 +330,42 @@ section[id],main[id]{scroll-margin-top:86px}
 }
 @media(max-width:380px){.footerGrid{gap:26px 16px}.footerCol a{font-size:13.5px}.footerLogo{font-size:21px}}
 @media print{.siteFooter{display:none!important}}
+
+
+/* Mobile screenshot regression guard: generic mobile nav rules must not move
+   the bottom navigation, and compact job cards must stay two per row. */
+.jobSummary{color:#475569}
+.job .meta>span{display:block}
+.job .meta .jobDates{margin-top:3px}
+.job .meta .jobLicence{margin-top:3px}
+@media(max-width:900px){
+  nav.mobileBottomNav{
+    position:fixed!important;
+    top:auto!important;
+    right:0!important;
+    bottom:0!important;
+    left:0!important;
+    z-index:80!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    flex-direction:initial!important;
+    width:auto!important;
+    height:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom))!important;
+    margin:0!important;
+    padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;
+    transform:none!important;
+  }
+}
+@media(max-width:640px){
+  #jobGrid.jobGrid,.jobGrid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+  #jobGrid .job{min-width:0!important}
+  #jobGrid .jobSummary{display:none!important}
+  #jobGrid .job .meta{color:#52637a!important}
+  #jobGrid .job .meta>span{display:block!important}
+  #jobGrid .jobPosted{display:none!important}
+}
