@@ -71,6 +71,7 @@ const featuredCategories = ['Medicine Healthcare Nursing Pharmacy','Law Legal','
 
 function selectCategory(name) {
   $('#categoryFilter').value = name;
+  if (!name) showAllJobs = true; /* explicit "All jobs" in the drawer shows every job */
   render();
   document.querySelectorAll('[data-cat]').forEach(el => {
     const active = el.dataset.cat === name;
@@ -155,10 +156,37 @@ function filtered() {
   return out;
 }
 
+/* Homepage stays short: latest recommended jobs are capped at 6 until the
+   visitor taps Load more / View all jobs. Any active search, category or
+   filter shows its full result set straight away, so picking a category or
+   searching never hides matching jobs behind the cap. */
+const HOME_JOB_LIMIT = 6;
+let visibleJobCount = HOME_JOB_LIMIT;
+let showAllJobs = false;
+const filtersActive = () => Boolean(
+  $('#q').value.trim() || $('#location').value || $('#categoryFilter').value ||
+  $('#typeFilter').value || +$('#salaryFilter').value > 0 || $('#licenceFilter').value
+);
+
 function render() {
   const out = filtered();
-  $('#resultCount').textContent = `${out.length} verified job${out.length === 1 ? '' : 's'} found`;
-  $('#jobGrid').innerHTML = out.map((j,i) => `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
+  const active = filtersActive();
+  const shown = (active || showAllJobs) ? out : out.slice(0, visibleJobCount);
+  $('#resultCount').textContent = active
+    ? `${out.length} verified job${out.length === 1 ? '' : 's'} found`
+    : shown.length < out.length
+      ? `Showing ${shown.length} of ${out.length} verified jobs. View all jobs, load more, or pick a category to see the rest.`
+      : `Showing all ${out.length} verified job${out.length === 1 ? '' : 's'}`;
+  const moreWrap = $('#jobsMore');
+  if (moreWrap) {
+    const remaining = out.length - shown.length;
+    moreWrap.hidden = active || out.length <= HOME_JOB_LIMIT;
+    const loadBtn = $('#loadMoreJobs'), allBtn = $('#viewAllJobs'), lessBtn = $('#showLessJobs');
+    if (loadBtn) { loadBtn.hidden = remaining <= 0; loadBtn.textContent = `Load more jobs (${Math.min(HOME_JOB_LIMIT, remaining)} more)`; }
+    if (allBtn) { allBtn.hidden = remaining <= 0; allBtn.textContent = `View all ${out.length} jobs`; }
+    if (lessBtn) lessBtn.hidden = shown.length <= HOME_JOB_LIMIT;
+  }
+  $('#jobGrid').innerHTML = shown.map((j,i) => `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
     <div class="tags">${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}<span class="tag" title="${esc(j.category)}">${esc(shortCategory(j.category))}</span><span class="tag verifiedTag">✓ Verified</span></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="company">${esc(j.company)}</div>
@@ -168,6 +196,14 @@ function render() {
   </article>`).join('') || '<p>No jobs match. Try another category, or check back tomorrow for fresh verified jobs.</p>';
 }
 ['q','location','categoryFilter','typeFilter','salaryFilter','licenceFilter','sort'].forEach(id => $('#' + id).addEventListener('input', render));
+const loadMoreBtn = $('#loadMoreJobs'), viewAllBtn = $('#viewAllJobs'), showLessBtn = $('#showLessJobs');
+if (loadMoreBtn) loadMoreBtn.onclick = () => { visibleJobCount += HOME_JOB_LIMIT; render(); };
+if (viewAllBtn) viewAllBtn.onclick = () => { showAllJobs = true; render(); };
+if (showLessBtn) showLessBtn.onclick = () => {
+  showAllJobs = false; visibleJobCount = HOME_JOB_LIMIT; render();
+  document.querySelector('#jobs').scrollIntoView({ behavior:'smooth', block:'start' });
+};
+document.querySelectorAll('[data-salary="0"]').forEach(b => b.addEventListener('click', () => { showAllJobs = true; }));
 $('#searchForm').onsubmit = e => {
   e.preventDefault(); render(); location.hash = 'jobs';
   if (db) db.trackEvent('search', null, { query: $('#q').value.trim(), location: $('#location').value, results: filtered().length });
