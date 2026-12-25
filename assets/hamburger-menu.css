@@ -1,0 +1,27 @@
+/* WorkNaija Daily — functioning hamburger menu.
+   Root cause it did nothing: mobile-order.css sets
+   `.top nav{display:none!important}` on mobile, so app.js toggling
+   .open on the nav could never show it. This sheet loads last and
+   gives the open state a stronger rule. Desktop nav untouched. */
+.menuClose{display:none}
+@media(max-width:820px){
+  #menu{cursor:pointer;min-width:46px;min-height:46px}
+  header.top nav#mainNav{display:none!important}
+  header.top nav#mainNav.open{
+    display:flex!important;position:absolute;top:calc(100% + 8px);left:12px;right:12px;
+    flex-direction:column;align-items:stretch;gap:4px;z-index:80;
+    background:var(--paper2,#fffdf7);border:1.5px solid var(--ink,#0a1f33);
+    border-radius:18px;padding:12px;box-shadow:6px 6px 0 var(--ink,#0a1f33);
+    max-height:calc(100dvh - 96px);overflow-y:auto}
+  header.top nav#mainNav.open a{
+    display:flex;align-items:center;min-height:48px;padding:10px 14px;
+    border-radius:12px;font-size:16px;font-weight:700;color:var(--ink,#0a1f33)}
+  header.top nav#mainNav.open a:active,
+  header.top nav#mainNav.open a:focus-visible{background:#e7f6ee;outline:none}
+  header.top nav#mainNav.open a[href="post-job.html"]{
+    background:var(--ink,#0a1f33);color:#fff;justify-content:center;margin-top:6px}
+  .menuClose{
+    display:grid;place-items:center;align-self:flex-end;width:42px;height:42px;
+    border:1.5px solid var(--ink,#0a1f33);border-radius:12px;background:#fff;
+    color:var(--ink,#0a1f33);font-size:24px;line-height:1;cursor:pointer}
+}

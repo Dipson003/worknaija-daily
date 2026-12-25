@@ -1,0 +1,55 @@
+/* WorkNaija Daily — search below hero, headings left, cards fit.
+   Root cause of search at the top on mobile: advanced-ui.js wraps the
+   search form in .searchWrap for the typeahead. The hero is a flex
+   column and the order rules targeted the form (.hero .search), but the
+   wrapper is the actual flex item, so with no order it rendered first,
+   above the headline and image. Fix: order the wrapper (and the recent
+   searches row) below the image. Loads last. */
+
+/* --- headings left, every section, mobile and desktop --- */
+.section .head,.wnPassport>div:first-child{text-align:left}
+.section .head{justify-content:flex-start}
+.section .head>div{text-align:left;min-width:0}
+.section .head .eyebrow,.section .head h2,#trust>h2,.popularSearchTitle{text-align:left}
+#jobs .head{justify-content:space-between} /* sort stays right, heading left */
+@media(max-width:820px){
+ .section .head{flex-direction:column;align-items:flex-start;gap:8px}
+ #jobs .head{flex-direction:row;align-items:center}
+ .section .head p{margin:0;text-align:left}
+}
+
+/* --- CV / Interview / Employer cards: minmax so nothing cuts --- */
+.landingPaths{min-width:0;max-width:100%}
+.pathTrio{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;max-width:100%;min-width:0}
+.pathCard{min-width:0;max-width:100%;overflow:hidden}
+.pathCard small,.pathCard h3{max-width:100%;overflow-wrap:break-word}
+.pathCard a{white-space:normal!important;max-width:100%;line-height:1.25;text-align:center;overflow-wrap:break-word}
+@media(max-width:760px){
+ .pathTrio{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .pathCard{padding:16px 14px!important}
+ .pathCard a{align-self:stretch;padding:10px;font-size:13.5px}
+ .pathEmployer{grid-column:1/-1}
+ .pathEmployer a{align-self:flex-start}
+}
+@media(max-width:380px){
+ .pathTrio{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .pathCard{padding:14px 12px!important}
+ .pathCard h3{font-size:18px}
+ .pathCard a{font-size:12.5px;padding:9px 8px}
+}
+
+/* --- mobile hero: image + text first, search below, never at top --- */
+@media(max-width:820px){
+ .hero{display:flex!important;flex-direction:column;align-items:stretch}
+ .hero>div:first-child{display:contents}
+ .hero .wnGreeting{order:1;align-self:flex-start}
+ .hero .eyebrow{order:2}
+ .hero h1{order:3}
+ .heroQuote{order:4}
+ .heroCopy{order:5}
+ .heroVisual{order:6;width:100%;min-width:0}
+ .hero .searchWrap{order:7;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ .hero .recentSearches{order:8;width:100%;min-width:0}
+ .hero .popularSearches{order:9}
+ .hero .search{width:100%;max-width:100%;box-sizing:border-box;margin:16px 0 0}
+}
