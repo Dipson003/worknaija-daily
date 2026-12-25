@@ -369,3 +369,83 @@ section[id],main[id]{scroll-margin-top:86px}
   #jobGrid .job .meta>span{display:block!important}
   #jobGrid .jobPosted{display:none!important}
 }
+
+/* Mobile sections fix: everything below the jobs stacks full width and
+   readable on phones. Jobs stay two per row; admin is untouched.
+   Root guard: the off-canvas category drawer translated past the right
+   edge must not widen the page or make the phone zoom the desktop
+   layout out to fit. */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+.categoryDrawer{visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s}
+.categoryDrawer.open{visibility:visible;transition:transform .24s ease}
+img,svg,video{max-width:100%}
+@media(max-width:900px){
+  .section{padding:36px 18px}
+  #cv-studio,#pricing,#post-job,#trust,#sales-kit,#legal{padding-left:18px;padding-right:18px}
+  .head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:20px}
+  .head h2,#trust>h2{font-size:31px;line-height:1.12;margin:4px 0}
+  .head p{font-size:15.5px;line-height:1.6;margin:0}
+  .notice{font-size:14.5px;line-height:1.6}
+  /* Muse CV Studio: form card, then What Muse improves card, full width */
+  .two{grid-template-columns:1fr!important;gap:18px}
+  .panel{padding:22px 18px;border-radius:18px;min-width:0;overflow-wrap:break-word}
+  .panel h3{font-size:21px;margin:0 0 10px}
+  .panel label{font-size:15px;line-height:1.5;margin:16px 0}
+  .panel input,.panel select,.panel textarea{font-size:16px;max-width:100%}
+  .panel input,.panel select{min-height:52px;padding:13px 14px}
+  .panel textarea{padding:13px 14px;line-height:1.55}
+  .panel ul{padding-left:22px;margin:10px 0}
+  .panel li{font-size:15.5px;line-height:1.65;margin:9px 0}
+  .panel p{font-size:15px;line-height:1.65}
+  .before,.after{font-size:15px;line-height:1.6;padding:15px}
+  #cvForm .btn,#postForm .btn{width:100%;min-height:54px;font-size:16px;text-align:center}
+  .checkline{font-size:14.5px!important;line-height:1.6}
+  /* Pricing: one full-width card per row */
+  .priceGrid{grid-template-columns:1fr!important;gap:16px}
+  .price{padding:24px 20px;min-width:0;overflow-wrap:break-word}
+  .price h3{font-size:20px;margin:0 0 8px}
+  .price b{font-size:34px;line-height:1.15}
+  .price p{font-size:15.5px;line-height:1.65;color:#334155}
+  .price .btn{display:block;text-align:center;min-height:50px;padding-top:14px}
+  #pricing>p{font-size:14.5px;line-height:1.65;color:#334155}
+  /* Post a job: one field per row */
+  .formGrid{grid-template-columns:1fr!important;gap:0}
+  .formGrid label{min-width:0}
+  /* Trust, sales kit, legal: one clean card per row */
+  .trust{grid-template-columns:1fr!important;gap:14px}
+  .trust article{padding:20px;min-width:0;overflow-wrap:break-word}
+  .trust h3{font-size:18px;margin:0 0 8px}
+  .trust p{font-size:15.5px;line-height:1.65;margin:0;color:#334155}
+  #sales-kit>p .btn{display:block;text-align:center;min-height:52px;margin:10px 0;padding-top:15px}
+  /* Footer: brand full width, then link columns two per row */
+  .footerGrid{grid-template-columns:1fr 1fr!important;gap:28px 20px}
+  .footerBrand{grid-column:1/-1}
+  .footerBrand p{font-size:15px;line-height:1.65}
+  .footerCol{min-width:0}
+  .footerCol a{font-size:14.5px;line-height:1.45;padding:8px 0;min-height:40px}
+  .footerBottom p,.footerBottom small{font-size:14px;line-height:1.6}
+}
+@media(max-width:380px){
+  .section{padding-left:16px;padding-right:16px}
+  #cv-studio,#pricing,#post-job,#trust,#sales-kit,#legal{padding-left:16px;padding-right:16px}
+  .head h2,#trust>h2{font-size:29px}
+  .panel{padding:20px 16px}
+  .price{padding:22px 18px}
+  .trust article{padding:18px}
+  .footerGrid{gap:24px 16px}
+}
+/* Separate employer Post a job page */
+.postJobMain{background:#f8fafc;min-height:70vh}
+.postJobHero{background:linear-gradient(135deg,#071a33,#065f46);color:#fff;padding:56px 5vw 42px}
+.postJobHero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,6vw,64px);line-height:1.02;margin:8px 0 14px;max-width:820px}
+.postJobHero p{max-width:780px;color:#dbeafe;font-size:18px;line-height:1.65;margin:0}
+.postJobHero .eyebrow{color:#34d399}
+.postJobLayout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;max-width:1240px;margin:0 auto;padding:34px 5vw 56px}
+.postJobLayout #post-job{padding:0;background:transparent}
+.postJobAside{display:grid;gap:16px}
+.postJobAside .panel{margin:0}
+.postJobAside h2,.postJobAside h3{color:var(--navy)}
+.postJobAside ul{padding-left:20px;line-height:1.65}
+.postJobAside .priceMini{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.postJobAside .priceMini:last-child{border-bottom:0}
+@media(max-width:900px){.postJobHero{padding:38px 18px 30px}.postJobHero h1{font-size:38px}.postJobHero p{font-size:16px}.postJobLayout{grid-template-columns:1fr;padding:24px 18px calc(44px + var(--mobile-nav-height) + env(safe-area-inset-bottom))}.postJobAside{order:2}}
