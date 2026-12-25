@@ -48,16 +48,16 @@ $('#postForm').onsubmit = async e => {
     return;
   }
   button.disabled = true;
-  msg.textContent = 'Submitting your job for editorial review…';
+  msg.textContent = 'Submitting the vacancy for review…';
   try {
     const result = await db.submitEmployerJob(input);
     localStorage.removeItem('worknaijaEmployerDraft');
     if (result.payment) {
-      msg.textContent = `Job submitted for editorial review. A manual payment record of ₦${(result.payment.amountKobo / 100).toLocaleString('en-NG')} is pending with reference ${result.payment.reference}. We will email ${input.contactEmail} bank transfer instructions; ${result.packageLabel} placement starts after payment is confirmed and the listing is approved. Applicants must never be charged a fee.`;
+      msg.textContent = `Vacancy submitted for review. A manual payment record of ₦${(result.payment.amountKobo / 100).toLocaleString('en-NG')} is pending with reference ${result.payment.reference}. We will email ${input.contactEmail} bank transfer instructions; ${result.packageLabel} placement starts after payment is confirmed and the listing is approved. Applicants must never be charged a fee.`;
     } else if (result.paymentError) {
       msg.textContent = `Job submitted for editorial review, but the manual payment record could not be created (${result.paymentError}). Please contact WorkNaija Daily before making any payment. Do not pay anyone claiming a different reference.`;
     } else {
-      msg.textContent = 'Job submitted for editorial review. It will be published only after the vacancy and official apply route are verified. We will email ' + input.contactEmail + ' with the outcome.';
+      msg.textContent = 'Vacancy submitted for review. It will be published only after the vacancy and official application route are checked. We will email ' + input.contactEmail + ' with the outcome.';
     }
     e.target.reset();
     if (requestedPackage && [...packageSelect.options].some(option => option.value === requestedPackage)) {

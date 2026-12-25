@@ -28,7 +28,7 @@ const isExternalApply = j => /^https?:\/\//i.test(j.applyUrl || '') && j.verifie
 
 function setMeta(j) {
   const title = `${j.title} at ${j.company} in ${j.location} | WorkNaija Daily`;
-  const description = `${j.title} job in ${j.location}. ${salaryText(j)}, ${j.type}, ${j.deadline ? 'deadline ' + niceDate(j.deadline) : 'open until filled'}. View responsibilities, requirements${j.licence ? ', licence gate' : ''} and the official application route.`;
+  const description = `${j.title} job in ${j.location}. ${salaryText(j)}, ${j.type}, ${j.deadline ? 'deadline ' + niceDate(j.deadline) : 'deadline not stated'}. View responsibilities, requirements${j.licence ? ', licence gate' : ''} and the official application route.`;
   document.title = title;
   const set = (selector, attr, value) => { const el = document.querySelector(selector); if (el) el.setAttribute(attr, value); };
   set('meta[name="description"]', 'content', description);
@@ -47,7 +47,7 @@ function setMeta(j) {
     '@type':'JobPosting',
     title:j.title,
     description:[j.summary, ...(j.responsibilities || []), ...(j.requirements || [])].join(' '),
-    datePosted:j.posted || j.verifiedDate,
+    datePosted:j.posted || undefined,
     employmentType:String(j.employmentType || j.type).toUpperCase().replace(' ', '_'),
     hiringOrganization:{'@type':'Organization', name:j.company},
     jobLocation:{'@type':'Place', address:{'@type':'PostalAddress', addressLocality:j.location, addressCountry:/Nigeria/i.test(j.location)?'NG':undefined}},
@@ -73,13 +73,13 @@ function similarJobs(j) {
 function render(j) {
   currentJob = j || null;
   if (!j) {
-    main.innerHTML = `<section class="jobEmpty"><p class="eyebrow">Job not found</p><h1>This job is no longer available.</h1><p>Browse the latest verified jobs across every profession.</p><a class="btn" href="index.html#jobs">Browse latest jobs</a></section>`;
+    main.innerHTML = `<section class="jobEmpty"><p class="eyebrow">Job not found</p><h1>This job is no longer available.</h1><p>Browse current listings, or search by category and location.</p><a class="btn" href="index.html#jobs">Browse latest jobs</a></section>`;
     return;
   }
 
   setMeta(j);
   const left = j.deadline ? daysLeft(j.deadline) : null;
-  const deadlineText = left === null ? 'Open until filled' : left < 0 ? 'Deadline passed' : left === 0 ? 'Closes today' : `${left} day${left === 1 ? '' : 's'} left`;
+  const deadlineText = left === null ? 'Deadline not stated' : left < 0 ? 'Deadline passed' : left === 0 ? 'Closes today' : `${left} day${left === 1 ? '' : 's'} left`;
   const saved = JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]').map(String).includes(String(j.id));
   const applyButton = isExternalApply(j)
     ? `<a class="btn accent applyPrimary applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on employer site ↗</a>`
@@ -89,7 +89,7 @@ function render(j) {
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="index.html">Home</a><span aria-hidden="true">›</span>
     <a href="index.html#jobs">Jobs</a><span aria-hidden="true">›</span>
-    <a href="index.html#jobs">${esc(j.category)}</a><span aria-hidden="true">›</span>
+    <a href="index.html?category=${encodeURIComponent(j.category)}#jobs">${esc(j.category)}</a><span aria-hidden="true">›</span>
     <span aria-current="page">${esc(j.title)}</span>
   </nav>
 
@@ -100,7 +100,7 @@ function render(j) {
       <div class="jobBadges">
         <span class="tag">${esc(j.category)}</span>
         ${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}
-        <span class="tag verifiedTag">✓ Verified route</span>
+        ${j.sourceUrl&&j.verifiedDate?'<span class="tag verifiedTag">Source checked '+esc(niceDate(j.verifiedDate))+'</span>':'<span class="tag">Source incomplete</span>'}
       </div>
       <h1>${esc(j.title)}</h1>
       <p class="jobCompany">${esc(j.company)} <span>• ${esc(j.location)}</span></p>
@@ -108,8 +108,8 @@ function render(j) {
       <div class="jobFacts" aria-label="Job facts">
         <span><b>${esc(salaryText(j))}</b><small>salary</small></span>
         <span><b>${esc(j.type)}</b><small>${esc(j.workMode)}</small></span>
-        <span><b>${j.deadline ? esc(niceDate(j.deadline)) : 'Open'}</b><small>${esc(deadlineText)}</small></span>
-        <span><b>${j.posted ? esc(niceDate(j.posted)) : esc(niceDate(j.verifiedDate))}</b><small>${j.posted ? 'date posted' : 'verified'}</small></span>
+        <span><b>${j.deadline ? esc(niceDate(j.deadline)) : 'Not stated'}</b><small>${esc(deadlineText)}</small></span>
+        <span><b>${j.posted ? esc(niceDate(j.posted)) : esc(niceDate(j.verifiedDate))}</b><small>${j.posted ? 'date posted' : 'checked date'}</small></span>
       </div>
     </div>
     <aside class="applyCard" aria-label="Apply for this job">
@@ -118,12 +118,12 @@ function render(j) {
       <dl>
         <div><dt>Location</dt><dd>${esc(j.location)}</dd></div>
         <div><dt>Job type</dt><dd>${esc(j.type)} • ${esc(j.workMode)}</dd></div>
-        <div><dt>Deadline</dt><dd>${j.deadline ? esc(niceDate(j.deadline)) + ' (' + esc(deadlineText) + ')' : 'Open until filled, apply early'}</dd></div>
+        <div><dt>Deadline</dt><dd>${j.deadline ? esc(niceDate(j.deadline)) + ' (' + esc(deadlineText) + ')' : 'Deadline not stated by employer'}</dd></div>
         <div><dt>Experience</dt><dd>${esc(j.experience)}</dd></div>
         ${j.licence ? `<div><dt>Licence gate</dt><dd>${esc(j.licence)}</dd></div>` : ''}
       </dl>
       ${applyButton}
-      <p class="applyNote">You will continue on the employer official application page. Source checked ${esc(niceDate(j.verifiedDate))}.</p>
+      <p class="applyNote">You will continue on the employer application page. ${j.verifiedDate?'Source checked '+esc(niceDate(j.verifiedDate))+'.':'Checked date not recorded.'}</p>
       <button class="btn ghost tailorBtn" type="button" id="tailorCv">Tailor my CV with Muse</button>
       <div class="jobActions">
         <button type="button" id="saveJob" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save job'}</button>
@@ -148,10 +148,10 @@ function render(j) {
           <tr><th>Salary</th><td>${esc(salaryText(j))}</td></tr>
           <tr><th>Employment</th><td>${esc(j.type)} · ${esc(j.workMode)}</td></tr>
           <tr><th>Published</th><td>${j.posted ? esc(niceDate(j.posted)) : 'Date not stated by employer'}</td></tr>
-          <tr><th>Deadline</th><td>${j.deadline ? esc(niceDate(j.deadline)) : 'Open until filled'}</td></tr>
-          <tr><th>Source</th><td>${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official employer source ↗</a>` : 'Source not confirmed'}</td></tr>
-          <tr><th>Verification</th><td>${left !== null && left < 0 ? '🔴 Expired' : j.verifiedEmployer && j.sourceUrl ? '🟢 Verified' : '🟡 Unconfirmed'}</td></tr>
-          <tr><th>Last checked</th><td>${esc(niceDate(j.verifiedDate))}</td></tr>
+          <tr><th>Deadline</th><td>${j.deadline ? esc(niceDate(j.deadline)) : 'Deadline not stated'}</td></tr>
+          <tr><th>Source</th><td>${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc((()=>{try{return new URL(j.sourceUrl).hostname.replace(/^www\./,'')}catch(e){return 'Employer source'}})())} ↗</a>` : 'Source not recorded'}</td></tr>
+          <tr><th>Verification</th><td>${left !== null && left < 0 ? '🔴 Expired' : j.sourceUrl && j.verifiedDate ? '🟢 Source checked' : '🟡 Source incomplete'}</td></tr>
+          <tr><th>Last checked</th><td>${j.verifiedDate?esc(niceDate(j.verifiedDate)):'Not recorded'}</td></tr>
           <tr><th>NYSC</th><td>${/nysc/i.test(JSON.stringify(j)) ? 'Mentioned by employer, read requirements carefully' : 'Not mentioned by employer, eligibility unconfirmed'}</td></tr>
         </table>
         <p>Report suspicious or expired vacancies. Never pay an application, training, medical or visa fee to apply.</p><button class="reportJobBtn" type="button">🚩 Report this listing</button>
@@ -221,7 +221,7 @@ function render(j) {
       </section>
 
       <section class="howApply">
-        <p class="eyebrow darkEyebrow">Next step</p>
+        <p class="eyebrow darkEyebrow">Application route</p>
         <h2>How to apply</h2>
         <ol>${(j.howToApply || []).map(step => `<li>${esc(step)}</li>`).join('')}</ol>
         ${applyButton}
@@ -234,7 +234,7 @@ function render(j) {
         <h2>${esc(j.company)}</h2>
         <p>${esc(j.verificationNote)}</p>
         <dl>
-          <div><dt>Employer status</dt><dd>${j.verifiedEmployer ? 'Verified employer' : 'Verification pending'}</dd></div>
+          <div><dt>Listing source</dt><dd>${j.sourceUrl ? 'Employer source recorded' : 'Source not recorded'}</dd></div>
           <div><dt>Category</dt><dd>${esc(j.category)}</dd></div>
           <div><dt>Location</dt><dd>${esc(j.location)}</dd></div>
         </dl>
@@ -243,9 +243,9 @@ function render(j) {
       <section class="sideCard museCard">
         <p class="eyebrow">Muse CV Studio</p>
         <h2>Make your CV match this job</h2>
-        <p>Muse helps you highlight real experience, keywords and achievements for ${esc(j.title)} without inventing qualifications.</p>
+        <p>The review marks missing keywords and weak bullets for ${esc(j.title)}. It does not add qualifications you do not have.</p>
         <button class="btn accent" type="button" id="tailorCvSide">Tailor my CV</button>
-        <small>Free Basic review • Premium tailored CV ₦3,000</small>
+        <small>Free Basic review • Premium CV rewrite ₦3,000</small>
       </section>
 
       <section class="sideCard safetyCard">
@@ -257,14 +257,14 @@ function render(j) {
   </div>
 
   <section class="similarJobs">
-    <div class="head"><div><p class="eyebrow darkEyebrow">Keep exploring</p><h2>Similar jobs</h2></div><a class="btn ghost" href="index.html#jobs">View all jobs</a></div>
+    <div class="head"><div><p class="eyebrow darkEyebrow">Same category first</p><h2>Similar jobs</h2></div><a class="btn ghost" href="index.html#jobs">View all jobs</a></div>
     <div class="jobGrid">
       ${similarJobs(j).map(x => `
         <article class="job">
           <h3><a href="${detailUrl(x)}">${esc(x.title)}</a></h3>
           <div class="company">${esc(x.company)}</div>
-          <div class="meta"><span class="jobPlace">${esc(x.location)}</span><span class="jobDeadline">${x.deadline ? 'Closes ' + esc(niceDate(x.deadline)) : 'Open until filled'}</span></div>
-          <a class="btn" href="${detailUrl(x)}">View job →</a>
+          <div class="meta"><span class="jobPlace">${esc(x.location)}</span><span class="jobDeadline">${x.deadline ? 'Closes ' + esc(niceDate(x.deadline)) : 'Deadline not stated'}</span></div>
+          <div class="evidenceLine"><span><b>${x.verifiedDate?'Checked '+esc(niceDate(x.verifiedDate)):'Checked date not recorded'}</b></span></div><a class="btn" href="${detailUrl(x)}">View job →</a>
         </article>`).join('')}
     </div>
   </section>

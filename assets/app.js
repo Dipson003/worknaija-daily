@@ -12,8 +12,9 @@ const niceDate = v => {
 };
 const deadlineText = j => j.deadline ? 'Closes ' + niceDate(j.deadline) : 'Deadline not stated';
 const sourceHost = j => { try { return new URL(j.sourceUrl || j.applyUrl).hostname.replace(/^www\./,''); } catch(e) { return 'Source not confirmed'; } };
-const evidenceHtml = j => `<div class="evidenceLine"><span><b>Checked ${esc(niceDate(j.verifiedDate))}</b> · ${esc(deadlineText(j))}</span><span>Source: ${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(sourceHost(j))} ↗</a>` : 'not confirmed'}</span></div>`;
-const postedText = j => j.posted ? 'Posted ' + niceDate(j.posted) : 'Verified ' + niceDate(j.verifiedDate);
+const evidenceHtml = j => `<div class="evidenceLine"><span><b>${j.verifiedDate ? 'Checked ' + esc(niceDate(j.verifiedDate)) : 'Checked date not recorded'}</b></span></div>`;
+const cardSalaryText = j => /salary not stated/i.test(j.salaryDisplay || '') ? 'Pay not stated' : salaryText(j);
+const postedText = j => j.posted ? 'Posted ' + niceDate(j.posted) : (j.verifiedDate ? 'Checked ' + niceDate(j.verifiedDate) : 'Checked date not recorded');
 const jobHref = j => `job.html?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
 
 
@@ -43,10 +44,10 @@ const urgencyHtml=j=>{const d=daysUntil(j.deadline);if(d===null||d>7||d<0)return
  const label=d===0?'Closes today':d===1?'1 day left':d+' days left';
  return `<span class="urgency${d<=3?' hot':''}">⏰ ${label}</span>`;};
 const integrityHtml=j=>{
- const bits=['✓ Official route checked'];
+ const bits=[j.sourceUrl?'Source recorded':'Source not recorded'];
  if(/nigeria eligible|nigeria/i.test(j.location)&&/remote/i.test(j.type+j.location))bits.push('Nigeria eligible');
- else if(j.licence)bits.push('Licence clear');
- else bits.push('Deadline shown');
+ else if(j.licence)bits.push('Licence stated');
+ else bits.push(j.deadline?'Deadline stated':'Deadline not stated');
  return `<div class="integrityLine">${bits.map(b=>`<span>${b}</span>`).join('')}</div>`;};
 
 function fillSelect(el, items) {
@@ -231,10 +232,10 @@ function render() {
   const active = filtersActive();
   const shown = (active || showAllJobs) ? out : out.slice(0, visibleJobCount);
   $('#resultCount').textContent = active
-    ? `${out.length} checked listing${out.length === 1 ? '' : 's'} found`
+    ? `${out.length} current listing${out.length === 1 ? '' : 's'} found`
     : shown.length < out.length
-      ? `Showing ${shown.length} checked listings. Load more, or pick a category to see the rest.`
-      : `Showing all ${out.length} checked listing${out.length === 1 ? '' : 's'}`;
+      ? `Showing ${shown.length} current listings. Load more, or pick a category to see the rest.`
+      : `Showing all ${out.length} current listing${out.length === 1 ? '' : 's'}`;
   const moreWrap = $('#jobsMore');
   if (moreWrap) {
     const remaining = out.length - shown.length;
@@ -249,7 +250,7 @@ function render() {
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="company">${esc(j.company)}</div>
     <div class="meta"><span class="jobPlace">${esc(j.location)}</span><span class="jobDeadline">${esc(deadlineText(j))}${soon}</span></div>
-    <div class="cardFacts"><span>${esc(j.type)}${j.workMode && j.workMode.length <= 12 && !/not stated/i.test(j.workMode) ? ' · ' + esc(j.workMode) : ''}</span><span>${esc(salaryText(j))}</span></div>${evidenceHtml(j)}
+    <div class="cardFacts"><span>${esc(j.type)}${j.workMode && j.workMode.length <= 12 && !/not stated/i.test(j.workMode) ? ' · ' + esc(j.workMode) : ''}</span><span title="${esc(salaryText(j))}">${esc(cardSalaryText(j))}</span></div>${evidenceHtml(j)}
     <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">${t?t.view:'View job →'}</a>
   </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save this search'}</button></div>`;
   $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=isNaN(+b.dataset.save)?b.dataset.save:+b.dataset.save;window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
@@ -266,8 +267,8 @@ window.WN_RENDER=render; window.WN_FILTERED_COUNT=()=>filtered().length;
 renderCategories();
 render();
 
-/* Published database jobs replace the static verified listings when Supabase
-   is configured and returns jobs. Otherwise the real verified listings in
+/* Published database jobs replace the static listings when Supabase
+   is configured and returns jobs. Otherwise the checked listings in
    data.js stay on screen, labelled with their checked date. */
 if (db) {
   db.fetchPublishedJobs().then(dbJobs => {
@@ -279,7 +280,7 @@ if (db) {
       renderCategories();
       render();
     }
-  }).catch(() => { /* keep static verified listings */ });
+  }).catch(() => { /* keep static listings */ });
 }
 
 $('#menu').onclick = () => document.querySelector('nav').classList.toggle('open');
@@ -298,6 +299,25 @@ if (new URLSearchParams(location.search).get('drawer') === '1') openCategoryDraw
 
 document.querySelectorAll('[data-footer-category]').forEach(link => {
   link.addEventListener('click', () => selectCategory(link.dataset.footerCategory));
+});
+document.querySelectorAll('[data-search]').forEach(el => {
+  el.addEventListener('click', event => {
+    event.preventDefault();
+    const term = el.dataset.search;
+    $('#q').value = ''; $('#location').value = ''; $('#categoryFilter').value = '';
+    $('#typeFilter').value = ''; $('#salaryFilter').value = '0'; $('#licenceFilter').value = '';
+    if (window.WN_FILTERS) Object.keys(window.WN_FILTERS).forEach(key => { window.WN_FILTERS[key] = typeof window.WN_FILTERS[key] === 'boolean' ? false : ''; });
+    if (term === 'Lagos') $('#location').value = 'Lagos';
+    else if (term === 'Remote') $('#typeFilter').value = 'Remote';
+    else if (term === 'Graduate') $('#categoryFilter').value = 'Internships Graduate Trainee';
+    else if (term === 'NGO') $('#categoryFilter').value = 'NGO Development';
+    else if (term === 'AI') $('#categoryFilter').value = 'Tech Software Data AI';
+    else if (term === 'Relocation') $('#categoryFilter').value = 'Relocation Sponsorship';
+    else $('#q').value = term;
+    showAllJobs = false; visibleJobCount = HOME_JOB_LIMIT;
+    renderCategories(); render();
+    document.querySelector('#jobs').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
 });
 const requestedFooterCategory = new URLSearchParams(location.search).get('category');
 if (requestedFooterCategory && cats.some(c => c.name === requestedFooterCategory)) {

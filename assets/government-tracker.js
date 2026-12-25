@@ -1,7 +1,7 @@
 (function(){
 const jobs=window.WORKNAIJA_JOBS||[], $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nice=v=>v?new Date(v+'T00:00:00').toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'Open until filled';
+const nice=v=>v?new Date(v+'T00:00:00').toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}) :'Deadline not stated';
 const days=j=>j.deadline?Math.ceil((new Date(j.deadline+'T23:59:59')-new Date())/864e5):null;
 const isGov=j=>j.category==='Government Public Service'||/state government|state universal|federal|local government|\blga\b|ministry|commission|teaching hospital|federal university/i.test(j.company+' '+j.location+' '+j.title);
 function lane(j){const t=(j.company+' '+j.location+' '+j.title).toLowerCase();
@@ -12,16 +12,16 @@ const gov=jobs.filter(isGov).map(j=>({...j,_lane:lane(j)}));
 const stateOf=j=>(j.location||'').split(',')[0].replace(/\s+State$/i,'').trim();
 function status(j){const d=days(j);if(d!==null&&d<0)return['🔴 Expired','expired'];
  if(d!==null&&d<=14)return['⏰ Closing in '+d+(d===1?' day':' days'),'soon'];
- return j.verifiedEmployer&&j.sourceUrl?['🟢 Verified official route','verified']:['🟡 Unconfirmed','soon'];}
+ return j.sourceUrl&&j.verifiedDate?['🟢 Checked listing','verified']:['🟡 Check incomplete','soon'];}
 function card(j){const s=status(j),req=(j.requirements||[]).join(' ');
- const gate=/nysc/i.test(req)?'NYSC mentioned by employer':(j.licence||'See advert');
+ const gate=/nysc/i.test(req)?'NYSC mentioned by employer':(j.licence||'Not stated in advert');
  return `<article class="govCard"><div class="govBadges"><span class="govBadge">${esc(j._lane)} lane</span><span class="govBadge ${s[1]}">${esc(s[0])}</span></div>
  <h4><a href="job.html?id=${encodeURIComponent(j.id)}">${esc(j.title)}</a></h4><p class="govEmployer">${esc(j.company)}</p>
  <p class="govSummary">${esc(j.summary||'')}</p>
  <dl class="govMeta"><div><dt>Location</dt><dd>${esc(j.location)}</dd></div><div><dt>Deadline</dt><dd><b>${esc(nice(j.deadline))}</b></dd></div>
- <div><dt>Pay / grade</dt><dd>${esc(j.salaryDisplay||'Salary not stated')}</dd></div><div><dt>Qualification</dt><dd>${esc(j.education||'See advert')}</dd></div>
+ <div><dt>Pay / grade</dt><dd>${esc(/salary not stated/i.test(j.salaryDisplay||'')?'Pay not stated':(j.salaryDisplay||'Pay not stated'))}</dd></div><div><dt>Qualification</dt><dd>${esc(j.education||'Not stated')}</dd></div>
  <div><dt>NYSC / licence</dt><dd>${esc(gate)}</dd></div></dl>
- <div class="govActions"><a class="primary" href="job.html?id=${encodeURIComponent(j.id)}">View job →</a>${j.applyUrl?`<a class="ghost" href="${esc(j.applyUrl)}" target="_blank" rel="noopener">Official portal ↗</a>`:''}${j.sourceUrl&&j.sourceUrl!==j.applyUrl?`<a class="ghost" href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">Official source ↗</a>`:''}</div></article>`;}
+ <div class="evidenceLine"><span><b>${j.verifiedDate?'Checked '+esc(nice(j.verifiedDate)):'Checked date not recorded'}</b></span></div><div class="govActions"><a class="primary" href="job.html?id=${encodeURIComponent(j.id)}">View job →</a></div></article>`;}
 const lanes={
  Federal:{desc:'Civil Service, agencies, federal universities, teaching hospitals',watch:['Federal Civil Service Commission','Federal agencies','Federal universities','Teaching hospitals','Paramilitary and uniformed services']},
  State:{desc:'State commissions, agencies, SUBEBs, universities, hospitals',watch:['Lagos State','Ogun State','Oyo State','Kaduna State','Zamfara State','All 36 states + FCT']},
@@ -33,12 +33,12 @@ function filtered(){const q=($('#govSearch')?.value||'').toLowerCase(),st=stateS
  list.sort((a,b)=>sort==='newest'?String(b.posted||'').localeCompare(String(a.posted||'')):String(a.deadline||'9999').localeCompare(String(b.deadline||'9999')));
  return list;}
 function render(){const list=filtered(),wrap=$('#govLanes');if(!wrap)return;
- $('#govCount').textContent=list.length+' verified listing'+(list.length===1?'':'s')+' shown. Tap a lane to open it.';
+ $('#govCount').textContent=list.length+' government listing'+(list.length===1?'':'s')+' shown. Tap a lane to open it.';
  wrap.innerHTML=Object.keys(lanes).filter(l=>activeLane==='All'||l===activeLane).map(l=>{const items=list.filter(j=>j._lane===l);
   const open=items.length>0?' open':'';
-  return `<details class="govLane govLaneFold"${open} aria-label="${l} government recruitment"><summary class="govLaneHead"><span class="govLaneTitle"><b>${l} Government</b><small>${lanes[l].desc}</small></span><span class="govLaneCount ${items.length?'':'empty'}">${items.length?items.length+' open':'No verified opening'}</span><span class="govChevron" aria-hidden="true">⌄</span></summary>
+  return `<details class="govLane govLaneFold"${open} aria-label="${l} government recruitment"><summary class="govLaneHead"><span class="govLaneTitle"><b>${l} Government</b><small>${lanes[l].desc}</small></span><span class="govLaneCount ${items.length?'':'empty'}">${items.length?items.length+' open':'No current listing'}</span><span class="govChevron" aria-hidden="true">⌄</span></summary>
   <div class="govLaneBody"><div class="govWatch">${lanes[l].watch.map(w=>`<span>${esc(w)}</span>`).join('')}</div>
-  ${items.length?`<div class="govCards">${items.map(card).join('')}</div>`:`<div class="govEmpty"><b>No verified ${l.toLowerCase()} opening in the current checked set.</b> WorkNaija will not copy rumours or WhatsApp flyers. <a href="/scam-checker#report">Report a suspicious advert →</a></div>`}</div></details>`;}).join('');}
+  ${items.length?`<div class="govCards">${items.map(card).join('')}</div>`:`<div class="govEmpty"><b>No ${l.toLowerCase()} opening in the current set.</b> WorkNaija will not copy rumours or WhatsApp flyers. <a href="/scam-checker#report">Report a suspicious advert →</a></div>`}</div></details>`;}).join('');}
 $$('.govChip').forEach(b=>b.addEventListener('click',()=>{activeLane=b.dataset.lane;$$('.govChip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
 ['govSearch','govState','govDeadline','govSort'].forEach(id=>document.getElementById(id)?.addEventListener('input',render));
 /* Dynamic stats, counted from real listings only */

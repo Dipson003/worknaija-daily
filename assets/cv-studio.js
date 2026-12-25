@@ -9,7 +9,7 @@ fillSelect($('#cvProfession'), cats.map(c => c.name));
 
 $('#menu').onclick = () => document.querySelector('nav').classList.toggle('open');
 
-const CV_PACKAGES = { free: 'Free Basic review', premium: 'Premium tailored CV \u20a63,000', pack: 'Application pack \u20a65,000', interview: 'Interview prep \u20a67,500' };
+const CV_PACKAGES = { free: 'Free Basic review', premium: 'Premium CV rewrite \u20a63,000', pack: 'Application pack \u20a65,000', interview: 'Interview prep \u20a67,500' };
 
 /* Package preselect, e.g. cv-studio.html?package=premium */
 const requestedPackage = new URLSearchParams(location.search).get('package');
@@ -22,7 +22,7 @@ try {
     if (target.category && [...$('#cvProfession').options].some(o => o.value === target.category)) $('#cvProfession').value = target.category;
     $('#jobDesc').value = `${target.title} at ${target.company}\n\n${target.description}`;
     $('#cvForm').dataset.targetJobId = target.jobId || '';
-    $('#cvMsg').textContent = `Muse CV Studio is set for ${target.title}. Add your name, email and CV, confirm consent, then request help.`;
+    $('#cvMsg').textContent = `CV Studio is set for ${target.title}. Add your name, email and CV, confirm consent, then send the request.`;
   }
 } catch (e) {}
 
@@ -53,7 +53,7 @@ $('#cvForm').onsubmit = async e => {
     file
   };
   if (!input.fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) {
-    msg.textContent = 'Please add your full name and a valid email so Muse can send your tailored CV back to you.';
+    msg.textContent = 'Add your full name and a valid email address for the reply.';
     return;
   }
   if (!$('#consent').checked) { msg.textContent = 'Please confirm consent so your CV can be processed privately for this request.'; return; }
@@ -72,7 +72,7 @@ $('#cvForm').onsubmit = async e => {
   try {
     const result = await db.submitCvRequest(input);
     localStorage.removeItem('worknaijaCvDraft');
-    msg.textContent = `Request received and queued. Reference ${result.id.slice(0, 8).toUpperCase()}. Muse will email ${input.email} with next steps${input.packageKey === 'free' ? '' : ', including manual payment instructions for your package'}. Your CV is stored privately and never published.`;
+    msg.textContent = `Request received. Reference ${result.id.slice(0, 8).toUpperCase()}. WorkNaija will email ${input.email}${input.packageKey === 'free' ? ' with the basic review' : ' with payment instructions, turnaround and refund terms before paid work starts'}. Your CV is stored privately and is not published.`;
     e.target.reset();
   } catch (err) {
     saveCvDraft();

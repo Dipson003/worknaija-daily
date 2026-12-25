@@ -195,7 +195,7 @@
       verifiedDate: dateOnly(row.verified_at || row.verified_date || row.updated_at || row.created_at || row.posted_at),
       legacyId: row.legacy_id || null,
       employmentType: row.employment_type || type,
-      verificationNote: row.verification_note || 'Published on WorkNaija Daily after editorial review of the official employer application route.',
+      verificationNote: row.verification_note || 'Source and checked date are shown on this listing.',
       status: row.status || 'published'
     };
   }
@@ -415,7 +415,8 @@
 
   /* ---------- Scam reports ---------- */
 
-  function reportScam(job, details) {
+  function reportScam(job, details, options) {
+    options = options || {};
     return requireConfig().then(function (config) {
       var resolveJobId = job && job.dbId ? Promise.resolve(job.dbId) :
         (job && (job.legacyId || Number.isInteger(Number(job.id))) ?
@@ -424,7 +425,9 @@
       return resolveJobId.then(function (jobId) {
         if (!jobId) throw new Error('This listing is not in the live database yet, so the report could not be sent.');
         var text = details || ('Scam report for "' + (job ? job.title : 'job') + '" at ' + (job ? job.company : 'employer') + '.');
-        var payload = { id: uuid(), job_id: jobId, reason: 'scam_fee', details: text, status: 'open' };
+        var allowedReasons = {scam_fee:1,fake_job:1,expired:1,wrong_apply_link:1,discrimination:1,other:1};
+        var payload = { id: uuid(), job_id: jobId, reason: allowedReasons[options.reason] ? options.reason : 'scam_fee', details: text, status: 'open' };
+        if (options.reporterEmail) payload.reporter_email = String(options.reporterEmail).trim().toLowerCase();
         return restInsert(config, 'reports', payload).then(function () {
           trackEvent('report_submitted', job, {});
           return { id: payload.id };
