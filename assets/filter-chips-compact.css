@@ -1,53 +1,25 @@
-/* Latest jobs filter chips: compact one-row scroll on phones.
-   Web layout and existing navy/emerald design remain unchanged. */
+/* Latest jobs filters: compact editorial chips and fields, one-row scroll. */
+#jobs .filterBar{padding:2px 0 0!important;overflow:hidden}
+#jobs .filterChips{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 6px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+#jobs .filterChips::-webkit-scrollbar{display:none}
+#jobs .fchip{flex:0 0 auto!important;min-height:30px!important;height:30px!important;padding:5px 10px!important;border:1px solid #9fc9b8!important;border-radius:999px!important;background:#fff!important;color:#071a33!important;font-size:12px!important;font-weight:750!important;line-height:1!important;white-space:nowrap!important;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
+#jobs .fchip.allFilters{background:#047857!important;border-color:#047857!important;color:#fff!important}
+#jobs .fchip.active{background:#071a33!important;border-color:#071a33!important;color:#fff!important}
+#jobs .fchip:active{transform:scale(.98)}
+#jobs .fchip:focus-visible{outline:2px solid #34d399;outline-offset:2px}
+#jobs .activeChips{gap:5px!important}
+#jobs .achip{padding:3px 4px 3px 8px!important;font-size:11px!important;line-height:1.2!important}
+#jobs .filters{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 2px 6px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#jobs .filters::-webkit-scrollbar{display:none}
+#jobs .filters select{flex:0 0 132px!important;width:132px!important;min-height:34px!important;height:34px!important;padding:6px 26px 6px 10px!important;font-size:12.5px!important;line-height:1.15!important;border-radius:999px!important}
+#jobs #sort{min-height:34px!important;height:34px!important;padding:6px 34px 6px 12px!important;font-size:12.5px!important;line-height:1.15!important;background-position:right 12px center!important}
 @media (max-width:760px){
-  #jobs .filterBar{
-    padding:2px 0 0!important;
-    overflow:hidden;
-  }
-  #jobs .filterChips{
-    display:flex!important;
-    flex-wrap:nowrap!important;
-    gap:6px!important;
-    overflow-x:auto!important;
-    overflow-y:hidden!important;
-    padding:2px 2px 7px!important;
-    scroll-snap-type:x proximity;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
-    overscroll-behavior-x:contain;
-  }
-  #jobs .filterChips::-webkit-scrollbar{display:none}
-  #jobs .fchip{
-    flex:0 0 auto!important;
-    min-height:34px!important;
-    padding:7px 11px!important;
-    border-width:1px!important;
-    font-size:12px!important;
-    line-height:1!important;
-    white-space:nowrap!important;
-    scroll-snap-align:start;
-    -webkit-tap-highlight-color:transparent;
-  }
-  #jobs .fchip:active{transform:scale(.97)}
-  #jobs .fchip:focus-visible{
-    outline:2px solid #34d399;
-    outline-offset:2px;
-  }
-  #jobs .activeChips{gap:5px!important}
-  #jobs .achip{
-    padding:4px 5px 4px 9px!important;
-    font-size:11px!important;
-  }
+  #jobs .fchip{min-height:30px!important;height:30px!important;padding:5px 9px!important;font-size:11.5px!important}
+  #jobs .filters select{flex-basis:124px!important;width:124px!important;min-height:32px!important;height:32px!important;padding:5px 24px 5px 9px!important;font-size:12px!important}
+  #jobs #sort{min-height:32px!important;height:32px!important;padding:5px 32px 5px 11px!important;font-size:12px!important;background-position:right 11px center!important}
 }
 @media (max-width:380px){
-  #jobs .fchip{
-    min-height:32px!important;
-    padding:6px 10px!important;
-    font-size:11.5px!important;
-  }
+  #jobs .fchip{min-height:28px!important;height:28px!important;padding:4px 8px!important;font-size:11px!important}
+  #jobs .filters select{flex-basis:116px!important;width:116px!important}
 }
-@media (prefers-reduced-motion:reduce){
-  #jobs .fchip{transition:none!important}
-  #jobs .fchip:active{transform:none}
-}
+@media (prefers-reduced-motion:reduce){#jobs .fchip{transition:none!important}#jobs .fchip:active{transform:none}}
