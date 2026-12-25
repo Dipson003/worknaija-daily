@@ -205,11 +205,10 @@ function render(j) {
     <div class="jobGrid">
       ${similarJobs(j).map(x => `
         <article class="job">
-          <div class="tags"><span class="tag">${esc(x.category)}</span></div>
           <h3><a href="${detailUrl(x)}">${esc(x.title)}</a></h3>
           <div class="company">${esc(x.company)}</div>
-          <div class="meta">${esc(x.location)} • ${esc(x.type)}<br>${x.deadline ? 'Deadline ' + esc(niceDate(x.deadline)) : 'Open until filled'}${x.licence ? `<br>Licence: ${esc(x.licence)}` : ''}</div>
-          <a class="btn" href="${detailUrl(x)}">View full job →</a>
+          <div class="meta"><span class="jobPlace">${esc(x.location)}</span><span class="jobDeadline">${x.deadline ? 'Closes ' + esc(niceDate(x.deadline)) : 'Open until filled'}</span></div>
+          <a class="btn" href="${detailUrl(x)}">View job →</a>
         </article>`).join('')}
     </div>
   </section>
