@@ -14,6 +14,39 @@ const deadlineText = j => j.deadline ? 'Closes ' + niceDate(j.deadline) : 'Open 
 const postedText = j => j.posted ? 'Posted ' + niceDate(j.posted) : 'Verified ' + niceDate(j.verifiedDate);
 const jobHref = j => `job.html?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
 
+
+/* Advanced UI V2 helpers */
+const industryOf=j=>({
+ 'Medicine Healthcare Nursing Pharmacy':'Healthcare','Law Legal':'Law & Compliance',
+ 'Engineering Construction':'Engineering & Energy','Energy Oil Gas':'Engineering & Energy',
+ 'Finance Accounting Banking':'Finance & Banking','Tech Software Data AI':'Tech, Data & AI',
+ 'Education':'Education & NGO','NGO Development':'Education & NGO',
+ 'Government Public Service':'Government & Public Service',
+ 'Remote Worldwide':'Remote & Relocation','Relocation Sponsorship':'Remote & Relocation',
+ 'Hospitality Tourism':'Hospitality & Customer Service','Customer Service':'Hospitality & Customer Service'
+}[j.category]||'Business, Sales & Operations');
+const expLevel=j=>{
+ const t=(j.title+' '+(j.experience||'')).toLowerCase();
+ const yrs=parseInt((t.match(/(\d+)\s*(?:\+|to|-|years)/)||[])[1]||'0',10);
+ if(/head|director|chief|executive|mlro/.test(t)&&yrs>=8)return 'Executive';
+ if(yrs>=6||/senior|lead|manager|coordinator|superintendent/.test(t)&&yrs>=5)return 'Senior';
+ if(yrs>=3)return 'Mid level';
+ return 'Entry / Graduate';
+};
+const refDate=()=>new Date((window.WORKNAIJA_UPDATED||'2026-12-25')+'T00:00:00');
+const daysUntil=v=>v?Math.round((new Date(String(v).slice(0,10)+'T00:00:00')-refDate())/864e5):null;
+const daysSince=v=>v?Math.round((refDate()-new Date(String(v).slice(0,10)+'T00:00:00'))/864e5):null;
+const monogram=c=>String(c||'W').replace(/[^A-Za-z ]/g,' ').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'W';
+const urgencyHtml=j=>{const d=daysUntil(j.deadline);if(d===null||d>7||d<0)return '';
+ const label=d===0?'Closes today':d===1?'1 day left':d+' days left';
+ return `<span class="urgency${d<=3?' hot':''}">⏰ ${label}</span>`;};
+const integrityHtml=j=>{
+ const bits=['✓ Official route checked'];
+ if(/nigeria eligible|nigeria/i.test(j.location)&&/remote/i.test(j.type+j.location))bits.push('Nigeria eligible');
+ else if(j.licence)bits.push('Licence clear');
+ else bits.push('Deadline shown');
+ return `<div class="integrityLine">${bits.map(b=>`<span>${b}</span>`).join('')}</div>`;};
+
 function fillSelect(el, items) {
   items.forEach(x => { const o = document.createElement('option'); o.textContent = x; o.value = x; el.appendChild(o); });
 }
@@ -140,13 +173,26 @@ function renderCategories() {
 function filtered() {
   const q = $('#q').value.toLowerCase(), loc = $('#location').value, cat = $('#categoryFilter').value,
         type = $('#typeFilter').value, sal = +$('#salaryFilter').value, lic = $('#licenceFilter').value;
-  const out = jobs.filter(j =>
-    (!q || `${j.title} ${j.company} ${j.category} ${j.location}`.toLowerCase().includes(q)) &&
+  const F = window.WN_FILTERS || {};
+  const out = jobs.filter(j => {
+    const du = daysUntil(j.deadline), ds = daysSince(j.posted || j.verifiedDate);
+    return (!q || `${j.title} ${j.company} ${j.category} ${j.location}`.toLowerCase().includes(q)) &&
     (!loc || j.location.includes(loc) || j.type === loc || j.category.includes(loc)) &&
     (!cat || j.category === cat) &&
     (!type || j.type === type) &&
     (sal === 0 || (j.salary || 0) >= sal) &&
-    (!lic || (lic === 'required' ? j.licence : !j.licence)));
+    (!lic || (lic === 'required' ? j.licence : !j.licence)) &&
+    (!F.industry || industryOf(j) === F.industry) &&
+    (!F.nature || j.type === F.nature || String(j.workMode||'').includes(F.nature)) &&
+    (!F.experience || expLevel(j) === F.experience) &&
+    (!F.posted || (ds !== null && ds <= parseInt(F.posted.replace(/\D/g,''),10))) &&
+    (!F.deadline || (F.deadline==='Closing in 3 days' ? (du!==null&&du>=0&&du<=3) :
+                      F.deadline==='Closing in 7 days' ? (du!==null&&du>=0&&du<=7) :
+                      F.deadline==='Has deadline' ? Boolean(j.deadline) : !j.deadline)) &&
+    (!F.closingSoon || (du !== null && du >= 0 && du <= 7)) &&
+    (!F.salaryStated || (j.salaryDisplay && !/not stated/i.test(j.salaryDisplay))) &&
+    (!F.savedOnly || (window.WN_SAVED && window.WN_SAVED.has(j.id)));
+  });
   const sort = $('#sort').value;
   out.sort((a, b) =>
     sort === 'salary' ? (b.salary || 0) - (a.salary || 0) :
@@ -162,10 +208,11 @@ function filtered() {
 const HOME_JOB_LIMIT = 6;
 let visibleJobCount = HOME_JOB_LIMIT;
 let showAllJobs = false;
-const filtersActive = () => Boolean(
+const filtersActive = () => { const F = window.WN_FILTERS || {}; return Boolean(
   $('#q').value.trim() || $('#location').value || $('#categoryFilter').value ||
-  $('#typeFilter').value || +$('#salaryFilter').value > 0 || $('#licenceFilter').value
-);
+  $('#typeFilter').value || +$('#salaryFilter').value > 0 || $('#licenceFilter').value ||
+  F.industry || F.nature || F.experience || F.posted || F.deadline || F.closingSoon || F.salaryStated || F.savedOnly
+); };
 
 function render() {
   const out = filtered();
@@ -183,13 +230,18 @@ function render() {
     const loadBtn = $('#loadMoreJobs');
     if (loadBtn) { loadBtn.hidden = remaining <= 0; loadBtn.textContent = 'Load more jobs'; }
   }
-  $('#jobGrid').innerHTML = shown.map((j,i) => `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
-    <div class="tags">${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}<span class="tag" title="${esc(j.category)}">${esc(shortCategory(j.category))}</span><span class="tag verifiedTag">✓ Verified</span></div>
+  const t = window.WN_T ? window.WN_T() : null;
+  $('#jobGrid').innerHTML = shown.map((j,i) => { const saved = window.WN_SAVED && window.WN_SAVED.has(j.id); return `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
+    <div class="jobTop"><span class="monogram" aria-hidden="true">${esc(monogram(j.company))}</span>
+    <div class="tags">${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}<span class="tag" title="${esc(j.category)}">${esc(shortCategory(j.category))}</span><span class="tag verifiedTag">✓ Verified</span>${urgencyHtml(j)}</div>
+    <button type="button" class="saveBtn${saved?' saved':''}" data-save="${esc(j.id)}" aria-pressed="${String(Boolean(saved))}" aria-label="${saved?'Remove saved job':'Save job'}: ${esc(j.title)}">${saved?'♥':'♡'}</button></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="company">${esc(j.company)}</div>
     <div class="meta"><span class="jobPlace">${esc(j.location)}${j.type ? ' • ' + esc(j.type) : ''}${j.workMode && j.workMode !== j.type ? ' • ' + esc(j.workMode) : ''}</span><span class="jobDates"><span class="jobPosted">${esc(postedText(j))} • </span><span class="jobDeadline">${esc(deadlineText(j))}</span></span>${j.licence ? `<span class="jobLicence">Licence: ${esc(j.licence)}</span>` : ''}</div>
-    <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">View job →</a>
-  </article>`).join('') || '<p>No jobs match. Try another category, or check back tomorrow for fresh verified jobs.</p>';
+    ${integrityHtml(j)}
+    <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">${t?t.view:'View job →'}</a>
+  </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save search as alert'}</button></div>`;
+  $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=isNaN(+b.dataset.save)?b.dataset.save:+b.dataset.save;window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
 }
 ['q','location','categoryFilter','typeFilter','salaryFilter','licenceFilter','sort'].forEach(id => $('#' + id).addEventListener('input', render));
 const loadMoreBtn = $('#loadMoreJobs');
@@ -199,6 +251,7 @@ $('#searchForm').onsubmit = e => {
   e.preventDefault(); render(); location.hash = 'jobs';
   if (db) db.trackEvent('search', null, { query: $('#q').value.trim(), location: $('#location').value, results: filtered().length });
 };
+window.WN_RENDER=render; window.WN_FILTERED_COUNT=()=>filtered().length;
 renderCategories();
 render();
 
