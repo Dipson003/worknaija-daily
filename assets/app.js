@@ -175,34 +175,26 @@ function render() {
   $('#resultCount').textContent = active
     ? `${out.length} verified job${out.length === 1 ? '' : 's'} found`
     : shown.length < out.length
-      ? `Showing ${shown.length} of ${out.length} verified jobs. View all jobs, load more, or pick a category to see the rest.`
+      ? `Showing ${shown.length} verified jobs. Load more, or pick a category to see the rest.`
       : `Showing all ${out.length} verified job${out.length === 1 ? '' : 's'}`;
   const moreWrap = $('#jobsMore');
   if (moreWrap) {
     const remaining = out.length - shown.length;
     moreWrap.hidden = active || out.length <= HOME_JOB_LIMIT;
-    const loadBtn = $('#loadMoreJobs'), allBtn = $('#viewAllJobs'), lessBtn = $('#showLessJobs');
-    if (loadBtn) { loadBtn.hidden = remaining <= 0; loadBtn.textContent = `Load more jobs (${Math.min(HOME_JOB_LIMIT, remaining)} more)`; }
-    if (allBtn) { allBtn.hidden = remaining <= 0; allBtn.textContent = `View all ${out.length} jobs`; }
-    if (lessBtn) lessBtn.hidden = shown.length <= HOME_JOB_LIMIT;
+    const loadBtn = $('#loadMoreJobs');
+    if (loadBtn) { loadBtn.hidden = remaining <= 0; loadBtn.textContent = 'Load more jobs'; }
   }
   $('#jobGrid').innerHTML = shown.map((j,i) => `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
     <div class="tags">${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}<span class="tag" title="${esc(j.category)}">${esc(shortCategory(j.category))}</span><span class="tag verifiedTag">✓ Verified</span></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="company">${esc(j.company)}</div>
-    <div class="jobSalary">${esc(salaryText(j))}</div>
     <div class="meta"><span class="jobPlace">${esc(j.location)}${j.type ? ' • ' + esc(j.type) : ''}${j.workMode && j.workMode !== j.type ? ' • ' + esc(j.workMode) : ''}</span><span class="jobDates"><span class="jobPosted">${esc(postedText(j))} • </span><span class="jobDeadline">${esc(deadlineText(j))}</span></span>${j.licence ? `<span class="jobLicence">Licence: ${esc(j.licence)}</span>` : ''}</div>
     <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">View job →</a>
   </article>`).join('') || '<p>No jobs match. Try another category, or check back tomorrow for fresh verified jobs.</p>';
 }
 ['q','location','categoryFilter','typeFilter','salaryFilter','licenceFilter','sort'].forEach(id => $('#' + id).addEventListener('input', render));
-const loadMoreBtn = $('#loadMoreJobs'), viewAllBtn = $('#viewAllJobs'), showLessBtn = $('#showLessJobs');
+const loadMoreBtn = $('#loadMoreJobs');
 if (loadMoreBtn) loadMoreBtn.onclick = () => { visibleJobCount += HOME_JOB_LIMIT; render(); };
-if (viewAllBtn) viewAllBtn.onclick = () => { showAllJobs = true; render(); };
-if (showLessBtn) showLessBtn.onclick = () => {
-  showAllJobs = false; visibleJobCount = HOME_JOB_LIMIT; render();
-  document.querySelector('#jobs').scrollIntoView({ behavior:'smooth', block:'start' });
-};
 document.querySelectorAll('[data-salary="0"]').forEach(b => b.addEventListener('click', () => { showAllJobs = true; }));
 $('#searchForm').onsubmit = e => {
   e.preventDefault(); render(); location.hash = 'jobs';
@@ -220,7 +212,7 @@ if (db) {
       jobs = dbJobs;
       usingDatabase = true;
       const note = $('#liveNote');
-      if (note) note.textContent = 'All listings above are published vacancies reviewed by WorkNaija Daily with official employer application routes. Where an employer did not state salary or deadline, the listing says so plainly. Apply early, roles can close once filled.';
+      if (note) note.textContent = 'All listings above are published vacancies reviewed by WorkNaija Daily with official employer application routes. Open a job to see salary and full details as stated by the employer. Apply early, roles can close once filled.';
       renderCategories();
       render();
     }

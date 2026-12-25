@@ -205,7 +205,7 @@ function render(j) {
     <div class="jobGrid">
       ${similarJobs(j).map(x => `
         <article class="job">
-          <div class="tags"><span class="tag">${esc(x.category)}</span><span class="tag salary">${esc(salaryText(x))}</span></div>
+          <div class="tags"><span class="tag">${esc(x.category)}</span></div>
           <h3><a href="${detailUrl(x)}">${esc(x.title)}</a></h3>
           <div class="company">${esc(x.company)}</div>
           <div class="meta">${esc(x.location)} • ${esc(x.type)}<br>${x.deadline ? 'Deadline ' + esc(niceDate(x.deadline)) : 'Open until filled'}${x.licence ? `<br>Licence: ${esc(x.licence)}` : ''}</div>
