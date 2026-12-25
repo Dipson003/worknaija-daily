@@ -1,0 +1,20 @@
+/* Separate roadmap pages: homepage compact entry cards only */
+.toolGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.toolCard{display:flex;gap:12px;align-items:center;border:1.5px solid #10233b;border-radius:16px;padding:16px;background:#fff;color:#10233b;text-decoration:none;min-width:0}
+.toolCard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,35,59,.12)}
+.toolCard b{display:block;font-size:17px}.toolCard small{display:block;color:#475569;line-height:1.4;margin-top:2px}
+.toolIcon{font-size:22px;flex:0 0 auto}.toolArrow{margin-left:auto;font-weight:900;color:#047857}
+.subHero{padding:44px max(20px,6vw) 8px;background:#fffdf7}
+.subHero h1{font-family:Fraunces,serif;font-size:clamp(34px,5vw,54px);line-height:1.05;margin:.15em 0;color:#10233b}
+.subHero p{color:#475569;font-size:17px;line-height:1.55;max-width:720px}
+.subBack a{font-weight:800;color:#047857}
+.subPage .roadmap{padding-top:24px}
+@media(max-width:900px){.toolGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ /* hero first, tools after path trio, before pricing; nothing unordered above hero */
+ main#home>#roadmap-tools{order:10}main#home>#pricing{order:11}main#home>#career-tips{order:12}main#home>#trust{order:13}main#home>#legal{order:14}main#home>#faq{order:15}
+ .toolGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.toolCard{padding:13px;gap:9px}.toolCard b{font-size:15px}.toolCard small{font-size:12.5px}.toolIcon{font-size:19px}
+ .subHero{padding:28px 16px 4px}.subHero h1{font-size:34px}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.toolGrid{grid-template-columns:minmax(0,1fr)}}
