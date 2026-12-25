@@ -20,11 +20,10 @@ function q(s,r){return (r||document).querySelector(s)}
 function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 
 if(page==="index"){
-  /* Hero, jobs, categories, stats, paths, tools, pricing, trust stay open.
+  /* Hero, jobs, categories, stats, paths, tools, trust stay open.
      Long explanatory sections fold like the footer. */
   fold(q("#how"),"How WorkNaija checks every job");
   fold(q("#career-tips"),"Quick career tips");
-  fold(q("#sales-kit"),"For employers: reach serious candidates");
   fold(q("#legal"),"Terms, privacy and refunds");
 }
 if(page==="find-jobs"){
