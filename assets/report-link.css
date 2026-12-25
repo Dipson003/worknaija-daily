@@ -1,0 +1,22 @@
+/* Direct report actions. Loaded last in the preview.
+   Report it card, footer link and job-page buttons all lead somewhere
+   real: the admin report queue for WorkNaija listings, or a prefilled
+   email for scams outside WorkNaija. */
+#report{scroll-margin-top:96px}
+.reportActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.reportBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;background:#b91c1c;color:#fff!important;font-weight:900;text-decoration:none;line-height:1.2;text-align:center}
+.reportBtn:hover{background:#991b1b}
+.reportBtn.ghostBtn{background:#fff;color:#b91c1c!important;border:2px solid #b91c1c}
+.reportBtn.ghostBtn:hover{background:#fef2f2}
+.reportNote{font-size:13.5px;color:#64748b;margin:12px 0 0;line-height:1.5}
+/* Footer: Report a scam reads as an action, not a legal anchor. */
+.siteFooter a.footerReport{color:#fca5a5;font-weight:900}
+.siteFooter a.footerReport:hover{color:#fecaca;text-decoration:underline}
+/* Job page report buttons: clearly a safety action. */
+#reportJob,#reportJobSide,.reportJobBtn{border:2px solid #b91c1c!important;color:#b91c1c!important;background:#fff!important;font-weight:900;cursor:pointer}
+#reportJob:hover,#reportJobSide:hover,.reportJobBtn:hover{background:#fef2f2!important}
+.reportJobBtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;margin-top:10px;font:inherit}
+@media(max-width:620px){
+  .reportActions{flex-direction:column}
+  .reportBtn{width:100%;box-sizing:border-box}
+}

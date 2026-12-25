@@ -163,6 +163,7 @@ function renderCategories() {
     const n = categoryCount(c.name);
     return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs">${categoryIcon(c.name)}<span class="catText"><b>${esc(shortCategory(c.name))}</b><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') + ' available' : 'New jobs daily'}</span></span></article>`;
   }).join('');
+  const allCatBtn = $('#openCategoryDrawer'); if (allCatBtn) allCatBtn.textContent = 'All ' + cats.length + ' categories';
   const statJobs = $('#statJobs'); if (statJobs) statJobs.textContent = jobs.length;
   const statCats = $('#statCategories'); if (statCats) statCats.textContent = cats.length;
   const statEmployers = $('#statEmployers'); if (statEmployers) statEmployers.textContent = new Set(jobs.map(j => j.company).filter(Boolean)).size;
@@ -246,6 +247,7 @@ function render() {
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="company">${esc(j.company)}</div>
     <div class="meta"><span class="jobPlace">${esc(j.location)}</span><span class="jobDeadline">${esc(deadlineText(j))}${soon}</span></div>
+    <div class="cardFacts">${(j.verifiedEmployer && j.sourceUrl) ? '<span>✓ Verified route</span>' : '<span class="unconf">🟡 Unconfirmed</span>'}<span>${esc(j.type)}${j.workMode && j.workMode.length <= 12 && !/not stated/i.test(j.workMode) ? ' · ' + esc(j.workMode) : ''}</span></div>
     <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">${t?t.view:'View job →'}</a>
   </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save search as alert'}</button></div>`;
   $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=isNaN(+b.dataset.save)?b.dataset.save:+b.dataset.save;window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});

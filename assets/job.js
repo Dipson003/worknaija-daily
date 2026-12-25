@@ -154,7 +154,44 @@ function render(j) {
           <tr><th>Last checked</th><td>${esc(niceDate(j.verifiedDate))}</td></tr>
           <tr><th>NYSC</th><td>${/nysc/i.test(JSON.stringify(j)) ? 'Mentioned by employer, read requirements carefully' : 'Not mentioned by employer, eligibility unconfirmed'}</td></tr>
         </table>
-        <p>Report suspicious or expired vacancies with Report scam. Never pay an application, training, medical or visa fee to apply.</p>
+        <p>Report suspicious or expired vacancies. Never pay an application, training, medical or visa fee to apply.</p><button class="reportJobBtn" type="button">🚩 Report this listing</button>
+      </section>
+
+      <section class="eligCard" aria-label="Eligibility checker">
+        <p class="eyebrow darkEyebrow">Am I eligible?</p>
+        <h2>Check yourself against the published requirements</h2>
+        <p>Answer five quick questions. The result uses only what this advert actually states. Anything the employer did not state is shown as unconfirmed, never invented. Nothing you enter is sent or stored.</p>
+        <form id="eligForm" class="eligGrid">
+          <label>Highest qualification
+            <select id="eligQual" required>
+              <option value="">Choose</option>
+              <option value="1">SSCE / WAEC / NECO</option>
+              <option value="2">OND / NCE / Diploma</option>
+              <option value="3">HND</option>
+              <option value="4">Bachelor degree</option>
+              <option value="5">Master degree</option>
+              <option value="6">PhD / Doctorate</option>
+            </select></label>
+          <label>Graduation year
+            <input id="eligYear" type="number" min="1970" max="2035" placeholder="e.g. 2024"></label>
+          <label>NYSC status
+            <select id="eligNysc" required>
+              <option value="">Choose</option>
+              <option value="completed">Completed NYSC</option>
+              <option value="serving">Currently serving</option>
+              <option value="yet">Yet to serve</option>
+              <option value="exempt">Exempted</option>
+              <option value="na">Not applicable</option>
+            </select></label>
+          <label>Years of relevant experience
+            <input id="eligExp" type="number" min="0" max="60" step="0.5" required placeholder="e.g. 2"></label>
+          <label>Your location
+            <input id="eligLoc" type="text" placeholder="e.g. Lagos, Abeokuta, Remote"></label>
+          <label>Professional licence (if any)
+            <input id="eligLic" type="text" placeholder="e.g. MBBS, Call to Bar, ICAN, none"></label>
+        </form>
+        <button class="btn" type="button" id="eligCheck">Am I eligible?</button>
+        <div class="eligResult" id="eligResult" role="status" aria-live="polite"></div>
       </section>
       <section>
         <p class="eyebrow darkEyebrow">About the role</p>
@@ -294,6 +331,84 @@ function render(j) {
   };
   document.querySelector('#reportJob')?.addEventListener('click', report);
   document.querySelector('#reportJobSide')?.addEventListener('click', report);
+  document.querySelectorAll('.reportJobBtn').forEach(b => b.addEventListener('click', report));
+  const eligBtn = document.querySelector('#eligCheck');
+  if (eligBtn) eligBtn.addEventListener('click', () => {
+    const out = document.querySelector('#eligResult');
+    const qual = +document.querySelector('#eligQual').value;
+    const year = +document.querySelector('#eligYear').value || 0;
+    const nysc = document.querySelector('#eligNysc').value;
+    const exp = parseFloat(document.querySelector('#eligExp').value);
+    const loc = document.querySelector('#eligLoc').value.trim().toLowerCase();
+    const lic = document.querySelector('#eligLic').value.trim().toLowerCase();
+    if (!qual || !nysc || Number.isNaN(exp)) {
+      out.className = 'eligResult show maybe';
+      out.innerHTML = '<b>Answer qualification, NYSC status and years of experience first.</b>';
+      return;
+    }
+    const text = [j.education, j.experience, j.licence, ...(j.requirements || []), ...(j.qualifications || [])].join(' ');
+    const low = text.toLowerCase();
+    const hard = [], soft = [], good = [];
+    /* Qualification: only gates the advert states. */
+    let need = 0, needLabel = '';
+    if (/phd|doctorate/.test(low)) { need = 6; needLabel = 'a PhD or doctorate'; }
+    else if (/master|advanced (university )?degree|msc|mba|mph/.test(low)) { need = 5; needLabel = 'a master or advanced degree'; }
+    else if (/bachelor|b\.sc|b\.a\b|degree in|university degree|first degree/.test(low)) { need = 4; needLabel = 'a bachelor degree'; }
+    else if (/\bhnd\b/.test(low)) { need = 3; needLabel = 'an HND'; }
+    else if (/\bond\b|\bnce\b|national diploma|\bdiploma\b/.test(low)) { need = 2; needLabel = 'an OND, NCE or diploma'; }
+    else if (/\bssce\b|\bwaec\b|\bneco\b/.test(low)) { need = 1; needLabel = 'SSCE, WAEC or NECO'; }
+    if (/degree-level|or equivalent experience|equivalent developer experience/.test(low) && need <= 4) { need = 0; soft.push('The advert accepts a degree-level qualification or equivalent experience, so qualification is judged by the employer, not a hard gate here.'); }
+    if (need && qual < need) hard.push('The advert asks for ' + needLabel + '; your stated qualification is below that.');
+    else if (need) good.push('Your qualification meets the stated level (' + needLabel + '). Field of study still matters; read the requirements.');
+    else soft.push('The advert does not state a minimum qualification level clearly, so this is unconfirmed.');
+    /* Experience years stated in the advert. */
+    const expMatch = String(j.experience || '').match(/(\d+(?:\.\d+)?)\s*(?:\+|to|-|years|yrs)/i) || low.match(/(?:minimum|at least)\s*(\d+(?:\.\d+)?)\s*years/);
+    const needExp = expMatch ? parseFloat(expMatch[1]) : null;
+    if (needExp !== null && exp < needExp) hard.push('The advert asks for at least ' + needExp + ' years of experience; you entered ' + exp + '.');
+    else if (needExp !== null) good.push('Your ' + exp + ' years meets the stated ' + needExp + ' years minimum.');
+    else soft.push('No clear years-of-experience minimum is stated, so experience fit is unconfirmed.');
+    /* NYSC: only what the employer mentions. */
+    if (/completed nysc|nysc discharge|post[- ]?nysc|finished nysc/.test(low)) {
+      if (nysc === 'completed' || nysc === 'exempt') good.push('NYSC completed or exempted, as the advert requires.');
+      else hard.push('The advert requires completed NYSC; your status does not meet that yet.');
+    } else if (/nysc/.test(low)) {
+      soft.push('The advert mentions NYSC without a clear completed-versus-yet-to-serve rule. Read that line carefully or ask the employer.');
+    } else {
+      soft.push('The employer does not mention NYSC, so NYSC eligibility is unconfirmed. Do not assume either way.');
+    }
+    /* Licence gate. */
+    if (j.licence) {
+      const licLow = String(j.licence).toLowerCase();
+      const hardLicence = /mbbs|call to bar|coren|ican|trcn|cips|registration with|practising|practicing|licensed|licence required|license required/.test(licLow)
+        && !/advantage|preferred|welcome/.test(licLow);
+      if (!hardLicence) soft.push('Gate or note stated by employer: ' + j.licence + '. Read it as written; it is not treated here as a hard licence block.');
+      else if (lic && lic !== 'none' && lic !== 'no') soft.push('Licence gate stated: ' + j.licence + '. You entered "' + lic + '"; the employer decides if it matches.');
+      else hard.push('Licence gate stated: ' + j.licence + '. Without that licence or an employer-confirmed alternative, do not apply as if qualified.');
+    }
+    /* Graduation year sanity and stated windows. */
+    const nowYear = new Date().getFullYear();
+    if (year && year > nowYear) soft.push('Graduation year ' + year + ' is in the future. If you are still in school, entry-level and internship roles fit better.');
+    const win = low.match(/graduat\w*[^.]{0,60}?(\d+)\s*years/);
+    if (win && year && nowYear - year > +win[1]) hard.push('The advert limits graduation to within ' + win[1] + ' years; ' + year + ' falls outside that.');
+    /* Location: never a hard fail unless the advert demands residence. */
+    const jobLoc = String(j.location || '').toLowerCase();
+    if (/remote/.test(jobLoc + ' ' + String(j.type || '').toLowerCase())) good.push('Remote role, so your location is not a stated barrier. Nigeria eligibility is shown in the verification report.');
+    else if (loc && jobLoc.includes(loc)) good.push('You are already in the job location (' + j.location + ').');
+    else if (/must (reside|live)|resident in|based in/.test(low) && loc && !jobLoc.includes(loc)) hard.push('The advert asks for someone based in ' + j.location + '; you entered a different location.');
+    else if (loc) soft.push('Job is in ' + j.location + '. Relocation or commuting is your decision; the advert does not state a residence rule.');
+    else soft.push('Location not entered. The job is in ' + j.location + '.');
+    /* Deadline. */
+    const dl = j.deadline ? Math.round((new Date(String(j.deadline).slice(0,10) + 'T00:00:00') - new Date()) / 864e5) : null;
+    if (dl !== null && dl < 0) hard.push('The stated deadline has passed. Treat this listing as expired.');
+    const verdict = hard.length ? ['no', '🔴 Not eligible on the published requirements']
+      : soft.length ? ['maybe', '🟡 Potentially eligible, with unconfirmed points']
+      : ['ok', '🟢 Eligible on the published requirements'];
+    const items = [...hard.map(x => '✗ ' + x), ...good.map(x => '✓ ' + x), ...soft.map(x => '? ' + x)];
+    out.className = 'eligResult show ' + verdict[0];
+    out.innerHTML = '<b>' + verdict[1] + '</b><ul>' + items.map(x => '<li>' + esc(x) + '</li>').join('') +
+      '</ul><p>This checker reads only the published advert. It is not a shortlisting promise and the employer makes the final decision.</p>';
+  });
+
 }
 
 /* Apply clicks are recorded as analytics events without delaying the
