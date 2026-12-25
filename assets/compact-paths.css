@@ -1,0 +1,24 @@
+/* Compact CV / Interview / Employer cards: label, headline, button only.
+   Popular job searches: few small chips. Loads last. */
+.pathTrio{gap:12px}
+.pathCard{min-height:0!important;padding:22px!important;display:flex;flex-direction:column;align-items:flex-start}
+.pathCard small{font-size:11px}
+.pathCard h3{font-size:clamp(24px,2.2vw,32px);line-height:1.08;margin:10px 0 18px}
+.pathCard a{margin-top:auto;padding:11px 18px;font-size:15px;white-space:nowrap}
+.popularSearchTitle{margin:24px 0 10px;font-size:20px}
+.seoLinks{gap:7px}
+.seoLinks a{padding:7px 13px;font-size:14px;line-height:1.2}
+@media(max-width:760px){
+ .pathTrio{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .pathCard{padding:16px!important;border-radius:20px}
+ .pathCard h3{font-size:21px;margin:8px 0 14px}
+ .pathCard a{padding:10px 14px;font-size:13.5px}
+ .pathEmployer{grid-column:1/-1}
+ .popularSearchTitle{font-size:18px;margin-top:20px}
+ .seoLinks a{padding:6px 11px;font-size:13px}
+}
+@media(max-width:380px){
+ .pathTrio{grid-template-columns:1fr 1fr!important}
+ .pathCard h3{font-size:19px}
+ .pathCard a{font-size:12.5px;padding:9px 12px}
+}

@@ -1,0 +1,51 @@
+/* WorkNaija Daily — Popular badge + listings notice fix (25 Dec 2026).
+   Preview only. Loads after mobile-search.css.
+   Root cause of the clipped badge: readjust.css sets overflow:hidden
+   on every pricing card to keep figures fitted, which also clips the
+   Featured card's absolutely positioned Popular badge at top:-13px.
+   The featured card alone returns to visible overflow, and the grid
+   gains headroom so the badge is fully shown on phone and desktop.
+   The dark listings notice is removed from the preview markup; the
+   guard below keeps it gone even if an older cached page renders it. */
+
+#pricing .priceGrid{
+  padding-top:16px;
+}
+#pricing .price.featured{
+  position:relative;
+  overflow:visible;
+}
+#pricing .price.featured>span{
+  position:absolute;
+  top:-14px;
+  right:14px;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--em,#047857);
+  color:#fff;
+  font-size:13px;
+  font-weight:900;
+  line-height:1;
+  white-space:nowrap;
+  box-shadow:0 6px 16px rgba(4,120,87,.28);
+}
+
+/* Listings notice dark block removed. */
+#jobs .liveNote{
+  display:none!important;
+}
+
+@media(max-width:760px){
+  #pricing .priceGrid{padding-top:15px}
+  #pricing .price.featured>span{
+    top:-13px;
+    right:10px;
+    min-height:26px;
+    padding:5px 10px;
+    font-size:12px;
+  }
+}

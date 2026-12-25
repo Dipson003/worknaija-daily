@@ -1,0 +1,52 @@
+/* WorkNaija Daily — mobile search below hero, compact (25 Dec 2026).
+   Owner direction: search must NOT sit at the top of the mobile
+   homepage and the tall search pill/button must go. Mobile hero is
+   image + text first; search sits below the image as one compact
+   card: keyword row, then location + Search jobs side by side.
+   Desktop hero/search untouched. Loads last. */
+@media(max-width:820px){
+ /* hero order locked: text, image, then search */
+ .hero{display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:20px 16px 22px!important}
+ .hero>div:first-child{display:contents}
+ .hero .wnGreeting{order:1;align-self:flex-start;margin:0 0 12px}
+ .hero .eyebrow{order:2;margin:0}
+ .hero h1{order:3;margin:8px 0}
+ .heroQuote{order:4;margin:0 0 6px}
+ .heroCopy{order:5;margin:0}
+ .heroVisual{order:6;margin:16px 0 0;width:100%}
+ .heroIllustration img{height:260px}
+ .hero .search{order:7}
+ .hero .popularSearches{order:8;margin:10px 0 0}
+
+ /* compact search card: two slim rows, no tall pill */
+ .hero .search{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;
+  width:100%;max-width:100%;box-sizing:border-box;
+  margin:16px 0 0;padding:8px;
+  background:#fff;border:1.5px solid var(--ink);border-radius:18px;
+  box-shadow:4px 4px 0 var(--ink);
+ }
+ .hero .search input{
+  grid-column:1/-1;min-width:0;width:100%;box-sizing:border-box;
+  height:44px;padding:0 14px;font-size:16px;
+  border:1px solid var(--line);border-radius:12px;background:#fbfaf6;color:var(--ink);
+ }
+ .hero .search select{
+  min-width:0;width:100%;box-sizing:border-box;
+  height:44px;padding:0 10px;font-size:15px;font-weight:700;
+  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+ }
+ .hero .search .btn{
+  height:44px;margin:0;padding:0 20px;white-space:nowrap;
+  border-radius:12px;font-size:15px;font-weight:800;
+  background:var(--em)!important;color:#fff;
+ }
+ .popularSearches{gap:6px}
+ .popularSearches button{padding:7px 12px;font-size:13px}
+}
+@media(max-width:400px){
+ .heroIllustration img{height:230px}
+ .hero .search .btn{padding:0 16px}
+}
