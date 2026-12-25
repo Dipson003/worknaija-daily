@@ -54,3 +54,25 @@ main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.n
  .jobGrid .job{padding:9px!important}
  .jobGrid .job h3{font-size:13.5px!important}
 }
+/* Finer trust and policy cards within the retained design. */
+#trust .trust,#legal .trust{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;align-items:start!important}
+#trust .trust article,#legal .trust article{padding:16px!important;border:1px solid var(--ed-line)!important;border-top:3px solid var(--ed-green)!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;min-height:0!important}
+#trust .trust h3,#legal .trust h3{margin:0 0 6px!important;font-size:16px!important;line-height:1.25!important;color:var(--ed-ink)!important}
+#trust .trust p,#legal .trust p{margin:0!important;font-size:13.5px!important;line-height:1.5!important;color:var(--ed-muted)!important}
+#legal .reportActions{margin-top:12px!important}
+#legal .reportBtn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:48px!important;box-sizing:border-box!important;text-align:center!important}
+@media(max-width:900px){
+ #trust .trust,#legal .trust{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #trust,#legal{scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
+ #legal{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:640px){
+ #trust .trust article,#legal .trust article{padding:12px!important;border-radius:13px!important}
+ #trust .trust h3,#legal .trust h3{font-size:14px!important;margin-bottom:4px!important}
+ #trust .trust p,#legal .trust p{font-size:12.5px!important;line-height:1.45!important}
+ #legal .reportActions{margin-top:10px!important}
+}
+@media(max-width:380px){
+ #trust .trust,#legal .trust{gap:7px!important}
+ #trust .trust article,#legal .trust article{padding:10px!important}
+}
