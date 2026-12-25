@@ -8,33 +8,31 @@
 #roadmap-tools .toolsCarousel:focus-within .toolsTrack,
 #roadmap-tools .toolsCarousel:active .toolsTrack{animation-play-state:paused}
 @keyframes wnToolsMove{to{transform:translateX(calc(-50% - var(--tools-gap) / 2))}}
-#roadmap-tools .toolCard{flex:0 0 clamp(215px,24vw,252px);display:flex!important;align-items:center;gap:12px;min-height:64px!important;box-sizing:border-box;padding:13px 16px!important;border:1px solid var(--ed-line,#d9dee6)!important;border-radius:14px!important;background:#fff!important;color:var(--ed-ink,#142033)!important;text-decoration:none;box-shadow:none!important;transform:none!important}
-#roadmap-tools .toolCard b{flex:1;min-width:0;font-size:15.5px;font-weight:750;line-height:1.25;letter-spacing:-.01em}
-#roadmap-tools .toolIcon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #e3e8ec;border-radius:10px;color:#52657c}
+#roadmap-tools .toolCard{flex:0 0 clamp(260px,28vw,300px);display:grid!important;grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"icon title arrow" "icon description arrow";column-gap:12px;row-gap:3px;align-items:start;min-height:92px!important;box-sizing:border-box;padding:14px 16px!important;border:1px solid var(--ed-line,#d9dee6)!important;border-radius:14px!important;background:#fff!important;color:var(--ed-ink,#142033)!important;text-decoration:none;box-shadow:none!important;transform:none!important}
+#roadmap-tools .toolCard b{grid-area:title;min-width:0;font-size:15.5px;font-weight:750;line-height:1.25;letter-spacing:-.01em;overflow-wrap:break-word}
+#roadmap-tools .toolCard small{grid-area:description;min-width:0;color:#5b6b7d;font-size:12.5px;line-height:1.4;overflow-wrap:break-word}
+#roadmap-tools .toolIcon{grid-area:icon;align-self:center;display:grid;place-items:center;width:36px;height:36px;border:1px solid #e3e8ec;border-radius:10px;color:#52657c}
 #roadmap-tools .toolIcon svg{width:20px;height:20px;display:block}
-#roadmap-tools .toolArrow{flex:0 0 auto;color:#9aa7b4;font-size:17px;line-height:1}
+#roadmap-tools .toolArrow{grid-area:arrow;align-self:center;color:#9aa7b4;font-size:17px;line-height:1}
 #roadmap-tools .toolCard:hover{border-color:#b9c6cf!important}
 #roadmap-tools .toolCard:hover .toolArrow{color:var(--ed-green,#046c4e)}
 #roadmap-tools .toolCard:focus-visible{outline:3px solid rgba(4,108,78,.30)!important;outline-offset:2px}
 #roadmap-tools .toolCard:focus-visible .toolArrow{color:var(--ed-green,#046c4e)}
 @media(max-width:900px){
- #roadmap-tools .toolCard{flex-basis:min(44vw,248px)}
+ #roadmap-tools .toolCard{flex-basis:min(46vw,292px)}
 }
 @media(max-width:640px){
  #roadmap-tools .toolsTrack{--tools-gap:10px;animation-duration:34s}
- #roadmap-tools .toolCard{flex-basis:min(68vw,238px);min-height:60px!important;padding:11px 14px!important;gap:10px}
+ #roadmap-tools .toolCard{flex-basis:min(78vw,272px);grid-template-columns:33px minmax(0,1fr) auto;column-gap:10px;min-height:88px!important;padding:12px 14px!important}
  #roadmap-tools .toolCard b{font-size:14.5px}
- #roadmap-tools .toolIcon{width:33px;height:33px;flex-basis:33px;border-radius:9px}
+ #roadmap-tools .toolCard small{font-size:12px}
+ #roadmap-tools .toolIcon{width:33px;height:33px;border-radius:9px}
  #roadmap-tools .toolIcon svg{width:18px;height:18px}
 }
 @media(max-width:380px){
- #roadmap-tools .toolCard{flex-basis:min(74vw,228px)}
+ #roadmap-tools .toolCard{flex-basis:min(84vw,260px)}
 }
 @media(prefers-reduced-motion:reduce){
  #roadmap-tools .toolsCarousel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
  #roadmap-tools .toolsTrack{animation:none!important;transform:none!important}
 }
-#roadmap-tools .toolCard{align-items:flex-start}
-#roadmap-tools .toolCard b{flex:0 0 auto}
-#roadmap-tools .toolCard small{flex:1;min-width:0;color:#5b6b7d;font-size:12.5px;line-height:1.4}
-@media(max-width:640px){#roadmap-tools .toolCard small{font-size:12px}}
