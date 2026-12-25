@@ -30,3 +30,39 @@ if(window.MutationObserver){
  setTimeout(function(){observer.disconnect()},8000);
 }
 })();
+/* Compact branded hamburger menu on every public page. */
+(function(){
+"use strict";
+var btn=document.getElementById("menu"),nav=document.getElementById("mainNav");
+if(!btn||!nav)return;
+var closeBtn=document.getElementById("menuClose");
+if(!nav.querySelector(".menuBrand")){
+ var brand=document.createElement("div");brand.className="menuBrand";
+ brand.innerHTML='<span class="menuLogo" aria-hidden="true">W</span><span class="menuWordmark">WorkNaija <b>Daily</b></span>';
+ if(closeBtn)brand.appendChild(closeBtn);
+ nav.insertBefore(brand,nav.firstChild);
+}
+btn.setAttribute("aria-controls","mainNav");
+var path=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"");
+var hash=location.hash;
+nav.querySelectorAll("a").forEach(function(a){
+ var href=a.getAttribute("href")||"",page=href.split("#")[0].replace(/\.html$/,""),frag=href.indexOf("#")>=0?"#"+href.split("#")[1]:"";
+ var current=(page&&page===path)||((path==="index"||path==="")&&frag&&frag===hash);
+ if(current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+});
+function isOpen(){return nav.classList.contains("open")}
+function setOpen(open,refocus){
+ nav.classList.toggle("open",open);
+ btn.setAttribute("aria-expanded",String(open));
+ btn.setAttribute("aria-label",open?"Close menu":"Open menu");
+ btn.textContent="☰";
+ if(open&&closeBtn)closeBtn.focus();
+ if(!open&&refocus)btn.focus();
+}
+btn.onclick=function(){setOpen(!isOpen(),false)};
+if(closeBtn)closeBtn.onclick=function(){setOpen(false,true)};
+nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setOpen(false,false)})});
+document.addEventListener("click",function(e){if(isOpen()&&!nav.contains(e.target)&&!btn.contains(e.target))setOpen(false,false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&isOpen())setOpen(false,true)});
+window.addEventListener("resize",function(){if(window.innerWidth>820&&isOpen())setOpen(false,false)});
+})();

@@ -13,7 +13,7 @@
     nav.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    btn.textContent = open ? '×' : '☰';
+    btn.textContent = '☰';
     if (open && closeBtn) closeBtn.focus();
     if (!open && refocus) btn.focus();
   }
