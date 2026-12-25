@@ -125,7 +125,7 @@ function filtered() {
 function render() {
   const out = filtered();
   $('#resultCount').textContent = `${out.length} verified job${out.length === 1 ? '' : 's'} found`;
-  $('#jobGrid').innerHTML = out.map(j => `<article class="job">
+  $('#jobGrid').innerHTML = out.map((j,i) => `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
     <div class="tags">${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}<span class="tag" title="${esc(j.category)}">${esc(shortCategory(j.category))}</span><span class="tag verifiedTag">✓ Verified</span></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="company">${esc(j.company)}</div>
