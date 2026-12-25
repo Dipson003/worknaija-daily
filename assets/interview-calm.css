@@ -110,3 +110,9 @@ body{background:var(--calm-paper)}
 }
 @media(max-width:380px){.ivSteps li{font-size:11px}.ivSteps b{width:19px;height:19px;margin-right:4px}}
 @media(prefers-reduced-motion:reduce){.scoreTrack i{transition:none}.micBtn{transition:none}}
+
+/* Grammar accuracy feedback */
+.issueList{list-style:none;padding-left:0!important}
+.issueList li{background:#fff;border:1px solid var(--calm-line);border-radius:10px;padding:9px 11px;margin:7px 0}
+.issueCat{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
+.correctedBox{background:#fff;border:1px solid #a7f3d0;border-left:4px solid #047857;border-radius:10px;padding:11px 13px;color:var(--calm-ink);line-height:1.6}

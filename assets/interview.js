@@ -69,28 +69,315 @@ health:{label:'Healthcare / NGO / Programme',keywords:['patient','community','sa
 ['When can you start, and are you willing to travel or relocate?','Close','Honest availability and location plan.','future']]}
 };
 var FILLERS=['um','uh','erm','like','you know','actually','basically','literally','kind of','sort of','i mean'];
-var PAST=['was','were','had','did','went','came','saw','took','gave','made','found','told','became','brought','thought','felt','kept','held','wrote','spoke','chose','built','sent','paid','met','ran','began','grew','led','won','lost','taught','caught','bought','sold','spent','left','got','knew','heard','understood','managed'];
-var PRESENT=['am','is','are','have','has','do','does','work','handle','use','help','support','manage','keep','follow','check','ensure','believe','know'];
-var FUTURE=['will','going to','plan to','hope to','would like to','next','future','start'];
+/* Grammar and tense engine: transparent rules, no fake AI. A verb lexicon
+generates base / third-person / past / participle / -ing forms, then
+pattern scans flag agreement, verb-form, tense, article, preposition and
+word-choice errors with an exact corrected snippet for each one. */
+var VERBS=('work handle manage help support serve teach sell build lead coordinate organise organize prepare check follow ensure provide deliver resolve respond listen communicate learn improve develop create write speak meet keep take make do go come see give find tell bring think feel choose send pay run begin grow win lose catch buy spend leave get know hear understand become hold call ask need want like love start finish open close move stay live study train recruit interview assess record report plan solve answer attend arrive discuss explain describe present perform achieve maintain monitor supervise process receive collect submit apply join visit travel drive read eat drink sit stand wait look watch try use show allow include involve depend belong consist happen occur exist matter seem remain continue change increase reduce save earn cost say mean deal set put cut hit forget break wear draw sing swim rise fall hide set shut spend lend borrow owe own prefer agree decide hope wish promise refuse offer manage fail attempt avoid enjoy finish practise practice remember stop suggest recommend admit deny imagine mind miss risk delay postpone complete review update design test debug deploy document analyse analyze graduate possess contain require deserve resemble lack focus participate concentrate specialise specialize emphasise emphasize highlight mention request enter return revert cope comprise consist congratulate accuse reply switch turn pick drop fill measure track target close sign approve reject verify confirm schedule arrange book order deliver dispatch load unload count audit inspect repair install operate drive ride fly swim climb jump walk talk laugh cry smile sleep wake die grow').split(' ');
+var IRREGULAR={go:['went','gone'],come:['came','come'],see:['saw','seen'],take:['took','taken'],give:['gave','given'],make:['made','made'],do:['did','done'],run:['ran','run'],speak:['spoke','spoken'],write:['wrote','written'],choose:['chose','chosen'],bring:['brought','brought'],think:['thought','thought'],feel:['felt','felt'],keep:['kept','kept'],hold:['held','held'],send:['sent','sent'],pay:['paid','paid'],meet:['met','met'],begin:['began','begun'],grow:['grew','grown'],lead:['led','led'],win:['won','won'],lose:['lost','lost'],teach:['taught','taught'],catch:['caught','caught'],buy:['bought','bought'],sell:['sold','sold'],spend:['spent','spent'],leave:['left','left'],get:['got','got'],know:['knew','known'],hear:['heard','heard'],understand:['understood','understood'],become:['became','become'],find:['found','found'],tell:['told','told'],build:['built','built'],sit:['sat','sat'],stand:['stood','stood'],eat:['ate','eaten'],drink:['drank','drunk'],drive:['drove','driven'],forget:['forgot','forgotten'],break:['broke','broken'],wear:['wore','worn'],draw:['drew','drawn'],sing:['sang','sung'],swim:['swam','swum'],rise:['rose','risen'],fall:['fell','fallen'],hide:['hid','hidden'],say:['said','said'],mean:['meant','meant'],deal:['dealt','dealt'],lend:['lent','lent'],have:['had','had'],read:['read','read'],set:['set','set'],put:['put','put'],cut:['cut','cut'],hit:['hit','hit'],shut:['shut','shut'],ride:['rode','ridden'],fly:['flew','flown'],wake:['woke','woken'],sleep:['slept','slept']};
+var DOUBLE_FINAL={plan:1,stop:1,submit:1,refer:1,prefer:1,admit:1,control:1,equip:1,drop:1,shop:1,chat:1,rob:1,occur:1,regret:1,permit:1};
+function thirdForm(v){if(v==='have')return'has';if(v==='do')return'does';if(v==='go')return'goes';if(/(s|x|z|ch|sh)$/.test(v))return v+'es';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';return v+'s';}
+function pastForm(v){if(IRREGULAR[v])return IRREGULAR[v][0];if(/e$/.test(v))return v+'d';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ied';if(DOUBLE_FINAL[v])return v+v.slice(-1)+'ed';return v+'ed';}
+function participleForm(v){if(IRREGULAR[v])return IRREGULAR[v][1];return pastForm(v);}
+function ingForm(v){if(/ie$/.test(v))return v.slice(0,-2)+'ying';if(v==='be')return'being';if(/[^aeiou]e$/.test(v)&&v.length>2)return v.slice(0,-1)+'ing';if(DOUBLE_FINAL[v])return v+v.slice(-1)+'ing';return v+'ing';}
+var BASE_SET={},THIRD_TO_BASE={},PAST_TO_BASE={},PART_TO_BASE={},ING_TO_BASE={};
+VERBS.forEach(function(v){if(BASE_SET[v])return;BASE_SET[v]=1;THIRD_TO_BASE[thirdForm(v)]=v;var p=pastForm(v);if(p!==v&&!PAST_TO_BASE[p])PAST_TO_BASE[p]=v;var pp=participleForm(v);if(!PART_TO_BASE[pp])PART_TO_BASE[pp]=v;ING_TO_BASE[ingForm(v)]=v;});
+BASE_SET.have=1;THIRD_TO_BASE.has='have';PAST_TO_BASE.had='have';PART_TO_BASE.had='have';
+function alt(list){return list.slice().sort(function(a,b){return b.length-a.length;}).join('|');}
+var BASE_ALT=alt(Object.keys(BASE_SET)),THIRD_ALT=alt(Object.keys(THIRD_TO_BASE)),PAST_ALT=alt(Object.keys(PAST_TO_BASE)),PART_ALT=alt(Object.keys(PART_TO_BASE));
+var NOUN_VERBS={work:1,help:1,support:1,change:1,report:1,record:1,process:1,plan:1,design:1,study:1,train:1,check:1,answer:1,call:1,visit:1,travel:1,use:1,show:1,order:1,count:1,review:1,test:1,close:1,open:1,move:1,start:1,hope:1,wish:1,promise:1,offer:1,attempt:1,practice:1,book:1,sign:1,load:1};
+function capLike(snippet,replacement){if(!replacement)return replacement;if(/^[A-Z]/.test(snippet))return replacement.charAt(0).toUpperCase()+replacement.slice(1);return replacement;}
+function grammarIssues(rawInput){
+var raw=String(rawInput||''),text=raw.replace(/[’‘]/g,"'");
+var found=[];
+function add(start,end,category,note,replacement,severity){
+if(start<0||end<=start)return;
+var snippet=raw.slice(start,end);
+found.push({snippet:snippet,category:category,note:note,fix:capLike(snippet,replacement),replacement:capLike(snippet,replacement),start:start,end:end,severity:severity||'major'});
+}
+function scan(re,fn){var m;re.lastIndex=0;while((m=re.exec(text))!==null){var r=fn(m);if(r)add(m.index,m.index+m[0].length,r[0],r[1],r[2],r[3]);if(m[0].length===0)re.lastIndex++;}}
+function simple(re,category,note,replacement,severity){scan(re,function(){return[category,note,replacement,severity];});}
+/* --- Combined patterns first (longest span wins in overlap removal) --- */
+scan(new RegExp('\\b(he|she|it|customer|client|manager|supervisor|teacher|student|employee|worker|candidate|applicant|man|woman|boy|girl|person)\\s+(don\'t|do not)\\s+('+THIRD_ALT+'|'+PAST_ALT+'|'+BASE_ALT+')\\b','gi'),function(m){
+var v=m[3].toLowerCase(),base=THIRD_TO_BASE[v]||PAST_TO_BASE[v]||v;
+return['Agreement','A singular subject takes “doesn’t”, and the verb after it stays in base form.',m[1]+" doesn't "+base];});
+scan(new RegExp('\\b(I|you|we|they)\\s+(doesn\'t|does not)\\s+('+THIRD_ALT+'|'+PAST_ALT+'|'+BASE_ALT+')\\b','gi'),function(m){
+var v=m[3].toLowerCase(),base=THIRD_TO_BASE[v]||PAST_TO_BASE[v]||v;
+return['Agreement','This subject takes “don’t”, and the verb after it stays in base form.',m[1]+" don't "+base];});
+/* --- Subject and verb agreement --- */
+scan(/\bI\s+(is|are|has|does|were)\b/gi,function(m){var map={is:'am',are:'am',has:'have',does:'do',were:'was'};return['Agreement','The verb does not match “I”.','I '+map[m[1].toLowerCase()]];});
+scan(/\b(he|she|it)\s+(are|were|have|do|don't)\b/gi,function(m){var map={are:'is',were:'was',have:'has',do:'does',"don't":"doesn't"};return['Agreement','A singular subject needs its matching verb.',m[1]+' '+map[m[2].toLowerCase()]];});
+scan(/\b(they|we|you)\s+(was|is|has|does|doesn't)\b/gi,function(m){var map={was:'were',is:'are',has:'have',does:'do',"doesn't":"don't"};return['Agreement','A plural subject needs its matching verb.',m[1]+' '+map[m[2].toLowerCase()]];});
+scan(new RegExp('\\b(he|she|it|everyone|everybody|everything|someone|somebody|nobody|no one)\\s+('+BASE_ALT+')\\b','gi'),function(m){
+var v=m[2].toLowerCase();if(v==='be')return['Agreement','Use “is” after a singular subject.',m[1]+' is'];
+return['Agreement','After he/she/it, the present-tense verb needs -s. Say it with the -s, every time.',m[1]+' '+thirdForm(v)];});
+scan(new RegExp('\\b(I|you|we|they)\\s+('+THIRD_ALT+')\\b','gi'),function(m){
+return['Agreement','This subject takes the base verb, without -s.',m[1]+' '+THIRD_TO_BASE[m[2].toLowerCase()]];});
+scan(/\b(everyone|everybody|everything|someone|somebody|nobody|no one|each of them|each of us)\s+(are|were|have)\b/gi,function(m){
+var map={are:'is',were:'was',have:'has'};return['Agreement','This subject is singular, so the verb must be singular.',m[1]+' '+map[m[2].toLowerCase()]];});
+scan(/\bthere\s+is\s+(many|several|various|two|three|four|five|six|seven|eight|nine|ten|\d+)\b/gi,function(m){
+return['Agreement','More than one thing needs “there are”.','there are '+m[1]];});
+scan(/\bthere\s+are\s+(a|an|one)\b/gi,function(m){
+return['Agreement','One thing needs “there is”.','there is '+m[1]];});
+
+scan(/\b(I|he|she|it|we|they|you)\s+be\b/gi,function(m){var map={i:'am',he:'is',she:'is',it:'is',we:'are',they:'are',you:'are'};return['Agreement','Use the matching form of “be”.',m[1]+' '+map[m[1].toLowerCase()]];});
+scan(new RegExp('\\b(customer|client|manager|supervisor|teacher|student|employee|worker|candidate|applicant|man|woman|person|company|school|bank|hospital)\\s+('+BASE_ALT+')\\b','gi'),function(m){
+var v=m[2].toLowerCase();return['Agreement','A singular subject needs -s on the present-tense verb.',m[1]+' '+thirdForm(v)];});
+scan(new RegExp('\\b(customers|clients|managers|supervisors|teachers|students|employees|workers|candidates|applicants|men|women|people|children)\\s+('+THIRD_ALT+')\\b','gi'),function(m){
+return['Agreement','A plural subject takes the base verb, without -s.',m[1]+' '+THIRD_TO_BASE[m[2].toLowerCase()]];});
+scan(/\b(people|children|men|women)\s+(is|was|has|does)\b/gi,function(m){var map={is:'are',was:'were',has:'have',does:'do'};return['Agreement','This subject is plural, so the verb must be plural.',m[1]+' '+map[m[2].toLowerCase()]];});
+scan(/\bnews\s+(are|were|have)\b/gi,function(m){var map={are:'is',were:'was',have:'has'};return['Agreement','“News” is singular here.','news '+map[m[1].toLowerCase()]];});
+/* --- Verb form after modals, did, to, have, be --- */
+scan(new RegExp('\\b(did|didn\'t|did not|doesn\'t|does not|don\'t|do not|can|could|will|would|shall|should|must|may|might|can\'t|cannot|couldn\'t|won\'t|wouldn\'t|shouldn\'t|let\'s)\\s+(to\\s+)?('+PAST_ALT+'|'+THIRD_ALT+')\\b','gi'),function(m){
+var v=m[3].toLowerCase(),base=PAST_TO_BASE[v]||THIRD_TO_BASE[v];
+return['Verb form','After “'+m[1]+'”, always use the base verb. The helper already carries the tense.',m[1]+' '+base];});
+scan(new RegExp('\\b(can|could|will|would|shall|should|must|may|might)\\s+to\\s+('+BASE_ALT+')\\b','gi'),function(m){
+return['Verb form','No “to” after a modal verb like “'+m[1]+'”.',m[1]+' '+m[2]];});
+scan(new RegExp('\\bto\\s+('+PAST_ALT+'|'+THIRD_ALT+')\\b','gi'),function(m){
+var v=m[1].toLowerCase(),base=PAST_TO_BASE[v]||THIRD_TO_BASE[v];
+var nounThird={records:1,reports:1,works:1,leaves:1,lives:1,plans:1,designs:1,studies:1,trains:1,checks:1,answers:1,calls:1,visits:1,uses:1,shows:1,orders:1,counts:1,reviews:1,tests:1,moves:1,starts:1,finishes:1,hopes:1,wishes:1,promises:1,offers:1,attempts:1,practices:1,books:1,signs:1,loads:1,supports:1,helps:1,presents:1,monitors:1,processes:1,interviews:1,recruits:1,drinks:1,stands:1,looks:1,watches:1,changes:1,increases:1,costs:1,means:1,deals:1,sets:1,cuts:1,hits:1,breaks:1,draws:1,rises:1,falls:1,needs:1,wants:1,likes:1,loves:1,holds:1,asks:1,left:1};
+if(nounThird[v])return null;
+return['Verb form','After “to”, use the base verb.','to '+base];});
+scan(new RegExp('\\b(have|has|had)\\s+('+PAST_ALT+')\\b','gi'),function(m){
+var v=m[2].toLowerCase(),base=PAST_TO_BASE[v];
+if(participleForm(base)===v)return null;
+return['Tense','After have/has/had, use the participle form, not the past simple.',m[1]+' '+participleForm(base)];});
+scan(new RegExp('\\b(have|has)\\s+('+BASE_ALT+')\\b','gi'),function(m){
+var v=m[2].toLowerCase();if(NOUN_VERBS[v]||v==='to')return null;
+return['Tense','After have/has, use the participle form.',m[1]+' '+participleForm(v)];});
+scan(new RegExp('\\b(I|he|she|it|we|they|you|this|that)\\s+(am|is|are|was|were)\\s+('+BASE_ALT+')\\b','gi'),function(m){
+var v=m[3].toLowerCase();if(/^(it|this|that)$/i.test(m[1])&&NOUN_VERBS[v])return null;
+return['Verb form','Continuous tense needs -ing after '+m[2]+', or drop “'+m[2]+'” for simple present.',m[1]+' '+m[2]+' '+ingForm(v)];});
+scan(new RegExp('\\b(be|been)\\s+('+BASE_ALT+')\\b','gi'),function(m){
+var v=m[2].toLowerCase();return['Verb form','Continuous tense needs -ing after '+m[1]+'.',m[1]+' '+ingForm(v)];});
+scan(new RegExp('\\b(am|is|are|was|were)\\s+('+PAST_ALT+')\\b','gi'),function(m){
+var v=m[2].toLowerCase(),base=PAST_TO_BASE[v];
+if(participleForm(base)===v)return null;
+return['Tense','Do not mix “'+m[1]+'” with the past simple. Say the past action directly.',v];});
+scan(new RegExp('\\b(before|after|without|by|instead of)\\s+('+BASE_ALT+')\\b','gi'),function(m){
+var v=m[2].toLowerCase();if(NOUN_VERBS[v])return null;
+return['Verb form','After “'+m[1]+'”, use the -ing form.',m[1]+' '+ingForm(v)];});
+scan(new RegExp('\\b(want|need|expect|ask|tell)\\s+(me|him|her|us|them|you)\\s+('+BASE_ALT+')\\b','gi'),function(m){
+return['Verb form','This verb needs “to” before the next verb.',m[1]+' '+m[2]+' to '+m[3]];});
+scan(new RegExp('\\b(make|made|let)\\s+(me|him|her|us|them|you)\\s+to\\s+('+BASE_ALT+')\\b','gi'),function(m){
+return['Verb form','No “to” after make/let plus a person.',m[1]+' '+m[2]+' '+m[3]];});
+simple(/\bcan be able to\b/gi,'Word choice','“Can” and “be able to” say the same thing. Use one.','can');
+scan(/\b(am|is|are)\s+having\s+(experience|knowledge|skills?)\b/gi,function(m){var map={am:'have',is:'has',are:'have'};return['Tense','Experience and knowledge take simple present, not continuous.',map[m[1].toLowerCase()]+' '+m[2]];});
+/* --- Time markers and tense sequence --- */
+var PAST_MARK='yesterday|last night|last week|last month|last year';
+scan(new RegExp('\\b('+PAST_MARK+'),?\\s+(I|he|she|it|we|they|you)\\s+('+BASE_ALT+'|'+THIRD_ALT+')\\b','gi'),function(m){
+var v=m[3].toLowerCase(),base=THIRD_TO_BASE[v]||v;
+return['Tense','“'+m[1]+'” is finished time, so the verb must be past tense.',m[1]+' '+m[2]+' '+pastForm(base)];});
+scan(new RegExp('\\b(I|he|she|it|we|they|you)\\s+('+BASE_ALT+'|'+THIRD_ALT+')\\b([^.!?]{0,40}?)\\b('+PAST_MARK+')\\b','gi'),function(m){
+var v=m[2].toLowerCase(),base=THIRD_TO_BASE[v]||v;
+if(/[,;]|\b(and|but|because|when|if|while)\b/i.test(m[3]))return null;if(/^(have|has)$/i.test(m[2])&&PART_TO_BASE[(m[3].trim().split(/\s+/)[0]||'').toLowerCase()])return null;
+return['Tense','“'+m[4]+'” is finished time, so the verb must be past tense.',m[1]+' '+pastForm(base)+m[3]+m[4]];});
+scan(new RegExp('\\b(tomorrow|next week|next month|next year),?\\s+(I|he|she|it|we|they|you)\\s+('+PAST_ALT+')\\b','gi'),function(m){
+return['Tense','“'+m[1]+'” is future time. Use will plus the base verb.',m[1]+' '+m[2]+' will '+PAST_TO_BASE[m[3].toLowerCase()]];});
+scan(new RegExp('\\b(have|has)\\s+('+PART_ALT+')\\b([^.!?]*?)\\b('+PAST_MARK+')\\b','gi'),function(m){
+var base=PART_TO_BASE[m[2].toLowerCase()];if(!base||/[,;]|\b(and|but|because|when|if|while)\b/i.test(m[3]))return null;
+return['Tense','Do not use have/has with “'+m[4]+'”. Finished time takes past simple.',pastForm(base)+m[3]+m[4]];});
+scan(/\bsince\s+(two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(days|weeks|months|years)\b/gi,function(m){
+return['Tense','Use “for” with a length of time, “since” with a starting point.','for '+m[1]+' '+m[2]];});
+scan(/\b(am|is|are)\s+(\w+ing)(\s+(?:here|there))?\s+since\b/gi,function(m){
+var map={am:'have been',is:'has been',are:'have been'};
+return['Tense','An action that started in the past and continues needs have/has been plus -ing with “since”.',map[m[1].toLowerCase()]+' '+m[2]+(m[3]||'')+' since'];});
+scan(new RegExp('\\b(I|you|we|they|he|she)\\s+('+BASE_ALT+'|'+THIRD_ALT+')(\\s+(?:here|there))?\\s+since\\s+(\\d{4}|january|february|march|april|may|june|july|august|september|october|november|december)\\b','gi'),function(m){
+var v=m[2].toLowerCase(),base=THIRD_TO_BASE[v]||v,sing=/^(he|she)$/i.test(m[1]);
+return['Tense','Work that started then and continues now needs have/has plus the participle with “since”.',m[1]+' '+(sing?'has':'have')+' '+participleForm(base)+(m[3]||'')+' since '+m[4]];});
+scan(new RegExp('\\b(when|if|before|after|until|as soon as)\\s+(I|he|she|it|we|they|you)\\s+will\\s+('+BASE_ALT+')\\b','gi'),function(m){
+var sing=/^(he|she|it)$/i.test(m[2]);
+return['Tense','After '+m[1]+', use present tense for the future, not “will”.',m[1]+' '+m[2]+' '+(sing?thirdForm(m[3].toLowerCase()):m[3])];});
+scan(new RegExp('\\bsince\\s+(I|he|she|it|we|they|you)\\s+('+BASE_ALT+'|'+THIRD_ALT+')\\b','gi'),function(m){
+var v=m[2].toLowerCase(),base=THIRD_TO_BASE[v]||v;
+return['Tense','“Since” points back to a finished starting action, so use past tense there.','since '+m[1]+' '+pastForm(base)];});
+scan(/\bwish\s+(I|he|she|we|they|you)\s+can\b/gi,function(m){return['Tense','After “wish”, use “could” for an unreal hope.','wish '+m[1]+' could'];});
+/* --- Articles, comparatives, possessives --- */
+scan(/\ba\s+(hour|honest|heir|honour|honor)\b/gi,function(m){return['Article','Use “an” before a vowel sound.','an '+m[1]];});
+scan(/\ban\s+(uni\w+|use\w*|one|once|euro\w*)\b/gi,function(m){return['Article','Use “a” before a “yoo” or “wun” sound.','a '+m[1]];});
+scan(/\ba\s+([aeiou][a-z]+)\b/gi,function(m){
+var w=m[1].toLowerCase();if(/^(uni|use|used|user|euro|one|once|eulo)/.test(w))return null;
+if(/^(hour|honest|heir|honour|honor)/.test(w))return['Article','Use “an” before a vowel sound.','an '+m[1]];
+return['Article','Use “an” before a vowel sound.','an '+m[1]];});
+scan(/\ban\s+([bcdfgjklmnpqrstvwxyz][a-z]+)\b/gi,function(m){
+var w=m[1].toLowerCase();if(/^(hour|honest|heir|honour|honor)/.test(w))return null;
+if(/^(uni|use|used|user|euro|one|once|eulo)/.test(w))return['Article','Use “a” before a “yoo” or “wun” sound.','a '+m[1]];
+return['Article','Use “a” before a consonant sound.','a '+m[1]];});
+var COMPARATIVES='better|worse|easier|happier|faster|stronger|higher|lower|bigger|smaller|greater|harder|softer|quicker|slower|older|younger|longer|shorter|wider|deeper|cheaper|safer|smarter|busier|earlier|later|closer|further|farther';
+scan(new RegExp('\\bmore\\s+('+COMPARATIVES+')\\b','gi'),function(m){return['Comparative','Double comparative. The -er word already means “more”.',m[1]];});
+var SUPERLATIVES='best|worst|easiest|happiest|fastest|strongest|highest|lowest|biggest|smallest|greatest|hardest|quickest|slowest|oldest|youngest|longest|shortest|cheapest|safest|smartest|busiest|earliest|latest|closest';
+scan(new RegExp('\\bmost\\s+('+SUPERLATIVES+')\\b','gi'),function(m){return['Comparative','Double superlative. The -est word already means “most”.',m[1]];});
+simple(/\bmore good\b/gi,'Comparative','The comparative of good is “better”.','better');
+simple(/\bmore bad\b/gi,'Comparative','The comparative of bad is “worse”.','worse');
+simple(/\bmost good\b/gi,'Comparative','The superlative of good is “best”.','best');
+simple(/\bvery better\b/gi,'Comparative','Say “much better”, not “very better”.','much better');
+scan(/\b(very much|too much|much)\s+(happy|glad|proud|grateful|thankful|sure|ready)\b/gi,function(m){return['Word choice','Use “very” before this adjective.','very '+m[2]];});
+scan(new RegExp('\\b('+COMPARATIVES+'|more|less)\\s+then\\b','gi'),function(m){return['Word choice','Comparison takes “than”, not “then”.',m[1]+' than'];});
+scan(/\byour\s+(\w+ing)(?=\s+(?:to|the|a|an|my|your|his|her|their|our|in|on|at|for|with|without|because|and|but|so|very|really|not|never|always|often|now|today|tomorrow|here|there|home|back|away|out|up|down|off|well|hard|fast|together|alone|again|still|already|just|only|even|also|too)\b|\s*[.,;!?]|\s*$)/gi,function(m){if(!ING_TO_BASE[m[1].toLowerCase()])return null;return['Word choice','“You’re” means you are. “Your” shows possession.',"you're "+m[1]];});
+scan(/\byou're\s+(book|cv|experience|work|team|manager|salary|role|job|name|answer|question)\b/gi,function(m){return['Word choice','Possession takes “your”, not “you’re”.','your '+m[1]];});
+scan(/\btheir\s+(is|are|was|were)\b/gi,function(m){return['Word choice','“There” introduces existence. “Their” shows possession.','there '+m[1]];});
+scan(/\bits\s+(a|an|the|very|important|true|clear|good|my|your)\b/gi,function(m){return['Word choice','“It’s” means it is. “Its” shows possession.',"it's "+m[1]];});
+/* --- Countable nouns and quantity --- */
+var UNCOUNTABLE={informations:'information',advices:'advice',equipments:'equipment',furnitures:'furniture',staffs:'staff',childrens:'children',peoples:'people',mans:'men',womans:'women',knowledges:'knowledge',feedbacks:'feedback',luggages:'luggage',homeworks:'homework'};
+Object.keys(UNCOUNTABLE).forEach(function(w){simple(new RegExp('\\b'+w+'\\b','gi'),'Word choice','This noun does not take a plural -s here.',UNCOUNTABLE[w]);});
+simple(/\bmany information\b/gi,'Word choice','Information is uncountable, so use “much”.','much information');
+scan(/\bmuch\s+(people|students|customers|clients|employees|workers|teachers|candidates|applicants|children)\b/gi,function(m){return['Word choice','Countable plurals take “many”, not “much”.','many '+m[1]];});
+scan(/\bless\s+(people|students|customers|clients|employees|workers|candidates|applicants|children)\b/gi,function(m){return['Word choice','Countable plurals take “fewer”, not “less”.','fewer '+m[1],'minor'];});
+var SINGULAR_NOUNS={student:'students',customer:'customers',client:'clients',employee:'employees',worker:'workers',teacher:'teachers',manager:'managers',candidate:'candidates',applicant:'applicants',child:'children',man:'men',woman:'women',person:'people',day:'days',year:'years',month:'months',week:'weeks'};
+scan(new RegExp('\\bone of the\\s+('+alt(Object.keys(SINGULAR_NOUNS))+')\\b','gi'),function(m){return['Agreement','“One of the” is followed by a plural noun.','one of the '+SINGULAR_NOUNS[m[1].toLowerCase()]];});
+scan(new RegExp('\\b(each|every)\\s+('+alt(Object.keys(SINGULAR_NOUNS).map(function(k){return SINGULAR_NOUNS[k];}))+')\\b','gi'),function(m){
+var sing=Object.keys(SINGULAR_NOUNS).filter(function(k){return SINGULAR_NOUNS[k]===m[2].toLowerCase();})[0];
+return['Agreement','“'+m[1]+'” is followed by a singular noun.',m[1]+' '+sing];});
+scan(new RegExp('\\b(many|several|various|few)\\s+('+alt(Object.keys(SINGULAR_NOUNS))+')\\b','gi'),function(m){return['Agreement','This quantity word needs a plural noun.',m[1]+' '+SINGULAR_NOUNS[m[2].toLowerCase()]];});
+scan(/\b(two|three|four|five|six|seven|eight|nine|ten|\d+)\s+(year|month|week|day)\s+(experience|work)\b/gi,function(m){
+return['Word choice','Say the length of experience with a plural and “of”.',m[1]+' '+m[2]+'s of '+m[3]];});
+/* --- Pronouns, missing words, double subjects --- */
+scan(/(^|[.!?]\s+)(me and (?:my|the|a)\s+\w+)/gi,function(m){
+var rest=m[2].replace(/^me and /i,'');rest=rest.charAt(0).toUpperCase()+rest.slice(1);
+return['Pronoun','Put the other person first and use “I” as the subject.',m[1]+rest+' and I'];});
+simple(/\bbetween you and I\b/gi,'Pronoun','After “between”, use “me”.','between you and me');
+scan(/\b(for|to|with|from)\s+(he|she|they|we)\b(?=\s*(?:[.,;!?]|$|and\b|but\b|because\b))/gi,function(m){
+var map={he:'him',she:'her',they:'them',we:'us'};
+return['Pronoun','After a preposition, use the object pronoun.',m[1]+' '+map[m[2].toLowerCase()]];});
+scan(/\band myself\s+(\w+)\b/gi,function(m){return['Pronoun','Use “I” as a subject. “Myself” needs “I” earlier in the sentence.','and I '+m[1]];});
+scan(/\b(contact|call|email|message|reach)\s+myself\b/gi,function(m){return['Pronoun','Use “me” here. “Myself” is only for when you act on yourself.',m[1]+' me'];});
+scan(/(^|[.!?]\s+)am\s+(a|an|the|very|not|happy|glad|sorry|ready|sure|from|in|at)\b/gi,function(m){
+return['Missing word','Do not drop “I” at the start. Say the full sentence.',m[1]+'I am '+m[2]];});
+scan(/\b(manager|supervisor|boss|customer|client|teacher|mother|father|director|officer),?\s+(he|she)\s+(\w+)\b/gi,function(m){
+var v=m[3].toLowerCase(),past=PAST_TO_BASE[v]?v:(THIRD_TO_BASE[v]?v:(BASE_SET[v]?thirdForm(v):v));
+return['Pronoun','Do not repeat the subject with he/she. One subject is enough.',m[1]+' '+past];});
+scan(/(^|[.!?]\s+)me,?\s+I\b/gi,function(m){return['Pronoun','One subject is enough. Start with “I”.',m[1]+'I'];});
+var PROFESSIONS='teacher|graduate|student|manager|supervisor|engineer|nurse|doctor|lawyer|accountant|officer|assistant|representative|consultant|designer|developer|analyst|technician|pharmacist|banker|driver|farmer|trader|lecturer|principal|secretary|clerk|cashier';
+scan(new RegExp('\\b(am|is|are|was|were|as)\\s+('+PROFESSIONS+')\\b','gi'),function(m){
+var art=/^[aeiou]/i.test(m[2])?'an':'a';
+return['Article','A singular job or role needs “a” or “an” before it.',m[1]+' '+art+' '+m[2]];});
+/* --- Prepositions and collocations --- */
+var PHRASES=[
+[/\bshould of\b/gi,'Word choice','Say “should have”, not “should of”.','should have'],
+[/\bwould of\b/gi,'Word choice','Say “would have”, not “would of”.','would have'],
+[/\bcould of\b/gi,'Word choice','Say “could have”, not “could of”.','could have'],
+[/\bmust of\b/gi,'Word choice','Say “must have”, not “must of”.','must have'],
+[/\bsuppose to\b/gi,'Verb form','Say “supposed to”.','supposed to'],
+[/\bdidn't used to\b/gi,'Verb form','After “didn’t”, say “use to”.',"didn't use to"],
+[/\b(discuss|discussed|discussing|discusses) about\b/gi,'Preposition','“Discuss” already means talk about. Drop “about”.','$1'],
+[/\b(discuss|discussed|discussing|discusses) on\b/gi,'Preposition','“Discuss” takes the topic directly. Drop “on”.','$1'],
+[/\b(mention|mentioned|mentioning|mentions) about\b/gi,'Preposition','“Mention” takes the thing directly. Drop “about”.','$1'],
+[/\b(describe|described|describing|describes) about\b/gi,'Preposition','“Describe” takes the thing directly. Drop “about”.','$1'],
+[/\b(emphasise|emphasised|emphasising|emphasises) on\b/gi,'Preposition','“Emphasise” takes the point directly. Drop “on”.','$1'],
+[/\b(emphasize|emphasized|emphasizing|emphasizes) on\b/gi,'Preposition','“Emphasize” takes the point directly. Drop “on”.','$1'],
+[/\b(stress|stressed|stressing|stresses) on\b/gi,'Preposition','“Stress” takes the point directly. Drop “on”.','$1'],
+[/\b(return|returned|returning|returns) back\b/gi,'Word choice','“Return” already means go back. Drop “back”.','$1','minor'],
+[/\b(revert|reverted|reverting|reverts) back\b/gi,'Word choice','“Revert” already means go back. Drop “back”.','$1','minor'],
+[/\b(cope|coped|coping|copes) up with\b/gi,'Preposition','Say “cope with”.','$1 with'],
+[/\b(comprises|comprise|comprised|comprising) of\b/gi,'Preposition','Say “comprises” or “is composed of”.','$1'],
+,
+[/\b(consist|consists|consisted|consisting) from\b/gi,'Preposition','Say “consist of”.','$1 of'],
+,
+[/\b(depend|depends|depended|depending) of\b/gi,'Preposition','Say “depend on”.','$1 on'],
+,
+[/\bmarried with\b/gi,'Preposition','Say “married to”.','married to'],
+[/\bafraid from\b/gi,'Preposition','Say “afraid of”.','afraid of'],
+[/\binterested on\b/gi,'Preposition','Say “interested in”.','interested in'],
+[/\bresponsible of\b/gi,'Preposition','Say “responsible for”.','responsible for'],
+[/\bcongratulate (him|her|them|you|me) for\b/gi,'Preposition','Say “congratulate someone on” something.',null],
+[/\baccuse (him|her|them|me) for\b/gi,'Preposition','Say “accuse someone of” something.',null],
+[/\b(participate|participates|participated|participating) on\b/gi,'Preposition','Say “participate in”.','$1 in'],
+[/\b(seek|seeking|seeks) for\b/gi,'Preposition','“Seek” takes the thing directly. Drop “for”.','$1'],
+[/\b(await|awaiting|awaits|awaited) for\b/gi,'Preposition','“Await” takes the thing directly. Drop “for”.','$1'],
+[/\bdespite of\b/gi,'Preposition','Say “despite” or “in spite of”.','despite'],
+[/\bin regards to\b/gi,'Preposition','Say “in regard to” or “regarding”.','in regard to'],
+[/\bwith regards to\b/gi,'Preposition','Say “with regard to” or “regarding”.','with regard to'],
+[/\birregardless\b/gi,'Word choice','Say “regardless”.','regardless'],
+[/\bmake research\b/gi,'Word choice','Say “do research” or “conduct research”.','do research'],
+[/\bmade research\b/gi,'Word choice','Say “did research” or “conducted research”.','did research'],
+[/\bdo a mistake\b/gi,'Word choice','Say “make a mistake”.','make a mistake'],
+[/\bdid a mistake\b/gi,'Word choice','Say “made a mistake”.','made a mistake'],
+[/\bconduct a research\b/gi,'Word choice','Research is uncountable here. Drop “a”.','conduct research'],
+[/\blisten me\b/gi,'Preposition','Say “listen to me”.','listen to me'],
+[/\breply me\b/gi,'Preposition','Say “reply to me”.','reply to me'],
+[/\bexplain me\b/gi,'Preposition','Say “explain to me”.','explain to me'],
+[/\bhow is it like\b/gi,'Word choice','Ask “What is it like?”','what is it like'],
+[/\breason is because\b/gi,'Word choice','Say “the reason is that”.','reason is that','minor'],
+[/\baccording to me\b/gi,'Word choice','Say “in my opinion”.','in my opinion'],
+[/\bas at now\b/gi,'Word choice','Say “as of now” or “currently”.','as of now'],
+[/\bam matured\b/gi,'Word choice','The adjective is “mature”.','am mature'],
+[/\bis matured\b/gi,'Word choice','The adjective is “mature”.','is mature'],
+[/\bare matured\b/gi,'Word choice','The adjective is “mature”.','are mature'],
+[/\bin the internet\b/gi,'Preposition','Say “on the internet”.','on the internet'],
+[/\bon internet\b/gi,'Article','Say “on the internet”.','on the internet','minor'],
+[/\bin social media\b/gi,'Preposition','Say “on social media”.','on social media'],
+[/\bin home\b/gi,'Preposition','Say “at home”.','at home'],
+[/\bgo to home\b/gi,'Preposition','Say “go home”, without “to”.','go home'],
+[/\bcome to home\b/gi,'Preposition','Say “come home”, without “to”.','come home'],
+[/\bgood in (english|maths|mathematics|science|history|geography|biology|chemistry|physics)\b/gi,'Preposition','Say “good at” a subject.',null],
+[/\bapply to (the|a|this|that) (job|role|position|vacancy)\b/gi,'Preposition','Say “apply for” a job. You apply to a company.',null],
+[/\bapplying to (the|a|this|that) (job|role|position|vacancy)\b/gi,'Preposition','Say “applying for” a job. You apply to a company.',null],
+[/\bapplied to (the|a|this|that) (job|role|position|vacancy)\b/gi,'Preposition','Say “applied for” a job. You apply to a company.',null],
+[/\bgraduated (the )?university\b/gi,'Preposition','Say “graduated from university”.',null],
+[/\bborrow (me|him|her|us|them)\b/gi,'Word choice','The person giving lends. Say “lend me”.',null],
+[/\boff the (light|fan|generator|television|tv)\b/gi,'Word choice','Say “switch off the…”.',null],
+[/\bon the (light|fan)\b/gi,'Word choice','Say “switch on the…”.',null],
+[/\bwrote (my|the|an?) exam\b/gi,'Word choice','In standard interview English, say “took my exam”.',null],
+[/\bwrite (my|the|an?) exam\b/gi,'Word choice','In standard interview English, say “take my exam”.',null]
+];
+PHRASES.forEach(function(p){
+if(p[3]){if(p[3].indexOf('$')!==-1){scan(p[0],function(m){return[p[1],p[2],m[0].replace(new RegExp(p[0].source,'i'),p[3]),p[4]];});}else simple(p[0],p[1],p[2],p[3],p[4]);return;}
+scan(p[0],function(m){
+var s=m[0],fix=s
+.replace(/congratulate (\w+) for/i,'congratulate $1 on')
+.replace(/accuse (\w+) for/i,'accuse $1 of')
+.replace(/good in/i,'good at')
+.replace(/apply to/i,'apply for').replace(/applying to/i,'applying for').replace(/applied to/i,'applied for')
+.replace(/graduated (the )?university/i,'graduated from university')
+.replace(/borrow (me|him|her|us|them)/i,'lend $1')
+.replace(/^off the/i,'switch off the').replace(/^on the/i,'switch on the')
+.replace(/wrote (my|the|an?) exam/i,'took $1 exam').replace(/write (my|the|an?) exam/i,'take $1 exam');
+return[p[1],p[2],fix,p[4]];});
+});
+scan(new RegExp('\\bcapable to\\s+('+BASE_ALT+')\\b','gi'),function(m){return['Preposition','Say “capable of” plus -ing, or “able to” plus the base verb.','capable of '+ingForm(m[1].toLowerCase())];});
+simple(/\bhave ability\b/gi,'Article','Say “have the ability”.','have the ability','minor');
+simple(/\bto office\b/gi,'Article','Say “to the office”.','to the office','minor');
+scan(/\b(arrive|arrives|arrived|arriving) to\b/gi,function(m){return['Preposition','Say “arrive at” a place, or “arrive in” a city or country.',m[1]+' at'];});
+scan(/\b(enter|enters|entered|entering) into (the|a|my|our|your) (office|room|building|school|hospital|classroom|hall)\b/gi,function(m){
+return['Preposition','“Enter” a place directly. “Enter into” is for agreements.',m[1]+' '+m[2]+' '+m[3]];});
+scan(/\b(requested|request|requests|requesting) for\b/gi,function(m){return['Preposition','“Request” takes the thing directly. Drop “for”.',m[1]];});
+scan(/\b(in|at) (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi,function(m){return['Preposition','Days of the week take “on”.','on '+m[2]];});
+scan(/\bon (january|february|march|april|may|june|july|august|september|october|november|december)\b(?!\s+\d)/gi,function(m){return['Preposition','Months take “in”. A specific date takes “on”.','in '+m[1]];});
+scan(/\bat (lagos|abuja|ibadan|abeokuta|kano|enugu|jos|kaduna|benin|owerri|uyo|ilorin|akure|osogbo)\b(\s+\w+)?/gi,function(m){
+if(m[2]&&/^\s+(airport|university|hotel|office|branch|station|port|market|school|hospital|state)$/i.test(m[2]))return null;
+return['Preposition','Cities take “in”, not “at”.','in '+m[1]+(m[2]||'')];});
+/* --- Double negatives, although/but, because/so --- */
+scan(/\b(don't|doesn't|didn't|can't|cannot|does not|do not|did not|can not)\s+(have|has|see|saw|know|knew|get|got|do|did|say|said)\s+(no|nothing|nobody|nowhere|never)\b/gi,function(m){
+var map={no:'any',nothing:'anything',nobody:'anybody',nowhere:'anywhere',never:'ever'};
+return['Word choice','One negative is enough. The second negative word changes to any- form.',m[1]+' '+m[2]+' '+map[m[3].toLowerCase()]];});
+scan(/\balthough\b([^.!?]*?),\s*but\b/gi,function(m){
+return['Word choice','“Although” and “but” do the same job. Use one.','although'+m[1]+',','minor'];});
+scan(/(^|[.!?]\s+)because\b([^.!?]*?),\s*so\b/gi,function(m){
+return['Word choice','“Because” and “so” do the same job. Use one.',m[1]+'because'+m[2]+',','minor'];});
+/* --- Spelling of contractions and repeated words (minor) --- */
+var CONTRACTIONS={dont:"don't",doesnt:"doesn't",didnt:"didn't",cant:"can't",wont:"won't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",werent:"weren't",havent:"haven't",hasnt:"hasn't",couldnt:"couldn't",shouldnt:"shouldn't",wouldnt:"wouldn't",im:"I'm",ive:"I've",ill:"I'll",thats:"that's",whats:"what's"};
+Object.keys(CONTRACTIONS).forEach(function(w){
+if(w==='ill')return;
+simple(new RegExp('\\b'+w+'\\b','gi'),'Spelling','Write the contraction with an apostrophe.',CONTRACTIONS[w],'minor');});
+simple(/\bi\b/g,'Spelling','The pronoun “I” is always capital.','I','minor');
+scan(/\b(\w+) \1\b/gi,function(m){
+if(/^(ha|very|really|so|had|that)$/i.test(m[1]))return null;
+return['Word choice','Repeated word. Say it once.',m[1],'minor'];});
+/* Remove overlaps: earliest start wins, longest span wins ties. */
+found.sort(function(a,b){return a.start-b.start||(b.end-b.start)-(a.end-a.start);});
+var kept=[],lastEnd=-1;
+found.forEach(function(i){if(i.start>=lastEnd){kept.push(i);lastEnd=i.end;}});
+return kept;
+}
+function correctedText(raw,issues){
+var out=String(raw||''),sorted=(issues||[]).slice().sort(function(a,b){return b.start-a.start;});
+sorted.forEach(function(i){out=out.slice(0,i.start)+i.fix+out.slice(i.end);});
+return out;
+}
+var PAST_MARKERS=Object.keys(PAST_TO_BASE).concat(['was','were','had','did','been']);
+var PRESENT_MARKERS=['am','is','are','have','has','do','does'].concat(Object.keys(THIRD_TO_BASE));
+var FUTURE_MARKERS=['will','going to','plan to','intend to','hope to','would like to','shall'];
 var STAR=['situation','task','action','result','because','so i','then i','after that','as a result','improved','reduced','increased','resolved','completed','delivered'];
-var RULES=[
-[/\bI (is|are|has|does|were)\b/gi,'Subject and verb do not match after “I”.','I am / I have / I do / I was'],
-[/\b(he|she|it) (are|were|have|do|don't)\b/gi,'Third person singular needs its matching verb.','he/she/it is, was, has, does, doesn’t'],
-[/\b(they|we|you) was\b/gi,'Plural subject with “was”.','they/we/you were'],
-[/\bdid (went|came|saw|took|gave|made|did|ran|spoke|wrote|chose)\b/gi,'After “did”, use the base verb.','did go / did come / did see'],
-[/\bto (went|came|saw|took|gave|made|ran|spoke|wrote)\b/gi,'After “to”, use the base verb.','to go / to come / to see'],
-[/\bwill (went|came|saw|took|gave|made|ran|spoke|wrote|is|are)\b/gi,'After “will”, use the base verb.','will go / will be'],
-[/\b(am|is|are) (go|come|work|handle|manage|do|make)\b/gi,'Continuous tense needs -ing, or drop am/is/are.','I am going / I go'],
-[/\bmore (better|easier|faster|stronger|higher|lower)\b/gi,'Double comparative.','better / easier / faster'],
-[/\bmost (easiest|best|fastest|strongest)\b/gi,'Double superlative.','easiest / best / fastest'],
-[/\ba (hour|honest|heir)\b/gi,'Use “an” before a vowel sound.','an hour / an honest answer'],
-[/\ban (university|user|one|european)\b/gi,'Use “a” before a “yoo/wun” sound.','a university / a user'],
-[/\bme and (my|the|a)\b/gi,'Start with the other person and use “I”.','My manager and I'],
-[/\bI am having (experience|knowledge|skills?)\b/gi,'Experience is usually simple present.','I have experience'],
-[/\byesterday I (go|come|work|handle|manage|do|make|see|take)\b/gi,'“Yesterday” needs past tense.','Yesterday I went / worked / handled'],
-[/\blast (year|month|week) I (go|come|work|handle|manage|do|make|see|take)\b/gi,'Finished past period needs past tense.','Last year I worked / handled'],
-[/\bdoesn't (has|does|goes|works|handles)\b/gi,'After “doesn’t”, use the base verb.','doesn’t have / doesn’t go'],
-[/\b(\w+) \1\b/gi,'Repeated word.','Say the word once']];
 function wordsOf(t){return String(t||'').toLowerCase().match(/[a-z']+/g)||[];}
 function countPhrase(t,p){var m=String(t||'').toLowerCase().match(new RegExp('\\b'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','g'));return m?m.length:0;}
 function clamp(n){return Math.max(0,Math.min(100,Math.round(n)));}
@@ -100,17 +387,18 @@ var sc=Math.max(sentences.length,wc?1:0),avg=sc?wc/sc:0,seconds=Number(opts.seco
 var wpm=seconds>=8&&wc?Math.round(wc/(seconds/60)):0;
 var fillers=0,detail=[];FILLERS.forEach(function(f){var c=countPhrase(lower,f);if(c){fillers+=c;detail.push(f+' ×'+c);}});
 var like=countPhrase(lower,'like');if(like&&like<3){fillers-=like;detail=detail.filter(function(d){return d.indexOf('like')!==0;});}
-var issues=[];RULES.forEach(function(r){var m,re=new RegExp(r[0].source,'gi'),seen=0;while((m=re.exec(raw))!==null&&seen<2){if(r[1]==='Repeated word.'&&/^(ha|very|really|so)$/i.test(m[1]))continue;issues.push({snippet:m[0],note:r[1],fix:r[2]});seen++;}});
-var past=PAST.reduce(function(a,w){return a+countPhrase(lower,w);},0)+(lower.match(/\b[a-z]{3,}ed\b/g)||[]).length;
-var present=PRESENT.reduce(function(a,w){return a+countPhrase(lower,w);},0);
-var future=FUTURE.reduce(function(a,w){return a+countPhrase(lower,w);},0);
+var issues=grammarIssues(raw);
+var past=PAST_MARKERS.reduce(function(a,w){return a+countPhrase(lower,w);},0);
+var present=PRESENT_MARKERS.reduce(function(a,w){return a+countPhrase(lower,w);},0)+(lower.match(new RegExp('\\b(i|you|we|they)\\s+('+BASE_ALT+')\\b','g'))||[]).length;
+var future=FUTURE_MARKERS.reduce(function(a,w){return a+countPhrase(lower,w);},0);
 var tt=Math.max(past+present+future,1);
 var tense={past:past,present:present,future:future,pastPct:Math.round(past/tt*100),presentPct:Math.round(present/tt*100),futurePct:Math.round(future/tt*100)};
 var star=STAR.reduce(function(a,w){return a+countPhrase(lower,w);},0);
 var numbers=(raw.match(/\b\d[\d,.]*\s*(%|percent|people|customers|clients|days|weeks|months|years)?/gi)||[]).length;
 var keywords=(opts.keywords||[]).filter(function(k){return lower.indexOf(k)!==-1;});
 var completion=wc===0?0:clamp(wc/1.1);if(wc>0&&wc<35)completion=Math.min(completion,38);if(wc>260)completion=Math.max(55,completion-Math.round((wc-260)/12));
-var grammar=wc===0?0:clamp(100-issues.length*14-(avg>34?12:0)-(avg>0&&avg<5&&wc>40?10:0));
+var grammarPenalty=issues.reduce(function(a,i){return a+(i.severity==='minor'?4:10);},0);
+var grammar=wc===0?0:clamp(100-Math.min(grammarPenalty,90)-(avg>34?10:0)-(avg>0&&avg<5&&wc>40?8:0));
 var structure=wc===0?0:clamp(28+Math.min(star,6)*10+(sc>=4?14:sc*3)+(avg>=9&&avg<=24?10:0));
 var relevance=wc===0?0:clamp(30+keywords.length*11+Math.min(numbers,3)*9+Math.min(star,4)*5);
 var delivery=wc===0?0:clamp(100-Math.max(0,fillers-2)*9-(wpm&&(wpm<75||wpm>185)?18:0)-(wpm&&(wpm<95||wpm>165)?8:0));
@@ -137,8 +425,8 @@ else if(exp==='past'&&tense.pastPct>=35)note='Tense fit is good: the story is to
 else if(exp==='future'&&wc>=35&&future===0)note='This is a future or closing question. Add a clear future line: “I will…”, “I can start…”, “I would ask…”';
 else if(exp==='present'&&wc>=45&&tense.presentPct<20)note='This question is about how you work now. Anchor it in present tense: “I handle… I check… I follow up…”';
 else if(wc>=45)note='Tense mix: past '+tense.pastPct+'%, present '+tense.presentPct+'%, future '+tense.futurePct+'%. That balance suits this question.';
-return{words:wc,sentences:sc,avgSentence:Math.round(avg*10)/10,seconds:seconds,wpm:wpm,fillers:fillers,fillerDetail:detail,issues:issues.slice(0,6),tense:tense,tenseNote:note,star:star,numbers:numbers,keywords:keywords,scores:{confidence:confidence,completion:completion,grammar:grammar,structure:structure,relevance:relevance,delivery:delivery},strengths:strengths.slice(0,4),fixes:fixes.slice(0,4)};}
-if(typeof module!=='undefined'&&module.exports)module.exports={analyseAnswer:analyseAnswer,ROLE_BANK:ROLE_BANK};
+return{words:wc,sentences:sc,avgSentence:Math.round(avg*10)/10,seconds:seconds,wpm:wpm,fillers:fillers,fillerDetail:detail,issues:issues.slice(0,10),issueCount:issues.length,corrected:correctedText(raw,issues),tense:tense,tenseNote:note,star:star,numbers:numbers,keywords:keywords,scores:{confidence:confidence,completion:completion,grammar:grammar,structure:structure,relevance:relevance,delivery:delivery},strengths:strengths.slice(0,4),fixes:fixes.slice(0,4)};}
+if(typeof module!=='undefined'&&module.exports)module.exports={analyseAnswer:analyseAnswer,grammarIssues:grammarIssues,correctedText:correctedText,ROLE_BANK:ROLE_BANK};
 if(typeof document==='undefined')return;
 var $=function(id){return document.getElementById(id);};
 var roleKey=localStorage.getItem('wn-iv-role')||'general';if(!ROLE_BANK[roleKey])roleKey='general';
@@ -167,6 +455,7 @@ $('qMeta').textContent='Question '+(cur+1)+' of '+qs.length+' • '+x.tag+' • 
 $('qText').textContent=x.q;$('qHint').textContent='Coach hint: '+x.hint;$('answer').value=store[key()]||'';
 updateCount();renderList();resetTimer();
 $('feedback').innerHTML='<b>Your feedback will appear here</b><p>Answer by voice or text, then tap <b>Get feedback</b>. You will see a confidence score, English and tense checks, filler words, pace and exactly what to fix. Transparent rule-based practice feedback on this device, not a human judgement and never an accent score.</p>';}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function bar(label,v){return '<div class="scoreRow"><span>'+label+'</span><div class="scoreTrack"><i style="width:'+v+'%"></i></div><b>'+v+'</b></div>';}
 function showFeedback(){save();var x=questions()[cur];var a=analyseAnswer($('answer').value,{seconds:elapsed,keywords:ROLE_BANK[roleKey].keywords,expectedTense:x.tense});
 if(a.words<8){$('ivMsg').textContent='Give a fuller answer first, by voice or text, then get feedback.';return;}
@@ -176,7 +465,7 @@ var html='<div class="confHead"><div class="confRing" style="--p:'+a.scores.conf
 html+=bar('Answer completeness',a.scores.completion)+bar('English & grammar',a.scores.grammar)+bar('Structure',a.scores.structure)+bar('Role relevance & proof',a.scores.relevance)+bar('Delivery & pace',a.scores.delivery);
 html+='<h4>Tense check</h4><p>'+a.tenseNote+'</p><div class="tenseRow"><span>Past <b>'+a.tense.pastPct+'%</b></span><span>Present <b>'+a.tense.presentPct+'%</b></span><span>Future <b>'+a.tense.futurePct+'%</b></span></div>';
 if(a.strengths.length)html+='<h4>What sounded confident</h4><ul>'+a.strengths.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
-if(a.issues.length)html+='<h4>English fixes</h4><ul>'+a.issues.map(function(i){return '<li>“'+i.snippet+'” — '+i.note+' Say: <b>'+i.fix+'</b>.</li>';}).join('')+'</ul>';
+if(a.issues.length){html+='<h4>English fixes ('+a.issueCount+')</h4><ul class="issueList">'+a.issues.map(function(i){return '<li><span class="issueCat">'+esc(i.category)+'</span> “'+esc(i.snippet)+'” → <b>'+esc(i.fix)+'</b><br><small>'+esc(i.note)+'</small></li>';}).join('')+'</ul>';if(a.issueCount>a.issues.length)html+='<p><small>Showing the first '+a.issues.length+' fixes. Correct these, answer again, and the next ones will show.</small></p>';if(a.corrected&&a.corrected!==$('answer').value.trim())html+='<h4>Try saying it like this</h4><p class="correctedBox">'+esc(a.corrected)+'</p><p><small>Read the corrected version out loud once, then answer again in your own words.</small></p>';}
 if(a.fixes.length)html+='<h4>Do this next attempt</h4><ul>'+a.fixes.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
 html+='<p class="coachFine">Rule-based practice feedback from your transcript: length, structure, role proof, common grammar and tense patterns, fillers and pace. It does not judge your accent or decide hiring.</p>';
 $('feedback').innerHTML=html;$('ivMsg').textContent='Feedback ready. Improve one thing, answer again, and watch the score move.';renderList();}
@@ -211,6 +500,7 @@ $('nextQ').onclick=function(){save();stopListening();if(cur<questions().length-1
 $('prevQ').onclick=function(){save();stopListening();if(cur>0){cur--;render();}};
 $('answer').oninput=function(){updateCount();save();};
 $('sampleBtn').onclick=function(){$('answer').value='I am a customer service professional and I have worked with customers in a bank. Last year, a customer came in angry because a transfer had failed twice. I listened first, I checked the record, and I called the operations team while the customer waited. We found the error and we reversed the charge the same day. The customer thanked me and later opened another account with us. I learned that calm listening and clear updates build trust, and I will bring that same care to this role.';elapsed=42;updateCount();save();showFeedback();};
+var errorBtn=$('errorSampleBtn');if(errorBtn)errorBtn.onclick=function(){$('answer').value='Am a graduate and I has worked in a bank since three years. Yesterday I go to office and my manager he tell me that a customer don\'t has her card. I did not went back, I resolves it and she was very much happy. If I will get this job, I will to bring more better results.';elapsed=38;updateCount();save();showFeedback();};
 $('clearBtn').onclick=function(){if(!window.confirm('Clear saved answers and scores for this role on this device?'))return;Object.keys(store).forEach(function(k){if(k.indexOf(roleKey+':'+level+':')===0)delete store[k];});Object.keys(results).forEach(function(k){if(k.indexOf(roleKey+':'+level+':')===0)delete results[k];});localStorage.setItem('wn-iv-coach',JSON.stringify(store));localStorage.setItem('wn-iv-results',JSON.stringify(results));cur=0;render();};
 $('notes').value=localStorage.getItem('wn-iv-notes')||'';$('notes').oninput=function(e){localStorage.setItem('wn-iv-notes',e.target.value);};
 $('ivForm').onsubmit=function(e){e.preventDefault();$('ivFormMsg').textContent='Preview only: nothing was submitted. On approval this request enters the admin queue like CV Studio.';};
