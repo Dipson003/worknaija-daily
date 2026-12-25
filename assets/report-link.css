@@ -20,3 +20,14 @@
   .reportActions{flex-direction:column}
   .reportBtn{width:100%;box-sizing:border-box}
 }
+
+/* Report-link reliability fix: keep the existing look, make the tap target
+   unmistakably interactive, and briefly outline the destination card. */
+a[data-report-link],a.footerReport{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.reportActions{position:relative;z-index:2}
+.reportBtn{position:relative;z-index:2}
+.reportBtn:focus-visible,a.footerReport:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+#report.reportTarget{outline:3px solid #b91c1c;outline-offset:4px;box-shadow:0 0 0 6px #fee2e2}
+@media(max-width:620px){
+  .reportBtn{min-height:54px;padding:12px 16px}
+}

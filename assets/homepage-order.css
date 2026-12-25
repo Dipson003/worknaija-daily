@@ -1,0 +1,25 @@
+/* Homepage section order: explicit at every width.
+   Loaded last so no visible section can fall back to flex order 0
+   and jump above the hero on desktop or mobile. */
+main#home{display:flex;flex-direction:column}
+main#home>.hero{order:1}
+main#home>.wnTicker{order:2}
+main#home>.wnPassport{order:3}
+main#home>#categories{order:4}
+main#home>#jobs{order:5}
+main#home>.wnJourney{order:6}
+main#home>.landingPaths{order:7}
+main#home>#roadmap-tools{order:8}
+main#home>#pricing{order:9}
+main#home>#how{order:10}
+main#home>.honestStats{order:11}
+main#home>#faq{order:12}
+main#home>#trust{order:13}
+main#home>#legal{order:14}
+/* Legacy duplicate sections remain hidden by the existing design;
+   give them explicit orders too so re-enabling one cannot reorder the page. */
+main#home>.intentPaths{order:15}
+main#home>.notice{order:16}
+main#home>#career-tips{order:17}
+main#home>#cv-studio-cta{order:18}
+main#home>#sales-kit{order:19}
