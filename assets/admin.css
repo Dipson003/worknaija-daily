@@ -172,3 +172,74 @@ footer a{color:#dbeafe}
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Admin dashboard v2: modelled KPI cards, feature, donut, activity (approved 2026-12-25) */
+.adminDashboard{background:linear-gradient(180deg,#dbeafe 0,var(--bg) 300px);padding:34px 4vw 56px}
+.dashHero{align-items:flex-start}
+.dashHero h2{font-size:clamp(34px,4vw,54px);color:var(--navy)}
+.dashboardActions{align-items:center}
+.syncCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:13px;color:var(--muted)}
+.syncCard b{display:block;color:var(--emerald-mid)}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--emerald),var(--navy2));color:#fff;font-weight:900;border:3px solid #fff;box-shadow:0 8px 24px #071a3333}
+.dashTabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+.dashTab{white-space:nowrap}
+.dashGrid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-bottom:22px}
+.dashMetrics{grid-column:span 8;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0}
+.kpiCard{background:#fff;border:1px solid #fff;border-radius:22px;padding:22px;box-shadow:0 14px 38px #071a3312;min-width:0}
+.kpiCard h3{margin:0;font-size:17px;font-family:Inter,system-ui,sans-serif;letter-spacing:0}
+.cardHead{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dots{color:#94a3b8;font-weight:900}
+.kpiNum{font-size:42px;font-weight:900;letter-spacing:-.04em;color:var(--navy);line-height:1;margin:12px 0 8px;word-break:break-word}
+.delta{display:inline-block;background:var(--emerald-soft);color:var(--emerald-deep);border-radius:999px;padding:3px 8px;font-size:12px;font-weight:900;margin-left:7px;vertical-align:middle;letter-spacing:0}
+.kpiLabel{color:var(--muted);font-weight:700;line-height:1.5}
+.ticks{display:flex;gap:3px;align-items:end;height:34px;margin-top:16px}
+.ticks i{flex:1;background:linear-gradient(180deg,var(--emerald),#a7f3d0);border-radius:3px;min-height:8px;height:55%}
+.ticks i:nth-child(3n){height:70%}.ticks i:nth-child(4n){height:100%}.ticks i:nth-child(5n){height:45%}
+.ticks i.off{background:#e2e8f0}
+.featureCard{grid-column:span 4;grid-row:span 1;color:#fff;background:radial-gradient(circle at 85% 0,#34d39988,transparent 36%),linear-gradient(160deg,#0b2a52,#047857);border:0;border-radius:22px;margin:0;overflow:hidden}
+.featureCard h3{color:#d1fae5;font-family:Inter,system-ui,sans-serif;font-size:17px}
+.featureNum{font-size:58px;font-weight:900;letter-spacing:-.05em;margin:14px 0 4px;line-height:1}
+.featureCard p{color:#d1fae5;line-height:1.55}
+.featureBars{display:flex;align-items:end;gap:10px;height:150px;margin-top:20px;border-bottom:1px solid #ffffff55;padding:0 4px 26px}
+.featureBars i{flex:1;background:linear-gradient(180deg,#fff,#a7f3d0);border-radius:9px 9px 3px 3px;position:relative;min-height:12px}
+.featureBars i:after{content:attr(data-m);position:absolute;left:50%;transform:translateX(-50%);bottom:-24px;font-size:11px;color:#d1fae5;font-weight:800}
+.attentionCard,.donutCard{grid-column:span 6;margin:0;border-radius:22px}
+.activityCard{grid-column:span 8;margin:0;border-radius:22px}
+.creditCard,.darkCard,.auditCard{grid-column:span 4;margin:0;border-radius:22px}
+.auditCard{grid-column:span 4}
+.pill{background:#eef4ff;color:var(--navy2);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900;white-space:nowrap}
+.pill.green{background:#d1fae5;color:var(--emerald-deep)}
+.donutWrap{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center;margin-top:12px}
+.donut{width:164px;height:164px;border-radius:50%;display:grid;place-items:center;margin:auto}
+.donutInner{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:900;color:var(--navy);font-size:26px}
+.donutInner small{display:block;color:var(--muted);font-weight:750;font-size:13px}
+.legend{display:grid;gap:12px}
+.legend div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.monthBars{display:flex;align-items:end;gap:14px;height:220px;padding:18px 8px 28px;border-bottom:1px solid var(--line)}
+.monthBars i{flex:1;border-radius:14px 14px 4px 4px;background:repeating-linear-gradient(135deg,#93c5fd 0 7px,#bfdbfe 7px 14px);position:relative;min-height:24px}
+.monthBars i.hot{background:linear-gradient(180deg,var(--emerald),var(--emerald-mid))}
+.monthBars i:after{content:attr(data-m);position:absolute;left:50%;transform:translateX(-50%);bottom:-24px;font-size:11px;color:var(--muted);font-weight:800}
+.creditNum{font-size:40px;font-weight:900;color:var(--navy);letter-spacing:-.04em;margin:10px 0;word-break:break-word}
+.darkCard{background:linear-gradient(145deg,#020617,var(--navy));color:#fff;border:0}
+.darkCard p{color:#cbd5e1;line-height:1.55}
+.darkEyebrow{color:#6ee7b7}
+.darkNum{font-size:46px;font-weight:900;letter-spacing:-.04em;margin:12px 0;line-height:1}
+.metrics article.kpiCard{border:1px solid #fff}
+@media(max-width:1050px){
+  .dashMetrics{grid-column:1/-1}
+  .featureCard,.attentionCard,.donutCard,.activityCard,.creditCard,.darkCard,.auditCard{grid-column:span 6}
+}
+@media(max-width:700px){
+  .adminDashboard{padding:24px 14px 40px}
+  .dashGrid{gap:14px}
+  .dashMetrics{grid-template-columns:1fr 1fr;gap:14px}
+  .kpiCard{padding:17px}
+  .kpiNum{font-size:30px}
+  .delta{display:block;width:max-content;margin:7px 0 0}
+  .featureCard,.attentionCard,.donutCard,.activityCard,.creditCard,.darkCard,.auditCard{grid-column:1/-1}
+  .featureNum{font-size:48px}
+  .donutWrap{grid-template-columns:1fr}
+  .monthBars{height:170px;gap:8px}
+  .dashboardActions{width:100%}
+}

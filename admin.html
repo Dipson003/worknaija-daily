@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/admin.css?v=20261225-admincompact">
+<link rel="stylesheet" href="assets/admin.css?v=20261225-admindash">
 </head>
 <body>
 <header class="top">
@@ -124,13 +124,15 @@ on conflict (id) do update set role = 'owner';</pre>
   </section>
 
   <section id="dashboardView" class="adminDashboard hidden" aria-labelledby="dashboardTitle">
-    <div class="head">
+    <div class="head dashHero">
       <div>
         <p class="eyebrow">Protected dashboard</p>
         <h2 id="dashboardTitle">Owner monitoring centre</h2>
         <p id="dashboardIdentity"></p>
       </div>
       <div class="dashboardActions">
+        <div class="syncCard"><span>Last sync</span><b id="lastSync">Just now</b></div>
+        <div id="dashboardAvatar" class="avatar" aria-hidden="true">W</div>
         <button id="refreshDashboard" class="btn ghost" type="button">Refresh data</button>
         <button id="logoutBtn2" class="btn" type="button">Log out</button>
       </div>
@@ -150,18 +152,23 @@ on conflict (id) do update set role = 'owner';</pre>
     </div>
 
     <section class="tabPanel" data-panel="overview" aria-label="Overview">
-      <div id="overviewMetrics" class="metrics"></div>
-      <div id="overviewErrors"></div>
-      <div class="two">
-        <div class="panel">
-          <div class="panelHead"><div><p class="eyebrow">Review queue</p><h3>Jobs needing attention</h3></div></div>
+      <div class="dashGrid">
+        <div id="overviewMetrics" class="metrics dashMetrics"></div>
+        <article class="panel featureCard" id="overviewFeature" aria-label="Employers and categories"></article>
+        <div class="panel attentionCard">
+          <div class="panelHead"><div><p class="eyebrow">Top queue</p><h3>Needs attention</h3></div><span class="pill">This week</span></div>
           <div id="overviewJobs"></div>
         </div>
-        <div class="panel">
+        <article class="panel donutCard" id="overviewDonut" aria-label="Jobs by status"></article>
+        <article class="panel activityCard" id="overviewActivity" aria-label="Activity by month"></article>
+        <article class="panel creditCard" id="overviewCredits" aria-label="Revenue credits"></article>
+        <article class="panel darkCard" id="overviewDark" aria-label="Events last 7 days"></article>
+        <div class="panel auditCard">
           <div class="panelHead"><div><p class="eyebrow">Audit log</p><h3>Recent staff actions</h3></div></div>
           <div id="overviewAudit"></div>
         </div>
       </div>
+      <div id="overviewErrors"></div>
     </section>
 
     <section class="tabPanel hidden" data-panel="jobs" aria-label="Jobs">
@@ -365,7 +372,7 @@ on conflict (id) do update set role = 'owner';</pre>
   <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
-<script src="assets/auth-config.js?v=20261225-admincompact"></script>
-<script src="assets/admin.js?v=20261225-admincompact"></script>
+<script src="assets/auth-config.js?v=20261225-admindash"></script>
+<script src="assets/admin.js?v=20261225-admindash"></script>
 </body>
 </html>

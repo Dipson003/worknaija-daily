@@ -350,6 +350,13 @@
     document.title = "Admin Dashboard | WorkNaija Daily";
     const info = roleInfo();
     $("#sessionBadge").textContent = `${info.label} • ${profile.email || session.email}`;
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    const firstName = String(profile.full_name || "").trim().split(/\s+/)[0];
+    $("#dashboardTitle").textContent = firstName ? `${greeting}, ${firstName}` : `${info.label} monitoring centre`;
+    const initials = String(profile.full_name || profile.email || session.email || "W").trim().split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("") || "W";
+    const avatar = $("#dashboardAvatar");
+    if (avatar) avatar.textContent = initials;
     $("#dashboardIdentity").textContent = `${profile.full_name ? `${profile.full_name} (${profile.email || session.email})` : (profile.email || session.email)} signed in as ${info.label}. Role verified against public.profiles.`;
     $("#permissionBanner").innerHTML = `<b>${esc(info.label)} permissions:</b> ${esc(info.summary)}`;
     applyTabPermissions();
@@ -426,6 +433,8 @@
     if (info.canViewStaff) tasks.push(loadSection("profiles", "profiles?select=*&order=created_at.asc&limit=500"));
     await Promise.all(tasks);
     renderAll();
+    const sync = $("#lastSync");
+    if (sync) sync.textContent = new Date().toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" });
     const failed = Object.keys(state.errors);
     setMessage("#dashboardMessage",
       failed.length ? `Loaded with problems in: ${failed.join(", ")}. Details are shown in each section; nothing has been filled in with placeholder numbers.` : `Live data loaded ${new Date().toLocaleTimeString("en-NG")}.`,
@@ -467,33 +476,46 @@
 
   /* ---------- overview ---------- */
 
-  function metricCard(value, label) {
-    return `<article><b>${esc(value)}</b><span>${esc(label)}</span></article>`;
+  function tickBars(active) {
+    const total = 14;
+    const on = Math.max(0, Math.min(total, Math.round(Number(active) || 0)));
+    return `<div class="ticks" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < on ? "" : "off"}"></i>`).join("")}</div>`;
+  }
+
+  function metricCard(value, label, sub = "", delta = "", ticks = null) {
+    return `<article class="kpiCard"><div class="cardHead"><h3>${esc(label)}</h3><span class="dots" aria-hidden="true">•••</span></div><div class="kpiNum">${esc(value)}${delta ? `<span class="delta">${esc(delta)}</span>` : ""}</div>${sub ? `<div class="kpiLabel">${esc(sub)}</div>` : ""}${ticks === null ? "" : tickBars(ticks)}</article>`;
   }
 
   function renderOverview() {
     const info = roleInfo();
     const jobs = state.jobs;
     const count = (status) => jobs.filter((job) => job.status === status).length;
+    const pending = count("pending_review");
+    const drafts = count("draft");
+    const approved = count("approved");
+    const published = count("published");
+    const reviewQueue = pending + drafts;
+    const cvOpen = state.cvRequests.filter((row) => ["queued", "in_progress"].includes(row.status)).length;
+    const paymentsPending = state.payments.filter((row) => row.status === "pending").length;
+    const revenue = state.payments.filter((row) => PAID_STATUSES.includes(row.status)).reduce((sum, row) => sum + paymentKobo(row), 0);
+    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const eventsWeek = state.events.filter((row) => new Date(row.created_at).getTime() >= weekAgo).length;
+    const openReports = state.reports.filter((row) => (row.status || "open") === "open").length;
     const cards = [
-      metricCard(state.errors.jobs ? "—" : count("published"), "Published jobs"),
-      metricCard(state.errors.jobs ? "—" : count("pending_review"), "Pending review"),
-      metricCard(state.errors.jobs ? "—" : count("draft"), "Drafts"),
-      metricCard(state.errors.jobs ? "—" : count("approved"), "Approved, not published")
+      metricCard(state.errors.jobs ? "—" : published, "Published jobs", "Verified official routes", "live", published),
+      metricCard(state.errors.jobs ? "—" : reviewQueue, "Review queue", `${pending} pending review • ${drafts} drafts`, reviewQueue ? "action" : "clear", reviewQueue)
     ];
     if (info.canCv) {
-      cards.push(metricCard(state.errors.cvRequests ? "—" : state.cvRequests.filter((row) => ["queued", "in_progress"].includes(row.status)).length, "CV requests open"));
+      cards.push(metricCard(state.errors.cvRequests ? "—" : cvOpen, "CV requests open", "Muse CV Studio private queue", cvOpen ? "queued" : "clear", cvOpen));
+    } else {
+      cards.push(metricCard(state.errors.jobs ? "—" : approved, "Approved, not published", "Ready for Owner or Admin to publish", approved ? "ready" : "clear", approved));
     }
     if (info.canPayments) {
-      cards.push(metricCard(state.errors.payments ? "—" : state.payments.filter((row) => row.status === "pending").length, "Payments pending"));
-      cards.push(metricCard(state.errors.payments ? "—" : fmtNaira(state.payments.filter((row) => PAID_STATUSES.includes(row.status)).reduce((sum, row) => sum + paymentKobo(row), 0)), "Approved revenue"));
-    }
-    if (info.canAnalytics) {
-      const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-      cards.push(metricCard(state.errors.events ? "—" : state.events.filter((row) => new Date(row.created_at).getTime() >= weekAgo).length, "Events, last 7 days"));
-    }
-    if (isOwnerAdmin()) {
-      cards.push(metricCard(state.errors.reports ? "—" : state.reports.filter((row) => (row.status || "open") === "open").length, "Open reports"));
+      cards.push(metricCard(state.errors.payments ? "—" : fmtNaira(revenue), "Approved revenue", `${paymentsPending} payments pending`, "", paymentsPending));
+    } else if (info.canAnalytics) {
+      cards.push(metricCard(state.errors.events ? "—" : eventsWeek, "Events, last 7 days", "Page, job, apply and CV activity", "", eventsWeek));
+    } else {
+      cards.push(metricCard(state.errors.jobs ? "—" : approved, "Approved, not published", "Ready to go live", approved ? "ready" : "clear", approved));
     }
     $("#overviewMetrics").innerHTML = cards.join("");
 
@@ -522,6 +544,47 @@
         : state.auditLogs.length
           ? state.auditLogs.slice(0, 8).map(auditCard).join("")
           : `<p class="emptyState">No audit events recorded yet.</p>`;
+
+    const feature = $("#overviewFeature");
+    if (feature) {
+      const monthCounts = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(); d.setMonth(d.getMonth() - (6 - i));
+        return jobs.filter((job) => { const c = new Date(job.created_at); return c.getFullYear() === d.getFullYear() && c.getMonth() === d.getMonth(); }).length;
+      });
+      const maxMonth = Math.max(1, ...monthCounts);
+      const monthLabels = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setMonth(d.getMonth() - (6 - i)); return d.toLocaleString("en-NG", { month: "short" })[0]; });
+      feature.innerHTML = `<div class="cardHead"><h3>Employers & categories</h3><span aria-hidden="true">•••</span></div><div class="featureNum">${state.errors.employers ? "—" : state.employers.length}</div><p><b>${state.errors.employers ? "—" : state.employers.length} employers</b> across <b>${state.errors.categories ? "—" : state.categories.length} categories</b>. Medicine, law, tech, NGO, remote, relocation and every good job anywhere.</p><div class="featureBars" aria-hidden="true">${monthCounts.map((n, i) => `<i style="height:${Math.max(12, Math.round(n / maxMonth * 100))}%" data-m="${esc(monthLabels[i])}"></i>`).join("")}</div>`;
+    }
+
+    const donut = $("#overviewDonut");
+    if (donut) {
+      const total = Math.max(1, published + pending + drafts + approved);
+      const p1 = published / total * 100, p2 = p1 + pending / total * 100, p3 = p2 + drafts / total * 100;
+      donut.innerHTML = `<div class="panelHead"><div><p class="eyebrow">Jobs by status</p><h3>Publishing health</h3></div><span class="pill">Live state</span></div><div class="donutWrap"><div class="donut" style="background:conic-gradient(var(--navy) 0 ${p1}%,var(--emerald) ${p1}% ${p2}%,#93c5fd ${p2}% ${p3}%,#e2e8f0 ${p3}%)"><div class="donutInner"><span>${state.errors.jobs ? "—" : published}<small>published</small></span></div></div><div class="legend"><div><span><i class="dot" style="background:var(--navy)"></i>Published</span><b>${published}</b></div><div><span><i class="dot" style="background:var(--emerald)"></i>Pending review</span><b>${pending}</b></div><div><span><i class="dot" style="background:#93c5fd"></i>Drafts</span><b>${drafts}</b></div><div><span><i class="dot" style="background:#e2e8f0"></i>Approved, unpublished</span><b>${approved}</b></div></div></div>`;
+    }
+
+    const activity = $("#overviewActivity");
+    if (activity) {
+      const sources = [...jobs, ...(info.canCv ? state.cvRequests : []), ...(info.canAnalytics ? state.events : [])];
+      const months = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setMonth(d.getMonth() - (6 - i)); return d; });
+      const counts = months.map((d) => sources.filter((row) => { const c = new Date(row.created_at); return c.getFullYear() === d.getFullYear() && c.getMonth() === d.getMonth(); }).length);
+      const maxCount = Math.max(1, ...counts);
+      activity.innerHTML = `<div class="panelHead"><div><p class="eyebrow">Activity by month</p><h3>Jobs, CV and apply activity</h3></div><span class="pill">Last 7 months</span></div><div class="monthBars" aria-hidden="true">${counts.map((n, i) => `<i class="${i === counts.length - 1 ? "hot" : ""}" style="height:${Math.max(10, Math.round(n / maxCount * 100))}%" data-m="${esc(months[i].toLocaleString("en-NG", { month: "short" }))}"></i>`).join("")}</div><p class="muted">Real Supabase records only: jobs added${info.canCv ? ", CV requests" : ""}${info.canAnalytics ? " and analytics events" : ""}. Empty months stay honestly empty.</p>`;
+    }
+
+    const credits = $("#overviewCredits");
+    if (credits) {
+      credits.innerHTML = info.canPayments
+        ? `<p class="eyebrow">Revenue credits</p><div class="creditNum">${state.errors.payments ? "—" : esc(fmtNaira(revenue))}</div><p class="muted">Approved revenue. Featured ₦15,000, Urgent ₦25,000, Branding ₦50,000. ${paymentsPending} payment${paymentsPending === 1 ? "" : "s"} pending.</p><button class="btn accent small" type="button" data-goto-tab="payments">Record payment</button>`
+        : `<p class="eyebrow">Revenue credits</p><div class="creditNum">—</div><p class="muted">Payments are visible to Owner and Admin. Featured ₦15,000, Urgent ₦25,000, Branding ₦50,000.</p>`;
+    }
+
+    const dark = $("#overviewDark");
+    if (dark) {
+      dark.innerHTML = info.canAnalytics
+        ? `<p class="eyebrow darkEyebrow">Events, last 7 days</p><div class="darkNum">${state.errors.events ? "—" : eventsWeek}</div><p>Analytics events loaded from Supabase. Apply clicks and CV submissions appear here as traffic grows.</p><span class="pill green">${openReports} open reports</span>`
+        : `<p class="eyebrow darkEyebrow">Open reports</p><div class="darkNum">${isOwnerAdmin() && !state.errors.reports ? openReports : "—"}</div><p>Scam and listing reports needing Owner or Admin review.</p><span class="pill green">Trust queue</span>`;
+    }
   }
 
   function auditCard(row) {
@@ -1273,6 +1336,10 @@
     $("#jobsList").addEventListener("click", (event) => {
       const button = event.target.closest("[data-job-action]");
       if (button) jobAction(button.dataset.jobAction, button.dataset.id);
+    });
+    document.addEventListener("click", (event) => {
+      const tabButton = event.target.closest("[data-goto-tab]");
+      if (tabButton) switchTab(tabButton.dataset.gotoTab);
     });
     $("#overviewJobs").addEventListener("click", (event) => {
       const button = event.target.closest("[data-goto-jobs]");
