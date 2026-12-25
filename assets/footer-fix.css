@@ -1,0 +1,30 @@
+/* Footer repair: generic header nav rules must never lay footer columns sideways. */
+.siteFooter{overflow-x:clip;box-sizing:border-box}
+.siteFooter .footerGrid{display:grid!important;grid-template-columns:minmax(240px,1.55fr) repeat(4,minmax(0,1fr))!important;gap:34px 30px!important;align-items:start;max-width:1320px;margin-inline:auto;width:100%}
+.siteFooter .footerGrid>*{min-width:0!important;max-width:100%}
+.siteFooter .footerBrand{grid-column:auto!important;grid-row:auto!important}
+.siteFooter nav.footerCol,.siteFooter .footerGrid>div:not(.footerBrand){display:block!important;position:static!important;width:auto!important;max-width:100%;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;white-space:normal!important}
+.siteFooter .footerCol h3,.siteFooter .footerGrid>div:not(.footerBrand)>h3{display:block;margin:2px 0 14px;color:#fff;font:800 12px/1.35 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.siteFooter .footerCol a,.siteFooter .footerGrid>div:not(.footerBrand)>a{display:block!important;width:fit-content;max-width:100%;margin:0!important;padding:5px 0!important;color:#c3d4ea;font-size:14px;line-height:1.45;font-weight:650;white-space:normal;overflow-wrap:break-word}
+.siteFooter .footerCol a:hover,.siteFooter .footerCol a:focus-visible,.siteFooter .footerGrid>div:not(.footerBrand)>a:hover{color:#34d399}
+.siteFooter a.footerReport{color:#fca5a5!important;font-weight:900!important}
+.siteFooter .footerBrand p{max-width:380px}
+.siteFooter .footerBadges{max-width:100%}
+.siteFooter .footerBottom{max-width:1320px;margin-inline:auto;box-sizing:border-box}
+.siteFooter .footerBottom>*{min-width:0;overflow-wrap:break-word}
+@media(max-width:1100px){
+ .siteFooter .footerGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:30px 24px!important}
+ .siteFooter .footerBrand{grid-column:1/-1!important}
+ .siteFooter .footerBrand p{max-width:680px}
+}
+@media(max-width:760px){
+ .siteFooter{padding:38px 18px calc(104px + env(safe-area-inset-bottom))!important}
+ .siteFooter .footerGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 20px!important}
+ .siteFooter .footerCol a,.siteFooter .footerGrid>div:not(.footerBrand)>a{font-size:13.5px;padding:6px 0!important}
+ .siteFooter .footerBottom{align-items:flex-start;flex-direction:column;gap:12px}
+}
+@media(max-width:380px){
+ .siteFooter .footerGrid{gap:24px 14px!important}
+ .siteFooter .footerCol h3,.siteFooter .footerGrid>div:not(.footerBrand)>h3{font-size:11px;letter-spacing:.1em}
+ .siteFooter .footerCol a,.siteFooter .footerGrid>div:not(.footerBrand)>a{font-size:13px}
+}
