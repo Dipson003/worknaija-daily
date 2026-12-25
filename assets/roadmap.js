@@ -23,11 +23,7 @@ const gc=$('#rmGraduateCount');if(gc)gc.textContent=grad.length+' current listin
 /* Step 6 government tracker */
 const gov=jobs.filter(j=>j.category==='Government Public Service'||/kaduna state|zamfara state|federal|state government/i.test(j.company+' '+j.location));
 const gv=$('#rmGov');if(gv)gv.innerHTML=gov.length?gov.map(card).join(''):'<p class="rmNote">No verified government listing in the current checked set.</p>';
-/* Step 5 alerts saved, honest device only */
-function savedRender(){const ids=JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]').map(String);const list=jobs.filter(j=>ids.includes(String(j.id)));const el=$('#rmSaved');if(el)el.innerHTML=list.length?list.map(j=>`<a href="${href(j)}">${esc(j.title)} — ${esc(j.company)} · closes ${esc(nice(j.deadline))}</a>`).join(''):'<p>No saved jobs on this device yet. Tap Save job on any listing.</p>'}
-savedRender();
-$('#rmAlertForm')?.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));localStorage.setItem('worknaijaAlertPrefs',JSON.stringify(data));$('#rmAlertMsg').textContent='Preferences saved on this device only. Email alerts are NOT live yet, so WorkNaija will not pretend to send daily mail until sending, consent and unsubscribe are working.'});
-try{const p=JSON.parse(localStorage.getItem('worknaijaAlertPrefs')||'null');if(p)Object.entries(p).forEach(([k,v])=>{const f=document.querySelector(`[name="${k}"]`);if(f)f.value=v})}catch(e){}
+/* Saved jobs, device only */
 /* Step 7 job match explain */
 $('#rmMatchForm')?.addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const skills=String(f.skills||'').toLowerCase().split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
  const scored=jobs.map(j=>{const t=text(j);let score=35;const why=[],gap=[];

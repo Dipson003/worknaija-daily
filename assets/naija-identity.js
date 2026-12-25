@@ -11,7 +11,7 @@
  <div class="wnStamp"><b>Licence clear</b><span>NYSC, TRCN, COREN and other gates upfront</span></div>`;
  const cats=document.getElementById('categories'); main.insertBefore(passport,cats||main.children[1]);
  const journey=document.createElement('section');journey.className='wnJourney';journey.id='journey';
- journey.innerHTML=`<div class="wnJourneyHead"><div><p class="eyebrow">Your job journey</p><h2>From search to offer, one clear path.</h2></div><p>Saved jobs and alerts bring you back. Tracker shows progress without pretending we control the employer.</p></div>
+ journey.innerHTML=`<div class="wnJourneyHead"><div><p class="eyebrow">Your job journey</p><h2>From search to offer, one clear path.</h2></div><p>Saved jobs bring you back. Tracker shows progress without pretending we control the employer.</p></div>
  <div class="wnTrack">
  <article class="wnStep"><i>⌕</i><b>Discover</b><span>Search by profession, city, remote or relocation.</span><em>27 verified today</em></article>
  <article class="wnStep"><i>♥</i><b>Save</b><span>Keep strong roles and see deadline warnings.</span><em>Saved on device</em></article>
