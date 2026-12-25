@@ -75,7 +75,7 @@ window.addEventListener("resize",function(){if(window.innerWidth>820&&isOpen())s
 /* Trust and safety carousel, matching the journey strip. */
 (function(){
 "use strict";
-var trust=document.querySelector("#trust .trust");
+var trust=document.querySelector("#trust .trustCarouselSource");
 if(!trust||trust.closest(".trustCarousel"))return;
 var cards=Array.prototype.slice.call(trust.children);
 if(!cards.length)return;

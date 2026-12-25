@@ -34,3 +34,7 @@
  #roadmap-tools .toolsCarousel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
  #roadmap-tools .toolsTrack{animation:none!important;transform:none!important}
 }
+#roadmap-tools .toolCard{align-items:flex-start}
+#roadmap-tools .toolCard b{flex:0 0 auto}
+#roadmap-tools .toolCard small{flex:1;min-width:0;color:#5b6b7d;font-size:12.5px;line-height:1.4}
+@media(max-width:640px){#roadmap-tools .toolCard small{font-size:12px}}

@@ -22,8 +22,8 @@ function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 if(page==="index"){
   /* Hero, jobs, categories, stats, paths, tools, trust stay open.
      Long explanatory sections fold like the footer. */
-  fold(q("#how"),"How WorkNaija checks every job");
-  fold(q("#career-tips"),"Quick career tips");
+  fold(q("#how"),"How we check job vacancies");
+  fold(q("#career-tips"),"Advice for preparing stronger job applications");
   fold(q("#legal"),"Terms, privacy and refunds");
 }
 if(page==="find-jobs"){

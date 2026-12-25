@@ -283,3 +283,12 @@ footer.siteFooter .footerBottom{margin-top:26px!important;padding-top:16px!impor
  footer.siteFooter .footerBottom{margin-top:24px!important}
 }
 @media(max-width:640px){footer.siteFooter .footerBottom{gap:10px!important}}
+
+/* Homepage copy corrections: direct headings, one safety row, footer line. */
+main#home>.hero .heroSub{margin:-8px 0 18px!important;color:#334155!important;font-size:clamp(17px,2vw,21px)!important;line-height:1.45!important;font-weight:650}
+#trust .trustInfoRow{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:14px 16px;border:1px solid var(--ed-line);border-radius:14px;background:#fff;color:#334155;font-size:14px;line-height:1.5}
+#trust .trustInfoRow span{position:relative;padding-left:16px}
+#trust .trustInfoRow span::before{content:"✓";position:absolute;left:0;color:var(--ed-green);font-weight:900}
+.footerSlogan{max-width:300px;margin:12px 0 0;color:#cbd5e1;font-size:14px;line-height:1.55}
+@media(max-width:900px){main#home>.hero .heroSub{order:4;margin:8px 0 0!important}}
+@media(max-width:640px){main#home>.hero .heroSub{font-size:16px!important}#trust .trustInfoRow{display:grid;gap:8px;padding:13px 14px;font-size:13.5px}}
