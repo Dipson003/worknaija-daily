@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="Illustrated Nigerian professionals at work">
+<defs><linearGradient id="blob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE8D7"/><stop offset="1" stop-color="#FFF6EA"/></linearGradient></defs>
+<path d="M90 430 C30 330 70 150 190 90 C320 25 540 70 575 210 C605 330 520 470 380 490 C250 508 140 505 90 430Z" fill="url(#blob)"/>
+<circle cx="520" cy="105" r="54" fill="#FBD9B8" opacity=".65"/><circle cx="105" cy="150" r="34" fill="#F6E3C8" opacity=".8"/>
+<g fill="#E8A15C"><path d="M500 55l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/><path d="M95 285l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/><path d="M555 250l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/></g>
+<path d="M120 130 C240 55 430 55 540 150" fill="none" stroke="#B7794C" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" opacity=".55"/>
+<!-- chairs -->
+<rect x="178" y="255" width="92" height="150" rx="38" fill="#FDE68A"/><rect x="392" y="255" width="92" height="150" rx="38" fill="#FDE68A"/>
+<!-- man left -->
+<circle cx="225" cy="205" r="38" fill="#7C4A2D"/><path d="M187 200c2-34 22-52 42-50 24 2 36 20 34 50-14-18-24-24-38-24s-26 7-38 24z" fill="#111827"/>
+<circle cx="212" cy="208" r="11" fill="none" stroke="#071A33" stroke-width="4"/><circle cx="242" cy="208" r="11" fill="none" stroke="#071A33" stroke-width="4"/><path d="M223 208h8" stroke="#071A33" stroke-width="4"/>
+<path d="M214 232q12 9 24 0" fill="none" stroke="#071A33" stroke-width="4" stroke-linecap="round"/>
+<path d="M176 275c8-34 28-50 50-50s42 16 50 50l8 82H168z" fill="#B7794C"/><path d="M205 300l20 18 20-18-20 34z" fill="#FFF9F0"/>
+<path d="M272 300c28-16 44-30 58-52" fill="none" stroke="#7C4A2D" stroke-width="20" stroke-linecap="round"/>
+<path d="M190 355h72l-8 92h-34l-14-70-18 70h-32z" fill="#071A33"/><ellipse cx="168" cy="455" rx="28" ry="11" fill="#E8A15C"/><ellipse cx="248" cy="455" rx="28" ry="11" fill="#E8A15C"/>
+<!-- woman right -->
+<circle cx="438" cy="205" r="38" fill="#8A5A33"/><path d="M400 215c-4-48 22-72 48-66 30 7 38 38 28 72-8-28-20-42-38-42s-30 13-38 36z" fill="#111827"/><circle cx="478" cy="160" r="17" fill="#111827"/>
+<circle cx="425" cy="208" r="11" fill="none" stroke="#071A33" stroke-width="4"/><circle cx="455" cy="208" r="11" fill="none" stroke="#071A33" stroke-width="4"/><path d="M436 208h8" stroke="#071A33" stroke-width="4"/>
+<path d="M427 232q12 9 24 0" fill="none" stroke="#071A33" stroke-width="4" stroke-linecap="round"/><circle cx="478" cy="226" r="5" fill="#F59E0B"/>
+<path d="M389 275c8-34 28-50 50-50s42 16 50 50l8 82H381z" fill="#071A33"/><circle cx="420" cy="300" r="6" fill="#E8A15C"/><circle cx="452" cy="322" r="6" fill="#E8A15C"/><circle cx="424" cy="344" r="6" fill="#E8A15C"/>
+<path d="M392 305c-24-8-40-20-52-38" fill="none" stroke="#8A5A33" stroke-width="20" stroke-linecap="round"/>
+<rect x="318" y="238" width="30" height="38" rx="6" fill="#D9A05B"/><path d="M348 248h12a12 12 0 010 24h-12" fill="none" stroke="#D9A05B" stroke-width="6"/>
+<path d="M403 355h72l-8 92h-34l-14-70-18 70h-32z" fill="#8A5A33"/><ellipse cx="381" cy="455" rx="28" ry="11" fill="#F59E0B"/><ellipse cx="461" cy="455" rx="28" ry="11" fill="#F59E0B"/>
+<!-- table + laptops -->
+<rect x="120" y="348" width="420" height="16" rx="8" fill="#1F2937"/><path d="M165 364l-28 96M495 364l28 96" stroke="#1F2937" stroke-width="10" stroke-linecap="round"/>
+<rect x="238" y="292" width="82" height="58" rx="8" fill="#111827"/><circle cx="279" cy="321" r="11" fill="none" stroke="#fff" stroke-width="4"/><rect x="228" y="348" width="102" height="8" rx="4" fill="#374151"/>
+<rect x="468" y="292" width="82" height="58" rx="8" fill="#111827"/><circle cx="509" cy="321" r="11" fill="none" stroke="#E8A15C" stroke-width="4"/><rect x="458" y="348" width="102" height="8" rx="4" fill="#374151"/>
+<rect x="352" y="326" width="62" height="10" rx="3" fill="#F59E0B"/><rect x="356" y="314" width="54" height="10" rx="3" fill="#EF4444"/>
+<!-- verified badge -->
+<g><rect x="428" y="72" width="158" height="44" rx="22" fill="#071A33"/><circle cx="455" cy="94" r="14" fill="#E8A15C"/><path d="M448 94l5 5 10-11" fill="none" stroke="#071A33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="478" y="101" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" fill="#fff">Verified</text></g>
+</svg>
