@@ -102,7 +102,7 @@ const categoryIcons = {
   'Executive Leadership':'<path d="M4 18l-1-9 5 4 4-7 4 7 5-4-1 9H4zM5 21h14"/>'
 };
 const categoryIcon = name => `<span class="catIcon" aria-hidden="true"><svg viewBox="0 0 24 24">${categoryIcons[name] || '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>'}</svg></span>`;
-const featuredCategories = ['Medicine Healthcare Nursing Pharmacy','Law Legal','Engineering Construction','Finance Accounting Banking','Tech Software Data AI','Education','Government Public Service','NGO Development','Sales Marketing','HR Admin','Logistics Procurement Supply Chain','Remote Worldwide'];
+const featuredCategories = ['NGO Development','Government Public Service','Education','Finance Accounting Banking','Engineering Construction','Medicine Healthcare Nursing Pharmacy','Tech Software Data AI','Logistics Procurement Supply Chain','Sales Marketing','HR Admin','Internships Graduate Trainee','Remote Worldwide','Law Legal','Operations','Customer Service','Creative Media Design','Agriculture','Energy Oil Gas','Hospitality Tourism','Relocation Sponsorship','Real Estate','Freelance Contract','Executive Leadership'];
 
 function selectCategory(name) {
   $('#categoryFilter').value = name;
@@ -161,7 +161,13 @@ function renderCategories() {
 
   const selectedCategory = $('#categoryFilter').value;
   const categoryCount = name => jobs.filter(j => j.category === name).length;
-  const shownCats = featuredCategories.map(name => cats.find(c => c.name === name)).filter(Boolean);
+  const priority = name => { const i = featuredCategories.indexOf(name); return i === -1 ? featuredCategories.length : i; };
+  const shownCats = cats
+    .map(c => ({ ...c, liveJobs: categoryCount(c.name) }))
+    .filter(c => c.liveJobs > 0)
+    .sort((a, b) => b.liveJobs - a.liveJobs || priority(a.name) - priority(b.name))
+    .slice(0, 6)
+    .sort((a, b) => priority(a.name) - priority(b.name));
   $('#categoryGrid').innerHTML = shownCats.map(c => {
     const n = categoryCount(c.name);
     return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs">${categoryIcon(c.name)}<span class="catText"><b>${esc(shortCategory(c.name))}</b><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') : 'No live listing yet'}</span></span></article>`;

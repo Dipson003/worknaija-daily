@@ -137,3 +137,21 @@ main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.n
 .hero .search input::placeholder{color:#52657c!important;opacity:1!important}
 .hero .heroClosing{color:#10233b!important;opacity:1!important}
 .hero .heroClosing small{color:#334155!important;opacity:1!important}
+/* Compact tools section: no repeated label, support copy or dock-sized gap. */
+#paths{padding-bottom:clamp(24px,4vw,44px)!important}
+#roadmap-tools{padding-top:clamp(24px,4vw,44px)!important;padding-bottom:clamp(28px,4vw,48px)!important}
+#roadmap-tools .head{margin:0 0 16px!important;align-items:flex-start!important}
+#roadmap-tools h2{margin:0!important}
+#roadmap-tools .toolGrid{gap:10px!important}
+#roadmap-tools .toolCard{min-height:0!important;padding:14px!important}
+@media(max-width:900px){
+ #paths{padding-bottom:28px!important}
+ #roadmap-tools{padding-top:26px!important;padding-bottom:32px!important}
+ #roadmap-tools .head{margin-bottom:13px!important}
+}
+@media(max-width:640px){
+ #paths{padding-bottom:22px!important}
+ #roadmap-tools{padding-top:22px!important;padding-bottom:28px!important}
+ #roadmap-tools .toolGrid{gap:8px!important}
+ #roadmap-tools .toolCard{padding:12px!important}
+}
