@@ -9,7 +9,6 @@ input,select,textarea{color:var(--ed-ink)!important}
 .evidenceLine{display:grid;gap:3px;margin:10px 0 12px;padding-top:9px;border-top:1px solid #e5e9ef;font-size:12px;line-height:1.42;color:var(--ed-muted)}
 .evidenceLine b{color:var(--ed-green-dark);font-weight:800}.evidenceLine a{color:var(--ed-green-dark);font-weight:750;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .cat.active{border-color:var(--ed-green)!important}
-.salaryUnavailable{font-size:13px;color:var(--ed-muted);margin:8px 0 0}.salaryUnavailable b{color:var(--ed-ink)}
 /* Homepage hierarchy only: search, jobs, categories, CV route, then secondary tools. */
 main#home{display:flex!important;flex-direction:column!important}
 main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.notice{order:3!important}main#home>#categories{order:4!important}main#home>.wnPassport{order:5!important}main#home>#cv-studio-cta{order:6!important}main#home>#paths{order:7!important}main#home>#roadmap-tools{order:8!important}main#home>.wnJourney{order:9!important}main#home>.intentPaths{order:10!important}main#home>.honestStats{order:11!important}main#home>.acFold{order:12!important}main#home>#trust{order:13!important}main#home>#faq{order:14!important}
@@ -125,3 +124,6 @@ main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.n
  #paths .pathCard h3{margin-bottom:13px!important}
  #paths .pathCard a{min-height:46px;padding:7px 7px 7px 12px!important}
 }
+/* Listing count stays readable on the dark jobs panel. */
+#jobs #resultCount{margin:6px 0 12px!important;color:#e8f0f7!important;font-size:14px!important;font-weight:750!important;line-height:1.45!important;opacity:1!important}
+@media(max-width:640px){#jobs #resultCount{font-size:13.5px!important}}

@@ -232,10 +232,10 @@ function render() {
   const active = filtersActive();
   const shown = (active || showAllJobs) ? out : out.slice(0, visibleJobCount);
   $('#resultCount').textContent = active
-    ? `${out.length} current listing${out.length === 1 ? '' : 's'} found`
+    ? `${out.length} listing${out.length === 1 ? '' : 's'} found`
     : shown.length < out.length
-      ? `Showing ${shown.length} current listings. Load more, or pick a category to see the rest.`
-      : `Showing all ${out.length} current listing${out.length === 1 ? '' : 's'}`;
+      ? `Showing ${shown.length} of ${out.length} listings`
+      : `Showing all ${out.length} listing${out.length === 1 ? '' : 's'}`;
   const moreWrap = $('#jobsMore');
   if (moreWrap) {
     const remaining = out.length - shown.length;
