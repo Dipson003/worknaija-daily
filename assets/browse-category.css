@@ -1,0 +1,132 @@
+/* WorkNaija Daily — Browse by Category alignment + compact cards.
+   Root cause of the drift in the owner's screenshot: professional.css
+   sets .categoryHead to a centred column (justify/align/text centre),
+   while alignment-search-fix.css only corrected justify-content and
+   text-align on .section .head. The column direction and centred
+   cross-axis survived, so the eyebrow/heading sat away from the left
+   edge and the intro centred under them. Cards were tall because
+   exceptional.css makes each .cat a block with 20px padding and a
+   20px top margin on the title. This sheet is scoped to #categories
+   only, loads before homepage-order.css, and changes no section
+   order, colour, wording or card content. */
+
+/* --- section spacing: tighter, homepage does not feel full --- */
+main#home>#categories{
+  padding:clamp(26px,3.5vw,42px) clamp(18px,4vw,56px) clamp(22px,3vw,34px);
+}
+
+/* --- heading left, intro left, All categories button right --- */
+#categories .categoryHead{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:end;
+  column-gap:clamp(18px,3vw,36px);
+  row-gap:8px;
+  text-align:left;
+  margin-bottom:16px;
+}
+#categories .categoryHead>div{text-align:left;min-width:0}
+#categories .categoryHead .eyebrow{display:block;text-align:left;margin:0}
+#categories .categoryHead h2{
+  text-align:left;
+  font-size:clamp(28px,3.2vw,40px);
+  line-height:1.05;
+  margin:4px 0 0;
+}
+#categories .categoryIntro{
+  display:block;
+  margin:0;
+  max-width:480px;
+  text-align:left;
+  color:var(--mut,#5b6b7a);
+  font-size:14.5px;
+  line-height:1.5;
+  padding-bottom:3px;
+}
+#categories .categoryAllBtn{
+  margin:0;
+  align-self:center;
+  white-space:nowrap;
+  padding:10px 16px;
+}
+
+/* --- compact cards: icon beside title/count, no empty block --- */
+#categories .catGrid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  overflow:visible;
+  margin:0;
+  padding:0;
+}
+#categories .catGrid .cat{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+  min-height:68px;
+  padding:12px 14px;
+  border-radius:14px;
+  text-align:left;
+}
+#categories .catGrid .catIcon{
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:#ecfdf5;
+  border:1px solid #bbf7d0;
+}
+#categories .catGrid .catIcon svg{width:20px;height:20px}
+#categories .catGrid .catText{min-width:0}
+#categories .catGrid .catText b{
+  display:block;
+  font-size:17px;
+  line-height:1.15;
+  margin:0 0 2px;
+  overflow-wrap:break-word;
+}
+#categories .catGrid .catCount{
+  display:block;
+  font-size:12.5px;
+  line-height:1.35;
+  font-weight:650;
+  color:var(--em,#047857);
+}
+
+/* Desktop mode on a phone / narrow desktop: 3 per row, still compact
+   (was 2 tall cards per row in the owner's screenshot). */
+@media(max-width:1000px){
+  #categories .catGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #categories .categoryHead{grid-template-columns:minmax(0,1fr) auto}
+  #categories .categoryIntro{grid-column:1/-1;grid-row:2;max-width:640px;padding-bottom:0}
+  #categories .categoryAllBtn{grid-column:2;grid-row:1}
+}
+
+/* Phone: heading and button on one line, cards 2 per row. */
+@media(max-width:760px){
+  main#home>#categories{padding:20px 16px 18px}
+  #categories .categoryHead{column-gap:12px;margin-bottom:12px}
+  #categories .categoryHead h2{font-size:26px}
+  #categories .categoryIntro{font-size:13px}
+  #categories .categoryAllBtn{padding:8px 12px;font-size:13px}
+  #categories .catGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #categories .catGrid .cat{gap:9px;min-height:62px;padding:10px 12px;border-radius:13px}
+  #categories .catGrid .catIcon{flex-basis:34px;width:34px;height:34px;border-radius:10px}
+  #categories .catGrid .catIcon svg{width:18px;height:18px}
+  #categories .catGrid .catText b{font-size:15px}
+  #categories .catGrid .catCount{font-size:11.5px}
+}
+@media(max-width:560px){
+  /* keep the phone section short, as before */
+  #categories .categoryIntro{display:none}
+}
+@media(max-width:380px){
+  main#home>#categories{padding-inline:14px}
+  #categories .categoryHead h2{font-size:23px}
+  #categories .categoryAllBtn{padding:7px 10px;font-size:12px}
+  #categories .catGrid .cat{padding:9px 10px;gap:8px}
+  #categories .catGrid .catText b{font-size:14px}
+}
