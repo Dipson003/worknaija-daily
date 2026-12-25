@@ -243,3 +243,20 @@ footer a{color:#dbeafe}
   .monthBars{height:170px;gap:8px}
   .dashboardActions{width:100%}
 }
+/* Compact audit: overview stays fixed-size; full history lives in Audit tab. */
+.auditCompactList{display:grid;gap:10px}
+.auditRecord{margin:0;padding:14px 16px;border-radius:14px;overflow-wrap:anywhere}
+.auditRecord h4{font-size:16px;text-transform:capitalize}
+.auditRecord .recordMeta{font-size:13px;line-height:1.55}
+.auditRecordCompact{padding:12px 14px}
+.auditRecordCompact h4{font-size:15px;margin-bottom:3px}
+.auditEntity{text-transform:capitalize;font-weight:800;color:var(--emerald-deep)}
+.auditFullLink{margin-top:14px}
+.auditFullList{margin-top:14px}
+.auditPagination{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-weight:800}
+.auditPagination button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){
+  .auditRecord{padding:13px 14px}
+  .auditFullLink{width:100%}
+  .auditPagination{justify-content:space-between}
+}

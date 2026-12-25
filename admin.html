@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/admin.css?v=20261225-admindash">
+<link rel="stylesheet" href="assets/admin.css?v=20261225-auditcompact">
 </head>
 <body>
 <header class="top">
@@ -164,8 +164,9 @@ on conflict (id) do update set role = 'owner';</pre>
         <article class="panel creditCard" id="overviewCredits" aria-label="Revenue credits"></article>
         <article class="panel darkCard" id="overviewDark" aria-label="Events last 7 days"></article>
         <div class="panel auditCard">
-          <div class="panelHead"><div><p class="eyebrow">Audit log</p><h3>Recent staff actions</h3></div></div>
-          <div id="overviewAudit"></div>
+          <div class="panelHead"><div><p class="eyebrow">Audit log</p><h3>Recent staff actions</h3></div><span class="pill">Latest 3</span></div>
+          <div id="overviewAudit" class="auditCompactList"></div>
+          <button class="btn ghost small auditFullLink" type="button" data-goto-tab="audit">View full audit log</button>
         </div>
       </div>
       <div id="overviewErrors"></div>
@@ -338,7 +339,8 @@ on conflict (id) do update set role = 'owner';</pre>
           <input id="auditSearch" type="search" placeholder="Search action, actor, detail" aria-label="Search audit log">
         </div>
         <p id="auditMessage" class="loginMessage" role="status" aria-live="polite"></p>
-        <div id="auditList"></div>
+        <div id="auditList" class="auditCompactList auditFullList"></div>
+        <nav id="auditPagination" class="auditPagination" aria-label="Audit log pages"></nav>
       </div>
     </section>
 
@@ -372,7 +374,7 @@ on conflict (id) do update set role = 'owner';</pre>
   <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
-<script src="assets/auth-config.js?v=20261225-admindash"></script>
-<script src="assets/admin.js?v=20261225-admindash"></script>
+<script src="assets/auth-config.js?v=20261225-auditcompact"></script>
+<script src="assets/admin.js?v=20261225-auditcompact"></script>
 </body>
 </html>

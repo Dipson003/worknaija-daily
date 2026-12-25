@@ -54,9 +54,10 @@
   let refreshTimer = null;
   let recoveryPending = false;
 
+  const AUDIT_PAGE_SIZE = 10;
   const state = {
     categories: [], employers: [], jobs: [], cvRequests: [], payments: [],
-    events: [], reports: [], auditLogs: [], profiles: [],
+    events: [], reports: [], auditLogs: [], profiles: [], auditPage: 1,
     errors: {} // section -> message, so failures are shown honestly instead of as zeros
   };
 
@@ -542,7 +543,7 @@
       : state.errors.auditLogs
         ? `<p class="emptyState">Audit log could not be loaded: ${esc(state.errors.auditLogs)}</p>`
         : state.auditLogs.length
-          ? state.auditLogs.slice(0, 8).map(auditCard).join("")
+          ? state.auditLogs.slice(0, 3).map((row) => auditCard(row, true)).join("")
           : `<p class="emptyState">No audit events recorded yet.</p>`;
 
     const feature = $("#overviewFeature");
@@ -587,14 +588,25 @@
     }
   }
 
-  function auditCard(row) {
+  const stripUuids = (value) => String(value ?? "")
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, "")
+    .replace(/\s+•\s*(?=•|$)/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  const auditLabel = (value) => stripUuids(String(value || "").replaceAll("_", " ")).replace(/\bcv\b/gi, "CV");
+
+  function auditCard(row, compact = false) {
+    const actor = row.actor_email || "System";
+    const role = row.actor_role ? ` • ${auditLabel(row.actor_role)}` : "";
+    const entity = row.entity_type ? auditLabel(row.entity_type) : "";
+    const detail = stripUuids(row.detail);
     return `
-      <article class="recordCard">
-        <h4>${esc(String(row.action || "action").replaceAll("_", " "))}</h4>
+      <article class="recordCard auditRecord${compact ? " auditRecordCompact" : ""}">
+        <h4>${esc(auditLabel(row.action || "action"))}</h4>
         <div class="recordMeta">
-          <span>${esc(fmtDate(row.created_at))} • ${esc(row.actor_email || row.actor_id || "unknown actor")}${row.actor_role ? ` • ${esc(row.actor_role)}` : ""}</span>
-          ${row.entity_type ? `<span>${esc(row.entity_type)}${row.entity_id ? ` • ${esc(row.entity_id)}` : ""}</span>` : ""}
-          ${row.detail ? `<span>${esc(row.detail)}</span>` : ""}
+          <span>${esc(fmtDate(row.created_at))} • ${esc(actor)}${esc(role)}</span>
+          ${entity ? `<span class="auditEntity">${esc(entity)}</span>` : ""}
+          ${detail ? `<span>${esc(detail)}</span>` : ""}
         </div>
       </article>`;
   }
@@ -1108,21 +1120,38 @@
 
   function renderAudit() {
     const list = $("#auditList");
+    const pagination = $("#auditPagination");
     if (!roleInfo().canAudit) {
       list.innerHTML = `<p class="emptyState">The audit log is visible to Owner and Admin only. Your actions are still recorded.</p>`;
+      if (pagination) pagination.innerHTML = "";
       return;
     }
     if (state.errors.auditLogs) {
       list.innerHTML = `<p class="emptyState">Audit log could not be loaded: ${esc(state.errors.auditLogs)}</p>`;
+      if (pagination) pagination.innerHTML = "";
       return;
     }
-    setMessage("#auditMessage", `${state.auditLogs.length} most recent audit entries loaded.`);
     const query = $("#auditSearch").value.trim().toLowerCase();
     const visible = state.auditLogs.filter((row) => !query ||
-      `${row.action} ${row.actor_email || ""} ${row.actor_role || ""} ${row.entity_type || ""} ${row.detail || ""}`.toLowerCase().includes(query));
-    list.innerHTML = visible.length
-      ? visible.map(auditCard).join("")
+      `${row.action} ${row.actor_email || ""} ${row.actor_role || ""} ${row.entity_type || ""} ${stripUuids(row.detail)}`.toLowerCase().includes(query));
+    const totalPages = Math.max(1, Math.ceil(visible.length / AUDIT_PAGE_SIZE));
+    state.auditPage = Math.min(Math.max(1, state.auditPage), totalPages);
+    const start = (state.auditPage - 1) * AUDIT_PAGE_SIZE;
+    const pageRows = visible.slice(start, start + AUDIT_PAGE_SIZE);
+    const first = visible.length ? start + 1 : 0;
+    const last = start + pageRows.length;
+    setMessage("#auditMessage", visible.length
+      ? `Showing ${first}–${last} of ${visible.length} audit entries${query ? " matching your search" : ""}.`
+      : state.auditLogs.length ? "No audit entries match that search." : "No audit events recorded yet.");
+    list.innerHTML = pageRows.length
+      ? pageRows.map((row) => auditCard(row)).join("")
       : `<p class="emptyState">${state.auditLogs.length ? "No audit entries match that search." : "No audit events recorded yet."}</p>`;
+    if (pagination) {
+      pagination.innerHTML = visible.length > AUDIT_PAGE_SIZE ? `
+        <button class="btn tiny ghost" type="button" data-audit-page="prev" ${state.auditPage === 1 ? "disabled" : ""}>Previous</button>
+        <span aria-live="polite">Page ${state.auditPage} of ${totalPages}</span>
+        <button class="btn tiny ghost" type="button" data-audit-page="next" ${state.auditPage === totalPages ? "disabled" : ""}>Next</button>` : "";
+    }
   }
 
   /* ---------- staff and setup ---------- */
@@ -1364,7 +1393,17 @@
       if (button) paymentAction(button.dataset.paymentAction, button.dataset.id);
     });
 
-    $("#auditSearch").addEventListener("input", renderAudit);
+    $("#auditSearch").addEventListener("input", () => {
+      state.auditPage = 1;
+      renderAudit();
+    });
+    $("#auditPagination")?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-audit-page]");
+      if (!button || button.disabled) return;
+      state.auditPage += button.dataset.auditPage === "next" ? 1 : -1;
+      renderAudit();
+      $("#auditList")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     $("#staffList").addEventListener("click", (event) => {
       const button = event.target.closest("[data-staff-save]");
       if (button) saveStaffRole(button.dataset.staffSave);
