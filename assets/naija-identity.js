@@ -1,12 +1,5 @@
 (function(){
  const main=document.getElementById('home'); if(!main)return;
- const passport=document.createElement('section');passport.className='wnPassport';passport.setAttribute('aria-label','How WorkNaija listings are checked');
- passport.innerHTML=`<div><small>HOW EACH LISTING IS CHECKED</small><h2>Details inside each listing.</h2><p>Open a listing to see the employer, source, pay, deadline and requirements copied from the advert.</p></div>
- <div class="wnStamp"><b>Official route</b><span>Employer careers page or trusted ATS</span></div>
- <div class="wnStamp"><b>Free to apply</b><span>Fee, BVN or OTP request means stop</span></div>
- <div class="wnStamp"><b>Salary as stated</b><span>Pay copied from the advert, or marked not stated</span></div>
- <div class="wnStamp"><b>Licence and NYSC</b><span>Requirements copied where the advert states them</span></div>`;
- const cats=document.getElementById('categories'); main.insertBefore(passport,cats||main.children[1]);
  const journey=document.createElement('section');journey.className='wnJourney';journey.id='journey';
  const journeyCards=`<article class="wnStep"><i>⌕</i><b>Search</b><span>By profession, city, remote or relocation.</span><em>Current listings</em></article>
  <article class="wnStep"><i>♥</i><b>Save</b><span>Keep a listing in this browser.</span><em>Saved on device</em></article>
