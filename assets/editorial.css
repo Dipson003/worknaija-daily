@@ -1,0 +1,17 @@
+/* WorkNaija editorial pass: retain approved identity; improve proof and readability. */
+:root{--ed-ink:#142033;--ed-muted:#46566b;--ed-line:#d9dee6;--ed-green:#046c4e;--ed-green-dark:#034f3a;--ed-navy:#10233b}
+html{scroll-behavior:smooth}body{color:var(--ed-ink)}
+body,p,li,dd,td{line-height:1.58}.section{scroll-margin-top:92px}
+h1,h2,h3{text-wrap:balance}.head p,.section>p,.company,.meta,.cardFacts,.catCount,.toolCard small{color:var(--ed-muted)!important}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(4,108,78,.30)!important;outline-offset:2px}
+input,select,textarea{color:var(--ed-ink)!important}
+.heroQuote{display:none!important}.heroCopy{max-width:62ch;color:#334155!important}.wnTicker{display:none!important}
+.evidenceLine{display:grid;gap:3px;margin:10px 0 12px;padding-top:9px;border-top:1px solid #e5e9ef;font-size:12px;line-height:1.42;color:var(--ed-muted)}
+.evidenceLine b{color:var(--ed-green-dark);font-weight:800}.evidenceLine a{color:var(--ed-green-dark);font-weight:750;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.cat.active{border-color:var(--ed-green)!important}
+.salaryUnavailable{font-size:13px;color:var(--ed-muted);margin:8px 0 0}.salaryUnavailable b{color:var(--ed-ink)}
+/* Homepage hierarchy only: search, jobs, categories, CV route, then secondary tools. */
+main#home{display:flex!important;flex-direction:column!important}
+main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.notice{order:3!important}main#home>#categories{order:4!important}main#home>.wnPassport{order:5!important}main#home>#cv-studio-cta{order:6!important}main#home>#paths{order:7!important}main#home>#roadmap-tools{order:8!important}main#home>.wnJourney{order:9!important}main#home>.intentPaths{order:10!important}main#home>.honestStats{order:11!important}main#home>.acFold{order:12!important}main#home>#trust{order:13!important}main#home>#faq{order:14!important}
+@media(max-width:760px){.section{padding-block:30px!important}.evidenceLine{font-size:11.5px}.head{align-items:flex-start!important}.filters select{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

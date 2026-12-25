@@ -10,7 +10,9 @@ const niceDate = v => {
   const d = new Date(String(v).slice(0, 10) + 'T00:00:00');
   return Number.isNaN(d.getTime()) ? v : d.toLocaleDateString('en-NG', {day:'numeric', month:'short', year:'numeric'});
 };
-const deadlineText = j => j.deadline ? 'Closes ' + niceDate(j.deadline) : 'Open until filled';
+const deadlineText = j => j.deadline ? 'Closes ' + niceDate(j.deadline) : 'Deadline not stated';
+const sourceHost = j => { try { return new URL(j.sourceUrl || j.applyUrl).hostname.replace(/^www\./,''); } catch(e) { return 'Source not confirmed'; } };
+const evidenceHtml = j => `<div class="evidenceLine"><span><b>Checked ${esc(niceDate(j.verifiedDate))}</b> · ${esc(deadlineText(j))}</span><span>Source: ${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(sourceHost(j))} ↗</a>` : 'not confirmed'}</span></div>`;
 const postedText = j => j.posted ? 'Posted ' + niceDate(j.posted) : 'Verified ' + niceDate(j.verifiedDate);
 const jobHref = j => `job.html?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
 
@@ -161,7 +163,7 @@ function renderCategories() {
   const shownCats = featuredCategories.map(name => cats.find(c => c.name === name)).filter(Boolean);
   $('#categoryGrid').innerHTML = shownCats.map(c => {
     const n = categoryCount(c.name);
-    return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs">${categoryIcon(c.name)}<span class="catText"><b>${esc(shortCategory(c.name))}</b><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') + ' available' : 'New jobs daily'}</span></span></article>`;
+    return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs">${categoryIcon(c.name)}<span class="catText"><b>${esc(shortCategory(c.name))}</b><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') : 'No live listing yet'}</span></span></article>`;
   }).join('');
   const allCatBtn = $('#openCategoryDrawer'); if (allCatBtn) allCatBtn.textContent = 'All ' + cats.length + ' categories';
   const statJobs = $('#statJobs'); if (statJobs) statJobs.textContent = jobs.length;
@@ -171,7 +173,7 @@ function renderCategories() {
   if (drawerGrid) {
     drawerGrid.innerHTML = `<button class="drawerCat${selectedCategory ? '' : ' active'}" type="button" data-cat="" aria-pressed="${String(!selectedCategory)}"><b>All jobs</b><span>${jobs.length} live</span></button>` + cats.map(c => {
       const n = categoryCount(c.name);
-      return `<button class="drawerCat${selectedCategory === c.name ? ' active' : ''}" type="button" data-cat="${esc(c.name)}" aria-pressed="${String(selectedCategory === c.name)}"><b>${esc(shortCategory(c.name))}</b><span>${n ? n + ' live' : 'Daily'}</span></button>`;
+      return `<button class="drawerCat${selectedCategory === c.name ? ' active' : ''}" type="button" data-cat="${esc(c.name)}" aria-pressed="${String(selectedCategory === c.name)}"><b>${esc(shortCategory(c.name))}</b><span>${n ? n + ' live' : '0 live'}</span></button>`;
     }).join('');
   }
   $$('[data-cat]').forEach(el => {
@@ -229,10 +231,10 @@ function render() {
   const active = filtersActive();
   const shown = (active || showAllJobs) ? out : out.slice(0, visibleJobCount);
   $('#resultCount').textContent = active
-    ? `${out.length} verified job${out.length === 1 ? '' : 's'} found`
+    ? `${out.length} checked listing${out.length === 1 ? '' : 's'} found`
     : shown.length < out.length
-      ? `Showing ${shown.length} verified jobs. Load more, or pick a category to see the rest.`
-      : `Showing all ${out.length} verified job${out.length === 1 ? '' : 's'}`;
+      ? `Showing ${shown.length} checked listings. Load more, or pick a category to see the rest.`
+      : `Showing all ${out.length} checked listing${out.length === 1 ? '' : 's'}`;
   const moreWrap = $('#jobsMore');
   if (moreWrap) {
     const remaining = out.length - shown.length;
@@ -247,7 +249,7 @@ function render() {
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="company">${esc(j.company)}</div>
     <div class="meta"><span class="jobPlace">${esc(j.location)}</span><span class="jobDeadline">${esc(deadlineText(j))}${soon}</span></div>
-    <div class="cardFacts">${(j.verifiedEmployer && j.sourceUrl) ? '<span>✓ Verified route</span>' : '<span class="unconf">🟡 Unconfirmed</span>'}<span>${esc(j.type)}${j.workMode && j.workMode.length <= 12 && !/not stated/i.test(j.workMode) ? ' · ' + esc(j.workMode) : ''}</span></div>
+    <div class="cardFacts"><span>${esc(j.type)}${j.workMode && j.workMode.length <= 12 && !/not stated/i.test(j.workMode) ? ' · ' + esc(j.workMode) : ''}</span><span>${esc(salaryText(j))}</span></div>${evidenceHtml(j)}
     <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">${t?t.view:'View job →'}</a>
   </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save this search'}</button></div>`;
   $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=isNaN(+b.dataset.save)?b.dataset.save:+b.dataset.save;window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
@@ -273,7 +275,7 @@ if (db) {
       jobs = dbJobs;
       usingDatabase = true;
       const note = $('#liveNote');
-      if (note) note.textContent = 'All listings above are published vacancies reviewed by WorkNaija Daily with official employer application routes. Open a job to see salary and full details as stated by the employer. Apply early, roles can close once filled.';
+      if (note) note.textContent = 'Each card shows when the listing was checked, its source and the deadline where stated. Open a job for salary, requirements and the official application route.';
       renderCategories();
       render();
     }

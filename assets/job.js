@@ -33,7 +33,7 @@ function setMeta(j) {
   const set = (selector, attr, value) => { const el = document.querySelector(selector); if (el) el.setAttribute(attr, value); };
   set('meta[name="description"]', 'content', description);
   set('meta[property="og:title"]', 'content', title);
-  set('meta[property="og:description"]', 'content', description);
+  set('meta[property="og:description"]', 'content', description); set('meta[property="og:url"]','content',new URL(detailUrl(j),location.href).href); set('meta[name="twitter:card"]','content','summary'); set('meta[name="twitter:title"]','content',title); set('meta[name="twitter:description"]','content',description);
   let robots = document.querySelector('meta[name="robots"]');
   if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
   robots.content = 'index,follow';
@@ -50,7 +50,7 @@ function setMeta(j) {
     datePosted:j.posted || j.verifiedDate,
     employmentType:String(j.employmentType || j.type).toUpperCase().replace(' ', '_'),
     hiringOrganization:{'@type':'Organization', name:j.company},
-    jobLocation:{'@type':'Place', address:{'@type':'PostalAddress', addressLocality:j.location, addressCountry:'NG'}},
+    jobLocation:{'@type':'Place', address:{'@type':'PostalAddress', addressLocality:j.location, addressCountry:/Nigeria/i.test(j.location)?'NG':undefined}},
     qualifications:(j.qualifications || []).join('; '),
     responsibilities:(j.responsibilities || []).join('; '),
     url:canonical.href
@@ -139,7 +139,7 @@ function render(j) {
     <article class="jobArticle">
 
       <section class="rmCard" aria-label="Verification report">
-        <p class="eyebrow darkEyebrow">Step 1 and 4 · Trust</p>
+        <p class="eyebrow darkEyebrow">Verification evidence</p>
         <h2>Verification report</h2>
         <table class="rmTable">
           <tr><th>Employer</th><td>${esc(j.company)}</td></tr>
