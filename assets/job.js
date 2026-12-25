@@ -137,6 +137,25 @@ function render(j) {
 
   <div class="jobLayout">
     <article class="jobArticle">
+
+      <section class="rmCard" aria-label="Verification report">
+        <p class="eyebrow darkEyebrow">Step 1 and 4 · Trust</p>
+        <h2>Verification report</h2>
+        <table class="rmTable">
+          <tr><th>Employer</th><td>${esc(j.company)}</td></tr>
+          <tr><th>Vacancy</th><td>${esc(j.title)}</td></tr>
+          <tr><th>Location</th><td>${esc(j.location)}</td></tr>
+          <tr><th>Salary</th><td>${esc(salaryText(j))}</td></tr>
+          <tr><th>Employment</th><td>${esc(j.type)} · ${esc(j.workMode)}</td></tr>
+          <tr><th>Published</th><td>${j.posted ? esc(niceDate(j.posted)) : 'Date not stated by employer'}</td></tr>
+          <tr><th>Deadline</th><td>${j.deadline ? esc(niceDate(j.deadline)) : 'Open until filled'}</td></tr>
+          <tr><th>Source</th><td>${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official employer source ↗</a>` : 'Source not confirmed'}</td></tr>
+          <tr><th>Verification</th><td>${left !== null && left < 0 ? '🔴 Expired' : j.verifiedEmployer && j.sourceUrl ? '🟢 Verified' : '🟡 Unconfirmed'}</td></tr>
+          <tr><th>Last checked</th><td>${esc(niceDate(j.verifiedDate))}</td></tr>
+          <tr><th>NYSC</th><td>${/nysc/i.test(JSON.stringify(j)) ? 'Mentioned by employer, read requirements carefully' : 'Not mentioned by employer, eligibility unconfirmed'}</td></tr>
+        </table>
+        <p>Report suspicious or expired vacancies with Report scam. Never pay an application, training, medical or visa fee to apply.</p>
+      </section>
       <section>
         <p class="eyebrow darkEyebrow">About the role</p>
         <h2>Job description</h2>

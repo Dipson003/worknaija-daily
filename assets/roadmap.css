@@ -1,0 +1,30 @@
+/* Steps 1-7 preview: verification, filters, NYSC, alerts, gov tracker, match */
+.roadmap{background:#fffdf7}
+.roadmap .head{align-items:flex-start}
+.rmGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rmCard{border:1.5px solid #10233b;border-radius:18px;padding:18px;background:#fff;min-width:0}
+.rmCard h3{margin:.2em 0 .4em;font-size:20px}
+.rmCard p{color:#475569;line-height:1.5}
+.rmStatus{display:inline-flex;gap:6px;align-items:center;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
+.rmGreen{background:#dcfce7;color:#166534}.rmAmber{background:#fef3c7;color:#92400e}.rmRed{background:#fee2e2;color:#991b1b}
+.rmTable{width:100%;border-collapse:collapse;font-size:15px}
+.rmTable th,.rmTable td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top;overflow-wrap:anywhere}
+.rmTable th{width:34%;color:#475569;font-weight:700}
+.rmFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.rmFilters label{font-size:13px;font-weight:800;color:#334155;display:grid;gap:6px;min-width:0}
+.rmFilters select,.rmFilters input,.rmForm select,.rmForm input,.rmForm textarea{width:100%;min-height:46px;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:#10233b;box-sizing:border-box}
+.rmResults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rmJob{border:1.5px solid #10233b;border-radius:16px;padding:16px;background:#fff;min-width:0}
+.rmJob h3{margin:.3em 0;font-size:18px;line-height:1.25}
+.rmJob p{margin:.3em 0;color:#475569}
+.rmJob .btn{margin-top:10px}
+.rmNote{background:#fff7ed;border:1.5px solid #f59e0b;border-radius:14px;padding:14px 16px;line-height:1.55}
+.rmForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rmForm label{font-size:13px;font-weight:800;color:#334155;display:grid;gap:6px;min-width:0}
+.rmWide{grid-column:1/-1}
+.rmMatchScore{font-family:Fraunces,serif;font-size:34px;color:#047857}
+.rmMatch ul{margin:.4em 0;padding-left:1.2em;line-height:1.55;color:#334155}
+.rmSavedList{display:grid;gap:8px}
+.rmSavedList a{font-weight:700}
+@media(max-width:900px){.rmGrid,.rmResults{grid-template-columns:repeat(2,minmax(0,1fr))}.rmFilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rmGrid,.rmResults,.rmForm{grid-template-columns:minmax(0,1fr)}.rmFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.rmTable th{width:40%}.rmCard,.rmJob{padding:15px}}
