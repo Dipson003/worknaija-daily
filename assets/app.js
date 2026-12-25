@@ -133,7 +133,16 @@ function closeCategoryDrawer() {
   document.body.classList.remove('drawerOpen');
 }
 
+function renderHeroClosing(){
+  const el=$('#heroClosing'); if(!el)return;
+  const soon=jobs.filter(j=>{const d=daysUntil(j.deadline);return d!==null&&d>=0;}).sort((x,y)=>String(x.deadline).localeCompare(String(y.deadline))).slice(0,2);
+  if(!soon.length){el.hidden=true;return;}
+  el.innerHTML='Closing soon<small>'+soon.map(j=>esc(j.company)+' '+esc(niceDate(j.deadline).replace(/ \d{4}$/,''))).join(' · ')+'</small>';
+  el.hidden=false;
+}
+
 function renderCategories() {
+  renderHeroClosing();
   const filter = $('#categoryFilter');
   const selected = filter.value;
   const extra = [...new Set(jobs.map(j => j.category))].filter(name => name && !cats.some(c => c.name === name));

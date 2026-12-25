@@ -1,0 +1,20 @@
+/* Landing A: Illustrated Trust Hero upgrades */
+.hero{position:relative}
+.heroIllustration{position:relative}
+.heroClosing{position:absolute;right:18px;top:18px;z-index:3;background:#fff;border:1px solid #d7e6de;border-radius:16px;padding:11px 14px;box-shadow:0 14px 30px rgba(7,26,51,.14);font-weight:900;font-size:13px;color:#071A33;line-height:1.35;max-width:230px}
+.heroClosing small{display:block;color:#5b6b7c;font-weight:700;margin-top:2px}
+.heroBadge{white-space:nowrap}
+#how .steps article{background:#f0fdf7;border:1px solid #c9ecd9;border-radius:18px}
+.landingPaths{padding-top:8px}
+.pathTrio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pathCard{border-radius:22px;padding:24px;color:#fff;min-height:210px;display:flex;flex-direction:column}
+.pathCard small{letter-spacing:.14em;font-weight:900;font-size:12px;opacity:.9}
+.pathCard h3{margin:8px 0;font-size:23px;line-height:1.2;color:#fff}
+.pathCard p{opacity:.94;line-height:1.55;flex:1;margin:0 0 14px}
+.pathCard a{color:#fff;font-weight:900;text-decoration:none}
+.pathCard a:hover{text-decoration:underline}
+.pathCv{background:linear-gradient(140deg,#065F46,#047857)}
+.pathInterview{background:linear-gradient(140deg,#071A33,#1e3a5f)}
+.pathEmployer{background:linear-gradient(140deg,#0f766e,#14b8a6)}
+@media(max-width:900px){.pathTrio{grid-template-columns:1fr}.pathCard{min-height:0}}
+@media(max-width:560px){.heroClosing{right:10px;top:10px;padding:8px 10px;font-size:12px;max-width:190px}.heroBadge{font-size:12px}}

@@ -25,15 +25,20 @@ function applyLang(){
  set('#jobs h2',t.latest); set('#jobs .head .eyebrow',t.rec);
  const lm=$('#loadMoreJobs'); if(lm)lm.textContent=t.load;
  set('.heroBadge',t.verified);
- $$('.langSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+ $$('.langMenu button').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-checked',b.dataset.lang===lang)}); const lc=$('.langCurrent'); if(lc)lc.textContent=LANGS[lang];
  buildChips(); renderRecent();
  if(window.WN_RENDER)window.WN_RENDER();
 }
 const nav=$('header.top nav');
-if(nav){const sw=document.createElement('div');sw.className='langSwitch';sw.setAttribute('aria-label','Language / Èdè / Harshe');
- sw.innerHTML=Object.entries(LANGS).map(([k,v])=>`<button type="button" data-lang="${k}">${v}</button>`).join('');
+if(nav){const sw=document.createElement('div');sw.className='langSwitch';
+ sw.innerHTML=`<button type="button" class="langToggle" aria-haspopup="menu" aria-expanded="false" aria-label="Language / Èdè / Harshe"><span class="langCurrent">${LANGS[lang]}</span><span class="langArrow" aria-hidden="true">▾</span></button><div class="langMenu" role="menu" hidden>${Object.entries(LANGS).map(([k,v])=>`<button type="button" role="menuitemradio" data-lang="${k}"><span>${v}</span><span class="langCheck" aria-hidden="true">✓</span></button>`).join('')}</div>`;
  nav.after(sw);
- sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.lang;store.set('wn-lang',lang);applyLang();});}
+ const toggle=sw.querySelector('.langToggle'),menu=sw.querySelector('.langMenu');
+ const close=()=>{menu.hidden=true;toggle.setAttribute('aria-expanded','false');sw.classList.remove('open')};
+ toggle.addEventListener('click',e=>{e.stopPropagation();const open=menu.hidden;menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));sw.classList.toggle('open',open);});
+ menu.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;lang=b.dataset.lang;store.set('wn-lang',lang);applyLang();close();toggle.focus();});
+ document.addEventListener('click',e=>{if(!sw.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();toggle.focus()}});}
 
 /* ---------- Extra filter state (read by app.js filtered()) ---------- */
 window.WN_FILTERS={industry:'',nature:'',experience:'',posted:'',deadline:'',savedOnly:false,closingSoon:false};

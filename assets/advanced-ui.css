@@ -1,7 +1,20 @@
 /* Advanced UI V2 preview: typeahead, filter sheet/chips, card V2, language */
-.langSwitch{display:flex;gap:4px;align-items:center;background:#fff;border:1px solid #cfe3d8;border-radius:999px;padding:3px}
-.langSwitch button{border:0;background:transparent;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;color:#33524a;cursor:pointer;min-height:32px}
-.langSwitch button.active{background:#047857;color:#fff}
+.langSwitch{position:relative;flex:0 0 auto}
+.langToggle{display:flex;align-items:center;gap:6px;background:#047857;color:#fff;border:0;border-radius:999px;padding:8px 13px;font:inherit;font-weight:850;font-size:13px;cursor:pointer;min-height:36px;white-space:nowrap}
+.langArrow{transition:transform .18s ease;font-size:11px}
+.langSwitch.open .langArrow{transform:rotate(180deg)}
+.langMenu{position:absolute;right:0;top:calc(100% + 8px);min-width:168px;background:#fff;border:1px solid #d7e6de;border-radius:16px;box-shadow:0 24px 50px rgba(7,26,51,.20);padding:6px;z-index:80}
+.langMenu[hidden]{display:none}
+.langMenu button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:transparent;padding:10px 12px;border-radius:11px;font:inherit;font-weight:800;font-size:14px;color:#173b31;cursor:pointer;text-align:left}
+.langMenu button:hover{background:#ecfdf5}
+.langMenu button.active{background:#047857;color:#fff}
+.langMenu .langCheck{opacity:0}
+.langMenu button.active .langCheck{opacity:1}
+/* Header one line, compact */
+header.top{flex-wrap:nowrap;gap:18px;padding-top:10px;padding-bottom:10px}
+header.top .brand{flex:0 0 auto;white-space:nowrap}
+header.top nav{flex-wrap:nowrap;gap:clamp(12px,1.8vw,22px);white-space:nowrap;font-size:15px}
+header.top nav a{white-space:nowrap}
 .searchWrap{position:relative}
 .typeahead{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border:1px solid #d7e6de;border-radius:16px;box-shadow:0 24px 50px rgba(7,26,51,.18);z-index:60;overflow:hidden;text-align:left}
 .typeahead[hidden]{display:none}
@@ -46,8 +59,8 @@
 .emptyState p{color:#475569;margin:0 auto 16px;max-width:440px}
 .savedCount{background:#e11d48;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px}
 @media(max-width:760px){
- .langSwitch{order:3;width:100%;justify-content:space-between;margin-top:8px}
- .langSwitch button{flex:1;padding:6px 4px}
+ .langSwitch{order:0;width:auto;margin-top:0}
+ .langToggle{padding:7px 11px;font-size:12px}
  .filterBar{top:56px}
  .filterSheet{left:0;right:0;top:auto;width:auto;max-height:88vh;border-radius:24px 24px 0 0}
  .monogram{width:36px;height:36px;font-size:12px;border-radius:10px}
