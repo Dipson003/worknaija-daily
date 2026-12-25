@@ -1,0 +1,41 @@
+/* WorkNaija distinctive identity preview: original geometric motif, integrity passport, journey */
+:root{--wn-navy:#071a33;--wn-em:#047857;--wn-bright:#34d399;--wn-sun:#f59e0b;--wn-cream:#fffaf0}
+.hero{position:relative;isolation:isolate;background:linear-gradient(135deg,#ecfdf5,#fffaf0 58%,#e0f2fe)!important}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background:
+ repeating-linear-gradient(45deg,transparent 0 18px,#047857 18px 20px,transparent 20px 38px),
+ repeating-linear-gradient(-45deg,transparent 0 18px,#f59e0b 18px 20px,transparent 20px 38px);
+ mask-image:linear-gradient(90deg,transparent 35%,#000)}
+.wnGreeting{display:inline-flex;gap:8px;align-items:center;background:var(--wn-navy);color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;margin-bottom:12px;box-shadow:0 8px 22px #071a3326}
+.wnGreeting i{width:8px;height:8px;border-radius:50%;background:var(--wn-bright);animation:wnPulse 1.8s infinite}
+@keyframes wnPulse{50%{transform:scale(1.55);opacity:.55}}
+.wnPassport{order:2;margin:0 clamp(16px,4vw,56px);background:var(--wn-navy);color:#fff;border-radius:22px;padding:18px;display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:12px;align-items:stretch;box-shadow:0 18px 42px #071a332b;position:relative;overflow:hidden}
+.wnPassport:before{content:"";position:absolute;inset:auto -30px -55px auto;width:180px;height:180px;border:28px solid #34d39933;border-radius:50%}
+.wnPassport h2{font-size:24px;margin:2px 0}.wnPassport p{margin:0;color:#dbeafe;line-height:1.45}
+.wnStamp{border:1.5px dashed #6ee7b7;border-radius:16px;padding:12px;background:#ffffff12;position:relative}
+.wnStamp b{display:block;font-size:20px;color:#a7f3d0}.wnStamp span{font-size:12.5px;color:#e2e8f0;line-height:1.35;display:block;margin-top:3px}
+.wnJourney{order:4;margin:0 clamp(16px,4vw,56px);padding:24px 0 4px}
+.wnJourneyHead{display:flex;justify-content:space-between;gap:16px;align-items:end}.wnJourney h2{margin:2px 0;font-size:30px}.wnJourneyHead p{color:#475569;margin:0}
+.wnTrack{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.wnStep{background:#fff;border:1px solid #dbe7df;border-radius:18px;padding:15px;position:relative;overflow:hidden;transition:.25s}
+.wnStep:hover{transform:translateY(-4px);box-shadow:0 14px 30px #071a3318}
+.wnStep:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--wn-em),var(--wn-sun))}
+.wnStep i{font-style:normal;font-size:24px}.wnStep b{display:block;margin:7px 0 3px}.wnStep span{font-size:13px;color:#64748b;line-height:1.4;display:block}
+.wnStep em{display:inline-block;margin-top:10px;font-style:normal;font-weight:900;color:var(--wn-em);font-size:12px}
+.job{position:relative;transition:transform .22s,box-shadow .22s}.job:hover{transform:translateY(-4px)}
+.job:after{content:"OFFICIAL ROUTE ✓";position:absolute;right:10px;bottom:62px;transform:rotate(-5deg);border:1.5px solid #04785788;color:#065f46;border-radius:5px;padding:2px 5px;font-size:8.5px;font-weight:900;letter-spacing:.06em;opacity:.72;pointer-events:none}
+.saveJob,.jobSave,[data-save]{transition:transform .2s}.wnPop{animation:wnPop .38s cubic-bezier(.2,1.8,.4,1)}
+@keyframes wnPop{45%{transform:scale(1.35) rotate(-8deg)}}
+.wnToast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:var(--wn-navy);color:#fff;padding:12px 16px;border-radius:999px;font-weight:800;z-index:99;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 14px 34px #0004}
+.wnToast.show{opacity:1;transform:translate(-50%,0)}
+.catGrid>*{position:relative;overflow:hidden}.catGrid>*:after{content:"";position:absolute;width:54px;height:54px;right:-24px;bottom:-24px;border:12px solid #04785718;border-radius:50%}
+.mobileBottomNav a.active{color:#065f46!important;background:#d1fae5;border-radius:14px}
+@media(max-width:760px){
+ main#home>.hero{order:1}.wnPassport{order:2;margin:12px 14px 0;grid-template-columns:1fr 1fr;padding:15px;border-radius:19px}
+ .wnPassport>div:first-child{grid-column:1/-1}.wnPassport h2{font-size:21px}.wnStamp{padding:10px}.wnStamp b{font-size:17px}
+ main#home>#categories{order:3}main#home>#jobs{order:4}.wnJourney{order:5;margin:0 14px;padding-top:20px}
+ main#home>.intentPaths{order:6}main#home>.notice{order:7}main#home>#alerts{order:8}main#home>#how{order:9}main#home>.honestStats{order:10}main#home>.landingPaths{order:11}main#home>#pricing{order:12}main#home>#career-tips{order:13}main#home>#trust{order:14}main#home>#legal{order:15}main#home>#faq{order:16}
+ .wnTrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none}.wnStep{flex:0 0 148px;scroll-snap-align:start}
+ .wnJourneyHead{display:block}.wnJourney h2{font-size:26px}.job:after{display:none}
+ .hero:before{opacity:.1;mask-image:linear-gradient(#000,transparent 75%)}
+}
+@media(prefers-reduced-motion:reduce){.wnGreeting i,.wnPop{animation:none}.job,.wnStep{transition:none}}

@@ -1,0 +1,49 @@
+/* WorkNaija clean motion: one focal movement at a time, transform/opacity only.
+   Tokens: press 100ms, hover 180ms, reveal 420ms, ambient 7s. Nothing blocks reading. */
+:root{--wn-ease:cubic-bezier(.22,1,.36,1);--wn-press:100ms;--wn-hover:180ms;--wn-reveal:420ms}
+/* Calm the earlier identity layer: no infinite pulse competing with the hero. */
+.wnGreeting i{animation:none;box-shadow:0 0 0 4px #34d39933}
+.heroIllustration img{animation:wnFloat 7s ease-in-out infinite}
+@keyframes wnFloat{50%{transform:translateY(-6px) scale(1.14)}}
+.heroBadge{transition:transform var(--wn-hover) var(--wn-ease)}
+.heroVisual:hover .heroBadge{transform:translateY(-2px)}
+/* Reveal once, secondary sections only. JS adds .wnIn; without JS content stays visible. */
+.wnReveal{opacity:0;transform:translateY(14px);transition:opacity var(--wn-reveal) var(--wn-ease),transform var(--wn-reveal) var(--wn-ease)}
+.wnReveal.wnIn{opacity:1;transform:none}
+.wnPassport .wnStamp{opacity:0;transform:translateY(8px) rotate(-.6deg);transition:opacity 360ms var(--wn-ease),transform 360ms var(--wn-ease)}
+.wnPassport.wnIn .wnStamp{opacity:1;transform:none}
+.wnPassport.wnIn .wnStamp:nth-child(3){transition-delay:70ms}.wnPassport.wnIn .wnStamp:nth-child(4){transition-delay:140ms}.wnPassport.wnIn .wnStamp:nth-child(5){transition-delay:210ms}
+/* Job cards: gentle stagger for first six only, then still. */
+#jobGrid .job{animation:wnCardIn 380ms var(--wn-ease) both}
+#jobGrid .job:nth-child(2){animation-delay:50ms}#jobGrid .job:nth-child(3){animation-delay:100ms}
+#jobGrid .job:nth-child(4){animation-delay:150ms}#jobGrid .job:nth-child(5){animation-delay:200ms}#jobGrid .job:nth-child(6){animation-delay:250ms}
+#jobGrid .job:nth-child(n+7){animation:none}
+@keyframes wnCardIn{from{opacity:0;transform:translateY(10px)}}
+.job,.wnStep,.cat,.pathCard{transition:transform var(--wn-hover) var(--wn-ease),box-shadow var(--wn-hover) var(--wn-ease)}
+@media(hover:hover){.job:hover,.wnStep:hover,.pathCard:hover{transform:translateY(-3px)}}
+.btn:active,.chip:active,.cat:active{transform:translateY(1px) scale(.99);transition-duration:var(--wn-press)}
+/* Journey: progress line draws once when section enters. */
+.wnTrack{position:relative}
+.wnTrack:before{content:"";position:absolute;top:-8px;left:2px;height:3px;width:100%;border-radius:99px;background:linear-gradient(90deg,#047857,#34d399,#f59e0b);transform:scaleX(0);transform-origin:left;transition:transform 900ms var(--wn-ease) 150ms}
+.wnJourney.wnIn .wnTrack:before{transform:scaleX(1)}
+/* CV page: honest match ring drawn once; before/after crossfade on view. */
+.wnMatch{display:flex;gap:14px;align-items:center;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:14px;margin:14px 0}
+.wnRing{width:64px;height:64px;flex:0 0 64px;transform:rotate(-90deg)}
+.wnRing circle{fill:none;stroke-width:7}.wnRing .track{stroke:#d1fae5}
+.wnRing .bar{stroke:#047857;stroke-linecap:round;stroke-dasharray:163;stroke-dashoffset:163;transition:stroke-dashoffset 900ms var(--wn-ease)}
+.wnMatch.wnIn .bar{stroke-dashoffset:49}
+.wnMatch b{color:#065f46}.wnMatch span{display:block;color:#475569;font-size:13px;line-height:1.45;margin-top:2px}
+/* Interview page: waveform only while voice mode is active, bars are decorative. */
+.wnWave{display:none;gap:3px;align-items:center;height:26px;margin:8px 0}
+.wnWave.on{display:flex}.wnWave i{width:4px;border-radius:99px;background:#047857;height:8px;animation:wnWave 900ms ease-in-out infinite}
+.wnWave i:nth-child(2n){animation-delay:120ms}.wnWave i:nth-child(3n){animation-delay:240ms}.wnWave i:nth-child(4n){animation-delay:360ms}
+@keyframes wnWave{50%{height:22px;opacity:.65}}
+/* Mobile breathing room: passport stamps stay 2x2 but lighter; journey line hidden in swipe rail. */
+@media(max-width:760px){.wnTrack:before{display:none}.wnPassport{box-shadow:0 10px 26px #071a3322}.heroIllustration img{animation-duration:9s}}
+@media(prefers-reduced-motion:reduce){
+ .heroIllustration img,.wnWave i,#jobGrid .job,.wnPop{animation:none!important}
+ .wnReveal,.wnPassport .wnStamp{opacity:1;transform:none;transition:none}
+ .wnTrack:before{transform:scaleX(1);transition:none}
+ .wnMatch .bar{stroke-dashoffset:49;transition:none}
+ .job,.wnStep,.cat,.pathCard,.btn,.heroBadge{transition:none}
+}
