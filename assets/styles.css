@@ -231,3 +231,71 @@ section[id],main[id]{scroll-margin-top:86px}
   .mobileBottomNav a,.mobileBottomNav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e2e8f0}
   footer{padding-bottom:calc(42px + var(--mobile-nav-height) + env(safe-area-inset-bottom) + 28px)}
 }
+
+/* Mobile compact: shorter hero, two jobs per row on phones.
+.heroCopyShort{display:none}
+.jobSalary{display:inline-block;align-self:flex-start;background:#d1fae5;color:#065f46;border-radius:999px;padding:6px 9px;font-size:12.5px;font-weight:850;line-height:1.35}
+.job .meta span{display:block}
+.jobDeadline{color:#334155;font-weight:750}
+@media(max-width:900px){
+  .top{padding:8px 14px}
+  .brand{font-size:17px;gap:8px}
+  .logo{width:32px;height:32px;border-radius:9px}
+  #menu{width:38px;height:38px;font-size:23px}
+  .hero{padding:20px 16px 18px;gap:0}
+  .hero .eyebrow{font-size:10px;letter-spacing:.11em;margin:0}
+  .hero h1{font-size:clamp(33px,9.5vw,42px);line-height:1.02;margin:6px 0 8px}
+  .heroCopy{font-size:14px!important;line-height:1.5!important;margin:0}
+  .heroCopyFull{display:none}
+  .heroCopyShort{display:inline}
+  .search{grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:14px;padding:6px;border-radius:14px}
+  .search #q{grid-column:auto;min-height:46px;padding:11px 12px;font-size:15px}
+  .search .btn{min-height:46px;padding:0 17px;border-radius:11px}
+  .search select{grid-column:1/-1;min-height:40px;padding:8px 11px;font-size:13.5px;color:#334155;background:#f8fafc}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stats span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:7px 6px;text-align:center;font-size:10.5px;line-height:1.3;color:#dbeafe}
+  .stats b{display:block;font-size:16px;line-height:1.15}
+  .categorySection{padding:13px 0 11px}
+  .categoryHead{padding:0 14px;margin-bottom:9px}
+  .categoryHead h2{font-size:20px}
+  .catGrid{gap:8px;padding:1px 14px 6px}
+  .cat{min-width:98px;max-width:132px;min-height:48px;padding:8px 11px;border-radius:13px}
+  .catShort{font-size:13px}
+  .cat .catCount{margin-top:3px}
+  .notice{margin:12px;padding:12px 14px;font-size:13px;line-height:1.5}
+}
+@media(max-width:640px){
+  #jobs{padding:20px 12px 30px}
+  #jobs .head{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  #jobs .head .eyebrow{font-size:10px}
+  #jobs .head h2{font-size:27px;margin:2px 0 0}
+  #sort{flex:0 0 138px;width:138px;min-height:42px;padding:9px 10px;font-size:13px}
+  .filters{gap:8px;margin-bottom:10px;padding-bottom:6px}
+  .filters select{flex:0 0 140px;width:140px;min-height:42px;padding:9px 10px;font-size:13px;border-radius:999px;background:#fff}
+  #resultCount{margin:2px 2px 11px;font-size:13px;font-weight:750;color:#475569}
+  .jobGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .job{padding:12px;border-radius:15px;gap:7px;min-width:0}
+  .job .tags{gap:5px;align-items:center}
+  .job .tag{font-size:10px;line-height:1.25;padding:4px 6px;white-space:nowrap}
+  .job .tag.verifiedTag{background:transparent;border:0;padding-inline:1px;color:#047857}
+  .job h3{font-size:15.5px;line-height:1.28;min-height:59px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .job .company{font-size:12.5px;line-height:1.35;min-height:34px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .jobSalary{font-size:11.5px;padding:5px 7px;border-radius:9px;min-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .job .meta{font-size:11.5px;line-height:1.45}
+  .jobPlace{min-height:33px;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .jobPosted{display:none!important}
+  .jobDeadline{margin-top:3px}
+  .jobLicence{margin-top:3px;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .jobSummary{display:none!important}
+  .job .btn{width:100%;min-height:42px;padding:10px 6px;border-radius:11px;font-size:13px;text-align:center}
+  .liveNote{font-size:12.5px;margin-top:16px}
+}
+@media(max-width:380px){
+  .hero{padding-inline:14px}
+  .hero h1{font-size:33px}
+  #jobs{padding-inline:10px}
+  .jobGrid{gap:9px}
+  .job{padding:11px}
+  .job h3{font-size:15px;min-height:58px}
+  #sort{flex-basis:128px;width:128px}
+}

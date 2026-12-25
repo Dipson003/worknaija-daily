@@ -10,7 +10,7 @@ const niceDate = v => {
   const d = new Date(String(v).slice(0, 10) + 'T00:00:00');
   return Number.isNaN(d.getTime()) ? v : d.toLocaleDateString('en-NG', {day:'numeric', month:'short', year:'numeric'});
 };
-const deadlineText = j => j.deadline ? 'Deadline ' + niceDate(j.deadline) : 'Open until filled';
+const deadlineText = j => j.deadline ? 'Closes ' + niceDate(j.deadline) : 'Open until filled';
 const postedText = j => j.posted ? 'Posted ' + niceDate(j.posted) : 'Verified ' + niceDate(j.verifiedDate);
 const jobHref = j => `job.html?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
 
@@ -127,12 +127,13 @@ function render() {
   const out = filtered();
   $('#resultCount').textContent = `${out.length} verified job${out.length === 1 ? '' : 's'} found`;
   $('#jobGrid').innerHTML = out.map(j => `<article class="job">
-    <div class="tags">${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}<span class="tag">${esc(j.category)}</span><span class="tag salary">${esc(salaryText(j))}</span><span class="tag verifiedTag">✓ Verified route</span></div>
+    <div class="tags">${j.featured ? '<span class="tag featuredTag">Featured</span>' : ''}<span class="tag" title="${esc(j.category)}">${esc(shortCategory(j.category))}</span><span class="tag verifiedTag">✓ Verified</span></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="company">${esc(j.company)}</div>
-    <div class="meta">${esc(j.location)} • ${esc(j.type)} • ${esc(j.workMode || '')}<br>${esc(postedText(j))} • ${esc(deadlineText(j))}${j.licence ? `<br>Licence: ${esc(j.licence)}` : ''}</div>
-    <p>${esc(j.summary || j.description)}</p>
-    <a class="btn" href="${jobHref(j)}">View full job →</a>
+    <div class="jobSalary">${esc(salaryText(j))}</div>
+    <div class="meta"><span class="jobPlace">${esc(j.location)}${j.type ? ' • ' + esc(j.type) : ''}${j.workMode && j.workMode !== j.type ? ' • ' + esc(j.workMode) : ''}</span><span class="jobDates"><span class="jobPosted">${esc(postedText(j))} • </span><span class="jobDeadline">${esc(deadlineText(j))}</span></span>${j.licence ? `<span class="jobLicence">Licence: ${esc(j.licence)}</span>` : ''}</div>
+    <p class="jobSummary">${esc(j.summary || j.description)}</p>
+    <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">View job →</a>
   </article>`).join('') || '<p>No jobs match. Try another category, or check back tomorrow for fresh verified jobs.</p>';
 }
 ['q','location','categoryFilter','typeFilter','salaryFilter','licenceFilter','sort'].forEach(id => $('#' + id).addEventListener('input', render));
