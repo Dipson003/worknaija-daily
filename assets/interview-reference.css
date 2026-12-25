@@ -1,0 +1,66 @@
+/* Reference-inspired interview preview: warm cream/peach, ink/navy,
+   white glass. Emerald is only a small active accent, never a fill. */
+:root{--iv-ink:#17233b;--iv-navy:#10233b;--iv-muted:#5d6675;--iv-cream:#fff8f0;--iv-peach:#fde8d7;--iv-peach-deep:#e8a87c;--iv-line:#eadfd2;--iv-accent:#047857}
+body{background:linear-gradient(180deg,#fff7ed 0,#fdf0e3 34%,#fbf6ef 100%)!important;color:var(--iv-ink)}
+.top{background:rgba(255,251,245,.88)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,35,59,.07)}
+.brand b{color:var(--iv-navy)!important}
+.logo{box-shadow:inset 0 -3px 0 var(--iv-peach-deep)!important}
+.langToggle{background:var(--iv-navy)!important;color:#fff!important}
+.langMenu button:hover{background:var(--iv-cream)!important}
+.langMenu button.active{background:var(--iv-navy)!important;color:#fff!important}
+:focus-visible{outline:3px solid rgba(232,168,124,.75)!important;outline-offset:3px}
+.ivMain{max-width:1120px;margin:auto;padding:22px 18px 120px}
+.ivHeroCompact{background:radial-gradient(circle at 88% 8%,rgba(246,201,168,.45),transparent 36%),linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,241,230,.85))!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:30px!important;box-shadow:0 18px 45px rgba(124,72,38,.10)!important;padding:34px!important}
+.ivHeroCompact .eyebrow{color:#9a5b33!important;background:rgba(255,255,255,.7)!important;border:1px solid var(--iv-line)!important;letter-spacing:.12em}
+.ivHeroCompact h1{font-family:Inter,system-ui,sans-serif!important;font-size:clamp(34px,5vw,58px)!important;line-height:1.02!important;letter-spacing:-.035em;color:var(--iv-ink)!important;max-width:760px}
+.ivLead{font-size:17px!important;line-height:1.55;color:#526176!important;max-width:680px}
+.ivBadges{display:flex;gap:8px;flex-wrap:wrap}.ivBadges span{background:rgba(255,255,255,.82)!important;border:1px solid rgba(23,35,59,.08)!important;color:#334155!important;border-radius:999px!important;padding:7px 12px!important;font-size:13px;font-weight:700}
+.ivCtas .btn.accent,.micBtn,#feedbackBtn{background:var(--iv-ink)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 10px 24px rgba(23,35,59,.16)}
+.ivCtas .btn.accent:hover,.micBtn:hover,#feedbackBtn:hover{background:var(--iv-navy)!important}
+.ivSteps{display:flex;gap:8px;list-style:none;padding:0;margin:16px 0}.ivSteps li{flex:1;background:rgba(255,255,255,.72);border:1px solid rgba(23,35,59,.07);border-radius:999px;padding:10px 14px;font-weight:700;color:#475569}.ivSteps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--iv-peach);color:#8a4f27;margin-right:6px}
+.coachSetup,.ivPanel,.pack{background:rgba(255,255,255,.88)!important;border:1px solid rgba(255,255,255,.95)!important;border-top:1px solid rgba(255,255,255,.95)!important;border-radius:26px!important;box-shadow:0 14px 36px rgba(124,72,38,.08)!important;padding:22px!important}
+.coachSetup label,.coachMore label{color:#8a4f27!important}
+.coachNote b{color:var(--iv-ink)!important}
+.coachSetup select,.coachSetup input,.ivPanel textarea,.ivPanel input,.ivPanel select{background:#fff!important;border:1px solid #e7ded5!important;border-radius:16px!important;color:var(--iv-ink)!important;padding:13px 14px!important}
+.ivMain textarea:focus,.ivMain input:focus,.ivMain select:focus{outline:2px solid rgba(232,168,124,.55)!important;border-color:var(--iv-peach-deep)!important}
+.ivGridCompact{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.75fr);gap:18px;align-items:start}
+.ivQuestion{font-size:clamp(24px,3.4vw,36px)!important;line-height:1.18!important;letter-spacing:-.025em;color:var(--iv-ink)!important;font-weight:850}
+#qMeta{color:#9a5b33!important}
+.ivHint{color:#64748b!important}.voiceBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff7ed;border-radius:20px;padding:12px}
+.wave i,.wnWave i{background:var(--iv-peach-deep)!important}
+.hearBtn,.btn,.smallBtn{border-radius:999px!important}.timer{background:var(--iv-ink)!important;color:#f6c9a8!important;border-radius:999px;padding:8px 12px}
+.modeBtn.active{border-color:var(--iv-ink)!important;background:var(--iv-cream)!important;color:var(--iv-ink)!important;box-shadow:inset 0 -3px 0 var(--iv-accent)}
+.qItem.active{border-color:var(--iv-peach-deep)!important;background:#fffaf4!important}
+.qItem.active .qNum{background:var(--iv-ink)!important;color:#fff!important}
+.timeline{border-left-color:var(--iv-line)!important}
+.timeline div:before,.timeline div::before{background:#fff!important;border:2px solid var(--iv-peach-deep)!important;box-shadow:0 0 0 4px var(--iv-peach)!important}
+#voiceNote{background:var(--iv-cream)!important;border:1px solid var(--iv-line)!important;color:#6b4a2f!important}
+.ivFeedbackPanel{position:sticky;top:92px}.ivFeedbackPanel h3{font-size:22px;letter-spacing:-.02em}
+#feedback,.summaryBox{background:linear-gradient(160deg,#17233b,#10233b)!important;color:#fdf0e3!important}
+#feedback h4,.summaryBox b{color:#f6c9a8!important}
+.confHead small,.confRing small,.coachFine{color:#e8cdb4!important}
+.confRing{background:conic-gradient(var(--iv-peach-deep) calc(var(--p)*1%),rgba(255,255,255,.18) 0)!important}
+.scoreTrack i{background:linear-gradient(90deg,var(--iv-peach-deep),#f6c9a8)!important}
+.issueCat{background:var(--iv-peach)!important;color:#8a4f27!important;border:1px solid #f0d3ba!important}
+.correctedBox{background:#fffaf4!important;border:1px solid var(--iv-line)!important;border-left:4px solid var(--iv-peach-deep)!important;color:var(--iv-ink)!important}
+.after{background:#fffaf4!important;border:1px solid var(--iv-line)!important;border-left:5px solid var(--iv-peach-deep)!important;color:var(--iv-ink)!important}
+.ivFold{background:rgba(255,255,255,.62);border:1px solid rgba(23,35,59,.07);border-radius:18px;padding:4px 14px;margin-top:12px}.ivFold summary{cursor:pointer;font-weight:800;color:#334155!important;padding:12px 0}
+.pack.featured{border:1.5px solid var(--iv-peach-deep)!important;outline:none!important;background:linear-gradient(180deg,#fffaf4,#fff)!important;box-shadow:0 14px 32px rgba(124,72,38,.10)!important}
+.price,.pack .price{color:var(--iv-ink)!important}
+.mobileBottomNav{background:rgba(23,35,59,.92)!important;backdrop-filter:blur(16px);border-radius:26px!important;box-shadow:0 16px 38px rgba(23,35,59,.22)!important}
+.wnDockPill{background:linear-gradient(150deg,#fff8f0,#fde8d7)!important;box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 -3px 0 var(--iv-accent)!important}
+nav.mobileBottomNav.wnDock a .wnDockIcon{color:#c9b8a6!important}
+nav.mobileBottomNav.wnDock a.wnCurrent{color:var(--iv-ink)!important}
+nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon{color:var(--iv-ink)!important}
+nav.mobileBottomNav.wnDock a:focus-visible{outline:2px solid var(--iv-peach-deep)!important;outline-offset:-2px}
+.siteFooter .footerBadges span{border-color:rgba(246,201,168,.4)!important;background:rgba(246,201,168,.10)!important;color:#f6c9a8!important}
+.siteFooter .footerTop{color:#f6c9a8!important;border-color:rgba(246,201,168,.4)!important}
+.siteFooter a:hover,.siteFooter a:focus-visible{color:#f6c9a8!important}
+header.top nav#mainNav.open .menuWordmark b{color:var(--iv-navy)!important}
+header.top nav#mainNav.open>a::before{background:var(--iv-cream)!important;color:#8a4f27!important}
+header.top nav#mainNav.open>a:hover,header.top nav#mainNav.open>a:focus-visible,header.top nav#mainNav.open>a[aria-current="page"]{background:var(--iv-cream)!important;color:var(--iv-ink)!important}
+header.top nav#mainNav.open>a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--iv-accent)!important}
+header.top nav#mainNav.open>a[href="post-job.html"]::before{background:var(--iv-navy)!important;color:#fff!important}
+@media(max-width:900px){.ivGridCompact{grid-template-columns:1fr}.ivFeedbackPanel{position:static}.ivHeroCompact{padding:26px!important}}
+@media(max-width:620px){.ivMain{padding:14px 12px 112px}.ivHeroCompact{border-radius:26px!important;padding:24px 20px!important}.ivHeroCompact h1{font-size:36px!important}.ivSteps{overflow-x:auto}.ivSteps li{flex:0 0 auto}.coachSetup,.ivPanel,.pack{padding:18px!important;border-radius:23px!important}.voiceBar{align-items:stretch}.micBtn,.hearBtn{flex:1}.ivActions .btn{flex:1 1 46%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
