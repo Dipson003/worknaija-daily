@@ -1,0 +1,26 @@
+
+.intelStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.intelStat{background:#fff;border:1.5px solid #10233b;border-radius:16px;padding:18px;min-width:0}
+.intelStat b{display:block;font-family:Fraunces,serif;font-size:38px;line-height:1;color:#10233b}
+.intelStat span{display:block;color:#475569;margin-top:7px;line-height:1.4}
+.intelNote{background:#fff7e6;border:1.5px solid #d97706;border-radius:16px;padding:16px 18px;color:#10233b;line-height:1.55}
+.intelTableWrap{overflow-x:auto;background:#fff;border:1.5px solid #10233b;border-radius:16px;margin-top:16px}
+.intelTable{width:100%;border-collapse:collapse;min-width:680px}
+.intelTable th,.intelTable td{text-align:left;padding:13px 15px;border-bottom:1px solid #e2e8f0;vertical-align:top;line-height:1.4}
+.intelTable th{background:#10233b;color:#fff}.intelTable tr:last-child td{border-bottom:0}
+.intelTable a{color:#047857;font-weight:800}
+.intelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.intelCard{background:#fff;border:1.5px solid #10233b;border-radius:16px;padding:18px;min-width:0;line-height:1.55;color:#334155}
+.intelCard h3{color:#10233b;margin:.2em 0 .45em}
+.transBar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:9px 0}.transBar i{display:block;height:100%;background:#059669}
+.checkList{display:grid;gap:10px;margin-top:16px}
+.checkItem{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:15px;cursor:pointer;line-height:1.45;color:#10233b}
+.checkItem input{width:22px;height:22px;flex:0 0 auto;accent-color:#047857;margin-top:1px}
+.checkItem small{display:block;color:#64748b;margin-top:3px}
+.riskBox{margin-top:16px;border-radius:16px;padding:20px;border:2px solid #047857;background:#ecfdf5;color:#10233b;line-height:1.55}
+.riskBox[data-risk=caution]{border-color:#d97706;background:#fff7e6}.riskBox[data-risk=high]{border-color:#dc2626;background:#fef2f2}
+.riskBox h3{margin:.1em 0 .4em;font-size:24px}
+.urlCheck{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.urlCheck input{flex:1 1 280px;min-height:48px;border:1.5px solid #10233b;border-radius:12px;padding:0 14px;font:inherit;min-width:0}
+.urlCheck button{min-height:48px;border:0;border-radius:12px;background:#047857;color:#fff;font-weight:900;padding:0 20px;cursor:pointer}
+@media(max-width:900px){.intelStats{grid-template-columns:repeat(2,minmax(0,1fr))}.intelGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.intelGrid{grid-template-columns:minmax(0,1fr)}.intelStat b{font-size:32px}.intelTable{min-width:620px}}
