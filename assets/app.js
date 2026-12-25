@@ -244,14 +244,11 @@ function render() {
     if (loadBtn) { loadBtn.hidden = remaining <= 0; loadBtn.textContent = 'Load more jobs'; }
   }
   const t = window.WN_T ? window.WN_T() : null;
-  $('#jobGrid').innerHTML = shown.map((j,i) => { const saved = window.WN_SAVED && window.WN_SAVED.has(j.id); const d = daysUntil(j.deadline); const soon = (d!==null&&d>=0&&d<=3) ? ' · '+(d===0?'closes today':d===1?'1 day left':d+' days left') : ''; return `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
-    <div class="jobTop"><span class="monogram" aria-hidden="true">${esc(monogram(j.company))}</span>
-    <button type="button" class="saveBtn${saved?' saved':''}" data-save="${esc(j.id)}" aria-pressed="${String(Boolean(saved))}" aria-label="${saved?'Remove saved job':'Save job'}: ${esc(j.title)}">${saved?'♥':'♡'}</button></div>
+  $('#jobGrid').innerHTML = shown.map((j,i) => { const saved = window.WN_SAVED && window.WN_SAVED.has(j.id); return `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
+    <div class="jobTop"><button type="button" class="saveBtn${saved?' saved':''}" data-save="${esc(j.id)}" aria-pressed="${String(Boolean(saved))}" aria-label="${saved?'Remove saved job':'Save job'}: ${esc(j.title)}">${saved?'♥':'♡'}</button></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
-    <div class="company">${esc(j.company)}</div>
-    <div class="meta"><span class="jobPlace">${esc(j.location)}</span><span class="jobDeadline">${esc(deadlineText(j))}${soon}</span></div>
-    <div class="cardFacts"><span>${esc(j.type)}${j.workMode && j.workMode.length <= 12 && !/not stated/i.test(j.workMode) ? ' · ' + esc(j.workMode) : ''}</span><span title="${esc(salaryText(j))}">${esc(cardSalaryText(j))}</span></div>${evidenceHtml(j)}
-    <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)} at ${esc(j.company)}">${t?t.view:'View job →'}</a>
+    <div class="meta"><span class="jobPlace">${esc(j.location)}</span></div>
+    <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)}">${t?t.view:'View job →'}</a>
   </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save this search'}</button></div>`;
   $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=isNaN(+b.dataset.save)?b.dataset.save:+b.dataset.save;window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
 }

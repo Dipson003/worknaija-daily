@@ -1,10 +1,7 @@
 (function(){
- const greetings={en:'Current listings with source and checked date.',pcm:'Jobs with source and checked date. Apply free.',yo:'Ẹ n lẹ. Iṣẹ́ tí a ti ṣàyẹ̀wò, láìsí owó ìforúkọsílẹ̀.',ha:'Sannu. Aiki na gaskiya, babu kuɗin nema.',ig:'Nnọọ. Ezigbo ọrụ, enweghị ụgwọ itinye akwụkwọ.'};
- const lang=(localStorage.getItem('wn-lang')||localStorage.getItem('worknaija-lang')||'en').slice(0,2);
- const hero=document.querySelector('.hero>div'); if(hero){const g=document.createElement('div');g.className='wnGreeting';g.innerHTML='<i></i><span></span>';g.querySelector('span').textContent=greetings[lang]||greetings.en;hero.prepend(g);}
  const main=document.getElementById('home'); if(!main)return;
  const passport=document.createElement('section');passport.className='wnPassport';passport.setAttribute('aria-label','How WorkNaija listings are checked');
- passport.innerHTML=`<div><small>HOW EACH LISTING IS CHECKED</small><h2>Source, date and deadline on the card.</h2><p>Open a listing to see the employer source and the details copied from the advert.</p></div>
+ passport.innerHTML=`<div><small>HOW EACH LISTING IS CHECKED</small><h2>Details inside each listing.</h2><p>Open a listing to see the employer, source, pay, deadline and requirements copied from the advert.</p></div>
  <div class="wnStamp"><b>Official route</b><span>Employer careers page or trusted ATS</span></div>
  <div class="wnStamp"><b>₦0 to apply</b><span>Fee, BVN or OTP request means stop</span></div>
  <div class="wnStamp"><b>Salary as stated</b><span>Pay copied from the advert, or marked not stated</span></div>
