@@ -24,7 +24,8 @@ const daysLeft = value => {
 };
 const list = items => `<ul class="detailList">${(items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
 const detailUrl = j => `job.html?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
-const isExternalApply = j => /^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer !== false;
+const isExpiredJob=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59')<new Date());
+const isExternalApply = j => !isExpiredJob(j)&&/^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer !== false;
 
 function setMeta(j) {
   const title = `${j.title} at ${j.company} in ${j.location} | WorkNaija Daily`;
@@ -36,7 +37,7 @@ function setMeta(j) {
   set('meta[property="og:description"]', 'content', description); set('meta[property="og:url"]','content',new URL(detailUrl(j),location.href).href); set('meta[name="twitter:card"]','content','summary'); set('meta[name="twitter:title"]','content',title); set('meta[name="twitter:description"]','content',description);
   let robots = document.querySelector('meta[name="robots"]');
   if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
-  robots.content = 'index,follow';
+  robots.content = isExpiredJob(j) ? 'noindex,follow' : 'index,follow';
 
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -48,7 +49,7 @@ function setMeta(j) {
     title:j.title,
     description:[j.summary, ...(j.responsibilities || []), ...(j.requirements || [])].join(' '),
     datePosted:j.posted || undefined,
-    employmentType:String(j.employmentType || j.type).toUpperCase().replace(' ', '_'),
+    employmentType:({'FULL TIME':'FULL_TIME','FULL-TIME':'FULL_TIME','PART TIME':'PART_TIME',CONTRACT:'CONTRACTOR',INTERNSHIP:'INTERN',TEMPORARY:'TEMPORARY'}[String(j.employmentType||j.type||'').toUpperCase()]||undefined),
     hiringOrganization:{'@type':'Organization', name:j.company},
     jobLocation:{'@type':'Place', address:{'@type':'PostalAddress', addressLocality:j.location, addressCountry:/Nigeria/i.test(j.location)?'NG':undefined}},
     qualifications:(j.qualifications || []).join('; '),
@@ -57,7 +58,7 @@ function setMeta(j) {
   };
   if (j.deadline) schema.validThrough = j.deadline;
   if (j.salary) schema.baseSalary = {'@type':'MonetaryAmount', currency:'NGN', value:{'@type':'QuantitativeValue', value:j.salary, unitText:'MONTH'}};
-  if (j.workMode === 'Remote') schema.jobLocationType = 'TELECOMMUTE';
+  if (/remote/i.test(j.workMode||'')) {schema.jobLocationType='TELECOMMUTE'; if(/nigeria/i.test(j.location))schema.applicantLocationRequirements={'@type':'Country',name:'Nigeria'};} schema.directApply=false;
   const script = document.createElement('script');
   script.type = 'application/ld+json';
   script.textContent = JSON.stringify(schema);
@@ -65,8 +66,8 @@ function setMeta(j) {
 }
 
 function similarJobs(j) {
-  const sameCategory = jobs.filter(x => String(x.id) !== String(j.id) && x.category === j.category);
-  const fallback = jobs.filter(x => String(x.id) !== String(j.id) && x.category !== j.category);
+  const sameCategory = jobs.filter(x => String(x.id) !== String(j.id) && x.category === j.category && !isExpiredJob(x));
+  const fallback = jobs.filter(x => String(x.id) !== String(j.id) && x.category !== j.category && !isExpiredJob(x));
   return [...sameCategory, ...fallback].slice(0, 3);
 }
 
@@ -80,10 +81,10 @@ function render(j) {
   setMeta(j);
   const left = j.deadline ? daysLeft(j.deadline) : null;
   const deadlineText = left === null ? 'Deadline not stated' : left < 0 ? 'Deadline passed' : left === 0 ? 'Closes today' : `${left} day${left === 1 ? '' : 's'} left`;
-  const saved = JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]').map(String).includes(String(j.id));
+  const saved = [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]'),JSON.parse(localStorage.getItem('wn-saved')||'[]')).map(String).includes(String(j.id));
   const applyButton = isExternalApply(j)
     ? `<a class="btn accent applyPrimary applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on employer site ↗</a>`
-    : `<button class="btn accent applyPrimary" type="button" disabled>Apply link being verified</button>`;
+    : `<button class="btn accent applyPrimary" type="button" disabled>${left!==null&&left<0?'Deadline passed':'Apply link being verified'}</button>`;
 
   main.innerHTML = `
   <a class="backLink" href="index.html#jobs">← Latest jobs</a>
@@ -106,7 +107,7 @@ function render(j) {
       <p class="applyDeadline">${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) + ' · ' + esc(deadlineText) : 'Deadline not stated by employer'}</p>
       ${j.licence ? `<p class="applyLicence"><b>Licence:</b> ${esc(j.licence)}</p>` : ''}
       ${applyButton}
-      <p class="applyNote">Opens the employer application page in a new tab.</p>
+      <p class="applyNote">${left!==null&&left<0?'This listing is expired. Do not apply through old links.':'Opens the employer application page in a new tab.'} Source: ${esc((()=>{try{return new URL(j.sourceUrl||j.applyUrl).hostname.replace(/^www\./,'')}catch(e){return 'not confirmed'}})())}.</p>
       <button class="btn ghost tailorBtn" type="button" id="tailorCv">Tailor my CV with Muse</button>
       <div class="jobActions">
         <button type="button" id="saveJob" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save job'}</button>
@@ -232,7 +233,7 @@ function render(j) {
     <div><b>${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) : 'Deadline not stated'}</b><span>${esc(deadlineText)}</span></div>
     ${isExternalApply(j)
       ? `<a class="btn accent applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply now ↗</a>`
-      : '<button class="btn accent" type="button" id="mobileTailor">Tailor CV</button>'}
+      : left!==null&&left<0?'<button class="btn accent" type="button" disabled>Expired</button>':'<button class="btn accent" type="button" id="mobileTailor">Tailor CV</button>'}
   </div>`;
 
   const msg = document.querySelector('#jobActionMsg');
@@ -251,9 +252,9 @@ function render(j) {
   document.querySelector('#mobileTailor')?.addEventListener('click', tailor);
 
   document.querySelector('#saveJob')?.addEventListener('click', event => {
-    const savedJobs = new Set(JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]').map(String));
+    const savedJobs = new Set([].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]'),JSON.parse(localStorage.getItem('wn-saved')||'[]')).map(String));
     if (savedJobs.has(String(j.id))) savedJobs.delete(String(j.id)); else savedJobs.add(String(j.id));
-    localStorage.setItem('worknaijaSavedJobs', JSON.stringify([...savedJobs]));
+    localStorage.setItem('worknaijaSavedJobs', JSON.stringify([...savedJobs]));localStorage.setItem('wn-saved', JSON.stringify([...savedJobs]));
     const isSaved = savedJobs.has(String(j.id));
     event.currentTarget.textContent = isSaved ? '♥ Saved' : '♡ Save job';
     event.currentTarget.setAttribute('aria-pressed', String(isSaved));

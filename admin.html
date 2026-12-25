@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/admin.css?v=20261225-auditcompact">
-<link rel="stylesheet" href="assets/service-pages.css"><link rel="stylesheet" href="assets/all-compact.css"></head>
-<body>
+<link rel="stylesheet" href="assets/service-pages.css"><link rel="stylesheet" href="assets/all-compact.css"><link rel="stylesheet" href="assets/sitewide-warm.css?v=overall2"><link rel="stylesheet" href="assets/worldclass.css?v=overall2"><meta name="theme-color" content="#fff8f0"><meta property="og:image" content="https://worknaija-daily.vercel.app/assets/listing-top.svg"><meta name="twitter:image" content="https://worknaija-daily.vercel.app/assets/listing-top.svg"></head>
+<body><a class="skipLink" href="#mainContent">Skip to content</a>
 <header class="top">
   <a class="brand" href="index.html"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a>
   <nav class="adminNav" aria-label="Admin navigation">
@@ -23,43 +23,9 @@
   </nav>
 </header>
 
-<main>
+<main id="mainContent">
   <!-- Shown only when Supabase public config is absent. No dashboard exists until setup is done. -->
-  <section id="setupView" class="setupShell hidden" aria-labelledby="setupTitle">
-    <div class="setupCard">
-      <p class="eyebrow">Admin not live yet</p>
-      <h1 id="setupTitle">Setup required</h1>
-      <p class="lead">Supabase is not configured for this deployment, so staff login is disabled and there is no dashboard to enter. Nothing here is simulated: connect the real backend using the owner steps below, redeploy, then reload this page.</p>
-      <ol class="setupSteps">
-        <li><b>Create the Supabase project</b> at supabase.com, then open <b>SQL Editor</b> and run the full contents of <code>supabase/schema.sql</code> from this repo. This creates <code>profiles</code>, <code>categories</code>, <code>employers</code>, <code>jobs</code>, <code>cv_requests</code>, <code>payments</code>, <code>events</code>, <code>reports</code> and <code>audit_logs</code> with Row Level Security.</li>
-        <li><b>Create the private CV bucket:</b> Supabase Dashboard &rarr; Storage &rarr; New bucket named <code>cv-uploads</code>, with <b>Public bucket OFF</b>. Add storage policies so only owner, admin and editor profiles can read objects. CV files are only ever opened through short-lived signed URLs from this panel.</li>
-        <li><b>Add the public keys in Vercel:</b> Project &rarr; Settings &rarr; Environment Variables, then set <code>NEXT_PUBLIC_SUPABASE_URL</code> (Project Settings &rarr; API &rarr; Project URL), <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> (the anon / publishable key) and <code>NEXT_PUBLIC_SITE_URL</code> (this site&rsquo;s production URL, no trailing slash). The <code>/api/public-config</code> endpoint reads these and returns them to this page. <b>Never</b> put the <code>service_role</code> key in browser code, in <code>assets/auth-config.js</code>, or in any <code>NEXT_PUBLIC_</code> variable.</li>
-        <li><b>Configure Supabase Auth URLs:</b> Authentication &rarr; URL Configuration &rarr; Site URL = your production URL, and add <code>&lt;production URL&gt;/admin</code> to Redirect URLs so magic links and password resets return here. Keep public sign-ups off for staff: Authentication &rarr; Providers &rarr; Email, and invite staff instead of letting anyone register.</li>
-        <li><b>Invite the owner:</b> Authentication &rarr; Users &rarr; Invite user with the owner email, accept the invite, then in SQL Editor grant the role (replace the UUID with the new user&rsquo;s id from Authentication &rarr; Users):
-          <pre>insert into public.profiles (id, email, role)
-values ('&lt;auth user uuid&gt;', '&lt;owner email&gt;', 'owner')
-on conflict (id) do update set role = 'owner';</pre>
-        </li>
-        <li><b>Invite the rest of the team the same way</b> and set each profile role to <code>admin</code>, <code>muse_poster</code> or <code>editor</code>. One account per person, never a shared password. Enable MFA for owner and admin accounts.</li>
-        <li><b>Redeploy on Vercel</b> so the new environment variables take effect, then reload this page. Login unlocks only when <code>/api/public-config</code> reports <code>configured: true</code> (or real keys are present in the <code>window.WORKNAIJA_AUTH_CONFIG</code> fallback).</li>
-      </ol>
-      <p class="setupNote">Until then, public job listings continue to come from the verified static data on the homepage. No staff action can be taken from this page.</p>
-    </div>
-
-    <div class="panel loginPanel" aria-disabled="true">
-      <h2>Staff login</h2>
-      <p class="muted">Disabled until Supabase setup above is complete.</p>
-      <fieldset disabled>
-        <label>Work email
-          <input type="email" placeholder="you@worknaija.example" autocomplete="username">
-        </label>
-        <label>Password
-          <input type="password" placeholder="Minimum 8 characters" autocomplete="current-password">
-        </label>
-        <button class="btn loginSubmit" type="button" disabled>Sign in securely</button>
-      </fieldset>
-    </div>
-  </section>
+  <section id="setupView" class="setupShell hidden" aria-labelledby="setupTitle"><div class="setupCard"><p class="eyebrow">Staff only</p><h1 id="setupTitle">Invited staff only</h1><p class="lead">Staff login is not available from this page right now. Invited team members should use the access instructions sent to them directly.</p></div></section>
 
   <section id="loginView" class="adminLoginShell hidden" aria-labelledby="adminLoginTitle">
     <div class="panel loginPanel">

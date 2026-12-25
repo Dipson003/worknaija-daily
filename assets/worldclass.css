@@ -1,0 +1,65 @@
+/* WorkNaija Daily — overall world-class refinement layer. 
+   Loaded after sitewide-warm.css. Warm cream/peach, ink/navy,
+   green for selection only. No layout-route/function change:
+   typography, rhythm, touch targets, focus, contrast, motion. */
+:root{
+  --wn-ink:#17233b;--wn-navy:#10233b;--wn-muted:#4b586c;--wn-faint:#5d6a7d;
+  --wn-cream:#fff8f0;--wn-peach:#fde8d7;--wn-peach-deep:#d98a54;
+  --wn-brown:#7c451f;--wn-line:#e9dccb;--wn-select:#047857;
+  --wn-radius:18px;--wn-shadow:0 10px 30px rgba(124,72,38,.07);
+  --wn-measure:68ch;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-size:16px;line-height:1.6;color:var(--wn-ink);text-rendering:optimizeLegibility}
+h1{letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{letter-spacing:-.018em;line-height:1.16;text-wrap:balance}
+h3{letter-spacing:-.01em;line-height:1.25;text-wrap:balance}
+p,li{max-width:var(--wn-measure)}
+.section,.wrap,.container,main{scroll-margin-top:88px}
+::selection{background:#f6c9a8;color:var(--wn-ink)}
+
+/* Readable secondary text: no faded grey on cream */
+small,.muted,.meta,.sub,.hint,.help,.cardMeta,.jobMeta,.footNote{color:var(--wn-muted)!important}
+a{text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid rgba(4,120,87,.55)!important;outline-offset:3px;border-radius:6px}
+
+/* Touch targets without making UI clumsy */
+button,.btn,input,select,summary{min-height:44px}
+.chip,.filterChip,.popularSearches a,.modeBtn,.timerBtns button{min-height:38px;display:inline-flex;align-items:center}
+input,select,textarea{font-size:16px} /* prevents iOS zoom */
+label{font-weight:600;color:#2b3850}
+::placeholder{color:#718096;opacity:1}
+
+/* Cards: one calm system, no lift on touch, gentle on fine pointers */
+[class*="Card"],[class*="card"],.pack,.toolCard,.catCard,.jobCard{
+  border-radius:var(--wn-radius)!important;box-shadow:var(--wn-shadow)!important}
+@media (hover:hover) and (pointer:fine){
+  .jobCard,.toolCard,.catCard{transition:transform .18s ease,border-color .18s ease}
+  .jobCard:hover,.toolCard:hover,.catCard:hover{transform:translateY(-2px)}
+}
+
+/* Editorial section rhythm: less blank, clearer hierarchy */
+.section{padding-block:clamp(28px,4.5vw,52px)}
+.eyebrow,[class*="eyebrow"]{letter-spacing:.08em;font-size:11px;font-weight:800;text-transform:uppercase}
+details>summary{cursor:pointer;padding-block:10px;font-weight:700;color:var(--wn-ink)}
+details{border-color:var(--wn-line)!important}
+
+/* Bottom dock + sticky bars never cover final content */
+@media (max-width:900px){
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .mobileBottomNav{bottom:calc(10px + env(safe-area-inset-bottom))!important}
+}
+
+/* Motion: purposeful only, fully off when requested */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{
+  .top,.mobileBottomNav,.applyBar,.mobileApplyBar,footer{display:none!important}
+  body{background:#fff!important}
+}
+
+.skipLink{position:absolute;left:12px;top:-60px;z-index:999;background:#10233b;color:#fff;padding:10px 14px;border-radius:8px}.skipLink:focus{top:12px}
+.rmSavedList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.riskBox[data-risk="neutral"]{background:#fff8f0;border:1px solid #e9dccb;color:#17233b}

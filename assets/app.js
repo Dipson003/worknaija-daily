@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const staticJobs = window.WORKNAIJA_JOBS || [], cats = window.WORKNAIJA_CATEGORIES || [];
-let jobs = staticJobs;
+const isExpired=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59')<new Date());
+let jobs = staticJobs.filter(j=>!isExpired(j));
 let usingDatabase = false;
 const db = window.WorkNaijaSupabase || null;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -36,7 +37,7 @@ const expLevel=j=>{
  if(yrs>=3)return 'Mid level';
  return 'Entry / Graduate';
 };
-const refDate=()=>new Date((window.WORKNAIJA_UPDATED||'2026-12-25')+'T00:00:00');
+const refDate=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const daysUntil=v=>v?Math.round((new Date(String(v).slice(0,10)+'T00:00:00')-refDate())/864e5):null;
 const daysSince=v=>v?Math.round((refDate()-new Date(String(v).slice(0,10)+'T00:00:00'))/864e5):null;
 const monogram=c=>String(c||'W').replace(/[^A-Za-z ]/g,' ').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'W';
@@ -170,7 +171,7 @@ function renderCategories() {
     .sort((a, b) => priority(a.name) - priority(b.name));
   $('#categoryGrid').innerHTML = shownCats.map(c => {
     const n = categoryCount(c.name);
-    return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs">${categoryIcon(c.name)}<span class="catText"><b>${esc(shortCategory(c.name))}</b><span class="catCount">${n ? n + ' live job' + (n === 1 ? '' : 's') : 'No live listing yet'}</span></span></article>`;
+    return `<article class="cat${selectedCategory === c.name ? ' active' : ''}" data-cat="${esc(c.name)}" tabindex="0" role="button" aria-label="Show ${esc(c.name)} jobs">${categoryIcon(c.name)}<span class="catText"><b>${esc(shortCategory(c.name))}</b><span class="catCount">${n ? n + ' checked listing' + (n === 1 ? '' : 's') : 'No live listing yet'}</span></span></article>`;
   }).join('');
   const allCatBtn = $('#openCategoryDrawer'); if (allCatBtn) allCatBtn.textContent = 'All ' + cats.length + ' categories';
   const statJobs = $('#statJobs'); if (statJobs) statJobs.textContent = jobs.length;
@@ -178,9 +179,9 @@ function renderCategories() {
   const statEmployers = $('#statEmployers'); if (statEmployers) statEmployers.textContent = new Set(jobs.map(j => j.company).filter(Boolean)).size;
   const drawerGrid = $('#categoryDrawerGrid');
   if (drawerGrid) {
-    drawerGrid.innerHTML = `<button class="drawerCat${selectedCategory ? '' : ' active'}" type="button" data-cat="" aria-pressed="${String(!selectedCategory)}"><b>All jobs</b><span>${jobs.length} live</span></button>` + cats.map(c => {
+    drawerGrid.innerHTML = `<button class="drawerCat${selectedCategory ? '' : ' active'}" type="button" data-cat="" aria-pressed="${String(!selectedCategory)}"><b>All jobs</b><span>${jobs.length} checked</span></button>` + cats.map(c => {
       const n = categoryCount(c.name);
-      return `<button class="drawerCat${selectedCategory === c.name ? ' active' : ''}" type="button" data-cat="${esc(c.name)}" aria-pressed="${String(selectedCategory === c.name)}"><b>${esc(shortCategory(c.name))}</b><span>${n ? n + ' live' : '0 live'}</span></button>`;
+      return `<button class="drawerCat${selectedCategory === c.name ? ' active' : ''}" type="button" data-cat="${esc(c.name)}" aria-pressed="${String(selectedCategory === c.name)}"><b>${esc(shortCategory(c.name))}</b><span>${n ? n + ' checked' : 'none checked yet'}</span></button>`;
     }).join('');
   }
   $$('[data-cat]').forEach(el => {
@@ -210,7 +211,7 @@ function filtered() {
                       F.deadline==='Has deadline' ? Boolean(j.deadline) : !j.deadline)) &&
     (!F.closingSoon || (du !== null && du >= 0 && du <= 7)) &&
     (!F.salaryStated || (j.salaryDisplay && !/not stated/i.test(j.salaryDisplay))) &&
-    (!F.savedOnly || (window.WN_SAVED && window.WN_SAVED.has(j.id)));
+    (!F.savedOnly || (window.WN_SAVED && window.WN_SAVED.has(String(j.id))));
   });
   const sort = $('#sort').value;
   out.sort((a, b) =>
@@ -250,13 +251,13 @@ function render() {
     if (loadBtn) { loadBtn.hidden = remaining <= 0; loadBtn.textContent = 'Load more jobs'; }
   }
   const t = window.WN_T ? window.WN_T() : null;
-  $('#jobGrid').innerHTML = shown.map((j,i) => { const saved = window.WN_SAVED && window.WN_SAVED.has(j.id); return `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
+  $('#jobGrid').innerHTML = shown.map((j,i) => { const saved = window.WN_SAVED && window.WN_SAVED.has(String(j.id)); return `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
     <div class="jobTop"><button type="button" class="saveBtn${saved?' saved':''}" data-save="${esc(j.id)}" aria-pressed="${String(Boolean(saved))}" aria-label="${saved?'Remove saved job':'Save job'}: ${esc(j.title)}">${saved?'♥':'♡'}</button></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
     <div class="meta"><span class="jobPlace">${esc(j.location)}</span></div>
     <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)}">${t?t.view:'View job →'}</a>
   </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save this search'}</button></div>`;
-  $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=isNaN(+b.dataset.save)?b.dataset.save:+b.dataset.save;window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
+  $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=String(b.dataset.save);window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
 }
 ['q','location','categoryFilter','typeFilter','salaryFilter','licenceFilter','sort'].forEach(id => $('#' + id).addEventListener('input', render));
 const loadMoreBtn = $('#loadMoreJobs');
@@ -276,7 +277,7 @@ render();
 if (db) {
   db.fetchPublishedJobs().then(dbJobs => {
     if (dbJobs.length) {
-      jobs = dbJobs;
+      jobs = dbJobs.filter(j=>!isExpired(j));
       usingDatabase = true;
       const note = $('#liveNote');
       if (note) note.textContent = 'Each card shows when the listing was checked, its source and the deadline where stated. Open a job for salary, requirements and the official application route.';

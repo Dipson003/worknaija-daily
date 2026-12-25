@@ -40,8 +40,8 @@ if(nav){const sw=document.createElement('div');sw.className='langSwitch';
 
 /* ---------- Extra filter state (read by app.js filtered()) ---------- */
 window.WN_FILTERS={industry:'',nature:'',experience:'',posted:'',deadline:'',savedOnly:false,closingSoon:false};
-window.WN_SAVED=new Set(store.get('wn-saved',[]));
-window.WN_TOGGLE_SAVE=function(id){const s=window.WN_SAVED;s.has(id)?s.delete(id):s.add(id);store.set('wn-saved',[...s]);buildChips();if(window.WN_RENDER)window.WN_RENDER();};
+window.WN_SAVED=new Set([...store.get('wn-saved',[]),...store.get('worknaijaSavedJobs',[])].map(String));store.set('wn-saved',[...window.WN_SAVED]);store.set('worknaijaSavedJobs',[...window.WN_SAVED]);
+window.WN_TOGGLE_SAVE=function(id){id=String(id);const s=window.WN_SAVED;s.has(id)?s.delete(id):s.add(id);store.set('wn-saved',[...s]);store.set('worknaijaSavedJobs',[...s]);buildChips();if(window.WN_RENDER)window.WN_RENDER();};
 
 /* ---------- Filter chips + active chips ---------- */
 const jobsSection=$('#jobs'), filtersEl=$('.filters');
@@ -82,7 +82,7 @@ function activeList(){
 function buildActive(){
  if(!activeRow)return;
  const list=activeList();
- activeRow.innerHTML=list.map(a=>`<span class="achip">${a.label}<button type="button" data-clear="${a.key}" aria-label="Remove ${a.label}">×</button></span>`).join('')
+ const escA=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));activeRow.innerHTML=list.map(a=>`<span class="achip">${escA(a.label)}<button type="button" data-clear="${a.key}" aria-label="Remove ${escA(a.label)}">×</button></span>`).join('')
   +(list.length?`<button type="button" class="clearAll" data-clear="__all">${T[lang].clear}</button>`:'');
 }
 function clearKey(key){
@@ -190,7 +190,7 @@ function suggestions(term){
 function renderRecent(){
  if(!recentEl)return;
  const recent=store.get('wn-recent',[]);
- recentEl.innerHTML=recent.length?`<span>${T[lang].recent}</span>`+recent.map(r=>`<button type="button" data-recent="${r.replace(/"/g,'&quot;')}">${r}</button>`).join(''):'';
+ const escR=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));recentEl.innerHTML=recent.length?`<span>${T[lang].recent}</span>`+recent.map(r=>`<button type="button" data-recent="${escR(r)}">${escR(r)}</button>`).join(''):'';
 }
 if(q&&form){
  const wrap=document.createElement('div');wrap.className='searchWrap';
@@ -204,7 +204,7 @@ if(q&&form){
    if(term.length<2){hide();return;}
    taItems=suggestions(term);
    if(!taItems.length){hide();return;}
-   ta.innerHTML=taItems.map((s,i)=>`<button type="button" role="option" data-i="${i}" class="${i===taIndex?'active':''}"><span>${s.label}</span><small>${s.kind}</small></button>`).join('');
+   const escT=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));ta.innerHTML=taItems.map((s,i)=>`<button type="button" role="option" aria-selected="${i===taIndex}" data-i="${i}" class="${i===taIndex?'active':''}"><span>${escT(s.label)}</span><small>${escT(s.kind)}</small></button>`).join('');
    ta.hidden=false;
  };
  const choose=label=>{

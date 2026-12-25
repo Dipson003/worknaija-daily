@@ -57,7 +57,8 @@ $('#cvForm').onsubmit = async e => {
     return;
   }
   if (!$('#consent').checked) { msg.textContent = 'Please confirm consent so your CV can be processed privately for this request.'; return; }
-  if (!file && !input.cvText) { msg.textContent = 'Please upload your CV (PDF or DOCX) or paste the CV text.'; return; }
+  if (!file && !input.cvText) { msg.textContent = 'Please upload your CV (PDF, DOC or DOCX) or paste the CV text.'; $('#cvFile').focus(); return; }
+  if (input.jobDescription.length < 40) { msg.textContent = 'Paste the job advert duties and requirements (at least a short paragraph). A link alone is not enough because adverts can change or close.'; $('#jobDesc').focus(); return; }
   if (file && !/\.(pdf|doc|docx)$/i.test(file.name)) { msg.textContent = 'Please upload a PDF, DOC or DOCX file, or paste your CV text instead.'; return; }
   if (file && file.size > 5 * 1024 * 1024) { msg.textContent = 'That CV file is larger than 5MB. Please upload a smaller PDF or DOCX.'; return; }
 
@@ -86,3 +87,5 @@ $('#deleteCv').onclick = () => {
   localStorage.removeItem('worknaijaCvRequest');
   $('#cvMsg').textContent = 'Local CV draft deleted from this browser. A request already submitted is deleted on request: reply to your confirmation email or contact WorkNaija Daily.';
 };
+
+if(db){db.isConfigured().then(ok=>{if(!ok)$('#cvMsg').textContent='CV Studio submissions are not open yet. You can read the packages, but do not rely on this form sending a request.'}).catch(()=>{})}

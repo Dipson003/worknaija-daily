@@ -1,0 +1,134 @@
+/* WorkNaija sitewide warm colour system — PREVIEW ONLY.
+   Based on the approved Interview page: warm cream/peach ground,
+   ink/navy text and primary actions, white-glass surfaces.
+   Green (#047857) is reserved for SELECTION only: the active nav
+   item, selected chip/filter, saved heart, verified dot, and a
+   thin underline on the current choice. No green fills, no mint
+   panels, no emerald gradients. Colour only — no layout change. */
+:root{
+  --wn-ink:#17233b; --wn-navy:#10233b; --wn-muted:#5d6675;
+  --wn-cream:#fff8f0; --wn-peach:#fde8d7; --wn-peach-deep:#e8a87c;
+  --wn-brown:#8a4f27; --wn-line:#eadfd2; --wn-select:#047857;
+  /* remap legacy tokens so var()-driven rules follow */
+  --navy:#10233b; --ink:#17233b; --muted:#5d6675; --line:#eadfd2;
+  --bg:#fdf3e7; --emerald:#e8a87c; --emerald-mid:#8a4f27;
+  --emerald-deep:#10233b; --emerald-soft:#fff8f0;
+  --emerald-border:#eadfd2; --green:#047857;
+  --ed-ink:#17233b; --ed-muted:#526176; --ed-line:#eadfd2;
+  --ed-green:#8a4f27; --ed-green-dark:#10233b; --ed-navy:#10233b;
+  --wn-navy:#10233b; --wn-em:#8a4f27; --wn-bright:#e8a87c;
+  --wn-sun:#e8a87c; --wn-cream:#fff8f0;
+}
+body{background:linear-gradient(180deg,#fff7ed 0,#fdf0e3 30%,#fbf6ef 100%)!important;color:var(--wn-ink)}
+::selection{background:var(--wn-peach);color:var(--wn-ink)}
+:focus-visible{outline:3px solid rgba(232,168,124,.75)!important;outline-offset:3px}
+
+/* Header: white glass, ink brand, peach logo underline */
+.top,header.top{background:rgba(255,251,245,.9)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,35,59,.07)!important}
+.brand,.brand b{color:var(--wn-navy)!important}
+.logo{box-shadow:inset 0 -3px 0 var(--wn-peach-deep)!important}
+.top nav a,.mainNav a{color:#334155!important}
+.top nav a:hover,.mainNav a:hover{color:var(--wn-brown)!important;background:var(--wn-cream)!important}
+/* selection: current page gets ink text + thin green underline */
+.top nav a[aria-current="page"],.mainNav a[aria-current="page"]{color:var(--wn-ink)!important;box-shadow:inset 0 -3px 0 var(--wn-select)!important}
+.langToggle{background:var(--wn-navy)!important;color:#fff!important}
+.langMenu button:hover{background:var(--wn-cream)!important}
+.langMenu button.active{background:var(--wn-navy)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--wn-select)!important}
+
+/* Hamburger drawer: white/ink, green only on current item */
+header.top nav#mainNav.open{background:#fffdf9!important}
+header.top nav#mainNav.open .menuWordmark b{color:var(--wn-navy)!important}
+header.top nav#mainNav.open>a{color:var(--wn-ink)!important}
+header.top nav#mainNav.open>a::before{background:var(--wn-cream)!important;color:var(--wn-brown)!important}
+header.top nav#mainNav.open>a:hover,header.top nav#mainNav.open>a:focus-visible{background:var(--wn-cream)!important;color:var(--wn-ink)!important}
+header.top nav#mainNav.open>a[aria-current="page"]{background:var(--wn-cream)!important;color:var(--wn-ink)!important;box-shadow:inset 3px 0 0 var(--wn-select)!important}
+header.top nav#mainNav.open>a[href="post-job.html"]::before{background:var(--wn-navy)!important;color:#fff!important}
+
+/* Eyebrows / kickers: warm brown, never green */
+.eyebrow,[class*="eyebrow"],[class*="kicker"],[class*="Kicker"]{color:var(--wn-brown)!important;background:rgba(255,255,255,.7)!important;border-color:var(--wn-line)!important}
+
+/* Hero + section surfaces: white glass on cream */
+.hero,.heroCard,.ivHeroCompact{background:radial-gradient(circle at 88% 8%,rgba(246,201,168,.45),transparent 36%),linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,241,230,.85))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 18px 45px rgba(124,72,38,.10)!important}
+.hero h1,.section h2,h1,h2{color:var(--wn-ink)}
+.heroSub,.section p{color:#526176}
+
+/* Cards: white glass, warm border, soft warm shadow. No mint/green tops. */
+[class*="Card"],[class*="card"],.pack,.ivPanel,.coachSetup,.toolCard,.pathCard,.catCard,.jobCard,.sideCard,.applyCard,.featureCard,.priceCard,.govCard,.empCard,.employerCard,.auditCard,.safetyCard,.securityCard,.darkCard,.kpiCard,.intelCard,.rmCard,.eligCard,.cvCtaCard,.museCard,.activityCard,.creditCard,.donutCard,.floatCard,.sessionCard,.attentionCard{
+  background:rgba(255,255,255,.9)!important;border:1px solid rgba(234,223,210,.9)!important;border-top:1px solid rgba(234,223,210,.9)!important;
+  box-shadow:0 12px 32px rgba(124,72,38,.07)!important;color:var(--wn-ink)}
+[class*="Card"]:hover,[class*="card"]:hover{border-color:var(--wn-peach-deep)!important}
+.darkCard,#feedback,.summaryBox{background:linear-gradient(160deg,#17233b,#10233b)!important;color:#fdf0e3!important}
+.darkCard h3,#feedback h4,.summaryBox b{color:#f6c9a8!important}
+
+/* Primary actions: ink/navy pill (as Interview). Apply included. */
+.btn.accent,.btn.primary,.applyBtn,.applyNow,[class*="applyBtn"],.micBtn,#feedbackBtn,.searchBtn,.submitBtn,button[type="submit"],.categoryAllBtn,.cvCtaBtn,.tailorBtn,.saveSearchBtn{
+  background:var(--wn-ink)!important;color:#fff!important;border:0!important;box-shadow:0 10px 24px rgba(23,35,59,.16)!important}
+.btn.accent:hover,.btn.primary:hover,.applyBtn:hover,button[type="submit"]:hover{background:var(--wn-navy)!important}
+.btn:not(.accent):not(.primary),.ghostBtn,.smallBtn,.hearBtn,.reportBtn,.reportJobBtn{background:rgba(255,255,255,.85)!important;color:var(--wn-ink)!important;border:1px solid var(--wn-line)!important}
+.btn:not(.accent):not(.primary):hover,.ghostBtn:hover{border-color:var(--wn-peach-deep)!important;color:var(--wn-brown)!important}
+a{color:var(--wn-navy)}
+a:hover{color:var(--wn-brown)}
+
+/* Chips, filters, tabs: cream/white idle; SELECTED = ink + green underline */
+.chip,.filterChip,.govChip,.rmChip,.tpChips>* ,.pathChips>*,.cvCtaChips>*,.popularSearches a,.modeBtn,.timerBtns button,.filterChips button,.activeChips button{
+  background:rgba(255,255,255,.85)!important;color:#334155!important;border:1px solid rgba(23,35,59,.09)!important}
+.chip:hover,.filterChip:hover,.popularSearches a:hover,.modeBtn:hover{border-color:var(--wn-peach-deep)!important;color:var(--wn-brown)!important}
+.chip.active,.chip[aria-pressed="true"],.filterChip.active,.govChip.active,.rmChip.active,.modeBtn.active,.timerBtns button.active,.filterChips button.active,.activeChips button.active,[role="tab"][aria-selected="true"]{
+  background:var(--wn-cream)!important;color:var(--wn-ink)!important;border-color:var(--wn-ink)!important;box-shadow:inset 0 -3px 0 var(--wn-select)!important}
+
+/* Inputs: white, warm border, peach focus */
+input,select,textarea{background:#fff!important;border:1px solid #e7ded5!important;color:var(--wn-ink)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(232,168,124,.55)!important;border-color:var(--wn-peach-deep)!important}
+label{color:#334155}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--wn-select)}
+
+/* Badges/pills: peach/cream, brown ink. Verified dot stays green (selection-grade signal). */
+[class*="Badge"],[class*="badge"],[class*="Pill"],[class*="pill"],.govBadges span,.footerBadges span,.ivBadges span,.jobBadges span{
+  background:var(--wn-peach)!important;color:var(--wn-brown)!important;border:1px solid #f0d3ba!important}
+.verifiedDot,.checkedDot,[class*="verified"] i{background:var(--wn-select)!important}
+/* saved heart: green means chosen */
+.saveBtn[aria-pressed="true"],.saveBtn.saved,.savedHeart{color:var(--wn-select)!important}
+.saveBtn{color:#94a3b8}
+
+/* Prices / numbers: ink, featured = peach border (as Interview) */
+.price,[class*="price"]{color:var(--wn-ink)!important}
+.pack.featured,[class*="featured"]{border:1.5px solid var(--wn-peach-deep)!important;background:linear-gradient(180deg,#fffaf4,#fff)!important}
+
+/* Notices / safety rows: cream, brown accent — warning red kept for danger only */
+.notice,.trustInfoRow,.safetyRow,#voiceNote{background:var(--wn-cream)!important;border:1px solid var(--wn-line)!important;color:#6b4a2f!important}
+.danger,[class*="danger"],.scamAlert{border-color:#fecaca!important;background:#fef2f2!important;color:#991b1b!important}
+
+/* Trio boxes: employer amber gradient -> warm peach glass; others white glass */
+.pathCv,.pathInterview,.pathEmployer{background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(253,232,215,.8))!important;border:1px solid rgba(234,223,210,.95)!important}
+.pathIcon,.toolIcon,[class*="Icon"]{background:var(--wn-cream)!important;color:var(--wn-brown)!important;border-color:var(--wn-line)!important}
+.toolArrow{color:var(--wn-brown)!important}
+.toolCard:hover .toolArrow{color:var(--wn-select)!important}
+
+/* Category tiles: white glass, peach hover, green only if selected */
+.catGrid a,.drawerGrid a,.categoryDrawer a{background:rgba(255,255,255,.9)!important;color:var(--wn-ink)!important;border:1px solid var(--wn-line)!important}
+.catGrid a:hover,.drawerGrid a:hover{border-color:var(--wn-peach-deep)!important}
+.catGrid a[aria-current="true"],.drawerGrid a.active{box-shadow:inset 0 -3px 0 var(--wn-select)!important}
+
+/* Progress / score / match rings: peach, not green */
+[class*="ring"],[class*="Ring"],.scoreTrack i,.matchBar i,.progressBar i{background:linear-gradient(90deg,var(--wn-peach-deep),#f6c9a8)!important}
+.confRing{background:conic-gradient(var(--wn-peach-deep) calc(var(--p)*1%),rgba(255,255,255,.18) 0)!important}
+
+/* Bottom dock: navy glass; labels muted cream, ONLY current is ink on
+   cream/peach pill with thin green underline (fixes all-green labels) */
+.mobileBottomNav{background:rgba(23,35,59,.93)!important;backdrop-filter:blur(16px);box-shadow:0 16px 38px rgba(23,35,59,.22)!important}
+.wnDockPill{background:linear-gradient(150deg,#fff8f0,#fde8d7)!important;box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 -3px 0 var(--wn-select)!important}
+nav.mobileBottomNav.wnDock a{color:#c9b8a6!important}
+nav.mobileBottomNav.wnDock a .wnDockIcon{color:#c9b8a6!important}
+nav.mobileBottomNav.wnDock a.wnCurrent{color:var(--wn-ink)!important}
+nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon{color:var(--wn-ink)!important}
+.wnDockBadge{background:var(--wn-peach-deep)!important;color:var(--wn-ink)!important}
+
+/* Footer: navy kept, peach accents, no green links */
+.siteFooter{background:linear-gradient(180deg,#10233b,#0b1a2e)!important;color:#e8ded2!important}
+.siteFooter a{color:#e8ded2!important}
+.siteFooter a:hover,.siteFooter a:focus-visible{color:#f6c9a8!important}
+.siteFooter .footerBadges span{border-color:rgba(246,201,168,.4)!important;background:rgba(246,201,168,.10)!important;color:#f6c9a8!important}
+.siteFooter .footerTop{color:#f6c9a8!important;border-color:rgba(246,201,168,.4)!important}
+.footerSlogan{color:#f6c9a8!important}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

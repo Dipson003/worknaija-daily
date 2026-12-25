@@ -26,8 +26,8 @@
 
   var savedCount = 0;
   try {
-    var saved = JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]');
-    if (Array.isArray(saved)) savedCount = saved.length;
+    var saved = [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]'),JSON.parse(localStorage.getItem('wn-saved') || '[]'));
+    savedCount = new Set(saved.map(String)).size;
   } catch (e) { savedCount = 0; }
 
   nav.classList.add('wnDock');
