@@ -22,8 +22,7 @@ function applyLang(){
  const q=$('#q'); if(q)q.placeholder=t.ph;
  set('#searchForm .btn',t.search);
  const pop=$('.popularSearches span'); if(pop)pop.textContent=t.popular;
- set('#jobs h2',t.latest); set('#jobs .head .eyebrow',t.rec);
- const lm=$('#loadMoreJobs'); if(lm)lm.textContent=t.load;
+ set('#jobs h2',t.latest); const lm=$('#loadMoreJobs'); if(lm)lm.textContent=t.load;
  $$('.langMenu button').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-checked',b.dataset.lang===lang)}); const lc=$('.langCurrent'); if(lc)lc.textContent=LANGS[lang];
  buildChips(); renderRecent();
  if(window.WN_RENDER)window.WN_RENDER();
