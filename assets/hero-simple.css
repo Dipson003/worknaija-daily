@@ -1,0 +1,29 @@
+/* Simplified hero: one message, one search, one badge. */
+.hero{padding:52px 5vw 44px;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,64px);margin:6px 0 14px;max-width:12ch}
+.hero .heroCopy{font-size:17px;line-height:1.55;max-width:52ch;margin:0;color:#dbeafe}
+.hero .search{margin-top:24px}
+.popularSearches{margin-top:14px}
+.statsLine{margin-top:20px;font-size:15px;color:#cbd5e1;font-weight:650}
+.statsLine b{color:var(--emerald);font-size:17px}
+.heroVisual{position:relative}
+.heroPhoto{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(7,26,51,.28)}
+.heroPhoto img{display:block;width:100%;height:100%;min-height:400px;object-fit:cover;object-position:center;animation:heroZoom 14s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+.heroBadge{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.96);color:#065f46;border-radius:999px;padding:9px 16px;font-weight:900;font-size:14px;box-shadow:0 12px 30px rgba(7,26,51,.25);z-index:2}
+.intentPaths{margin-top:22px}
+.intentPaths a{padding:16px 20px}
+.intentPaths b{margin-bottom:2px}
+.intentPaths span{font-size:14.5px}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding:26px 16px 24px;gap:20px}
+ .hero h1{font-size:clamp(34px,10vw,44px)}
+ .hero .heroCopy{font-size:15px}
+ .heroVisual{display:block!important;margin-top:2px}
+ .heroPhoto img{min-height:220px;max-height:280px}
+ .heroBadge{left:12px;bottom:12px;font-size:13px;padding:8px 13px}
+ .statsLine{font-size:13.5px;margin-top:16px}
+ .statsLine b{font-size:15px}
+ .intentPaths{margin:16px 16px 0}
+}
+@media(prefers-reduced-motion:reduce){.heroPhoto img{animation:none}}
