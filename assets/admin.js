@@ -13,14 +13,14 @@
   const ROLE_INFO = {
     owner: {
       label: "Owner",
-      summary: "Full monitoring and control: jobs, CV queue, payments, analytics, audit log and staff roles.",
+      summary: "Full monitoring and control: jobs, Labour News, CV queue, payments, analytics, audit log and staff roles.",
       canCreateJob: true, canApprove: true, canPublish: true, canReject: true, canExpire: true,
       canDeleteAnyJob: true, canCv: true, canPayments: true, canAnalytics: true,
       canRevenue: true, canAudit: true, canViewStaff: true, canManageStaff: true
     },
     admin: {
       label: "Admin",
-      summary: "Daily operations: approve and publish jobs, CV queue, payments, analytics and audit log. Staff roles stay with the Owner.",
+      summary: "Daily operations: approve and publish jobs and Labour News, CV queue, payments, analytics and audit log. Staff roles stay with the Owner.",
       canCreateJob: true, canApprove: true, canPublish: true, canReject: true, canExpire: true,
       canDeleteAnyJob: true, canCv: true, canPayments: true, canAnalytics: true,
       canRevenue: true, canAudit: true, canViewStaff: true, canManageStaff: false
@@ -56,7 +56,7 @@
 
   const AUDIT_PAGE_SIZE = 10;
   const state = {
-    categories: [], employers: [], jobs: [], cvRequests: [], payments: [],
+    categories: [], employers: [], jobs: [], labourNews: [], cvRequests: [], payments: [],
     events: [], analyticsSummary: null, analyticsDays: 30, reports: [], auditLogs: [], profiles: [], auditPage: 1,
     errors: {} // section -> message, so failures are shown honestly instead of as zeros
   };
@@ -372,6 +372,7 @@
     const visible = {
       overview: true,
       jobs: true,
+      labour: true,
       cv: info.canCv,
       payments: info.canPayments,
       analytics: info.canAnalytics,
@@ -426,7 +427,8 @@
     const tasks = [
       loadSection("categories", "categories?select=*&order=sort_order.asc,name.asc"),
       loadSection("employers", "employers?select=*&order=name.asc&limit=500"),
-      loadSection("jobs", "jobs?select=*&order=created_at.desc&limit=500")
+      loadSection("jobs", "jobs?select=*&order=created_at.desc&limit=500"),
+      loadSection("labourNews", "labour_news?select=*&order=published_at.desc.nullslast,created_at.desc&limit=200")
     ];
     if (info.canCv) tasks.push(loadSection("cvRequests", "cv_requests?select=*&order=created_at.desc&limit=500"));
     if (info.canPayments || info.canRevenue) tasks.push(loadSection("payments", "payments?select=*&order=created_at.desc&limit=500"));
@@ -472,6 +474,7 @@
     renderCategoryOptions();
     renderOverview();
     renderJobs();
+    renderLabour();
     renderCv();
     renderPayments();
     renderAnalytics();
@@ -908,6 +911,168 @@
       setMessage("#jobsMessage", `Done: ${action} applied to "${job.title}".`, "success");
     } catch (error) {
       setMessage("#jobsMessage", error.message, "error");
+    }
+  }
+
+  /* ---------- Labour News ---------- */
+
+  const LABOUR_STATUS_LABELS = { draft: "Draft", pending_review: "Pending review", published: "Published", archived: "Archived" };
+  const labourSlugify = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 160);
+  const canEditLabour = (story) => isOwnerAdmin() || (story.created_by === profile.id && ["draft", "pending_review"].includes(story.status));
+
+  function labourActions(story) {
+    const actions = [];
+    if (canEditLabour(story)) actions.push(`<button class="btn tiny ghost" type="button" data-labour-action="edit" data-id="${esc(story.id)}">Edit</button>`);
+    if (story.status === "published") actions.push(`<a class="btn tiny ghost" href="/labour-news/${encodeURIComponent(story.slug)}" target="_blank" rel="noopener">View story</a>`);
+    if (!isOwnerAdmin() && story.created_by === profile.id && story.status === "draft") {
+      actions.push(`<button class="btn tiny accent" type="button" data-labour-action="submit" data-id="${esc(story.id)}">Submit for review</button>`);
+    }
+    if (isOwnerAdmin() && story.status !== "published") {
+      actions.push(`<button class="btn tiny accent" type="button" data-labour-action="publish" data-id="${esc(story.id)}">Publish</button>`);
+    }
+    if (isOwnerAdmin() && story.status === "published") {
+      actions.push(`<button class="btn tiny ghost" type="button" data-labour-action="archive" data-id="${esc(story.id)}">Archive</button>`);
+    }
+    if (isOwnerAdmin()) actions.push(`<button class="btn tiny danger" type="button" data-labour-action="delete" data-id="${esc(story.id)}">Delete</button>`);
+    return actions.join("");
+  }
+
+  function renderLabour() {
+    const list = $("#labourList");
+    if (!list) return;
+    if (state.errors.labourNews) {
+      list.innerHTML = `<p class="emptyState">Labour News could not be loaded: ${esc(state.errors.labourNews)}<br>Run <code>supabase/009_labour_news.sql</code> once in Supabase, then refresh.</p>`;
+      return;
+    }
+    const query = $("#labourSearch").value.trim().toLowerCase();
+    const status = $("#labourStatusFilter").value;
+    const visible = state.labourNews.filter((story) => {
+      if (status && story.status !== status) return false;
+      if (query && !`${story.title} ${story.category} ${story.slug}`.toLowerCase().includes(query)) return false;
+      return true;
+    });
+    if (!visible.length) {
+      list.innerHTML = `<p class="emptyState">${state.labourNews.length ? "No Labour News stories match these filters." : "No Labour News story yet. Use New story to write this week's story."}</p>`;
+      return;
+    }
+    list.innerHTML = visible.map((story) => `
+      <article class="recordCard">
+        <h4>${esc(story.title)} <span class="badge ${esc(story.status)}">${esc(LABOUR_STATUS_LABELS[story.status] || story.status)}</span></h4>
+        <div class="recordMeta">
+          <span><b>${esc(story.category)}</b> • /labour-news/${esc(story.slug)}</span>
+          <span>Published: ${esc(fmtDay(story.published_at))} • Updated ${esc(fmtDate(story.updated_at))}${story.created_by === profile.id ? " • by you" : ""}</span>
+        </div>
+        ${story.summary ? `<p>${esc(story.summary)}</p>` : ""}
+        <div class="recordActions">${labourActions(story)}</div>
+      </article>`).join("");
+  }
+
+  function openLabourForm(story = null) {
+    $("#labourFormWrap").classList.remove("hidden");
+    $("#labourFormTitle").textContent = story ? `Edit: ${story.title}` : "New Labour News story";
+    setMessage("#labourFormMessage", "");
+    const set = (id, value) => { $(id).value = value ?? ""; };
+    set("#lf_id", story?.id || "");
+    set("#lf_title", story?.title);
+    set("#lf_slug", story?.slug);
+    set("#lf_category", story?.category || "Nigeria");
+    set("#lf_author", story?.author_name || "WorkNaija Daily");
+    set("#lf_published_at", story?.published_at ? String(story.published_at).slice(0, 10) : new Date().toISOString().slice(0, 10));
+    set("#lf_summary", story?.summary);
+    set("#lf_hero", story?.hero_image_url);
+    set("#lf_chart", (Array.isArray(story?.chart_data) ? story.chart_data : []).map((c) => `${c.label} | ${c.value} | ${c.display || c.value}`).join("\n"));
+    set("#lf_caption", story?.graph_caption);
+    set("#lf_body", story?.body || "## What happened\n\n## Why it matters for job seekers\n\n## What to do now\n- \n- \n## What is not decided yet\n");
+    set("#lf_sources", (Array.isArray(story?.sources) ? story.sources : []).map((s) => `${s.label} | ${s.url}`).join("\n"));
+    set("#lf_hashtags", (Array.isArray(story?.hashtags) ? story.hashtags : ["#LabourNews", "#NigeriaJobs"]).join(", "));
+    const statusSelect = $("#lf_status");
+    const allowed = isOwnerAdmin() ? Object.keys(LABOUR_STATUS_LABELS) : ["draft", "pending_review"];
+    statusSelect.innerHTML = allowed.map((value) => `<option value="${value}">${LABOUR_STATUS_LABELS[value]}</option>`).join("");
+    statusSelect.value = allowed.includes(story?.status) ? story.status : "draft";
+    $("#publishLabourBtn").classList.toggle("hidden", !isOwnerAdmin());
+    $("#labourFormWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function readLabourForm(statusOverride) {
+    const title = $("#lf_title").value.trim();
+    const slug = labourSlugify($("#lf_slug").value.trim() || title);
+    const summary = $("#lf_summary").value.trim();
+    const body = $("#lf_body").value.trim();
+    const hero = $("#lf_hero").value.trim();
+    const chart = $("#lf_chart").value.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
+      const parts = line.split("|").map((part) => part.trim());
+      return { label: parts[0] || "", value: Number(parts[1]), display: parts[2] || parts[1] || "" };
+    }).filter((c) => c.label && Number.isFinite(c.value) && c.value >= 0);
+    const sources = $("#lf_sources").value.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
+      const splitAt = line.lastIndexOf("|");
+      return splitAt < 0 ? { label: "Source", url: line } : { label: line.slice(0, splitAt).trim() || "Source", url: line.slice(splitAt + 1).trim() };
+    }).filter((s) => safeUrl(s.url).startsWith("https://"));
+    const status = statusOverride || $("#lf_status").value;
+    if (title.length < 8) throw new Error("Headline must be at least 8 characters.");
+    if (!slug) throw new Error("Slug could not be made from the headline. Add a slug manually.");
+    if (summary.length < 30) throw new Error("Summary must be at least 30 characters.");
+    if (body.length < 200) throw new Error("Story body must be at least 200 characters. Use the four headings in the editor.");
+    if (hero && !safeUrl(hero).startsWith("https://")) throw new Error("Hero image URL must start with https://");
+    if (!isOwnerAdmin() && !["draft", "pending_review"].includes(status)) throw new Error("Muse Poster and Editor can draft or submit Labour News. Owner or Admin publishes.");
+    if (status === "published") {
+      if (!sources.length) throw new Error("Publishing needs at least one https source link.");
+      if (chart.length < 2 && !hero) throw new Error("Publishing needs chart data with at least two bars, or a hero image.");
+      if (chart.length && !$("#lf_caption").value.trim()) throw new Error("Chart needs a caption with source and period.");
+    }
+    const date = $("#lf_published_at").value;
+    return {
+      slug, title, category: $("#lf_category").value, summary, body,
+      author_name: $("#lf_author").value.trim() || "WorkNaija Daily",
+      hero_image_url: hero || null, chart_data: chart,
+      graph_caption: $("#lf_caption").value.trim() || null,
+      sources,
+      hashtags: $("#lf_hashtags").value.split(",").map((h) => h.trim()).filter(Boolean).map((h) => h.startsWith("#") ? h : `#${h}`),
+      status,
+      published_at: status === "published" ? (date ? `${date}T09:00:00+01:00` : new Date().toISOString()) : (date ? `${date}T09:00:00+01:00` : null)
+    };
+  }
+
+  async function saveLabour(statusOverride) {
+    const id = $("#lf_id").value;
+    const payload = readLabourForm(statusOverride);
+    const saved = id
+      ? await writeRow("labour_news", "PATCH", `?id=eq.${encodeURIComponent(id)}`, payload)
+      : await writeRow("labour_news", "POST", "", payload);
+    await audit(id ? "labour_news_updated" : "labour_news_created", "labour_news", saved?.id || id || payload.slug, payload.title, { slug: payload.slug, status: payload.status });
+    $("#labourFormWrap").classList.add("hidden");
+    await loadAll();
+    switchTab("labour");
+    setMessage("#labourMessage", `Saved "${payload.title}" as ${LABOUR_STATUS_LABELS[payload.status]}.${payload.status === "published" ? " It is now on the homepage carousel and /labour-news." : ""}`, "success");
+  }
+
+  async function labourAction(action, id) {
+    const story = state.labourNews.find((row) => row.id === id);
+    if (!story) return;
+    try {
+      if (action === "edit") { openLabourForm(story); return; }
+      if (action === "delete") {
+        if (!confirm(`Delete Labour News story "${story.title}" permanently?`)) return;
+        await restRequest(`labour_news?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+        await audit("labour_news_deleted", "labour_news", id, story.title, { slug: story.slug });
+      } else {
+        const status = { submit: "pending_review", publish: "published", archive: "archived" }[action];
+        if (!status) return;
+        if (action === "publish") {
+          const chart = Array.isArray(story.chart_data) ? story.chart_data : [];
+          const sources = Array.isArray(story.sources) ? story.sources : [];
+          if (!sources.length) throw new Error("Add at least one source before publishing. Edit the story first.");
+          if (chart.length < 2 && !story.hero_image_url) throw new Error("Add chart data or a hero image before publishing. Edit the story first.");
+        }
+        const payload = { status };
+        if (action === "publish" && !story.published_at) payload.published_at = new Date().toISOString();
+        await writeRow("labour_news", "PATCH", `?id=eq.${encodeURIComponent(id)}`, payload);
+        await audit(`labour_news_${action}`, "labour_news", id, story.title, { slug: story.slug, status });
+      }
+      await loadAll();
+      switchTab("labour");
+      setMessage("#labourMessage", `Done: ${action} applied to "${story.title}".`, "success");
+    } catch (error) {
+      setMessage("#labourMessage", error.message, "error");
     }
   }
 
@@ -1459,6 +1624,26 @@
       if (job && canEditJob(job)) openJobForm(job);
     });
 
+    $("#newLabourBtn").addEventListener("click", () => openLabourForm(null));
+    $("#cancelLabourEdit").addEventListener("click", () => $("#labourFormWrap").classList.add("hidden"));
+    $("#labourForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try { await saveLabour("draft"); } catch (error) { setMessage("#labourFormMessage", error.message, "error"); }
+    });
+    $("#submitLabourBtn").addEventListener("click", async () => {
+      try { await saveLabour("pending_review"); } catch (error) { setMessage("#labourFormMessage", error.message, "error"); }
+    });
+    $("#publishLabourBtn").addEventListener("click", async () => {
+      try { await saveLabour("published"); } catch (error) { setMessage("#labourFormMessage", error.message, "error"); }
+    });
+    ["labourSearch", "labourStatusFilter"].forEach((id) => {
+      $(`#${id}`).addEventListener("input", renderLabour);
+      $(`#${id}`).addEventListener("change", renderLabour);
+    });
+    $("#labourList").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-labour-action]");
+      if (button) labourAction(button.dataset.labourAction, button.dataset.id);
+    });
     ["cvSearch", "cvStatusFilter"].forEach((id) => {
       $(`#${id}`).addEventListener("input", renderCv);
       $(`#${id}`).addEventListener("change", renderCv);

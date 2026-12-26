@@ -109,6 +109,7 @@
     <div class="dashTabs" role="tablist" aria-label="Dashboard sections">
       <button class="dashTab active" type="button" data-tab="overview" role="tab" aria-selected="true">Overview</button>
       <button class="dashTab" type="button" data-tab="jobs" role="tab" aria-selected="false">Jobs</button>
+      <button class="dashTab" type="button" data-tab="labour" role="tab" aria-selected="false">Labour News</button>
       <button class="dashTab" type="button" data-tab="cv" role="tab" aria-selected="false">CV</button>
       <button class="dashTab" type="button" data-tab="payments" role="tab" aria-selected="false">Payments</button>
       <button class="dashTab" type="button" data-tab="analytics" role="tab" aria-selected="false">Visitors</button>
@@ -229,6 +230,62 @@
       </div>
     </section>
 
+    <section class="tabPanel hidden" data-panel="labour" aria-label="Labour News">
+      <div class="panel">
+        <div class="panelHead">
+          <div><p class="eyebrow">Weekly publication</p><h3>Labour News</h3></div>
+          <span><a class="btn ghost small" href="/labour-news" target="_blank" rel="noopener">View public page</a> <button id="newLabourBtn" class="btn accent small" type="button">New story</button></span>
+        </div>
+        <p class="muted">One useful story every week. Published stories appear in the homepage carousel and at <code>/labour-news</code>. Muse Poster and Editor can draft or submit for review. Owner or Admin publishes.</p>
+        <div class="filters">
+          <input id="labourSearch" type="search" placeholder="Search headline or category" aria-label="Search Labour News">
+          <select id="labourStatusFilter" aria-label="Filter Labour News by status">
+            <option value="">All statuses</option><option value="draft">Draft</option>
+            <option value="pending_review">Pending review</option><option value="published">Published</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+        <p id="labourMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <div id="labourList"></div>
+      </div>
+
+      <div id="labourFormWrap" class="panel hidden">
+        <div class="panelHead">
+          <div><p class="eyebrow">Story editor</p><h3 id="labourFormTitle">New Labour News story</h3></div>
+          <button id="cancelLabourEdit" class="btn ghost small" type="button">Close form</button>
+        </div>
+        <form id="labourForm" novalidate>
+          <input id="lf_id" type="hidden">
+          <div class="formGrid">
+            <label class="wide">Headline *<input id="lf_title" required maxlength="220" placeholder="Clear headline, no copied news headline"></label>
+            <label>Slug<input id="lf_slug" maxlength="160" placeholder="auto-from-headline"></label>
+            <label>Category
+              <select id="lf_category"><option>Nigeria</option><option>Wages</option><option>Hiring</option><option>Government</option><option>Africa</option><option>World</option></select>
+            </label>
+            <label>Author<input id="lf_author" maxlength="120" value="WorkNaija Daily"></label>
+            <label>Publish date<input id="lf_published_at" type="date"></label>
+            <label class="wide">Summary *<textarea id="lf_summary" rows="3" maxlength="600" placeholder="Two plain lines: what changed and why it matters"></textarea></label>
+            <label class="wide">Hero image URL (optional, graph is used when blank)<input id="lf_hero" type="url" placeholder="https://..."></label>
+            <label class="wide">Chart data, one bar per line: Label | value | display<textarea id="lf_chart" rows="4" placeholder="2019 floor | 30000 | ₦30,000&#10;2024 floor | 70000 | ₦70,000"></textarea></label>
+            <label class="wide">Graph caption with source and period<textarea id="lf_caption" rows="2" maxlength="600" placeholder="What the chart measures, source and date checked"></textarea></label>
+            <label class="wide">Story body *<textarea id="lf_body" rows="14" placeholder="## What happened&#10;Write original text here.&#10;## Why it matters for job seekers&#10;...&#10;## What to do now&#10;- First action&#10;- Second action&#10;## What is not decided yet&#10;..."></textarea></label>
+            <label class="wide">Sources, one per line: Label | https://...<textarea id="lf_sources" rows="4" placeholder="National Bureau of Statistics | https://..."></textarea></label>
+            <label>Hashtags, comma separated<input id="lf_hashtags" maxlength="240" placeholder="#LabourNews, #NigeriaJobs"></label>
+            <label>Status
+              <select id="lf_status"><option value="draft">Draft</option><option value="pending_review">Pending review</option><option value="published">Published</option><option value="archived">Archived</option></select>
+            </label>
+          </div>
+          <p class="muted">Publishing needs a chart or hero image, a graph caption for charts, and at least one source link. Date every figure. Never present a demand as law or old data as current.</p>
+          <div class="formActions">
+            <button id="saveLabourBtn" class="btn" type="submit">Save draft</button>
+            <button id="submitLabourBtn" class="btn ghost" type="button">Submit for review</button>
+            <button id="publishLabourBtn" class="btn accent" type="button">Publish story</button>
+          </div>
+          <p id="labourFormMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="tabPanel hidden" data-panel="cv" aria-label="CV requests">
       <div class="panel">
         <div class="panelHead"><div><p class="eyebrow">Muse CV Studio</p><h3>CV request queue</h3></div></div>
@@ -339,7 +396,7 @@
   <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
-<script src="/assets/bundles/js-04e28f90c188c636.js"></script>
+<script src="/assets/bundles/js-5591f22557f06a5f.js"></script>
 
 </body>
 </html>
