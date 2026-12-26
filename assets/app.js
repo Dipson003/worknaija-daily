@@ -277,7 +277,7 @@ function render() {
   $('#jobGrid').innerHTML = shown.map((j,i) => { const saved = window.WN_SAVED && window.WN_SAVED.has(String(j.id)); return `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
     <div class="jobTop"><button type="button" class="saveBtn${saved?' saved':''}" data-save="${esc(j.id)}" aria-pressed="${String(Boolean(saved))}" aria-label="${saved?'Remove saved job':'Save job'}: ${esc(j.title)}">${saved?'♥':'♡'}</button></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
-    <div class="meta"><span class="jobPlace">${esc(j.location)}</span></div>
+    <div class="meta"><span class="jobPlace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>${esc(j.location)}</span></div>
     <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)}">${t?t.view:'View job →'}</a>
   </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save this search'}</button></div>`;
   $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=String(b.dataset.save);window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
