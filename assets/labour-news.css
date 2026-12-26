@@ -1,4 +1,9 @@
 /* Labour News: homepage carousel + blog + story. WorkNaija colours only. */
+/* main#home is a flex column and editorial.css gives hero..faq !important
+   orders 1..14; without an explicit order Labour News defaults to 0 and
+   renders above the hero despite sitting below Popular searches in the DOM.
+   Order 15 keeps it last in main, directly above the footer, at every width. */
+main#home>#labour-news{order:15!important}
 .labourSection{background:#fff8f0}
 .labourHead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .labourHead h2{margin:0}
@@ -61,6 +66,14 @@
 .lnMore{display:grid;gap:10px}
 .lnMore a{display:grid;gap:3px;background:#fff8f0;border:1px solid #f0dfc8;border-radius:14px;padding:14px 16px;color:#132238;text-decoration:none}
 .lnMore span{color:#8a5a12;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+@media(min-width:861px) and (max-width:1100px){
+  .labourSlide{grid-template-columns:minmax(0,.95fr) minmax(0,1fr);min-height:200px}
+  .labourSlideGraph{padding:14px}
+  .labourSlideText{padding:16px 18px}
+  .labourSlideText h3{font-size:24px}
+  .lnGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lnRelatedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:860px){
   .labourSection .labourHead{flex-wrap:nowrap;align-items:center;gap:10px}
   .labourSection .labourHead>div{min-width:0}

@@ -60,6 +60,10 @@ for (const needle of ['min-height:218px', 'max-height:104px', 'font-size:20.5px'
   assert.ok(labourCss.includes(needle), 'compact carousel css ' + needle);
 }
 assert.ok(read('assets/labour-news.js').includes('var rowH = 42'), 'compact carousel chart rows');
+assert.ok(labourCss.includes('main#home>#labour-news{order:15!important}'), 'labour order below faq at every width, never above hero');
+assert.ok(read('assets/homepage-order.css').includes('main#home>#labour-news{order:20}'), 'homepage order includes labour last');
+assert.ok(labourCss.includes('@media(min-width:861px) and (max-width:1100px)'), 'tablet labour sizing');
+assert.ok(read('assets/labour-news.js').includes('textLength="218"'), 'chart labels cannot run under bars');
 const manifest = JSON.parse(read('assets/bundles/manifest.json'));
 assert.ok(manifest['index.html'].css.files.includes('assets/labour-news.css'), 'homepage css bundle includes labour');
 assert.ok(manifest['index.html'].js.files.includes('assets/labour-news.js'), 'homepage js bundle includes labour');

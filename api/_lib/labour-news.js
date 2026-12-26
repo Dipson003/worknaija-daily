@@ -157,7 +157,7 @@ function graphSvg(story, large) {
   const rows = data.map((d, i) => {
     const y = 42 + i * rowH, bw = Math.max(8, Math.round(barW * d.value / max));
     const fill = i === data.length - 1 ? '#0f7a4d' : '#e8a33d';
-    return `<text x="0" y="${y + 22}" class="lnGraphLabel">${esc(d.label)}</text><rect x="${barX}" y="${y}" width="${bw}" height="30" rx="8" fill="${fill}"></rect><text x="${barX + bw + 10}" y="${y + 22}" class="lnGraphValue">${esc(d.display)}</text>`;
+    return `<text x="0" y="${y + 22}" textLength="${labelW - 6}" lengthAdjust="spacingAndGlyphs" class="lnGraphLabel">${esc(d.label)}</text><rect x="${barX}" y="${y}" width="${bw}" height="30" rx="8" fill="${fill}"></rect><text x="${barX + bw + 10}" y="${y + 22}" class="lnGraphValue">${esc(d.display)}</text>`;
   }).join('');
   return `<svg class="lnGraph" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(story.graphCaption || story.title)}" preserveAspectRatio="xMidYMid meet"><style>.lnGraphLabel{font:600 ${large ? 19 : 17}px Inter,Arial,sans-serif;fill:#243044}.lnGraphValue{font:800 ${large ? 20 : 18}px Inter,Arial,sans-serif;fill:#132238}</style>${rows}</svg>`;
 }
