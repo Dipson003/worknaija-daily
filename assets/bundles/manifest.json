@@ -27,8 +27,8 @@
   },
   "alerts.html": {
     "css": {
-      "name": "css-361f7f2dbab85f4e.css",
-      "hash": "361f7f2dbab85f4e",
+      "name": "css-ea80ae9122447a6b.css",
+      "hash": "ea80ae9122447a6b",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -67,18 +67,20 @@
         "assets/bottom-nav.css",
         "assets/editorial.css",
         "assets/listing-reference.css",
+        "assets/tracker.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 189033,
-      "sourceBytes": 188995
+      "bytes": 191915,
+      "sourceBytes": 191876
     },
     "js": {
-      "name": "js-7fefd12954956482.js",
-      "hash": "7fefd12954956482",
+      "name": "js-a3e066faeb78bd04.js",
+      "hash": "a3e066faeb78bd04",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
         "assets/roadmap.js",
+        "assets/tracker.js",
         "assets/footer-accordion.js",
         "assets/report-link.js",
         "assets/tool-pages.js",
@@ -86,8 +88,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 104895,
-      "sourceBytes": 104870
+      "bytes": 118041,
+      "sourceBytes": 118013
     }
   },
   "cv-studio.html": {
