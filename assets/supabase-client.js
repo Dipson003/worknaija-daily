@@ -173,6 +173,7 @@
       type: type,
       workMode: row.work_mode || row.workMode || (/remote/i.test(type) ? 'Remote' : /hybrid/i.test(type) ? 'Hybrid' : 'On site'),
       salary: Number(row.salary_min || row.salary_max || row.salary || 0),
+      salaryMax: Number(row.salary_max || row.salary_min || row.salary || 0),
       salaryDisplay: salaryDisplay(row),
       deadline: dateOnly(row.deadline),
       posted: dateOnly(row.posted_at || row.posted || row.created_at),

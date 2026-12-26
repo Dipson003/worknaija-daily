@@ -23,7 +23,7 @@ const daysLeft = value => {
   return Math.ceil((deadline - today) / 86400000);
 };
 const list = items => `<ul class="detailList">${(items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
-const detailUrl = j => `job.html?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
+const detailUrl = j => `job?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
 const isExpiredJob=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59')<new Date());
 const isExternalApply = j => !isExpiredJob(j)&&/^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer !== false;
 
@@ -34,7 +34,7 @@ function setMeta(j) {
   const set = (selector, attr, value) => { const el = document.querySelector(selector); if (el) el.setAttribute(attr, value); };
   set('meta[name="description"]', 'content', description);
   set('meta[property="og:title"]', 'content', title);
-  set('meta[property="og:description"]', 'content', description); set('meta[property="og:url"]','content',new URL(detailUrl(j),location.href).href); set('meta[name="twitter:card"]','content','summary'); set('meta[name="twitter:title"]','content',title); set('meta[name="twitter:description"]','content',description);
+  set('meta[property="og:description"]', 'content', description); set('meta[property="og:url"]','content',new URL(detailUrl(j),location.href).href); set('meta[name="twitter:card"]','content','summary_large_image'); set('meta[name="twitter:title"]','content',title); set('meta[name="twitter:description"]','content',description);
   let robots = document.querySelector('meta[name="robots"]');
   if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
   robots.content = isExpiredJob(j) ? 'noindex,follow' : 'index,follow';
@@ -43,24 +43,38 @@ function setMeta(j) {
   if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
   canonical.href = new URL(detailUrl(j), location.href).href;
 
+  document.querySelectorAll('script[data-worknaija-jobposting]').forEach(el => el.remove());
+  if (isExpiredJob(j)) return;
+  const typeText = String(j.employmentType || j.type || '').toUpperCase();
+  const employmentType = [
+    /FULL[ -]?TIME/.test(typeText) ? 'FULL_TIME' : null,
+    /PART[ -]?TIME/.test(typeText) ? 'PART_TIME' : null,
+    /CONTRACT/.test(typeText) ? 'CONTRACTOR' : null,
+    /INTERN/.test(typeText) ? 'INTERN' : null,
+    /TEMPORARY/.test(typeText) ? 'TEMPORARY' : null
+  ].filter(Boolean);
   const schema = {
     '@context':'https://schema.org',
     '@type':'JobPosting',
     title:j.title,
-    description:[j.summary, ...(j.responsibilities || []), ...(j.requirements || [])].join(' '),
+    description:[j.summary, j.description, j.education ? 'Education: ' + j.education : '', j.licence ? 'Licence: ' + j.licence : '', ...(j.responsibilities || []), ...(j.requirements || []), ...(j.benefits || [])].filter(Boolean).join(' '),
+    identifier:{'@type':'PropertyValue', name:'WorkNaija Daily', value:String(j.legacyId || j.id)},
     datePosted:j.posted || undefined,
-    employmentType:({'FULL TIME':'FULL_TIME','FULL-TIME':'FULL_TIME','PART TIME':'PART_TIME',CONTRACT:'CONTRACTOR',INTERNSHIP:'INTERN',TEMPORARY:'TEMPORARY'}[String(j.employmentType||j.type||'').toUpperCase()]||undefined),
+    employmentType:employmentType.length ? employmentType : undefined,
+    industry:j.category || undefined,
+    occupationalCategory:j.category || undefined,
     hiringOrganization:{'@type':'Organization', name:j.company},
-    jobLocation:{'@type':'Place', address:{'@type':'PostalAddress', addressLocality:j.location, addressCountry:/Nigeria/i.test(j.location)?'NG':undefined}},
-    qualifications:(j.qualifications || []).join('; '),
-    responsibilities:(j.responsibilities || []).join('; '),
+    jobLocation:{'@type':'Place', address:{'@type':'PostalAddress', addressLocality:j.location, addressCountry:/Nigeria/i.test(j.location)?'NG':/United Kingdom/i.test(j.location)?'GB':undefined}},
+    qualifications:[j.education, j.licence, ...(j.qualifications || [])].filter(Boolean).join('; ') || undefined,
+    responsibilities:(j.responsibilities || []).join('; ') || undefined,
+    jobBenefits:(j.benefits || []).join('; ') || undefined,
     url:canonical.href
   };
-  if (j.deadline) schema.validThrough = j.deadline;
-  if (j.salary) schema.baseSalary = {'@type':'MonetaryAmount', currency:'NGN', value:{'@type':'QuantitativeValue', value:j.salary, unitText:'MONTH'}};
+  if (j.deadline) schema.validThrough = String(j.deadline).slice(0,10) + 'T23:59:59+01:00';
+  if (j.salary) schema.baseSalary = {'@type':'MonetaryAmount', currency:'NGN', value:{'@type':'QuantitativeValue', minValue:j.salary, maxValue:j.salaryMax || j.salary, unitText:'MONTH'}};
   if (/remote/i.test(j.workMode||'')) {schema.jobLocationType='TELECOMMUTE'; if(/nigeria/i.test(j.location))schema.applicantLocationRequirements={'@type':'Country',name:'Nigeria'};} schema.directApply=false;
   const script = document.createElement('script');
-  script.type = 'application/ld+json';
+  script.type = 'application/ld+json'; script.dataset.worknaijaJobposting = '1';
   script.textContent = JSON.stringify(schema);
   document.head.appendChild(script);
 }

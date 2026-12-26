@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="WorkNaija Daily">
+<rect width="1200" height="630" fill="#fff8f0"/>
+<rect x="72" y="72" width="1056" height="486" rx="36" fill="#ffffff" stroke="#ddd3c0" stroke-width="3"/>
+<rect x="120" y="118" width="92" height="92" rx="24" fill="#0a1f33"/>
+<text x="166" y="184" text-anchor="middle" font-family="Georgia,serif" font-size="62" font-weight="700" fill="#ffffff">W</text>
+<text x="238" y="184" font-family="Georgia,serif" font-size="64" font-weight="700" fill="#0a1f33">WorkNaija <tspan fill="#047857">Daily</tspan></text>
+<rect x="120" y="228" width="420" height="8" rx="4" fill="#34d399"/>
+<text x="120" y="330" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#0a1f33">Jobs in Nigeria, checked</text>
+<text x="120" y="398" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#0a1f33">on employer websites.</text>
+<text x="120" y="478" font-family="Arial,sans-serif" font-size="30" fill="#5b4a3a">Salary and deadline as stated. Applying is free.</text>
+</svg>
