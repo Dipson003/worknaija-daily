@@ -137,7 +137,7 @@ function closeCategoryDrawer() {
   document.body.classList.remove('drawerOpen');
 }
 
-let heroRotateTimer=null,heroRotateIndex=0,heroRotateJobs=[],heroRotateHeld=false;
+let heroRotateTimer=null,heroRotateIndex=0,heroRotateJobs=[];
 function heroRotateShow(i){
   const slides=[...document.querySelectorAll('.heroSlide')];
   if(slides.length){heroRotateIndex=((i%slides.length)+slides.length)%slides.length;slides.forEach((img,n)=>img.classList.toggle('active',n===heroRotateIndex));}
@@ -146,10 +146,9 @@ function heroRotateShow(i){
   const link=el.querySelector('.closingJob');
   const paint=()=>{
     el.querySelector('.closingTitle').textContent=job.title;
-    el.querySelector('.closingMeta span').textContent=job.company+' · '+(job.location||'')+' · Closes '+niceDate(job.deadline);
-    el.querySelector('.closingCount').textContent=(heroRotateIndex%heroRotateJobs.length+1)+' / '+heroRotateJobs.length;
+    el.querySelector('.closingDate').textContent='· '+niceDate(job.deadline);
     link.href=jobHref(job);
-    el.querySelectorAll('.closingDots button').forEach((d,n)=>d.classList.toggle('active',n===heroRotateIndex%heroRotateJobs.length));
+    link.setAttribute('aria-label','Closing soon: '+job.title+', closes '+niceDate(job.deadline)+'. View job');
     link.classList.remove('fading');
   };
   if(link.textContent.trim()){link.classList.add('fading');setTimeout(paint,180);}else paint();
@@ -159,22 +158,13 @@ function renderHeroClosing(){
   heroRotateJobs=jobs.filter(j=>{const d=daysUntil(j.deadline);return d!==null&&d>=0;}).sort((x,y)=>String(x.deadline).localeCompare(String(y.deadline))).slice(0,4);
   if(!heroRotateJobs.length){el.hidden=true;return;}
   if(!el.dataset.ready){
-    el.innerHTML='<div class="closingTop"><span class="closingDot"></span>Closing soon<span class="closingCount"></span></div><a class="closingJob" href="#"><span class="closingTitle"></span><span class="closingMeta"><span></span><b>View job →</b></span></a><div class="closingDots" aria-label="Closing soon jobs">'+heroRotateJobs.map((j,n)=>'<button type="button" aria-label="Show closing job '+(n+1)+'"></button>').join('')+'</div>';
+    el.innerHTML='<a class="closingJob" href="#"><span class="closingDot"></span><span class="closingLabel">Closing soon</span><span class="closingTitle"></span><span class="closingDate"></span><span class="closingArrow" aria-hidden="true">→</span></a>';
     el.dataset.ready='1';
-    el.querySelectorAll('.closingDots button').forEach((d,n)=>d.addEventListener('click',()=>heroRotateShow(n)));
-    const box=$('#heroRotate');
-    if(box&&!box.dataset.rotateReady){
-      box.dataset.rotateReady='1';
-      const hold=()=>{heroRotateHeld=true;}; const release=()=>{heroRotateHeld=false;};
-      box.addEventListener('mouseenter',hold);box.addEventListener('mouseleave',release);
-      box.addEventListener('touchstart',hold,{passive:true});box.addEventListener('touchend',()=>setTimeout(release,2500),{passive:true});
-      box.addEventListener('focusin',hold);box.addEventListener('focusout',release);
-    }
   }
   el.hidden=false; heroRotateShow(heroRotateIndex);
   if(heroRotateTimer)clearInterval(heroRotateTimer);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    heroRotateTimer=setInterval(()=>{if(!heroRotateHeld&&!document.hidden)heroRotateShow(heroRotateIndex+1);},3500);
+    heroRotateTimer=setInterval(()=>{if(!document.hidden)heroRotateShow(heroRotateIndex+1);},3500);
   }
 }
 
