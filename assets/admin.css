@@ -264,3 +264,10 @@ footer a{color:#dbeafe}
 /* Skip link: visually hidden until keyboard focus (26 Dec fix). */
 .skipLink{position:absolute!important;left:12px;top:12px;z-index:999;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;background:#10233b;color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
 .skipLink:focus,.skipLink:focus-visible{width:auto;height:auto;margin:0;padding:10px 14px;overflow:visible;clip:auto;clip-path:none;white-space:normal;outline:3px solid #047857;outline-offset:2px}
+
+.visitorBars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:12px;background:#fff8f0;border:1px solid #f0ddc8;border-radius:14px}
+.visitorBars span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.visitorBars i{display:block;width:100%;max-width:28px;background:#047857;border-radius:6px 6px 0 0}
+.visitorBars small{font-size:11px;color:var(--muted);margin-top:4px}
+.gscStrip{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:14px 0;background:#fff8f0;border:1px solid #f0ddc8;border-radius:14px}
+@media(max-width:700px){.visitorBars{gap:3px;height:96px}}

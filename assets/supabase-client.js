@@ -269,6 +269,13 @@
     }).catch(function () { return false; });
   }
 
+  // One page_view per public page load (skip Admin, honour owner opt-out).
+  try {
+    if (!/^\/admin/.test(location.pathname) && localStorage.getItem('worknaijaAnalyticsOptOut') !== '1') {
+      trackEvent('page_view', null, {});
+    }
+  } catch (e) { /* analytics never blocks the page */ }
+
   /* ---------- CV Studio requests + private storage upload ---------- */
 
   function safeFileName(name) {

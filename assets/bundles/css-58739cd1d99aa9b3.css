@@ -1,0 +1,520 @@
+/* WorkNaija Daily admin: login, setup-required state and staff dashboard.
+   Self-contained so the admin page does not depend on public site styles. */
+:root{
+  --navy:#071a33;--navy2:#0b2a52;--emerald:#34d399;--emerald-mid:#047857;
+  --emerald-deep:#065f46;--emerald-soft:#ecfdf5;--emerald-border:#6ee7b7;
+  --ink:#142033;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;
+  --danger:#b91c1c;--danger-bg:#fef2f2;--warn:#92400e;--warn-bg:#fffbeb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;text-rendering:optimizeLegibility}
+a{color:var(--emerald-mid);font-weight:650}
+.hidden{display:none!important}
+.muted{color:var(--muted);line-height:1.6}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-weight:900;color:var(--emerald-mid);font-size:12px;margin:0}
+code{background:#eef4ff;color:var(--navy2);padding:1px 6px;border-radius:6px;font-size:.92em;word-break:break-all}
+:focus-visible{outline:3px solid var(--emerald);outline-offset:3px}
+button{font:inherit}
+button:disabled{opacity:.45;cursor:not-allowed}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset:disabled label,fieldset:disabled .checkline{color:var(--muted)}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5vw;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-size:20px;color:var(--ink);letter-spacing:-.02em}
+.brand b{color:var(--emerald-mid)}
+.logo{background:linear-gradient(135deg,var(--navy),#123a6d);color:#fff;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:900;box-shadow:inset 0 -3px 0 var(--emerald)}
+.adminNav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.adminNav a{color:var(--ink);font-weight:650}
+.sessionBadge{background:#d1fae5;color:var(--emerald-deep);border:1px solid var(--emerald-border);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:850}
+
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;display:inline-block;text-align:center;transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 28px #071a3326}
+.btn.accent{background:var(--emerald-deep);border-color:var(--emerald-deep)}
+.btn.accent:hover:not(:disabled){background:var(--emerald-mid)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.danger{background:#fff;color:var(--danger);border-color:#fecaca}
+.btn.small{padding:9px 14px;font-size:14px}
+.btn.tiny{padding:7px 11px;font-size:13px;border-radius:9px}
+
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff;color:var(--ink)}
+textarea{resize:vertical;line-height:1.55}
+label{display:block;font-weight:750;margin:14px 0}
+label input,label select,label textarea{margin-top:7px;font-weight:500}
+.checkline{font-weight:550;display:flex;gap:9px;align-items:center}
+.checkline input{width:auto;margin:0}
+.checkGroup{display:flex;gap:18px;flex-wrap:wrap;align-items:end;padding-bottom:8px}
+.checkGroup .checkline{margin:8px 0}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.formGrid .wide{grid-column:1/-1}
+.formActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+.panel{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff;box-shadow:0 10px 34px #071a330d;margin-bottom:22px}
+.panel h3{margin:4px 0 10px;font-size:24px;font-family:Fraunces,Georgia,serif;letter-spacing:-.02em}
+.panelHead{display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}
+.notice{background:var(--emerald-soft);border:1px solid var(--emerald-border);padding:16px 18px;border-radius:14px;font-weight:650;line-height:1.6;margin:0 0 18px}
+.loginMessage{min-height:24px;font-weight:750;line-height:1.5;margin:12px 0 0}
+.loginMessage.error{color:var(--danger)}
+.loginMessage.success{color:#087f5b}
+.errorBox{background:var(--danger-bg);border:1px solid #fecaca;color:var(--danger);border-radius:14px;padding:14px 16px;margin:0 0 18px;line-height:1.6;font-weight:650}
+.emptyState{border:1px dashed var(--line);border-radius:14px;padding:20px;color:var(--muted);line-height:1.6;background:var(--bg)}
+
+/* Setup required */
+.setupShell{padding:56px 5vw;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:start;background:radial-gradient(circle at 88% 8%,#34d39933,transparent 30%),linear-gradient(135deg,#04101f,#0b2a52 62%,#123a6d)}
+.setupCard{background:#fff;border-radius:24px;padding:34px;box-shadow:0 28px 80px #0006}
+.setupCard h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,5vw,58px);line-height:1;margin:8px 0 14px}
+.setupCard .lead{font-size:17px;line-height:1.65;color:var(--muted)}
+.setupSteps{padding-left:22px;line-height:1.65}
+.setupSteps li{margin:14px 0}
+.setupSteps pre{background:var(--navy);color:#dbeafe;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+.setupNote{background:var(--warn-bg);border:1px solid #fde68a;color:var(--warn);border-radius:14px;padding:14px 16px;line-height:1.6;font-weight:650}
+.setupShell .loginPanel{margin:0}
+
+/* Login: compact, form first. Small heading, one-line sub, security notes collapsed below. */
+.adminLoginShell{padding:34px 5vw 44px;display:grid;justify-items:center;background:radial-gradient(circle at 88% 8%,#34d39933,transparent 30%),linear-gradient(135deg,#04101f,#0b2a52 62%,#123a6d)}
+.loginPanel{box-shadow:0 28px 80px #0006;color:var(--ink);margin:0;width:100%;max-width:520px;padding:26px 28px 20px}
+.loginPanel .eyebrow{color:var(--emerald-mid);font-size:11px}
+.loginPanel h1{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:6px 0 6px;color:var(--navy)}
+.loginSub{color:var(--muted);line-height:1.5;margin:0 0 16px;font-size:15px}
+.loginPanel label{margin:12px 0}
+.loginTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:6px}
+.loginTab{border:0;background:transparent;border-radius:10px;padding:10px 6px;font-weight:850;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.loginTab.active{background:var(--navy);color:#fff}
+.passwordWrap{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:7px}
+.passwordWrap input{margin:0}
+.passwordWrap button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:0 14px;font-weight:850;cursor:pointer}
+.loginSubmit{width:100%;margin-top:10px}
+.loginPanel .loginMessage{min-height:20px;margin-top:10px;font-size:14px}
+.loginHelp{color:var(--muted);line-height:1.5;font-size:14px;margin:10px 0 0}
+.securityDetails{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.securityDetails summary{cursor:pointer;font-weight:850;font-size:14px;color:var(--navy2);list-style-position:outside}
+.securityDetails summary:hover{color:var(--emerald-mid)}
+.securityDetails ul{margin:10px 0 4px;padding-left:20px}
+.securityDetails li{margin:8px 0;line-height:1.55;color:var(--muted);font-size:14px}
+.recoveryPanel{grid-column:1/-1;max-width:560px;margin:0 auto;width:100%}
+.recoveryPanel h1{font-family:Fraunces,Georgia,serif;margin:8px 0}
+
+/* Dashboard */
+.adminDashboard{background:var(--bg);padding:48px 5vw 64px}
+.head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:24px;flex-wrap:wrap}
+.head h2{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4vw,46px);margin:4px 0;letter-spacing:-.02em}
+.head p{color:var(--muted);line-height:1.6;margin:4px 0}
+.dashboardActions{display:flex;gap:10px;flex-wrap:wrap}
+.dashTabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}
+.dashTab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font-weight:850;color:var(--muted);cursor:pointer}
+.dashTab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.metrics article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 34px #071a330d}
+.metrics b{font-size:30px;display:block;color:var(--emerald-mid);word-break:break-word}
+.metrics span{color:var(--muted);font-weight:650}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.two .panel{margin-bottom:0}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:16px 0 4px}
+.filters.twoFilters{grid-template-columns:2fr 1fr}
+.filters.oneFilter{grid-template-columns:1fr}
+
+.recordCard{border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;background:#fff}
+.recordCard h4{margin:0 0 6px;font-size:18px}
+.recordMeta{color:var(--muted);line-height:1.65;font-size:14px}
+.recordMeta span{display:block}
+.recordActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:850;background:#eef4ff;color:var(--navy2);vertical-align:middle}
+.badge.published,.badge.approved,.badge.completed,.badge.delivered,.badge.paid{background:#d1fae5;color:var(--emerald-deep)}
+.badge.pending_review,.badge.pending,.badge.queued,.badge.in_progress{background:#fef3c7;color:var(--warn)}
+.badge.rejected,.badge.expired,.badge.deleted,.badge.cancelled,.badge.failed{background:#fee2e2;color:var(--danger)}
+.badge.draft{background:#e2e8f0;color:#334155}
+.badge.flag{background:#ffedd5;color:#9a3412}
+details.recordDetails{margin-top:12px}
+details.recordDetails summary{cursor:pointer;font-weight:800;color:var(--navy2)}
+details.recordDetails div{white-space:pre-wrap;line-height:1.65;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;max-height:320px;overflow:auto}
+.cvControls{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:start;margin-top:14px}
+.cvControls label{margin:0}
+.staffRow{display:grid;grid-template-columns:1fr 200px auto;gap:12px;align-items:center}
+.staffRow label{margin:0}
+
+.tableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:top}
+th{background:var(--bg);font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.barRow{display:grid;grid-template-columns:180px 1fr 60px;gap:12px;align-items:center;margin:10px 0}
+.barTrack{background:var(--bg);border:1px solid var(--line);border-radius:999px;height:16px;overflow:hidden}
+.barFill{background:linear-gradient(90deg,var(--emerald-mid),var(--emerald));height:100%;min-width:2px}
+.checkList li{margin:9px 0;line-height:1.6}
+.kvList{display:grid;grid-template-columns:220px 1fr;gap:8px 16px;line-height:1.6}
+.kvList dt{font-weight:850;color:var(--muted)}
+.kvList dd{margin:0;word-break:break-word}
+
+footer{background:#04101f;color:#dbeafe;padding:26px 5vw;line-height:1.6}
+footer b{color:#fff;font-size:20px}
+footer p{margin:8px 0}
+footer a{color:#dbeafe}
+
+@media(max-width:1000px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .setupShell,.adminLoginShell{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .two .panel{margin-bottom:22px}
+}
+@media(max-width:700px){
+  .adminNav a{display:none}
+  .formGrid,.filters,.filters.twoFilters,.cvControls,.staffRow{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  .barRow{grid-template-columns:120px 1fr 44px}
+  .kvList{grid-template-columns:1fr}
+  .setupShell{padding:36px 5vw}
+  .adminLoginShell{padding:20px 16px 30px}
+  .loginPanel{padding:22px 20px 16px;border-radius:18px}
+  .loginPanel h1{font-size:30px}
+  .loginTab{font-size:13px;padding:10px 4px}
+  .panel{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+}
+
+/* Admin dashboard v2: modelled KPI cards, feature, donut, activity (approved 2026-12-25) */
+.adminDashboard{background:linear-gradient(180deg,#dbeafe 0,var(--bg) 300px);padding:34px 4vw 56px}
+.dashHero{align-items:flex-start}
+.dashHero h2{font-size:clamp(34px,4vw,54px);color:var(--navy)}
+.dashboardActions{align-items:center}
+.syncCard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:13px;color:var(--muted)}
+.syncCard b{display:block;color:var(--emerald-mid)}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--emerald),var(--navy2));color:#fff;font-weight:900;border:3px solid #fff;box-shadow:0 8px 24px #071a3333}
+.dashTabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+.dashTab{white-space:nowrap}
+.dashGrid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-bottom:22px}
+.dashMetrics{grid-column:span 8;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0}
+.kpiCard{background:#fff;border:1px solid #fff;border-radius:22px;padding:22px;box-shadow:0 14px 38px #071a3312;min-width:0}
+.kpiCard h3{margin:0;font-size:17px;font-family:Inter,system-ui,sans-serif;letter-spacing:0}
+.cardHead{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dots{color:#94a3b8;font-weight:900}
+.kpiNum{font-size:42px;font-weight:900;letter-spacing:-.04em;color:var(--navy);line-height:1;margin:12px 0 8px;word-break:break-word}
+.delta{display:inline-block;background:var(--emerald-soft);color:var(--emerald-deep);border-radius:999px;padding:3px 8px;font-size:12px;font-weight:900;margin-left:7px;vertical-align:middle;letter-spacing:0}
+.kpiLabel{color:var(--muted);font-weight:700;line-height:1.5}
+.ticks{display:flex;gap:3px;align-items:end;height:34px;margin-top:16px}
+.ticks i{flex:1;background:linear-gradient(180deg,var(--emerald),#a7f3d0);border-radius:3px;min-height:8px;height:55%}
+.ticks i:nth-child(3n){height:70%}.ticks i:nth-child(4n){height:100%}.ticks i:nth-child(5n){height:45%}
+.ticks i.off{background:#e2e8f0}
+.featureCard{grid-column:span 4;grid-row:span 1;color:#fff;background:radial-gradient(circle at 85% 0,#34d39988,transparent 36%),linear-gradient(160deg,#0b2a52,#047857);border:0;border-radius:22px;margin:0;overflow:hidden}
+.featureCard h3{color:#d1fae5;font-family:Inter,system-ui,sans-serif;font-size:17px}
+.featureNum{font-size:58px;font-weight:900;letter-spacing:-.05em;margin:14px 0 4px;line-height:1}
+.featureCard p{color:#d1fae5;line-height:1.55}
+.featureBars{display:flex;align-items:end;gap:10px;height:150px;margin-top:20px;border-bottom:1px solid #ffffff55;padding:0 4px 26px}
+.featureBars i{flex:1;background:linear-gradient(180deg,#fff,#a7f3d0);border-radius:9px 9px 3px 3px;position:relative;min-height:12px}
+.featureBars i:after{content:attr(data-m);position:absolute;left:50%;transform:translateX(-50%);bottom:-24px;font-size:11px;color:#d1fae5;font-weight:800}
+.attentionCard,.donutCard{grid-column:span 6;margin:0;border-radius:22px}
+.activityCard{grid-column:span 8;margin:0;border-radius:22px}
+.creditCard,.darkCard,.auditCard{grid-column:span 4;margin:0;border-radius:22px}
+.auditCard{grid-column:span 4}
+.pill{background:#eef4ff;color:var(--navy2);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900;white-space:nowrap}
+.pill.green{background:#d1fae5;color:var(--emerald-deep)}
+.donutWrap{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center;margin-top:12px}
+.donut{width:164px;height:164px;border-radius:50%;display:grid;place-items:center;margin:auto}
+.donutInner{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:900;color:var(--navy);font-size:26px}
+.donutInner small{display:block;color:var(--muted);font-weight:750;font-size:13px}
+.legend{display:grid;gap:12px}
+.legend div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.monthBars{display:flex;align-items:end;gap:14px;height:220px;padding:18px 8px 28px;border-bottom:1px solid var(--line)}
+.monthBars i{flex:1;border-radius:14px 14px 4px 4px;background:repeating-linear-gradient(135deg,#93c5fd 0 7px,#bfdbfe 7px 14px);position:relative;min-height:24px}
+.monthBars i.hot{background:linear-gradient(180deg,var(--emerald),var(--emerald-mid))}
+.monthBars i:after{content:attr(data-m);position:absolute;left:50%;transform:translateX(-50%);bottom:-24px;font-size:11px;color:var(--muted);font-weight:800}
+.creditNum{font-size:40px;font-weight:900;color:var(--navy);letter-spacing:-.04em;margin:10px 0;word-break:break-word}
+.darkCard{background:linear-gradient(145deg,#020617,var(--navy));color:#fff;border:0}
+.darkCard p{color:#cbd5e1;line-height:1.55}
+.darkEyebrow{color:#6ee7b7}
+.darkNum{font-size:46px;font-weight:900;letter-spacing:-.04em;margin:12px 0;line-height:1}
+.metrics article.kpiCard{border:1px solid #fff}
+@media(max-width:1050px){
+  .dashMetrics{grid-column:1/-1}
+  .featureCard,.attentionCard,.donutCard,.activityCard,.creditCard,.darkCard,.auditCard{grid-column:span 6}
+}
+@media(max-width:700px){
+  .adminDashboard{padding:24px 14px 40px}
+  .dashGrid{gap:14px}
+  .dashMetrics{grid-template-columns:1fr 1fr;gap:14px}
+  .kpiCard{padding:17px}
+  .kpiNum{font-size:30px}
+  .delta{display:block;width:max-content;margin:7px 0 0}
+  .featureCard,.attentionCard,.donutCard,.activityCard,.creditCard,.darkCard,.auditCard{grid-column:1/-1}
+  .featureNum{font-size:48px}
+  .donutWrap{grid-template-columns:1fr}
+  .monthBars{height:170px;gap:8px}
+  .dashboardActions{width:100%}
+}
+/* Compact audit: overview stays fixed-size; full history lives in Audit tab. */
+.auditCompactList{display:grid;gap:10px}
+.auditRecord{margin:0;padding:14px 16px;border-radius:14px;overflow-wrap:anywhere}
+.auditRecord h4{font-size:16px;text-transform:capitalize}
+.auditRecord .recordMeta{font-size:13px;line-height:1.55}
+.auditRecordCompact{padding:12px 14px}
+.auditRecordCompact h4{font-size:15px;margin-bottom:3px}
+.auditEntity{text-transform:capitalize;font-weight:800;color:var(--emerald-deep)}
+.auditFullLink{margin-top:14px}
+.auditFullList{margin-top:14px}
+.auditPagination{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-weight:800}
+.auditPagination button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){
+  .auditRecord{padding:13px 14px}
+  .auditFullLink{width:100%}
+  .auditPagination{justify-content:space-between}
+}
+
+/* Skip link: visually hidden until keyboard focus (26 Dec fix). */
+.skipLink{position:absolute!important;left:12px;top:12px;z-index:999;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;background:#10233b;color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
+.skipLink:focus,.skipLink:focus-visible{width:auto;height:auto;margin:0;padding:10px 14px;overflow:visible;clip:auto;clip-path:none;white-space:normal;outline:3px solid #047857;outline-offset:2px}
+
+.visitorBars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:12px;background:#fff8f0;border:1px solid #f0ddc8;border-radius:14px}
+.visitorBars span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.visitorBars i{display:block;width:100%;max-width:28px;background:#047857;border-radius:6px 6px 0 0}
+.visitorBars small{font-size:11px;color:var(--muted);margin-top:4px}
+.gscStrip{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:14px 0;background:#fff8f0;border:1px solid #f0ddc8;border-radius:14px}
+@media(max-width:700px){.visitorBars{gap:3px;height:96px}}
+
+/* WorkNaija service pages: rich professional layer, existing navy/emerald design.
+   Covers Prepare Interview, Muse CV Studio, Post a Job, job detail, admin login. */
+
+/* ---------- shared hero treatment (matches tool-pages subHero) ---------- */
+.ivHero,.cvPageHero,.postJobHero,.jobHero{position:relative;overflow:hidden;
+ background:radial-gradient(560px 300px at 88% -40px,rgba(52,211,153,.45),transparent 62%),
+ radial-gradient(420px 260px at -60px 115%,rgba(4,120,87,.55),transparent 60%),
+ linear-gradient(125deg,#071a33,#10233b 55%,#064e3b)!important;
+ box-shadow:0 22px 44px rgba(7,26,51,.22)}
+.ivHero::after,.cvPageHero::after,.postJobHero::after,.jobHero::after{content:"";position:absolute;right:-70px;bottom:-110px;width:300px;height:300px;border:34px solid rgba(52,211,153,.16);border-radius:50%;pointer-events:none}
+.ivHero>* ,.cvPageHero>* ,.postJobHero>* ,.jobHero>*{position:relative;z-index:1}
+.cvPageHero,.postJobHero{margin:18px max(16px,4vw) 6px;border-radius:26px;padding:38px clamp(20px,4vw,48px) 34px!important}
+.ivHero .eyebrow,.cvPageHero .eyebrow,.postJobHero .eyebrow,.jobHero .eyebrow{display:inline-flex;padding:6px 12px;border:1px solid rgba(167,243,208,.5);border-radius:999px;color:#a7f3d0!important;background:rgba(4,120,87,.28);letter-spacing:.14em}
+.ivBadges span{background:rgba(236,253,245,.12)!important;border:1px solid rgba(167,243,208,.35);color:#d1fae5!important;font-weight:800}
+.ivHeroCard{border-top:5px solid #34d399;box-shadow:0 24px 50px rgba(0,0,0,.28)!important}
+.ivHeroCard b{font-family:Fraunces,serif;color:#10233b}
+
+/* ---------- panels / cards ---------- */
+.ivPanel,.cvPageMain .panel,.postJobMain .panel,.sideCard,.eligCard,.rmCard{
+ border:1px solid #dbe7df!important;border-top:4px solid #34d399!important;border-radius:20px!important;background:#fff;
+ box-shadow:0 8px 22px rgba(16,35,59,.07)!important;
+ transition:transform .28s cubic-bezier(.2,.9,.3,1.4),box-shadow .28s,border-color .28s}
+.ivPanel:hover,.cvPageAside .panel:hover,.postJobAside .panel:hover,.sideCard:hover{
+ transform:translateY(-3px);box-shadow:0 18px 34px rgba(16,35,59,.13)!important;border-color:#6ee7b7!important}
+.ivPanel h2,.ivPanel h3,.cvPageMain .panel h2,.cvPageMain .panel h3,
+.postJobMain .panel h2,.postJobMain .panel h3,.sideCard h2,.sideCard h3{font-family:Fraunces,serif;color:#10233b}
+.cvPageMain .head h2,.postJobMain .head h2{font-family:Fraunces,serif;font-size:clamp(27px,3.6vw,40px);line-height:1.08;color:#10233b}
+.cvPageMain .head,.postJobMain .head{border-bottom:3px solid #d1fae5;padding-bottom:14px;margin-bottom:20px}
+.cvPageMain .head .eyebrow,.postJobMain .head .eyebrow{color:#047857;letter-spacing:.14em}
+
+/* ---------- forms ---------- */
+.ivPanel label,.cvPageMain label,.postJobMain label,.eligCard label{
+ text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:800;color:#047857}
+.ivPanel input,.ivPanel textarea,.ivPanel select,
+.cvPageMain input,.cvPageMain textarea,.cvPageMain select,
+.postJobMain input,.postJobMain textarea,.postJobMain select,
+.eligCard input,.eligCard select{
+ border:1.5px solid #cbd5e1!important;border-radius:14px!important;background:#f8fafc;font-weight:600;
+ text-transform:none;letter-spacing:0;color:#10233b}
+.ivPanel input:focus,.ivPanel textarea:focus,.ivPanel select:focus,
+.cvPageMain input:focus,.cvPageMain textarea:focus,.cvPageMain select:focus,
+.postJobMain input:focus,.postJobMain textarea:focus,.postJobMain select:focus,
+.eligCard input:focus,.eligCard select:focus{
+ outline:3px solid #a7f3d0;border-color:#047857!important;background:#fff}
+.cvPageMain input[type=file]{border-style:dashed!important;background:#ecfdf5;padding:14px}
+.checkline{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;color:#334155!important;
+ background:#f0fdf4;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px}
+.ivMain .btn,.cvPageMain .btn,.postJobMain .btn,.jobMain .btn{border-radius:999px;font-weight:900}
+
+/* ---------- interview specifics ---------- */
+.ivQuestion{font-family:Fraunces,serif;font-size:clamp(22px,3vw,30px);line-height:1.2;color:#10233b;
+ background:linear-gradient(135deg,#ecfdf5,#fff);border:1px solid #a7f3d0;border-left:6px solid #059669;
+ border-radius:18px;padding:18px 20px;margin:10px 0}
+.modeBtn{border-radius:999px!important;font-weight:900;transition:transform .2s,background .2s,color .2s}
+.modeBtn:hover{transform:translateY(-2px)}
+.modeBtn.active{background:#047857!important;color:#fff!important;border-color:#047857!important}
+.timer{background:#071a33;color:#6ee7b7;font-weight:900;border-radius:999px;padding:7px 14px;font-variant-numeric:tabular-nums}
+.timeline{border-left:3px solid #a7f3d0!important}
+.timeline div::before{background:#059669!important;box-shadow:0 0 0 4px #d1fae5}
+.summaryBox{background:linear-gradient(135deg,#071a33,#064e3b)!important;color:#ecfdf5;border-radius:18px!important;padding:18px}
+.summaryBox b{color:#6ee7b7;font-family:Fraunces,serif}
+.summaryBox p{color:#dbeafe}
+.pack{border:1px solid #dbe7df!important;border-top:4px solid #cbd5e1!important;border-radius:22px!important;
+ box-shadow:0 8px 22px rgba(16,35,59,.07);transition:transform .28s cubic-bezier(.2,.9,.3,1.4),box-shadow .28s,border-color .28s}
+.pack:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(16,35,59,.14)}
+.pack h3{font-family:Fraunces,serif;color:#10233b}
+.pack .price{color:#047857!important}
+.pack.featured{border:2px solid #059669!important;border-top:6px solid #34d399!important;
+ background:linear-gradient(180deg,#ecfdf5,#fff)!important;box-shadow:0 18px 38px rgba(4,120,87,.18)}
+
+/* ---------- CV / employer specifics ---------- */
+.before{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:14px;padding:12px 14px;margin:12px 0;color:#7f1d1d}
+.after{background:#ecfdf5;border:1px solid #a7f3d0;border-left:5px solid #059669;border-radius:14px;padding:12px 14px;margin:12px 0;color:#064e3b}
+.priceMini{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #e2e8f0}
+.priceMini a{color:#10233b;font-weight:800;text-decoration:none}
+.priceMini a:hover{color:#047857}
+.priceMini b{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.cvPageAside ul li,.postJobAside ul li{margin:7px 0}
+.cvPageAside ul li::marker,.postJobAside ul li::marker{color:#059669}
+
+/* ---------- job detail ---------- */
+.jobBadges .tag,.jobHero .tag{background:rgba(236,253,245,.14)!important;border:1px solid rgba(167,243,208,.45);color:#d1fae5!important;border-radius:999px;font-weight:800}
+.jobBadges .verifiedTag,.jobHero .verifiedTag{background:#047857!important;color:#fff!important;border-color:#34d399}
+.applyCard{border-top:6px solid #34d399!important;border-radius:24px!important;box-shadow:0 28px 64px rgba(0,0,0,.32)!important}
+.applyCard h2{color:#047857!important}
+.applyPrimary{box-shadow:0 12px 26px rgba(4,120,87,.35)}
+.jobFacts>div,.jobFacts li{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}
+.licenceCallout{background:#fffbeb!important;border:1px solid #fcd34d!important;border-left:6px solid #d97706!important;border-radius:16px!important}
+.safetyMini,.safetyCard{border-top-color:#dc2626!important}
+.museCard{border-top-color:#f59e0b!important;background:linear-gradient(180deg,#fffbeb,#fff)}
+.eligResult{border-radius:16px}
+.similarJobs .job,.similarJobs article{border:1px solid #dbe7df;border-top:4px solid #34d399;border-radius:18px;background:#fff;
+ box-shadow:0 8px 22px rgba(16,35,59,.07);transition:transform .28s,box-shadow .28s}
+.similarJobs .job:hover,.similarJobs article:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(16,35,59,.13)}
+.mobileApplyBar{background:rgba(7,26,51,.96)!important;backdrop-filter:blur(8px);border-top:2px solid #34d399;
+ box-shadow:0 -12px 30px rgba(7,26,51,.3)}
+.reportJobBtn{border-radius:999px!important;font-weight:900}
+
+/* ---------- admin login (login/setup/recovery only; dashboard untouched) ---------- */
+.adminLoginShell,.setupShell{position:relative;overflow:hidden;
+ background:radial-gradient(640px 340px at 88% -60px,rgba(52,211,153,.4),transparent 62%),
+ radial-gradient(460px 280px at -60px 115%,rgba(4,120,87,.5),transparent 60%),
+ linear-gradient(125deg,#04101f,#071a33 55%,#064e3b)!important}
+.adminLoginShell::after,.setupShell::after{content:"";position:absolute;right:-80px;bottom:-120px;width:320px;height:320px;border:36px solid rgba(52,211,153,.15);border-radius:50%;pointer-events:none}
+.loginPanel{position:relative;z-index:1;border:1px solid #dbe7df!important;border-top:6px solid #34d399!important;
+ border-radius:24px!important;box-shadow:0 32px 80px rgba(0,0,0,.45)!important}
+.loginPanel h1{color:#10233b}
+.loginPanel .eyebrow{display:inline-flex;padding:5px 11px;border:1px solid #a7f3d0;border-radius:999px;
+ color:#047857!important;background:#ecfdf5;letter-spacing:.14em}
+.loginPanel label{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:800;color:#047857}
+.loginPanel input,.loginPanel select{border:1.5px solid #cbd5e1!important;border-radius:14px!important;background:#f8fafc;font-weight:600;text-transform:none;letter-spacing:0}
+.loginPanel input:focus,.loginPanel select:focus{outline:3px solid #a7f3d0;border-color:#047857!important;background:#fff}
+.loginTabs{gap:8px}
+.loginTabs button{border-radius:999px!important;font-weight:900;transition:background .2s,color .2s,transform .2s}
+.loginTabs button:hover{transform:translateY(-1px)}
+.loginPanel .btn{border-radius:999px;font-weight:900}
+.setupCard{position:relative;z-index:1;color:#ecfdf5}
+.setupCard h1,.setupCard h2{font-family:Fraunces,serif;color:#fff}
+.setupCard p,.setupCard li{color:#dbeafe}
+
+/* ---------- reveal motion ---------- */
+.spReveal{opacity:0;transform:translateY(18px) scale(.985)}
+.spReveal.spIn{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1.25)}
+
+@media(max-width:760px){
+ .cvPageHero,.postJobHero{margin:12px 12px 2px;padding:28px 20px 26px!important;border-radius:22px}
+ .ivHero{border-radius:22px;padding:26px 20px!important}
+ .jobHero{border-radius:22px;padding:28px 20px!important}
+ .ivQuestion{font-size:21px;padding:15px 16px}
+ .packGrid{gap:12px}
+ .loginPanel{padding:22px 18px 16px!important;border-radius:20px!important}
+ .adminLoginShell{padding:22px 14px 34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .spReveal{opacity:1;transform:none}
+ .ivPanel,.pack,.sideCard,.similarJobs .job,.modeBtn,.loginTabs button{transition:none}
+ .ivPanel:hover,.pack:hover,.sideCard:hover,.similarJobs .job:hover,.modeBtn:hover{transform:none}
+}
+
+/* WorkNaija all-pages compact layer: short heroes, packed cards, folded detail.
+   Existing navy/emerald/paper design preserved. Loaded last. */
+/* --- short heroes everywhere --- */
+.subHero{padding:22px clamp(18px,3.4vw,36px) 20px!important;margin-top:14px!important;border-radius:22px!important}
+.subHero h1{font-size:clamp(27px,3.6vw,40px)!important;line-height:1.08!important;margin:.25em 0 .3em!important}
+.subHero p{font-size:15px!important;line-height:1.5!important;margin:.35em 0!important;max-width:720px}
+.subHero .subBack{margin-top:12px!important}
+.subHero .subBack a{padding:6px 12px!important;font-size:13px!important}
+.tpChips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-top:12px!important;padding-bottom:2px}
+.tpChips::-webkit-scrollbar{display:none}
+.tpChips span{white-space:nowrap;padding:5px 10px!important;font-size:11.5px!important}
+.cvPageHero,.postJobHero,.ivHero,.govHero,.jobHero{padding-top:26px!important;padding-bottom:22px!important}
+.cvPageHero h1,.postJobHero h1,.ivHero h1,.govHero h1,.jobHero h1{font-size:clamp(27px,3.6vw,42px)!important;line-height:1.08!important}
+.cvPageHero p,.postJobHero p,.ivLead,.govHero .lead,.jobSummary{font-size:15px!important;line-height:1.5!important}
+/* homepage hero stays first and a touch tighter */
+.hero{padding-top:34px!important;padding-bottom:30px!important}
+/* --- tighter sections and heads --- */
+.section{padding-top:26px!important;padding-bottom:26px!important}
+.subPage .section{padding-top:20px!important}
+.section .head,.subPage .head{margin-bottom:14px!important;padding-bottom:10px!important}
+.section .head h2,.subPage .head h2{font-size:clamp(23px,3vw,32px)!important;line-height:1.1!important}
+.section .head p{font-size:14.5px!important;line-height:1.5!important}
+.eyebrow{font-size:11px!important;letter-spacing:.13em!important}
+/* --- packed cards --- */
+.rmCard,.rmJob,.intelCard,.intelStat,.empCard,.pathCard,.toolCard,.trust .card,.priceCard,.panel{padding:16px!important;border-radius:18px!important}
+.rmCard h3,.intelCard h3,.empCard h3,.pathCard h3,.toolCard h3{font-size:17px!important;line-height:1.25!important;margin:.2em 0 .35em!important}
+.rmCard p,.intelCard p,.empCard p,.pathCard p,.toolCard p{font-size:14px!important;line-height:1.5!important;margin:.3em 0!important}
+.rmGrid,.intelGrid,.empGrid,.rmResults{gap:12px!important}
+.rmJob{padding:14px 16px!important}
+.rmFilters,.rmForm{padding:16px!important;border-radius:18px!important;gap:12px!important}
+.intelStat b{font-size:30px!important}
+.checkItem{padding:12px 14px!important}
+.checkList{gap:10px!important}
+.riskBox{padding:16px!important}
+.priceMini{padding:10px 12px!important}
+.honestStat{padding:14px!important}
+.toolCard{min-height:0!important}
+/* --- accordion folds (footer/government/interview pattern) --- */
+.acFold{border:1px solid #dbe7df;border-radius:18px;background:#fff;margin:14px max(16px,4vw);box-shadow:0 6px 18px rgba(16,35,59,.05);overflow:hidden}
+aside .acFold,.jobSide .acFold,.cvPageLayout .acFold,.postJobLayout .acFold{margin-left:0;margin-right:0}
+.section>.acFold,.subPage>.acFold{margin-left:max(16px,4vw);margin-right:max(16px,4vw)}
+.acFold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:15px 18px;font-family:Fraunces,serif;font-weight:900;font-size:18px;color:#10233b;min-height:52px}
+.acFold>summary::-webkit-details-marker{display:none}
+.acFold>summary::after{content:"⌄";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+ background:#ecfdf5;color:#047857;font-size:18px;transition:transform .25s ease}
+.acFold[open]>summary::after{transform:rotate(180deg)}
+.acFold>summary:focus-visible{outline:3px solid #a7f3d0;outline-offset:-3px}
+.acFoldBody{padding:2px 18px 18px}
+.acFoldBody>.section{padding:6px 0!important}
+.acFoldBody .head h2{display:none}
+.acFoldBody .head{border:0!important;margin-bottom:8px!important;padding-bottom:0!important}
+/* folds inside filter grids / prose */
+.rmFilters .acFold{grid-column:1/-1;margin:0;box-shadow:none}
+.privacyProse{padding:clamp(16px,3vw,28px)!important}
+.privacyProse .acFold{margin:10px 0;box-shadow:none}
+.privacyProse .acFold>summary{font-size:16.5px;padding:13px 16px}
+.privacyProse p,.privacyProse li{font-size:14.5px!important;line-height:1.6!important}
+/* job detail: compact facts and side cards */
+.jobFacts{gap:10px!important}
+.jobFacts>div,.sideCard,.eligCard,.applyCard{padding:14px 16px!important;border-radius:16px!important}
+.jobArticle h2{font-size:21px!important;margin:1em 0 .4em!important}
+.jobArticle p,.jobArticle li{font-size:15px!important;line-height:1.6!important}
+.detailList{gap:8px!important}
+/* admin: compact panels, dashboard logic untouched */
+.adminLoginShell .panel,.loginPanel,.setupCard{padding:20px!important;border-radius:20px!important}
+.tabPanel .panel{padding:16px!important;border-radius:18px!important}
+.panelHead h2,.panelHead h3{font-size:19px!important}
+.dashTab{padding:8px 13px!important;font-size:13.5px!important}
+/* homepage long sections folded by JS keep their inner spacing tight */
+#how .acFoldBody,#career-tips .acFoldBody,#sales-kit .acFoldBody,#legal .acFoldBody{padding-bottom:8px}
+@media(max-width:760px){
+ .subHero{padding:18px 16px 16px!important;margin:10px 12px 2px!important}
+ .subHero h1{font-size:26px!important}
+ .subHero p{font-size:14px!important}
+ .section{padding-top:20px!important;padding-bottom:20px!important}
+ .section .head h2,.subPage .head h2{font-size:23px!important}
+ .rmCard,.intelCard,.empCard,.pathCard,.toolCard{padding:13px!important}
+ .acFold{margin:12px 12px;border-radius:16px}
+ aside .acFold,.jobSide .acFold,.cvPageLayout .acFold,.postJobLayout .acFold{margin-left:0;margin-right:0}
+ .section>.acFold,.subPage>.acFold{margin-left:12px;margin-right:12px}
+ .acFold>summary{font-size:16.5px;padding:13px 15px}
+ .acFoldBody{padding:2px 15px 15px}
+ .hero{padding-top:24px!important;padding-bottom:22px!important}
+}
+@media(prefers-reduced-motion:reduce){.acFold>summary::after{transition:none}}
+/* consent / checkbox rows: global input width:100% + min-height stretched the
+   CV consent box huge on mobile; keep a small fixed box beside its text */
+.checkline{display:flex!important;align-items:flex-start;gap:10px}
+.checkline input[type=checkbox],.panel input[type=checkbox],input[type=checkbox],
+.checkline input[type=radio],.panel input[type=radio],input[type=radio]{
+ width:22px!important;height:22px!important;min-height:22px!important;max-width:22px;
+ flex:0 0 22px;padding:0!important;margin:2px 0 0!important;accent-color:#047857;vertical-align:top}
+
+/* Constant WorkNaija Daily logo: exact homepage header treatment on every page. */
+header.top{background:rgba(246,241,231,.94)!important;backdrop-filter:blur(10px);border-bottom:1px solid #ddd3c0!important;box-shadow:none!important}
+header.top .brand,.brand{font-family:Fraunces,Georgia,serif!important;letter-spacing:-.03em!important;color:#0a1f33!important;font-weight:800!important}
+header.top .brand b,.brand b{color:#047857!important}
+header.top .logo,.brand .logo{width:38px!important;height:38px!important;flex:0 0 38px;border-radius:11px!important;background:#0a1f33!important;color:#fff!important;display:grid!important;place-items:center!important;font-family:Fraunces,Georgia,serif!important;font-size:22px!important;font-weight:800!important;box-shadow:inset 0 -3px 0 #34d399!important}
+header.top nav#mainNav.open .menuLogo{background:#0a1f33!important;color:#fff!important;box-shadow:inset 0 -3px 0 #34d399!important}
+header.top nav#mainNav.open .menuWordmark{color:#0a1f33!important}
+header.top nav#mainNav.open .menuWordmark b{color:#047857!important}
+.footerLogo{font-family:Fraunces,Georgia,serif!important;letter-spacing:-.03em!important;color:#fff!important;font-weight:800!important;font-size:19px!important}
+.footerLogo b{color:#34d399!important}
+.footerLogo .logo{width:38px!important;height:38px!important;flex:0 0 38px;border-radius:11px!important;background:#fff!important;color:#0a1f33!important;display:grid!important;place-items:center!important;font-family:Fraunces,Georgia,serif!important;font-size:22px!important;font-weight:800!important;box-shadow:inset 0 -3px 0 #34d399!important}
+@media(max-width:560px){header.top .brand,.brand{font-size:16px!important}}
+

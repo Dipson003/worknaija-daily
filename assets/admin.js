@@ -36,7 +36,7 @@
       label: "Editor",
       summary: "Review quality: edit and reject draft or pending listings and help with the CV queue. Publishing needs Owner or Admin approval, and payments, revenue and staff roles stay closed.",
       canCreateJob: true, canApprove: false, canPublish: false, canReject: true, canExpire: true,
-      canDeleteAnyJob: false, canCv: true, canPayments: false, canAnalytics: true,
+      canDeleteAnyJob: false, canCv: true, canPayments: false, canAnalytics: false,
       canRevenue: false, canAudit: false, canViewStaff: false, canManageStaff: false
     }
   };
@@ -57,7 +57,7 @@
   const AUDIT_PAGE_SIZE = 10;
   const state = {
     categories: [], employers: [], jobs: [], cvRequests: [], payments: [],
-    events: [], reports: [], auditLogs: [], profiles: [], auditPage: 1,
+    events: [], analyticsSummary: null, analyticsDays: 30, reports: [], auditLogs: [], profiles: [], auditPage: 1,
     errors: {} // section -> message, so failures are shown honestly instead of as zeros
   };
 
@@ -430,7 +430,7 @@
     ];
     if (info.canCv) tasks.push(loadSection("cvRequests", "cv_requests?select=*&order=created_at.desc&limit=500"));
     if (info.canPayments || info.canRevenue) tasks.push(loadSection("payments", "payments?select=*&order=created_at.desc&limit=500"));
-    if (info.canAnalytics) tasks.push(loadSection("events", "events?select=*&order=created_at.desc&limit=1000"));
+    if (info.canAnalytics) tasks.push((async () => { try { state.analyticsSummary = await restRequest("rpc/admin_analytics_summary", { method: "POST", body: { p_days: 30 } }); delete state.errors.analytics; } catch (e) { state.analyticsSummary = null; state.errors.analytics = e.message; } })());
     if (isOwnerAdmin()) tasks.push(loadSection("reports", "reports?select=*&order=created_at.desc&limit=200"));
     if (info.canAudit) tasks.push(loadSection("auditLogs", "audit_logs?select=*&order=created_at.desc&limit=200"));
     if (info.canViewStaff) tasks.push(loadSection("profiles", "profiles?select=*&order=created_at.asc&limit=500"));
@@ -1104,7 +1104,7 @@
   function renderAnalytics() {
     const content = $("#analyticsContent");
     if (!roleInfo().canAnalytics) {
-      content.innerHTML = `<p class="emptyState">Analytics are visible to Owner, Admin and Editor.</p>`;
+      content.innerHTML = `<p class="emptyState">Analytics are visible to Owner and Admin only.</p>`;
       return;
     }
     const eventType = (row) => row.event_type || row.type || row.name || "unknown";
@@ -1126,7 +1126,34 @@
       cards.push(metricCard(state.errors.payments ? "—" : fmtNaira(pendingRevenue), "Pending payments value"));
     }
 
+    const sum = state.analyticsSummary || {};
+    const daily = Array.isArray(sum.daily) ? sum.daily : [];
+    const last14 = daily.slice(-14);
+    const maxV = Math.max(1, ...last14.map((d) => Number(d.visitors) || 0));
+    const tot = (k, n) => daily.slice(-n).reduce((a, d) => a + (Number(d[k]) || 0), 0);
+    const visitorsHtml = state.errors.analytics
+      ? `<div class="errorBox">Visitors summary unavailable: ${esc(state.errors.analytics)}. Run supabase/007_analytics_daily.sql once in Supabase.</div>`
+      : `<div class="metrics">
+          ${metricCard(daily.length ? (daily[daily.length-1].visitors ?? 0) : 0, "Visitors today")}
+          ${metricCard(daily.length > 1 ? (daily[daily.length-2].visitors ?? 0) : 0, "Visitors yesterday")}
+          ${metricCard(tot("visitors", 7), "Visitors, last 7 days")}
+          ${metricCard(tot("visitors", 30), "Visitors, last 30 days")}
+          ${metricCard(tot("page_views", 30), "Page views, 30 days")}
+          ${metricCard(tot("job_views", 30), "Job views, 30 days")}
+          ${metricCard(tot("apply_clicks", 30), "Apply clicks, 30 days")}
+          ${metricCard(tot("cv_requests", 30), "CV requests, 30 days")}
+        </div>
+        <h4>Visitors per day (last 14 days, Africa/Lagos)</h4>
+        <div class="visitorBars" role="img" aria-label="Daily visitors bar chart">${last14.map((d) => `<span title="${esc(d.day)}: ${esc(d.visitors)} visitors"><i style="height:${Math.max(4, Math.round((Number(d.visitors)||0)/maxV*100))}%"></i><small>${esc(String(d.day).slice(8))}</small></span>`).join("")}</div>
+        <p class="muted">Unique visits per day. Counting starts from the day page views switched on; earlier days are not backfilled.</p>
+        <details><summary>Top pages, jobs and referrers (30 days)</summary>
+        <h4>Top pages</h4>${barRows((sum.top_pages||[]).map((x) => [x.path, x.views]))}
+        <h4>Top jobs</h4>${barRows((sum.top_jobs||[]).map((x) => [`${x.title} — ${x.company}`, x.views]))}
+        <h4>Referrers</h4>${barRows((sum.top_referrers||[]).map((x) => [x.host, x.views]))}
+        </details>`;
+    const gscHtml = `<div class="gscStrip"><b>Google Search Console</b><span>56 pages discovered · 0 indexed (processing) · impressions, clicks, position and queries not yet available · checked 26 Dec 2026</span></div>`;
     content.innerHTML = `
+      ${visitorsHtml}${gscHtml}
       <div class="metrics">${cards.join("")}</div>
       ${state.errors.events ? `<div class="errorBox">Events could not be loaded: ${esc(state.errors.events)}</div>` : ""}
       <div class="two">
@@ -1142,14 +1169,7 @@
           ${roleInfo().canRevenue ? `<h4>Payments by status</h4>${state.errors.payments ? `<p class="emptyState">Payments unavailable: ${esc(state.errors.payments)}</p>` : barRows(countBy(state.payments, (row) => row.status))}` : ""}
         </div>
       </div>
-      <h4>Recent events</h4>
-      ${state.events.length ? `<div class="tableWrap"><table>
-        <thead><tr><th>When</th><th>Event</th><th>Job</th><th>Details</th></tr></thead>
-        <tbody>${state.events.slice(0, 25).map((row) => `
-          <tr><td>${esc(fmtDate(row.created_at))}</td><td>${esc(eventType(row))}</td>
-          <td>${esc(row.job_id || "—")}</td>
-          <td>${esc(row.metadata ? JSON.stringify(row.metadata).slice(0, 160) : "")}</td></tr>`).join("")}
-        </tbody></table></div>` : `<p class="emptyState">No events recorded yet. Page views, searches and apply clicks appear here once the public site writes to the events table.</p>`}`;
+      <p class="muted">Aggregate reporting only. Raw search text and session IDs are not shown.</p>`;
   }
 
   /* ---------- audit ---------- */
