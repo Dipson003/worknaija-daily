@@ -89,3 +89,17 @@ header.top nav#mainNav.open>a[href="post-job.html"]::before{background:var(--iv-
 .generatedFold[open]>summary::after{transform:rotate(180deg)}
 @media(max-width:620px){.generatedFold>summary{display:block}.generatedFold>summary span{display:block;margin-top:3px}}
 @media(max-width:620px){.ivSteps{display:none}.ivHeroCompact{padding:22px 18px!important}}
+
+
+/* Compact practice controls: one-line actions, inline timer, short note */
+.voiceBar{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:8px!important;background:#fff7ed!important;border:1px solid var(--iv-line)!important;border-radius:16px!important;padding:8px!important;margin:12px 0 8px!important}
+.micBtn,.hearBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;flex:1 1 0!important;min-width:0!important;min-height:44px!important;height:44px!important;padding:0 14px!important;border-radius:12px!important;font-size:15px!important;line-height:1!important;font-weight:850!important;white-space:nowrap!important;box-shadow:none!important}
+.hearBtn{background:#fff!important;border:1px solid #d9d4c8!important;color:var(--iv-ink)!important}
+.voiceBar .wave{flex:0 0 auto!important;height:20px!important}
+.timerWrap{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:7px!important;margin-left:0!important;text-align:left!important}
+.timer{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;padding:0 11px!important;border-radius:10px!important;font-size:19px!important;line-height:1!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+#elapsed{font-size:11px!important;line-height:1.15!important;font-weight:750!important;color:#7c6a5a!important;white-space:nowrap!important}
+#voiceNote{margin:0 0 10px!important;padding:8px 11px!important;border-radius:11px!important;font-size:13.5px!important;line-height:1.4!important}
+@media(max-width:900px){.micBtn,.hearBtn{font-size:14px!important;padding:0 10px!important}.timer{font-size:18px!important;padding:0 10px!important}}
+@media(max-width:620px){.voiceBar{gap:6px!important;padding:7px!important;border-radius:14px!important}.micBtn,.hearBtn{height:42px!important;min-height:42px!important;padding:0 7px!important;font-size:13px!important;border-radius:11px!important}.timerWrap{flex-direction:column!important;gap:2px!important}.timer{min-height:30px!important;padding:0 8px!important;font-size:16px!important;border-radius:8px!important}#elapsed{font-size:9.5px!important}#voiceNote{font-size:13px!important;padding:7px 10px!important}}
+@media(max-width:380px){.micBtn,.hearBtn{font-size:12.5px!important;padding:0 5px!important}.voiceBar{gap:5px!important}}
