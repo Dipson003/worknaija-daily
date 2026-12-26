@@ -2,6 +2,7 @@
 const fallback = require('./fallback-jobs.json');
 const bundles = require('./bundle-manifest.json');
 const findJobsTemplate = require('./find-jobs-template');
+const preloader = require('./preloader');
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://worknaija-daily.vercel.app').replace(/\/+$/,'');
 const postedOverrides = {
   'senior-product-manager-givedirectly':'2026-12-18',
@@ -58,8 +59,8 @@ function head({title,description,canonical,robots='index,follow',schema}){
 <meta name="theme-color" content="#fff8f0">${schema?`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}`;
 }
 function shell({title,description,canonical,robots,schema,css,body,bodyClass=''}){
- return `<!doctype html><html lang="en"><head>${head({title,description,canonical,robots,schema})}<link rel="stylesheet" href="/assets/bundles/${css}"></head>
-<body class="${esc(bodyClass)}" id="top"><a class="skipLink" href="#mainContent">Skip to content</a>
+ return `<!doctype html><html lang="en"><head>${head({title,description,canonical,robots,schema})}<link rel="stylesheet" href="/assets/bundles/${css}">${preloader.HEAD}</head>
+<body class="${esc(bodyClass)}" id="top">${preloader.BODY}<a class="skipLink" href="#mainContent">Skip to content</a>
 <header class="top"><a class="brand" href="/" aria-label="WorkNaija Daily home"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a><nav id="mainNav" aria-label="Main navigation"><a href="/jobs">Jobs</a><a href="/categories">Categories</a><a href="/government-tracker">Government</a><a href="/cv-studio">Muse CV</a><a href="/prepare-interview">Interview</a><a href="/tools">Tools</a><a href="/post-job">Post a Job</a></nav></header>
 ${body}
 <footer class="siteFooter" id="footer"><div class="footerGrid"><div class="footerBrand"><a class="footerLogo" href="/" aria-label="WorkNaija Daily home"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a></div><nav class="footerCol" aria-label="Explore WorkNaija Daily"><h3>Explore</h3><a href="/jobs">Latest jobs</a><a href="/jobs">Find Jobs</a><a href="/cv-studio">Muse CV</a><a href="/prepare-interview">Interview</a><a href="/post-job">Post a job</a><a href="/verification">Verification Report</a><a href="/privacy">Privacy</a></nav></div><div class="footerBottom"><small>© 2026 WorkNaija Daily.</small><a class="footerTop" href="#top">Back to top ↑</a></div></footer>
@@ -135,7 +136,7 @@ function renderFindJobs(jobs,query={}){
  const extraLoc=[...new Set(live.flatMap(j=>j.location.split(',').map(x=>x.trim()).filter(x=>x&&!/^Nigeria$|^United Kingdom$/.test(x))))].sort().filter(v=>!places.includes(v));
  const cats=[...new Set(live.map(j=>j.category))];
  const hasFacet=Object.keys(query||{}).some(k=>['q','loc','cat','sal','qual','exp','mode','dead','nysc','lic','edition'].includes(k)&&query[k]);
- let html=findJobsTemplate
+ let html=findJobsTemplate.replace('</head>',preloader.HEAD+'</head>').replace(/<body[^>]*>/,m=>m+preloader.BODY)
   .replace('{{CSS}}',bundles.findJobsCss||bundles.listingCss)
   .replace('{{JS}}',bundles.findJobsJs||'')
   .replace('<!--SSR_COUNT-->',`${live.length} of ${live.length} current listings match. Expired listings are excluded.`)
