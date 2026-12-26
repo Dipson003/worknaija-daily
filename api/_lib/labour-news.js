@@ -199,24 +199,40 @@ function renderIndex(stories) {
 }
 
 function renderStory(story, stories, jobs) {
-  const sections = parseBody(story.body).map(sec => `<section>${sec.heading ? `<h2>${esc(sec.heading)}</h2>` : ''}${sec.blocks.map(b =>
+  const parsed = parseBody(story.body);
+  const toc = parsed.filter(sec => sec.heading).map(sec => ({ heading: sec.heading, id: slugify(sec.heading) }));
+  const sections = parsed.map(sec => `<section${sec.heading ? ` id="${esc(slugify(sec.heading))}"` : ''}>${sec.heading ? `<h2>${esc(sec.heading)}</h2>` : ''}${sec.blocks.map(b =>
     b.type === 'ul' ? `<ul>${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(b.text)}</p>`).join('')}</section>`).join('');
   const related = (jobs || []).filter(j => j && j.slug && j.title).slice(0, 3);
   const more = stories.filter(s => s.slug !== story.slug).slice(0, 3);
-  const shareText = encodeURIComponent(story.title + ' — ' + storyUrl(story));
+  const shareText = encodeURIComponent(story.title + ' \u2014 ' + storyUrl(story));
+  const initials = story.author.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'W';
   const body = `<main id="mainContent" class="lnMain lnStoryMain">
-  <nav class="lnCategories lnStoryCats" aria-label="Labour News categories"><a class="lnCat" href="/labour-news">All Posts</a>${CATEGORIES.map(c => `<a class="lnCat${c === story.category ? ' active' : ''}" href="/labour-news">${esc(c)}</a>`).join('')}</nav>
-  <article class="lnStory"><h1>${esc(story.title)}</h1>
-  <p class="lnByline">${esc(story.author)} · ${esc(nice(story.publishedAt))} · ${readMinutes(story)} min read</p>
+  <nav class="lnCategories lnStoryCats" aria-label="Labour News categories"><a class="lnCat" href="/labour-news">All Posts</a>${CATEGORIES.map(c => `<a class="lnCat${c === story.category ? ' active' : ''}" href="/labour-news"${c === story.category ? ' aria-current="page"' : ''}>${esc(c)}</a>`).join('')}</nav>
+  <article class="lnStory">
+  <header class="lnStoryHead">
+    <p class="lnBreadcrumb"><a href="/labour-news">Labour News</a> <span aria-hidden="true">/</span> <span>${esc(story.category)}</span></p>
+    <h1>${esc(story.title)}</h1>
+    <p class="lnStandfirst">${esc(story.summary)}</p>
+    <div class="lnBylineRow">
+      <span class="lnAvatar" aria-hidden="true">${esc(initials)}</span>
+      <p class="lnByline"><b>${esc(story.author)}</b><span>${esc(nice(story.publishedAt))} \u00b7 ${readMinutes(story)} min read${story.updatedAt && story.updatedAt !== story.publishedAt ? ' \u00b7 Updated ' + esc(nice(story.updatedAt)) : ''}</span></p>
+      <a class="lnShareBtn" href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+    </div>
+  </header>
   <figure class="lnHeroFigure">${story.heroImage ? `<img src="${esc(story.heroImage)}" alt="" decoding="async">` : graphSvg(story, true)}${story.graphCaption ? `<figcaption>${esc(story.graphCaption)}</figcaption>` : ''}</figure>
-  <p class="lnStandfirst">${esc(story.summary)}</p>
-  <div class="lnArticle">${sections}</div>
-  ${story.hashtags.length ? `<p class="lnHashtags">${story.hashtags.map(h => esc(h.startsWith('#') ? h : '#' + h)).join(' ')}</p>` : ''}
-  <section class="lnSources"><h2>Sources checked</h2><ul>${story.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a></li>`).join('') || '<li>Source links will be added before this story is promoted.</li>'}</ul>
-  <p>Figures are dated in the chart caption. If a source corrects a figure, this story will be updated and the change noted here.${story.updatedAt && story.updatedAt !== story.publishedAt ? ' Last updated ' + esc(nice(story.updatedAt)) + '.' : ''}</p>
-  <p><a class="btn accent" href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a> <a class="btn ghost" href="/labour-news">All labour news</a></p></section>
-  ${related.length ? `<section class="lnRelated"><h2>Related verified jobs</h2><div class="lnRelatedGrid">${related.map(j => `<article class="job"><h3><a href="/jobs/${encodeURIComponent(j.slug)}">${esc(j.title)}</a></h3><div class="meta"><span class="jobPlace">${esc(j.location || 'Nigeria')}</span></div><a class="btn" href="/jobs/${encodeURIComponent(j.slug)}">View job →</a></article>`).join('')}</div></section>` : ''}
-  ${more.length ? `<section class="lnRelated"><h2>More Labour News</h2><div class="lnMore">${more.map(s => `<a href="/labour-news/${encodeURIComponent(s.slug)}"><span>${esc(s.category)} · ${esc(nice(s.publishedAt))}</span><b>${esc(s.title)}</b></a>`).join('')}</div></section>` : ''}
+  <div class="lnStoryLayout">
+    <div class="lnStoryBody">
+      <div class="lnArticle">${sections}</div>
+      ${story.hashtags.length ? `<p class="lnHashtags">${story.hashtags.map(h => esc(h.startsWith('#') ? h : '#' + h)).join(' ')}</p>` : ''}
+      <section class="lnSources"><h2>Sources checked</h2><ul>${story.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} \u2197</a></li>`).join('') || '<li>Source links will be added before this story is promoted.</li>'}</ul>
+      <p>Figures are dated in the chart caption. If a source corrects a figure, this story will be updated and the change noted here.</p>
+      <p class="lnShareRow"><a class="btn accent" href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a> <a class="btn ghost" href="/labour-news">All labour news</a></p></section>
+    </div>
+    ${toc.length ? `<aside class="lnToc" aria-label="In this story"><h2>In this story</h2><ol>${toc.map(t => `<li><a href="#${esc(t.id)}">${esc(t.heading)}</a></li>`).join('')}</ol><a class="lnTocJobs" href="/jobs">Browse verified jobs \u2192</a></aside>` : ''}
+  </div>
+  ${related.length ? `<section class="lnRelated"><h2>Related verified jobs</h2><div class="lnRelatedGrid">${related.map(j => `<article class="job"><h3><a href="/jobs/${encodeURIComponent(j.slug)}">${esc(j.title)}</a></h3><div class="meta"><span class="jobPlace">${esc(j.location || 'Nigeria')}</span></div><a class="btn" href="/jobs/${encodeURIComponent(j.slug)}">View job \u2192</a></article>`).join('')}</div></section>` : ''}
+  ${more.length ? `<section class="lnRelated"><h2>More Labour News</h2><div class="lnMoreGrid">${more.map(s => `<a class="lnMoreCard" href="/labour-news/${encodeURIComponent(s.slug)}"><span class="lnMoreGraph">${s.heroImage ? `<img src="${esc(s.heroImage)}" alt="" loading="lazy" decoding="async">` : graphSvg(s, false)}</span><span class="lnMoreText"><span>${esc(s.category)} \u00b7 ${esc(nice(s.publishedAt))}</span><b>${esc(s.title)}</b></span></a>`).join('')}</div></section>` : ''}
   </article></main>`;
   const schema = { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: story.title, description: story.summary, datePublished: story.publishedAt || undefined, dateModified: story.updatedAt || story.publishedAt || undefined, author: { '@type': 'Organization', name: story.author }, publisher: { '@type': 'Organization', name: 'WorkNaija Daily' }, mainEntityOfPage: storyUrl(story), articleSection: story.category };
   return shell({ title: story.title + ' | Labour News | WorkNaija Daily', description: story.summary, canonical: storyUrl(story), schema, body });

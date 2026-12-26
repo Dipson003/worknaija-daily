@@ -26,6 +26,9 @@ const story = labour.renderStory(stories[0], stories, [{ slug: 'test-job', title
 assert.ok(story.includes('Sources checked') && story.includes('Share on WhatsApp'), 'story sources/share');
 assert.ok(story.includes('Related verified jobs') && story.includes('/jobs/test-job'), 'story related jobs');
 assert.ok(story.includes('NewsArticle'), 'story schema');
+assert.ok(story.includes('lnBylineRow') && story.includes('lnAvatar') && story.includes('lnBreadcrumb'), 'story byline model');
+assert.ok(story.includes('lnToc') && story.includes('In this story'), 'story contents rail');
+assert.ok(story.includes('lnMoreGrid') || story.includes('More Labour News'), 'story more cards');
 
 const home = read('index.html');
 assert.ok(home.indexOf('Popular job searches') < home.indexOf('id="labourCarousel"'), 'carousel below Popular job searches');
