@@ -405,8 +405,8 @@
   },
   "index.html": {
     "css": {
-      "name": "css-c2ed0904354ad24a.css",
-      "hash": "c2ed0904354ad24a",
+      "name": "css-1cde6f4f7785cad8.css",
+      "hash": "1cde6f4f7785cad8",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -457,8 +457,8 @@
         "assets/job-card-variant-a.css",
         "assets/labour-news.css"
       ],
-      "bytes": 223591,
-      "sourceBytes": 223543
+      "bytes": 224855,
+      "sourceBytes": 224807
     },
     "js": {
       "name": "js-fc2724573dc56075.js",

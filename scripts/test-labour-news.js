@@ -78,4 +78,7 @@ const manifest = JSON.parse(read('assets/bundles/manifest.json'));
 assert.ok(manifest['index.html'].css.files.includes('assets/labour-news.css'), 'homepage css bundle includes labour');
 assert.ok(manifest['index.html'].js.files.includes('assets/labour-news.js'), 'homepage js bundle includes labour');
 
+assert.ok(story.includes('labour-news.css?v=') && story.includes('.lnCategories{display:flex!important'), 'story critical category row css, cache-busted');
+assert.ok(index.includes('labour-news.css?v=') && index.includes('flex-wrap:nowrap!important'), 'blog critical category row css, cache-busted');
+assert.ok(labourCss.includes('flex-direction:row!important'), 'categories never stack');
 console.log('Labour News tests passed: 3 seed stories, blog/story render, homepage carousel, Admin posting, SQL RLS, routes, sitemap');
