@@ -1,7 +1,7 @@
 /* Editorial pass helpers: salary controls appear only when stated-pay data can support them. */
 (function(){
 "use strict";
-var jobs=window.WORKNAIJA_JOBS||[];
+var jobs=(window.WORKNAIJA_JOBS||[]).filter(function(j){return !(j.deadline&&new Date(j.deadline+'T23:59:59+01:00')<new Date())});
 var numeric=jobs.filter(function(j){return Number(j.salary)>0}).length;
 var ready=numeric>=10&&jobs.length>0&&(numeric/jobs.length)>=0.25;
 window.WORKNAIJA_SALARY_READY=ready;

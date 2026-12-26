@@ -52,7 +52,7 @@ function chipDefs(){const t=T[lang];return[
  {id:'lagos',label:'Lagos',on:()=>$('#location').value==='Lagos'},
  {id:'closing',label:'Closing soon',on:()=>window.WN_FILTERS.closingSoon},
  {id:'nolicence',label:'No licence needed',on:()=>$('#licenceFilter').value==='none'},
- ((window.WORKNAIJA_JOBS||[]).filter(j=>Number(j.salary)>0).length>=10&&(window.WORKNAIJA_JOBS||[]).filter(j=>Number(j.salary)>0).length/(window.WORKNAIJA_JOBS||[1]).length>=0.25?{id:'salary',label:'Salary stated',on:()=>window.WN_FILTERS.salaryStated}:null),
+ (((window.WORKNAIJA_JOBS||[]).filter(j=>!(j.deadline&&new Date(j.deadline+'T23:59:59+01:00')<new Date()))).filter(j=>Number(j.salary)>0).length>=10&&((window.WORKNAIJA_JOBS||[]).filter(j=>!(j.deadline&&new Date(j.deadline+'T23:59:59+01:00')<new Date()))).filter(j=>Number(j.salary)>0).length/(window.WORKNAIJA_JOBS||[1]).length>=0.25?{id:'salary',label:'Salary stated',on:()=>window.WN_FILTERS.salaryStated}:null),
  {id:'saved',label:t.saved+` <span class="savedCount">${window.WN_SAVED.size}</span>`,on:()=>window.WN_FILTERS.savedOnly}
 ].filter(Boolean);}
 function buildChips(){
@@ -182,7 +182,7 @@ window.WN_OPEN_FILTERS=openSheet;
 const q=$('#q'),form=$('#searchForm');
 let ta,recentEl,taIndex=-1,taItems=[];
 function suggestions(term){
- const jobs=window.WORKNAIJA_JOBS||[],out=[],seen=new Set();
+ const jobs=((window.WORKNAIJA_JOBS||[]).filter(j=>!(j.deadline&&new Date(j.deadline+'T23:59:59+01:00')<new Date()))).filter(j=>!(j.deadline&&new Date(j.deadline+'T23:59:59+01:00')<new Date())),out=[],seen=new Set();
  const push=(label,kind)=>{const k=label.toLowerCase();if(label&&!seen.has(k)&&k.includes(term)){seen.add(k);out.push({label,kind});}};
  jobs.forEach(j=>{push(j.title,'Job');push(j.company,'Company');push(j.category,'Category');push(j.location,'Location');});
  return out.slice(0,7);

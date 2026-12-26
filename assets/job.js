@@ -24,7 +24,7 @@ const daysLeft = value => {
 };
 const list = items => `<ul class="detailList">${(items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
 const detailUrl = j => j.slug ? `/jobs/${encodeURIComponent(j.slug)}` : `/job?id=${encodeURIComponent(j.id)}`;
-const isExpiredJob=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59')<new Date());
+const isExpiredJob=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date());
 const isExternalApply = j => !isExpiredJob(j)&&/^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer !== false;
 
 function setMeta(j) {

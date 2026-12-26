@@ -91,6 +91,8 @@
   const linesToText = (value) => Array.isArray(value) ? value.join("\n") : String(value ?? "");
   const badge = (status) => `<span class="badge ${esc(status || "")}">${esc(JOB_STATUS_LABELS[status] || String(status || "unknown").replaceAll("_", " "))}</span>`;
   const roleInfo = () => ROLE_INFO[profile?.role] || ROLE_INFO.editor;
+  const deadlinePassed = (job) => Boolean(job?.deadline && new Date(`${String(job.deadline).slice(0, 10)}T23:59:59+01:00`) < new Date());
+  const needsArchive = (job) => job?.status === "published" && deadlinePassed(job);
   const isOwnerAdmin = () => profile?.role === "owner" || profile?.role === "admin";
 
   function setMessage(selector, text, type = "") {
@@ -433,6 +435,7 @@
     if (info.canAudit) tasks.push(loadSection("auditLogs", "audit_logs?select=*&order=created_at.desc&limit=200"));
     if (info.canViewStaff) tasks.push(loadSection("profiles", "profiles?select=*&order=created_at.asc&limit=500"));
     await Promise.all(tasks);
+    await archiveExpiredJobs(true);
     renderAll();
     const sync = $("#lastSync");
     if (sync) sync.textContent = new Date().toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" });
@@ -440,6 +443,29 @@
     setMessage("#dashboardMessage",
       failed.length ? `Loaded with problems in: ${failed.join(", ")}. Details are shown in each section; nothing has been filled in with placeholder numbers.` : `Live data loaded ${new Date().toLocaleTimeString("en-NG")}.`,
       failed.length ? "error" : "success");
+  }
+
+  async function archiveExpiredJobs(auto = false) {
+    const due = state.jobs.filter(needsArchive);
+    const button = $("#archiveExpiredBtn");
+    if (button) {
+      button.textContent = due.length ? `Archive expired (${due.length})` : "Archive expired";
+      button.classList.toggle("hidden", !roleInfo().canExpire || !due.length);
+    }
+    if (!due.length) return 0;
+    if (!roleInfo().canExpire || (auto && !isOwnerAdmin())) return 0;
+    if (!auto && !confirm(`Archive ${due.length} expired published job${due.length === 1 ? "" : "s"}? They will stay in Admin as Expired and leave all public listings.`)) return 0;
+    let done = 0;
+    for (const job of due) {
+      try {
+        await writeRow("jobs", "PATCH", `?id=eq.${encodeURIComponent(job.id)}`, { status: "expired" });
+        job.status = "expired"; done++;
+        await audit("job_expired", "job", job.id, `${job.title} at ${job.company} archived after deadline ${String(job.deadline).slice(0, 10)}`);
+      } catch (error) { state.errors.jobs = `Expired archive failed for ${job.title}: ${error.message}`; }
+    }
+    if (done) setMessage("#jobsMessage", `${done} expired job${done === 1 ? "" : "s"} archived and removed from public listings.`, "success");
+    if (button) button.classList.toggle("hidden", !state.jobs.some(needsArchive));
+    return done;
   }
 
   function renderAll() {
@@ -494,7 +520,7 @@
     const pending = count("pending_review");
     const drafts = count("draft");
     const approved = count("approved");
-    const published = count("published");
+    const published = jobs.filter((job) => job.status === "published" && !deadlinePassed(job)).length;
     const reviewQueue = pending + drafts;
     const cvOpen = state.cvRequests.filter((row) => ["queued", "in_progress"].includes(row.status)).length;
     const paymentsPending = state.payments.filter((row) => row.status === "pending").length;
@@ -531,7 +557,7 @@
       : attention.length
         ? attention.map((job) => `
           <article class="recordCard">
-            <h4>${esc(job.title)} ${badge(job.status)}</h4>
+            <h4>${esc(job.title)} ${needsArchive(job) ? `<span class="badge expired">Deadline passed · archive pending</span>` : badge(job.status)}</h4>
             <div class="recordMeta"><span>${esc(job.company)} • ${esc(job.location)}</span>
             <span>Deadline: ${esc(fmtDay(job.deadline))} • Added ${esc(fmtDate(job.created_at))}</span></div>
             <div class="recordActions"><button class="btn tiny ghost" type="button" data-goto-jobs="${esc(job.id)}">Review in Jobs tab</button></div>
@@ -632,14 +658,14 @@
     if (info.canApprove && ["pending_review", "draft"].includes(job.status)) {
       actions.push(`<button class="btn tiny ghost" type="button" data-job-action="approve" data-id="${esc(job.id)}">Approve</button>`);
     }
-    if (info.canPublish && job.status !== "published") {
+    if (info.canPublish && job.status !== "published" && !deadlinePassed(job)) {
       actions.push(`<button class="btn tiny accent" type="button" data-job-action="publish" data-id="${esc(job.id)}">Publish</button>`);
     }
     if (info.canReject && !["rejected", "expired"].includes(job.status) && (isOwnerAdmin() || ["draft", "pending_review"].includes(job.status))) {
       actions.push(`<button class="btn tiny danger" type="button" data-job-action="reject" data-id="${esc(job.id)}">Reject</button>`);
     }
     if (info.canExpire && job.status === "published") {
-      actions.push(`<button class="btn tiny ghost" type="button" data-job-action="expire" data-id="${esc(job.id)}">Expire</button>`);
+      actions.push(`<button class="btn tiny ghost" type="button" data-job-action="expire" data-id="${esc(job.id)}">Archive</button>`);
     }
     if (info.canDeleteAnyJob || (profile.role === "muse_poster" && job.created_by === profile.id && job.status === "draft")) {
       actions.push(`<button class="btn tiny danger" type="button" data-job-action="delete" data-id="${esc(job.id)}">Delete</button>`);
@@ -660,8 +686,14 @@
     const query = $("#jobSearch").value.trim().toLowerCase();
     const status = $("#jobStatusFilter").value;
     const categoryId = $("#jobCategoryFilter").value;
+    const archiveButton = $("#archiveExpiredBtn");
+    if (archiveButton) {
+      const due = state.jobs.filter(needsArchive).length;
+      archiveButton.textContent = due ? `Archive expired (${due})` : "Archive expired";
+      archiveButton.classList.toggle("hidden", !roleInfo().canExpire || !due);
+    }
     const visible = state.jobs.filter((job) => {
-      if (status && job.status !== status) return false;
+      if (status === "expired" ? !(job.status === "expired" || needsArchive(job)) : status && job.status !== status) return false;
       if (categoryId && job.category_id !== categoryId) return false;
       if (query && !`${job.title} ${job.company} ${job.location}`.toLowerCase().includes(query)) return false;
       return true;
@@ -672,7 +704,7 @@
     }
     list.innerHTML = visible.map((job) => `
       <article class="recordCard">
-        <h4>${esc(job.title)} ${badge(job.status)}
+        <h4>${esc(job.title)} ${needsArchive(job) ? `<span class="badge expired">Deadline passed · archive pending</span>` : badge(job.status)}
           ${job.featured ? `<span class="badge flag">Featured</span>` : ""}
           ${job.urgent ? `<span class="badge flag">Urgent</span>` : ""}
           ${job.verified_employer ? `<span class="badge published">Verified employer</span>` : ""}</h4>
@@ -787,6 +819,9 @@
     if (payload.salary_min != null && payload.salary_max != null && payload.salary_max < payload.salary_min) {
       throw new Error("Salary maximum cannot be lower than salary minimum.");
     }
+    if (payload.status === "published" && deadlinePassed(payload)) {
+      throw new Error("That deadline has passed in Nigeria time. Update the deadline from the official listing or save it as Expired; expired jobs cannot be published.");
+    }
     if (!allowedJobStatuses(state.jobs.find((job) => job.id === $("#jf_id").value)).includes(payload.status)) {
       throw new Error("Your role cannot set that status. Muse Poster and Editor submit for review; Owner or Admin approves and publishes.");
     }
@@ -826,7 +861,7 @@
     const transitions = {
       submit: { status: "pending_review", allowed: profile.role === "muse_poster" && job.created_by === profile.id && job.status === "draft", audit: "job_submitted" },
       approve: { status: "approved", allowed: info.canApprove, audit: "job_approved" },
-      publish: { status: "published", allowed: info.canPublish, audit: "job_published" },
+      publish: { status: "published", allowed: info.canPublish && !deadlinePassed(job), audit: "job_published" },
       reject: { status: "rejected", allowed: info.canReject && (isOwnerAdmin() || ["draft", "pending_review"].includes(job.status)), audit: "job_rejected" },
       expire: { status: "expired", allowed: info.canExpire, audit: "job_expired" }
     };
@@ -1350,6 +1385,7 @@
     $$(".dashTab").forEach((tab) => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
 
     $("#newJobBtn").addEventListener("click", () => openJobForm(null));
+    $("#archiveExpiredBtn")?.addEventListener("click", async () => { await archiveExpiredJobs(false); renderAll(); });
     $("#cancelJobEdit").addEventListener("click", () => $("#jobFormWrap").classList.add("hidden"));
     $("#jobForm").addEventListener("submit", async (event) => {
       event.preventDefault();

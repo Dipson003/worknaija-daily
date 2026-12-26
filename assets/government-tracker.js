@@ -1,8 +1,8 @@
 (function(){
-const jobs=window.WORKNAIJA_JOBS||[], $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const jobs=(window.WORKNAIJA_JOBS||[]).filter(j=>!(j.deadline&&new Date(j.deadline+'T23:59:59+01:00')<new Date())), $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nice=v=>v?new Date(v+'T00:00:00').toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}) :'Deadline not stated';
-const days=j=>j.deadline?Math.ceil((new Date(j.deadline+'T23:59:59')-new Date())/864e5):null;
+const days=j=>j.deadline?Math.ceil((new Date(j.deadline+'T23:59:59+01:00')-new Date())/864e5):null;
 const isGov=j=>j.category==='Government Public Service'||/state government|state universal|federal|local government|\blga\b|ministry|commission|teaching hospital|federal university/i.test(j.company+' '+j.location+' '+j.title);
 function lane(j){const t=(j.company+' '+j.location+' '+j.title).toLowerCase();
  if(/local government|\blga\b|local council/.test(t))return'Local';

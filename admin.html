@@ -141,9 +141,9 @@
       <div class="panel">
         <div class="panelHead">
           <div><p class="eyebrow">Listings</p><h3>Jobs</h3></div>
-          <button id="newJobBtn" class="btn accent small" type="button">New job</button>
+          <span><button id="archiveExpiredBtn" class="btn ghost small hidden" type="button">Archive expired</button> <button id="newJobBtn" class="btn accent small" type="button">New job</button></span>
         </div>
-        <p class="muted">Muse Poster drafts verified jobs and submits them for review; only Owner or Admin can approve and publish. Editor can edit and reject. Every change is audit logged.</p>
+        <p class="muted">Published jobs are removed from public listings after their deadline (Nigeria time). Owner/Admin opening this dashboard archives them automatically; Archive expired does it immediately. Delete is permanent. Every change is audit logged.</p>
         <div class="filters">
           <input id="jobSearch" type="search" placeholder="Search title, company, location" aria-label="Search jobs">
           <select id="jobStatusFilter" aria-label="Filter by status">
@@ -339,7 +339,7 @@
   <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
-<script src="/assets/bundles/js-2b7cd5dff4a1522d.js"></script>
+<script src="/assets/bundles/js-e5669f47c1aab109.js"></script>
 
 </body>
 </html>

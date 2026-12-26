@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const staticJobs = window.WORKNAIJA_JOBS || [], cats = window.WORKNAIJA_CATEGORIES || [];
-const isExpired=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59')<new Date());
+const isExpired=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date());
 let jobs = staticJobs.filter(j=>!isExpired(j));
 let usingDatabase = false;
 const db = window.WorkNaijaSupabase || null;

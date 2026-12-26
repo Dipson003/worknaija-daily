@@ -1,6 +1,6 @@
 
 (function(){
- const jobs=(window.WORKNAIJA_JOBS||[]).filter(j=>!(j.deadline&&new Date(j.deadline+'T23:59:59')<new Date()));
+ const jobs=(window.WORKNAIJA_JOBS||[]).filter(j=>!(j.deadline&&new Date(j.deadline+'T23:59:59+01:00')<new Date()));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const numeric=j=>/\d/.test(j.salaryDisplay||'')&&!/grade level/i.test(j.salaryDisplay||'');
  const stated=jobs.filter(numeric);
