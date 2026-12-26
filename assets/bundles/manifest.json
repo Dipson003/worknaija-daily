@@ -13,16 +13,16 @@
       "sourceBytes": 38949
     },
     "js": {
-      "name": "js-04e28f90c188c636.js",
-      "hash": "04e28f90c188c636",
+      "name": "js-5591f22557f06a5f.js",
+      "hash": "5591f22557f06a5f",
       "files": [
         "assets/auth-config.js",
         "assets/admin.js",
         "assets/service-pages.js",
         "assets/all-compact.js"
       ],
-      "bytes": 90922,
-      "sourceBytes": 90912
+      "bytes": 102861,
+      "sourceBytes": 102851
     }
   },
   "alerts.html": {
@@ -405,8 +405,8 @@
   },
   "index.html": {
     "css": {
-      "name": "css-6cf54710886f7a22.css",
-      "hash": "6cf54710886f7a22",
+      "name": "css-f1b290cb6cf052c7.css",
+      "hash": "f1b290cb6cf052c7",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -454,14 +454,15 @@
         "assets/tools-carousel.css",
         "assets/logo-constant.css",
         "assets/hero-rotate.css",
-        "assets/job-card-variant-a.css"
+        "assets/job-card-variant-a.css",
+        "assets/labour-news.css"
       ],
-      "bytes": 212034,
-      "sourceBytes": 211987
+      "bytes": 217544,
+      "sourceBytes": 217496
     },
     "js": {
-      "name": "js-06b97a0382d6ccd1.js",
-      "hash": "06b97a0382d6ccd1",
+      "name": "js-64929b0930ee9735.js",
+      "hash": "64929b0930ee9735",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -476,10 +477,11 @@
         "assets/all-compact.js",
         "assets/bottom-nav.js",
         "assets/editorial.js",
-        "assets/tools-carousel.js"
+        "assets/tools-carousel.js",
+        "assets/labour-news.js"
       ],
-      "bytes": 226429,
-      "sourceBytes": 226389
+      "bytes": 232156,
+      "sourceBytes": 232113
     }
   },
   "job-match.html": {
