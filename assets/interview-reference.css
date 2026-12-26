@@ -50,12 +50,7 @@ body{background:linear-gradient(180deg,#fff7ed 0,#fdf0e3 34%,#fbf6ef 100%)!impor
 .ivFold{background:rgba(255,255,255,.62);border:1px solid rgba(23,35,59,.07);border-radius:18px;padding:4px 14px;margin-top:12px}.ivFold summary{cursor:pointer;font-weight:800;color:#334155!important;padding:12px 0}
 .pack.featured{border:1.5px solid var(--iv-peach-deep)!important;outline:none!important;background:linear-gradient(180deg,#fffaf4,#fff)!important;box-shadow:0 14px 32px rgba(124,72,38,.10)!important}
 .price,.pack .price{color:var(--iv-ink)!important}
-.mobileBottomNav{background:rgba(23,35,59,.92)!important;backdrop-filter:blur(16px);border-radius:26px!important;box-shadow:0 16px 38px rgba(23,35,59,.22)!important}
-.wnDockPill{background:linear-gradient(150deg,#fff8f0,#fde8d7)!important;box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 -3px 0 var(--iv-accent)!important}
-nav.mobileBottomNav.wnDock a .wnDockIcon{color:#c9b8a6!important}
-nav.mobileBottomNav.wnDock a.wnCurrent{color:var(--iv-ink)!important}
-nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon{color:var(--iv-ink)!important}
-nav.mobileBottomNav.wnDock a:focus-visible{outline:2px solid var(--iv-peach-deep)!important;outline-offset:-2px}
+/* Bottom dock colours: canonical homepage dock in bottom-nav.css; no page override. */
 .siteFooter .footerBadges span{border-color:rgba(246,201,168,.4)!important;background:rgba(246,201,168,.10)!important;color:#f6c9a8!important}
 .siteFooter .footerTop{color:#f6c9a8!important;border-color:rgba(246,201,168,.4)!important}
 .siteFooter a:hover,.siteFooter a:focus-visible{color:#f6c9a8!important}

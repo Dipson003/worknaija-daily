@@ -208,3 +208,15 @@ main#home>#labour-news{order:15!important}
   .lnCard:hover,.lnMoreCard:hover{transform:none;box-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){.lnCard,.lnMoreCard{transition:none}.lnCard:hover,.lnMoreCard:hover{transform:none}}
+
+/* Headline/categories separation: category row is in normal flow above
+   the story head at every width, never overlapping the headline. */
+.lnMain>.lnCategories{position:relative;z-index:1;clear:both}
+.lnStoryCats{margin-top:0!important;margin-bottom:22px!important}
+.lnStory{clear:both}
+.lnStoryHead{position:relative;clear:both}
+.lnStoryHead h1{line-height:1.12}
+@media(max-width:860px){
+  .lnStoryCats{margin-bottom:18px!important}
+  .lnStoryHead h1{line-height:1.16}
+}

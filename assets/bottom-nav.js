@@ -35,12 +35,18 @@
 
   nav.classList.add('wnDock');
   nav.setAttribute('aria-label', 'Main navigation');
+  /* Pages outside the dock (Labour News, Categories, Tools, employers
+     and the rest) keep the exact homepage dock colours: Jobs carries
+     the emerald pill visually, without claiming aria-current. */
+  var hasCurrent = ITEMS.some(function (item) { return item.pages.indexOf(page) !== -1; });
   nav.innerHTML = '<span class="wnDockPill" aria-hidden="true"></span>' + ITEMS.map(function (item) {
     var current = item.pages.indexOf(page) !== -1;
+    var visualCurrent = current || (!hasCurrent && item.key === 'jobs');
     var badge = item.key === 'saved' && savedCount > 0
       ? '<span class="wnDockBadge" aria-label="' + savedCount + ' saved jobs">' + (savedCount > 9 ? '9+' : savedCount) + '</span>' : '';
     return '<a href="' + item.href + '" data-wn-key="' + item.key + '"' +
-      (current ? ' class="wnCurrent" aria-current="page"' : '') + '>' +
+      (visualCurrent ? ' class="wnCurrent"' : '') +
+      (current ? ' aria-current="page"' : '') + '>' +
       '<span class="wnDockIcon">' + ICONS[item.key] + badge + '</span>' +
       '<span class="wnDockLabel">' + item.label + '</span></a>';
   }).join('');

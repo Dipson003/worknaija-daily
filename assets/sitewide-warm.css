@@ -113,15 +113,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--wn-select)}
 [class*="ring"],[class*="Ring"],.scoreTrack i,.matchBar i,.progressBar i{background:linear-gradient(90deg,var(--wn-peach-deep),#f6c9a8)!important}
 .confRing{background:conic-gradient(var(--wn-peach-deep) calc(var(--p)*1%),rgba(255,255,255,.18) 0)!important}
 
-/* Bottom dock: navy glass; labels muted cream, ONLY current is ink on
-   cream/peach pill with thin green underline (fixes all-green labels) */
-.mobileBottomNav{background:rgba(23,35,59,.93)!important;backdrop-filter:blur(16px);box-shadow:0 16px 38px rgba(23,35,59,.22)!important}
-.wnDockPill{background:linear-gradient(150deg,#fff8f0,#fde8d7)!important;box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 -3px 0 var(--wn-select)!important}
-nav.mobileBottomNav.wnDock a{color:#c9b8a6!important}
-nav.mobileBottomNav.wnDock a .wnDockIcon{color:#c9b8a6!important}
-nav.mobileBottomNav.wnDock a.wnCurrent{color:var(--wn-ink)!important}
-nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon{color:var(--wn-ink)!important}
-.wnDockBadge{background:var(--wn-peach-deep)!important;color:var(--wn-ink)!important}
+/* Bottom dock: canonical homepage colours live in bottom-nav.css
+   (navy glass, muted cream idle, emerald active pill, white current).
+   No sitewide override, so every page matches the homepage dock. */
 
 /* Footer: navy kept, peach accents, no green links */
 .siteFooter{background:linear-gradient(180deg,#10233b,#0b1a2e)!important;color:#e8ded2!important}
