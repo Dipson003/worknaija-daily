@@ -299,7 +299,9 @@
     free: { packageType: 'free_basic', purpose: null, amountKobo: 0 },
     premium: { packageType: 'premium_tailored', purpose: 'cv_premium', amountKobo: 300000 },
     application: { packageType: 'application_pack', purpose: 'cv_application_pack', amountKobo: 500000 },
-    interview: { packageType: 'interview_prep', purpose: 'cv_interview_prep', amountKobo: 750000 }
+    pack: { packageType: 'application_pack', purpose: 'cv_application_pack', amountKobo: 500000 },
+    interview: { packageType: 'interview_prep', purpose: 'cv_interview_prep', amountKobo: 750000 },
+    combined: { packageType: 'application_interview_combined', purpose: 'cv_combined', amountKobo: 1000000 }
   };
 
   function submitCvRequest(input) {

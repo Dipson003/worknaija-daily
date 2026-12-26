@@ -13,16 +13,16 @@
       "sourceBytes": 38314
     },
     "js": {
-      "name": "js-e5669f47c1aab109.js",
-      "hash": "e5669f47c1aab109",
+      "name": "js-fab38d4611bcfc51.js",
+      "hash": "fab38d4611bcfc51",
       "files": [
         "assets/auth-config.js",
         "assets/admin.js",
         "assets/service-pages.js",
         "assets/all-compact.js"
       ],
-      "bytes": 86442,
-      "sourceBytes": 86432
+      "bytes": 86684,
+      "sourceBytes": 86674
     }
   },
   "alerts.html": {
@@ -116,11 +116,12 @@
       "sourceBytes": 122817
     },
     "js": {
-      "name": "js-4db968e660387a27.js",
-      "hash": "4db968e660387a27",
+      "name": "js-9d8c7ba58b07553c.js",
+      "hash": "9d8c7ba58b07553c",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
+        "assets/paystack-checkout.js",
         "assets/cv-studio.js",
         "assets/cv-match.js",
         "assets/clean-motion.js",
@@ -131,8 +132,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 133832,
-      "sourceBytes": 133801
+      "bytes": 136094,
+      "sourceBytes": 136060
     }
   },
   "employers.html": {
@@ -452,8 +453,8 @@
       "sourceBytes": 206928
     },
     "js": {
-      "name": "js-d91f147293cdf997.js",
-      "hash": "d91f147293cdf997",
+      "name": "js-fa899b62b3d2228f.js",
+      "hash": "fa899b62b3d2228f",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -470,8 +471,8 @@
         "assets/editorial.js",
         "assets/tools-carousel.js"
       ],
-      "bytes": 163580,
-      "sourceBytes": 163540
+      "bytes": 163789,
+      "sourceBytes": 163749
     }
   },
   "job-match.html": {
@@ -562,8 +563,8 @@
       "sourceBytes": 128211
     },
     "js": {
-      "name": "js-7333438b459f1831.js",
-      "hash": "7333438b459f1831",
+      "name": "js-fea8767553ab35df.js",
+      "hash": "fea8767553ab35df",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -576,8 +577,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 143668,
-      "sourceBytes": 143640
+      "bytes": 143877,
+      "sourceBytes": 143849
     }
   },
   "post-job.html": {
@@ -600,8 +601,8 @@
       "sourceBytes": 102253
     },
     "js": {
-      "name": "js-bbcbec6fc900b8f3.js",
-      "hash": "bbcbec6fc900b8f3",
+      "name": "js-34d4703699aa856b.js",
+      "hash": "34d4703699aa856b",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -613,8 +614,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 117500,
-      "sourceBytes": 117475
+      "bytes": 117709,
+      "sourceBytes": 117684
     }
   },
   "prepare-interview.html": {
@@ -837,8 +838,8 @@
       "sourceBytes": 187197
     },
     "js": {
-      "name": "js-70c3d01e187cdc5d.js",
-      "hash": "70c3d01e187cdc5d",
+      "name": "js-1abff432e6080713.js",
+      "hash": "1abff432e6080713",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -853,8 +854,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 136882,
-      "sourceBytes": 136848
+      "bytes": 137091,
+      "sourceBytes": 137057
     }
   },
   "verification.html": {
@@ -919,6 +920,60 @@
       ],
       "bytes": 105113,
       "sourceBytes": 105088
+    }
+  },
+  "pay.html": {
+    "css": {
+      "name": "css-6d22d8405c55c08e.css",
+      "hash": "6d22d8405c55c08e",
+      "files": [
+        "assets/styles.css",
+        "assets/service-pages.css",
+        "assets/bottom-nav.css",
+        "assets/editorial.css",
+        "assets/payment.css",
+        "assets/logo-constant.css"
+      ],
+      "bytes": 85892,
+      "sourceBytes": 85886
+    },
+    "js": {
+      "name": "js-4825f3b7ce38801e.js",
+      "hash": "4825f3b7ce38801e",
+      "files": [
+        "assets/paystack-checkout.js",
+        "assets/payment.js",
+        "assets/bottom-nav.js"
+      ],
+      "bytes": 8459,
+      "sourceBytes": 8452
+    }
+  },
+  "payment-return.html": {
+    "css": {
+      "name": "css-6d22d8405c55c08e.css",
+      "hash": "6d22d8405c55c08e",
+      "files": [
+        "assets/styles.css",
+        "assets/service-pages.css",
+        "assets/bottom-nav.css",
+        "assets/editorial.css",
+        "assets/payment.css",
+        "assets/logo-constant.css"
+      ],
+      "bytes": 85892,
+      "sourceBytes": 85886
+    },
+    "js": {
+      "name": "js-4825f3b7ce38801e.js",
+      "hash": "4825f3b7ce38801e",
+      "files": [
+        "assets/paystack-checkout.js",
+        "assets/payment.js",
+        "assets/bottom-nav.js"
+      ],
+      "bytes": 8459,
+      "sourceBytes": 8452
     }
   }
 }

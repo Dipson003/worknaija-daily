@@ -1019,6 +1019,7 @@
         <div class="recordMeta">
           <span>${esc([row.payer_name || row.customer_name || row.name, row.payer_email || row.customer_email || row.email, row.purpose || row.package || row.description].filter(Boolean).join(" • ") || "No payer details recorded")}</span>
           <span>${esc(row.provider || "provider not recorded")} • Reference: ${esc(row.reference || "none")} • ${esc(fmtDate(row.created_at))}</span>
+          ${row.metadata && row.metadata.paystack_status === "success" && row.status === "pending" ? `<span><b>Paystack test payment recorded — awaiting manual approval.</b> Approve only after checking the Paystack dashboard.</span>` : ""}
           ${row.job_id ? `<span>Linked job: ${esc(row.job_id)}</span>` : ""}
         </div>
         <div class="recordActions">

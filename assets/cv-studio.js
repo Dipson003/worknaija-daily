@@ -9,7 +9,7 @@ fillSelect($('#cvProfession'), cats.map(c => c.name));
 
 $('#menu').onclick = () => document.querySelector('nav').classList.toggle('open');
 
-const CV_PACKAGES = { free: 'Free Basic review', premium: 'Premium CV rewrite \u20a63,000', pack: 'Application pack \u20a65,000', interview: 'Interview prep \u20a67,500' };
+const CV_PACKAGES = { free: 'Free Basic review', premium: 'Premium CV rewrite \u20a63,000', pack: 'Application pack \u20a65,000', interview: 'Interview prep \u20a67,500', combined: 'Application pack + Interview prep \u20a610,000' };
 
 /* Package preselect, e.g. cv-studio.html?package=premium */
 const requestedPackage = new URLSearchParams(location.search).get('package');
@@ -73,7 +73,19 @@ $('#cvForm').onsubmit = async e => {
   try {
     const result = await db.submitCvRequest(input);
     localStorage.removeItem('worknaijaCvDraft');
-    msg.textContent = `Request received. Reference ${result.id.slice(0, 8).toUpperCase()}. WorkNaija will email ${input.email}${input.packageKey === 'free' ? ' with the basic review' : ' with payment instructions, turnaround and refund terms before paid work starts'}. Your CV is stored privately and is not published.`;
+    if (result.payment && window.WorkNaijaPaystack) {
+      msg.textContent = `Request received. Reference ${result.id.slice(0, 8).toUpperCase()}. Payment reference ${result.payment.reference} for \u20a6${(result.payment.amountKobo / 100).toLocaleString('en-NG')}. Pay through Paystack below, or wait for WorkNaija email with manual payment instructions, turnaround and refund terms. Paid work starts after payment is recorded and approved manually. Your CV is stored privately and is not published.`;
+      const wrap = $('#cvPayWrap'), payButton = $('#cvPay');
+      wrap.hidden = false;
+      payButton.onclick = async () => {
+        payButton.disabled = true;
+        msg.textContent = 'Opening secure Paystack checkout\u2026';
+        try { await window.WorkNaijaPaystack.start(result.payment.reference, input.email); }
+        catch (err) { msg.textContent = err.message + ' Your request and payment reference are saved; WorkNaija can email manual instructions.'; payButton.disabled = false; }
+      };
+    } else {
+      msg.textContent = `Request received. Reference ${result.id.slice(0, 8).toUpperCase()}. WorkNaija will email ${input.email}${input.packageKey === 'free' ? ' with the basic review' : ' with payment instructions, turnaround and refund terms before paid work starts'}. Your CV is stored privately and is not published.`;
+    }
     e.target.reset();
   } catch (err) {
     saveCvDraft();
