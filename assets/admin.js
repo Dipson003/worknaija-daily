@@ -608,8 +608,11 @@
 
     const dark = $("#overviewDark");
     if (dark) {
+      const vDaily = state.analyticsSummary?.daily || [];
+      const vToday = vDaily.length ? (vDaily[vDaily.length-1].visitors ?? 0) : 0;
+      const v7 = vDaily.slice(-7).reduce((a,d)=>a+(Number(d.visitors)||0),0);
       dark.innerHTML = info.canAnalytics
-        ? `<p class="eyebrow darkEyebrow">Events, last 7 days</p><div class="darkNum">${state.errors.events ? "—" : eventsWeek}</div><p>Analytics events loaded from Supabase. Apply clicks and CV submissions appear here as traffic grows.</p><span class="pill green">${openReports} open reports</span>`
+        ? `<p class="eyebrow darkEyebrow">Visitors today</p><div class="darkNum">${state.errors.analytics ? "—" : vToday}</div><p>${v7} visitors in the last 7 days. One click for daily visitors, page views, apply clicks and Google Search Console.</p><button class="btn accent small" type="button" data-goto-tab="analytics">View visitors</button>`
         : `<p class="eyebrow darkEyebrow">Open reports</p><div class="darkNum">${isOwnerAdmin() && !state.errors.reports ? openReports : "—"}</div><p>Scam and listing reports needing Owner or Admin review.</p><span class="pill green">Trust queue</span>`;
     }
   }
