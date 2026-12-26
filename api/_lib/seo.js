@@ -1,6 +1,7 @@
 'use strict';
 const fallback = require('./fallback-jobs.json');
 const bundles = require('./bundle-manifest.json');
+const findJobsTemplate = require('./find-jobs-template');
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://worknaija-daily.vercel.app').replace(/\/+$/,'');
 const postedOverrides = {
   'senior-product-manager-givedirectly':'2026-12-18',
@@ -122,4 +123,27 @@ function renderLanding(kind,group){
 <section class="section roadmap"><div class="head"><div><p class="eyebrow">${kind==='category'?'Category':'Location'}</p><h2>Current vacancies</h2></div><p>${count} listed</p></div><div class="rmResults">${group.jobs.map(j=>`<article class="job"><p class="jobCategory">${esc(j.category)}</p><h3><a href="/jobs/${encodeURIComponent(j.slug)}">${esc(j.title)}</a></h3><p>${esc(j.company)}</p><div class="meta"><span class="jobPlace">${esc(j.location)}</span><span>${esc(j.salaryDisplay)}</span><span>${j.deadline?'Deadline '+esc(nice(j.deadline)):'Deadline not stated'}</span></div><a class="btn" href="/jobs/${encodeURIComponent(j.slug)}">View job →</a></article>`).join('')||'<p>No current vacancy is listed here.</p>'}</div></section></main>`;
  return shell({title,description,canonical,robots:count>=3?'index,follow':'noindex,follow',schema,css:bundles.listingCss,body});
 }
-module.exports={SITE,esc,slugify,expired,fetchJobs,jobUrl,renderJob,renderLanding,groups,locationKey};
+
+function ssrCard(j){
+ const pay=/salary not stated/i.test(j.salaryDisplay||'')?'Pay not stated':j.salaryDisplay;
+ const chips=[j.featured?'Featured':null,j.workMode,j.type].filter((v,i,a)=>v&&a.findIndex(x=>String(x).toLowerCase()===String(v).toLowerCase())===i);
+ return `<article class="rmJob"><div class="rmJobTop"><span class="rmCategory">${esc(j.category)}</span><button type="button" class="rmSave" data-rm-save="${esc(j.id)}" aria-pressed="false" aria-label="Save job: ${esc(j.title)}">♡</button></div><h3><a href="/jobs/${encodeURIComponent(j.slug)}">${esc(j.title)}</a></h3><p class="rmCompany">${esc(j.company)}</p><p class="rmPlace">${esc(j.location)}</p><p class="rmPay${pay==='Pay not stated'?' muted':''}">${esc(pay)}</p><div class="rmChips">${chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div><div class="rmJobFoot"><span class="rmDeadline">${j.deadline?'Closes '+esc(nice(j.deadline)):'Deadline not stated'}<small class="rmStatus rmChecked">Checked ${esc(nice(j.verifiedDate))}</small></span><a class="btn rmView" href="/jobs/${encodeURIComponent(j.slug)}" aria-label="View job: ${esc(j.title)}">View job <span aria-hidden="true">→</span></a></div></article>`;
+}
+function renderFindJobs(jobs,query={}){
+ const live=jobs.filter(j=>!expired(j)).sort((a,b)=>String(b.verifiedDate||b.posted||'').localeCompare(String(a.verifiedDate||a.posted||'')));
+ const places=['Lagos','Ibadan','Ogun','Abuja','Remote Nigeria'];
+ const extraLoc=[...new Set(live.flatMap(j=>j.location.split(',').map(x=>x.trim()).filter(x=>x&&!/^Nigeria$|^United Kingdom$/.test(x))))].sort().filter(v=>!places.includes(v));
+ const cats=[...new Set(live.map(j=>j.category))];
+ const hasFacet=Object.keys(query||{}).some(k=>['q','loc','cat','sal','qual','exp','mode','dead','nysc','lic','edition'].includes(k)&&query[k]);
+ let html=findJobsTemplate
+  .replace('{{CSS}}',bundles.findJobsCss||bundles.listingCss)
+  .replace('{{JS}}',bundles.findJobsJs||'')
+  .replace('<!--SSR_COUNT-->',`${live.length} of ${live.length} current listings match. Expired listings are excluded.`)
+  .replace('<!--SSR_LOCATIONS-->',[...places,...extraLoc].map(v=>`<option>${esc(v)}</option>`).join(''))
+  .replace('<!--SSR_CATEGORIES-->',cats.map(v=>`<option value="${esc(v)}">${esc(v)} (${live.filter(j=>j.category===v).length})</option>`).join(''))
+  .replace('<!--SSR_RESULTS-->',live.length?live.map(ssrCard).join(''):'<p class="rmNote">No current listing is published right now. Please check back after the next daily update.</p>');
+ if(hasFacet)html=html.replace('<link rel="canonical" href="https://worknaija-daily.vercel.app/jobs">','<link rel="canonical" href="https://worknaija-daily.vercel.app/jobs"><meta name="robots" content="noindex,follow">');
+ return html;
+}
+
+module.exports={SITE,esc,slugify,expired,fetchJobs,jobUrl,renderJob,renderLanding,renderFindJobs,groups,locationKey};

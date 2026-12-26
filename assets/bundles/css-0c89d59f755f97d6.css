@@ -1,0 +1,1676 @@
+:root{--navy:#071a33;--navy2:#0b2a52;--emerald:#34d399;--emerald-mid:#047857;--emerald-deep:#065f46;--emerald-soft:#ecfdf5;--emerald-border:#6ee7b7;--ink:#142033;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--green:#047857}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;border-bottom:1px solid var(--line)}.brand{display:flex;gap:10px;align-items:center;font-size:20px}.brand b{color:var(--emerald-mid)}.logo{background:var(--navy);color:#fff;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:900}nav{display:flex;gap:22px;align-items:center;font-weight:650}#menu{display:none;background:none;border:0;font-size:26px}.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;display:inline-block}.btn.accent{background:var(--emerald-deep);color:#fff}.btn.accent:hover{background:var(--emerald-mid)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}.btn.small{padding:9px 14px}.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:72px 5vw;display:grid;grid-template-columns:1.5fr .8fr;gap:40px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:8px 0 18px}.hero p{font-size:19px;line-height:1.6;color:#dbeafe}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-weight:900;color:var(--emerald);font-size:12px}.section .eyebrow,.panel .eyebrow,.applyCard .eyebrow{color:var(--emerald-mid)}.search{background:#fff;padding:8px;border-radius:16px;display:grid;grid-template-columns:1fr 180px auto;gap:8px;margin-top:28px}.search input,.search select,.filters select,input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff}.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}.stats b{color:var(--emerald);font-size:22px}.heroCard{background:#fff;color:var(--ink);border-radius:22px;padding:26px;align-self:start;box-shadow:0 24px 60px #0005}.check{padding:10px 0;border-bottom:1px solid var(--line)}.heroCard .btn{margin-top:18px}.notice{margin:22px 5vw;background:#ecfdf5;border:1px solid #6ee7b7;padding:16px 18px;border-radius:14px}.section{padding:64px 5vw}.section.alt{background:var(--bg)}.head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}.head h2{font-size:clamp(30px,4vw,46px);margin:4px 0}.head p{color:var(--muted)}.catGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cat{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;cursor:pointer}.cat:hover{border-color:var(--emerald);transform:translateY(-2px)}.cat b{display:block;margin-bottom:6px}.cat span{color:var(--muted);font-size:14px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.jobGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.job{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}.job h3{margin:0;font-size:21px}.company{color:var(--navy2);font-weight:800}.meta{color:var(--muted);font-size:14px;line-height:1.6}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{background:#eef4ff;color:var(--navy2);padding:6px 9px;border-radius:999px;font-size:12px;font-weight:750}.tag.verifiedTag{background:#d1fae5;color:#065f46}.tag.salary{background:#d1fae5;color:#065f46}.job .btn{margin-top:auto;text-align:center}.hidden{display:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff}.panel label{display:block;font-weight:750;margin:14px 0}.panel textarea{margin-top:7px}.checkline{font-weight:550!important}.before,.after{padding:14px;border-radius:12px;margin:12px 0}.before{background:#fef2f2}.after{background:#ecfdf5}.priceGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.price{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}.price b{font-size:32px;color:var(--navy)}.price.featured{border:2px solid var(--emerald);position:relative}.price.featured span{position:absolute;top:-13px;right:18px;background:var(--emerald-deep);color:#fff;padding:5px 10px;border-radius:999px;font-weight:900}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.formGrid .wide{grid-column:1/-1}.admin{background:var(--navy);color:#fff}.admin .head p{color:#cbd5e1}.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:22px}.metrics article{background:#ffffff14;border:1px solid #ffffff2b;border-radius:16px;padding:20px}.metrics b{font-size:30px;display:block;color:var(--emerald)}.admin .panel{color:var(--ink)}.queueItem{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.queueItem button{margin-right:8px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);cursor:pointer;font-weight:750}.approve{background:#dcfce7}.reject{background:#fee2e2}.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.trust article{border-top:4px solid var(--emerald);padding:18px;background:var(--bg);border-radius:0 0 16px 16px}footer{background:#04101f;color:#dbeafe;padding:42px 5vw}footer b{color:#fff;font-size:24px}@media(max-width:900px){nav{display:none;position:absolute;top:67px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:20px;border-bottom:1px solid var(--line)}nav.open{display:flex}#menu{display:block}.hero,.two{grid-template-columns:1fr}.catGrid,.jobGrid,.priceGrid,.trust{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(3,1fr)}.filters{grid-template-columns:1fr 1fr}.search{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}}@media(max-width:560px){.catGrid,.jobGrid,.priceGrid,.trust,.formGrid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.hero{padding-top:44px}.section{padding:44px 5vw}}
+
+/* Emerald Authority final polish */
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-rendering:optimizeLegibility}.hero h1,.head h2,.job h3,footer b{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em}.hero{background:radial-gradient(circle at 85% 15%,#34d39955,transparent 28%),linear-gradient(135deg,#04101f,#0b2a52 58%,#123a6d)}.top{box-shadow:0 8px 30px #071a3312}.brand{letter-spacing:-.02em}.logo{background:linear-gradient(135deg,#071a33,#123a6d);box-shadow:inset 0 -3px 0 var(--emerald)}.btn{transition:transform .18s ease,box-shadow .18s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #071a3326}:focus-visible{outline:3px solid #34d399;outline-offset:3px}.cat,.job,.price,.panel{box-shadow:0 10px 34px #071a330d}.job:hover{border-color:#34d399;transform:translateY(-3px)}.job{transition:transform .18s ease,border-color .18s ease}.notice{font-weight:650}.admin{background:radial-gradient(circle at 90% 0,#34d39933,transparent 30%),#071a33}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}@media print{.top,#menu,.btn{display:none!important}.section{padding:24px}}
+
+/* Admin login and protected dashboard */
+.hidden{display:none!important}.adminPage{background:linear-gradient(180deg,#f8fafc,#fff)}.adminNav{display:flex;gap:18px;align-items:center}.sessionBadge{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:850}.adminLoginShell{padding:64px 5vw;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start;background:radial-gradient(circle at 88% 8%,#34d39933,transparent 30%),linear-gradient(135deg,#04101f,#0b2a52 62%,#123a6d);color:#fff}.adminLoginIntro h1{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,7vw,76px);line-height:.98;margin:8px 0 18px}.adminLoginIntro>p{font-size:19px;line-height:1.65;color:#dbeafe;max-width:680px}.securityCard{background:#ffffff12;border:1px solid #ffffff2b;border-radius:22px;padding:24px;margin-top:28px}.securityCard h2{margin-top:0}.securityCard li{margin:10px 0;line-height:1.55;color:#e2e8f0}.adminNotice{margin:22px 0 0}.loginPanel{box-shadow:0 28px 80px #0006}.loginTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px}.loginTab{border:0;background:transparent;border-radius:10px;padding:11px 8px;font:inherit;font-weight:850;color:var(--muted);cursor:pointer}.loginTab.active{background:var(--navy);color:#fff}.rolePreview{background:#eef4ff;border:1px solid #c7d7f5;border-radius:14px;padding:14px;margin:4px 0 8px}.rolePreview b{display:block;color:var(--navy);margin-bottom:4px}.rolePreview span{color:var(--muted);line-height:1.5}.passwordWrap{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:7px}.passwordWrap input{margin:0}.passwordWrap button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:0 14px;font-weight:850;cursor:pointer}.loginSubmit{width:100%;margin-top:12px;text-align:center}.loginMessage{min-height:24px;font-weight:750;line-height:1.5}.loginMessage.error{color:#b91c1c}.loginMessage.success{color:#087f5b}.loginHelp{color:var(--muted);line-height:1.6}.adminDashboard{background:var(--bg)}.dashboardActions{display:flex;gap:10px;flex-wrap:wrap}.adminMetrics article{background:#fff;border:1px solid var(--line)}.adminMetrics span{color:var(--muted)}.adminGrid{margin-top:22px}.panelHead{display:flex;justify-content:space-between;gap:16px;align-items:start}.queueItem span,.auditItem span{display:block;color:var(--muted);margin-top:4px;line-height:1.5}.queueActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.queueActions button{padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:800}.queueActions button[data-action="approved"]{background:#dcfce7}.queueActions button[data-action="rejected"]{background:#fee2e2}.queueActions button:disabled{opacity:.45;cursor:not-allowed}.permissionList li{margin:9px 0;line-height:1.55}.auditItem{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#fff}.auditItem b{text-transform:capitalize}@media(max-width:900px){.adminLoginShell{grid-template-columns:1fr;padding-top:44px}.adminNav{display:flex;position:static;flex-direction:row;padding:0;border:0}.adminNav a{display:none}.loginTabs{grid-template-columns:1fr}.panelHead{flex-direction:column}}
+
+/* Professional job detail page */
+.liveNote{color:var(--muted);font-size:14px;line-height:1.6;margin-top:20px}
+.tag.verifiedTag{background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7}
+.tag.featuredTag{background:var(--emerald-deep);color:#fff}
+.tag.verifiedTag{background:#dcfce7;color:#166534}
+.job h3 a:hover{color:var(--navy2);text-decoration:underline;text-decoration-color:var(--emerald);text-underline-offset:4px}
+.jobPage{background:#f8fafc}
+.jobMain{max-width:1240px;margin:0 auto;padding:28px 5vw 84px}
+.breadcrumbs{display:flex;gap:9px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;font-weight:650;margin-bottom:14px}
+.breadcrumbs a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.breadcrumbs [aria-current]{color:var(--navy);font-weight:850}
+.backLink{display:inline-block;font-weight:850;color:var(--navy2);margin-bottom:22px}
+.backLink:hover{text-decoration:underline;text-underline-offset:4px}
+.jobHero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:34px;align-items:start;background:radial-gradient(circle at 92% 0,#34d39940,transparent 30%),linear-gradient(135deg,#04101f,#0b2a52 62%,#123a6d);color:#fff;border-radius:28px;padding:42px;box-shadow:0 28px 80px #071a3326}
+.jobBadges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.jobHero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.03em;margin:0 0 14px}
+.jobCompany{font-size:21px;font-weight:850;margin:0 0 16px}
+.jobCompany span{color:#cbd5e1;font-weight:650}
+.jobSummary{font-size:18px;line-height:1.7;color:#dbeafe;max-width:760px}
+.jobFacts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.jobFacts span{background:#ffffff12;border:1px solid #ffffff2b;border-radius:16px;padding:16px}
+.jobFacts b{display:block;font-size:19px;color:#fff}
+.jobFacts small{display:block;color:#cbd5e1;margin-top:4px;font-weight:700}
+.applyCard{background:#fff;color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 24px 60px #0005;position:sticky;top:92px}
+.darkEyebrow{color:#047857}
+.applyCard h2{font-family:Fraunces,Georgia,serif;font-size:42px;margin:4px 0 18px;color:var(--navy)}
+.applyCard h2 span{font-family:Inter,sans-serif;font-size:16px;color:var(--muted)}
+.applyCard dl,.employerCard dl{margin:0 0 20px}
+.applyCard dl div,.employerCard dl div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line)}
+.applyCard dt,.employerCard dt{color:var(--muted);font-weight:700}
+.applyCard dd,.employerCard dd{margin:0;text-align:right;font-weight:850;color:var(--navy)}
+.applyPrimary{width:100%;text-align:center;font-size:17px;padding:16px 20px}
+.applyPrimary:disabled{opacity:.72;cursor:not-allowed;transform:none;box-shadow:none}
+.applyNote{color:var(--muted);font-size:14px;line-height:1.55}
+.tailorBtn{width:100%;text-align:center;margin-top:6px}
+.jobActions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.jobActions button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 6px;font:inherit;font-weight:800;cursor:pointer;color:var(--navy)}
+.jobActions button:hover{border-color:var(--emerald);background:#f0fdf4}
+.jobActionMsg{min-height:22px;color:var(--green);font-weight:750;line-height:1.5}
+.safetyMini{background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:12px;font-weight:750;line-height:1.5}
+.jobLayout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;margin-top:30px}
+.jobArticle{background:#fff;border:1px solid var(--line);border-radius:24px;padding:38px;box-shadow:0 16px 44px #071a330d}
+.jobArticle section+section{border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
+.jobArticle h2,.sideCard h2,.similarJobs h2{font-family:Fraunces,Georgia,serif;color:var(--navy);letter-spacing:-.02em}
+.jobArticle h2{font-size:32px;margin:4px 0 16px}
+.jobArticle p{font-size:17px;line-height:1.75;color:#334155}
+.detailList{margin:0;padding-left:22px;color:#334155;font-size:16.5px;line-height:1.75}
+.detailList li{margin:9px 0;padding-left:4px}
+.detailList li::marker{color:var(--emerald);font-weight:900}
+.licenceCallout{display:grid;gap:5px;background:#ecfdf5;border:1px solid #6ee7b7;border-left:6px solid var(--emerald);border-radius:14px;padding:17px;margin-top:20px;line-height:1.6}
+.howApply ol{padding-left:24px;font-size:16.5px;line-height:1.75;color:#334155}
+.howApply li{margin:10px 0}
+.howApply .applyPrimary{width:auto;margin-top:12px}
+.jobSide{display:grid;gap:20px;position:sticky;top:92px}
+.sideCard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 16px 44px #071a330d}
+.sideCard p{color:#475569;line-height:1.65}
+.employerMark{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,var(--navy),#123a6d);color:#fff;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:900;box-shadow:inset 0 -4px 0 var(--emerald)}
+.museCard{background:radial-gradient(circle at 95% 0,#34d39955,transparent 34%),var(--navy);color:#fff;border:0}
+.museCard h2{color:#fff}.museCard p{color:#dbeafe}.museCard small{display:block;margin-top:14px;color:#cbd5e1;font-weight:700}
+.safetyCard{border-top:5px solid var(--emerald)}
+.similarJobs{margin-top:54px}
+.similarJobs .head{align-items:center}
+.jobEmpty,.jobLoading{background:#fff;border:1px solid var(--line);border-radius:24px;padding:42px;margin-top:30px}
+.jobEmpty h1,.jobLoading h1{font-family:Fraunces,Georgia,serif;color:var(--navy);font-size:clamp(36px,6vw,58px)}
+.mobileApplyBar{display:none}
+@media(max-width:980px){
+  .jobHero,.jobLayout{grid-template-columns:1fr}
+  .applyCard,.jobSide{position:static}
+  .jobFacts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .jobMain{padding:20px 4vw 112px}
+  .jobHero{padding:28px 20px;border-radius:22px}
+  .jobHero h1{font-size:44px}
+  .jobCompany{font-size:18px}
+  .jobSummary{font-size:16.5px}
+  .jobFacts{grid-template-columns:1fr 1fr;gap:9px}
+  .jobFacts span{padding:13px}
+  .jobFacts b{font-size:16px}
+  .applyCard{padding:22px}
+  .jobArticle{padding:26px 20px;border-radius:20px}
+  .jobArticle h2{font-size:28px}
+  .jobActions{grid-template-columns:1fr 1fr 1fr}
+  .howApply .applyPrimary{width:100%}
+  .mobileApplyBar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:space-between;gap:14px;background:rgba(4,16,31,.97);color:#fff;border:1px solid #ffffff2b;border-radius:18px;padding:12px;box-shadow:0 20px 50px #0006}
+  .mobileApplyBar b,.mobileApplyBar span{display:block}
+  .mobileApplyBar span{color:#cbd5e1;font-size:13px;margin-top:2px}
+  .mobileApplyBar .btn{white-space:nowrap}
+}
+@media print{.mobileApplyBar,.jobActions,.backLink{display:none!important}.jobHero{box-shadow:none}.jobMain{padding:12px}}
+
+.catCount{display:block;margin-top:8px;color:var(--emerald-mid)!important;font-weight:800;font-size:13px}
+.applyNote{color:var(--muted);font-size:14px;line-height:1.6}
+
+
+/* Mobile categories preview: jobs first, categories as chips plus sidebar drawer */
+.catShort,.categoryAllBtn,.mobileBottomNav{display:none}
+.cat.active{border-color:var(--emerald);background:var(--emerald-soft);box-shadow:inset 0 0 0 1px var(--emerald)}
+.drawerOverlay{position:fixed;inset:0;z-index:60;background:rgba(4,16,31,.58);backdrop-filter:blur(2px)}
+.categoryDrawer{position:fixed;top:0;right:0;z-index:61;width:min(88vw,380px);height:100dvh;overflow-y:auto;background:#fff;box-shadow:-24px 0 60px rgba(4,16,31,.28);transform:translateX(105%);transition:transform .24s ease;padding:22px 18px calc(24px + env(safe-area-inset-bottom))}
+.categoryDrawer.open{transform:translateX(0)}
+body.drawerOpen{overflow:hidden}
+.drawerHead{display:flex;justify-content:space-between;gap:18px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.drawerHead h2{font-family:Fraunces,Georgia,serif;color:var(--navy);font-size:34px;line-height:1;margin:4px 0 8px}
+.drawerHead p{color:var(--muted);margin:0;line-height:1.45}
+.drawerHead .eyebrow{color:var(--emerald-mid)}
+.drawerClose{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:28px;line-height:1;cursor:pointer}
+.drawerGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drawerCat{min-height:64px;text-align:left;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;font:inherit;cursor:pointer;color:var(--navy)}
+.drawerCat b,.drawerCat span{display:block}
+.drawerCat b{font-size:14px;line-height:1.25}
+.drawerCat span{color:var(--emerald-mid);font-size:12px;font-weight:800;margin-top:5px}
+.drawerCat.active{border-color:var(--emerald);background:var(--emerald-soft);box-shadow:inset 0 0 0 1px var(--emerald)}
+
+@media(max-width:900px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  main{display:flex;flex-direction:column}
+  .hero{order:1}
+  .categorySection{order:2}
+  #jobs{order:3}
+  .notice{order:4}
+  #cv-studio{order:5}
+  #pricing{order:6}
+  #post-job{order:7}
+  main>section:nth-of-type(8){order:8}
+  #sales-kit{order:9}
+  #legal{order:10}
+  .top{padding:10px 16px}
+  .brand{font-size:18px}
+  .logo{width:34px;height:34px;border-radius:9px}
+  #menu{width:42px;height:42px}
+  .hero{padding:30px 18px 26px;gap:18px}
+  .hero h1{font-size:clamp(38px,11vw,54px);margin-bottom:12px}
+  .hero p{font-size:16px;line-height:1.55}
+  .search{grid-template-columns:1fr auto;margin-top:20px;padding:7px;border-radius:15px}
+  .search #q{grid-column:1/-1}
+  .search select{min-width:0}
+  .search .btn{padding:12px 16px;white-space:nowrap}
+  .stats{gap:14px;margin-top:18px}
+  .stats span{font-size:13px}
+  .stats b{font-size:19px}
+  .heroCard{display:none}
+  .section{padding:34px 18px}
+  .head{margin-bottom:20px;gap:12px}
+  .head h2{font-size:32px}
+  .categorySection{padding:18px 0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .categoryHead{flex-direction:row;align-items:center;justify-content:space-between;padding:0 18px;margin-bottom:12px}
+  .categoryHead .eyebrow,.categoryIntro{display:none}
+  .categoryHead h2{font-size:22px;margin:0}
+  .categoryAllBtn{display:inline-block;padding:9px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
+  .catGrid{display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;padding:2px 18px 8px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .catGrid::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 auto;scroll-snap-align:start;min-width:112px;max-width:150px;min-height:62px;padding:11px 13px;border-radius:15px;text-align:left;font:inherit;color:var(--navy)}
+  .cat:hover{transform:none}
+  .catFull,.catDesc{display:none}
+  .catShort{display:block;font-size:14px;line-height:1.25;margin:0}
+  .cat .catCount{margin-top:5px;font-size:11px;white-space:nowrap}
+  .catAll{display:block;background:var(--navy);color:#fff;border-color:var(--navy)}
+  .catAll .catCount{color:var(--emerald)!important}
+  .catAll.active{background:var(--emerald-deep);border-color:var(--emerald-deep)}
+  #jobs{padding-top:28px}
+  .filters{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filters select{flex:0 0 154px;width:154px;padding:11px}
+  .notice{margin:18px}
+  .mobileBottomNav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(4,16,31,.97);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:7px;box-shadow:0 18px 44px rgba(4,16,31,.32)}
+  .mobileBottomNav a,.mobileBottomNav button{border:0;background:transparent;color:#dbeafe;font:inherit;font-size:11px;font-weight:800;text-align:center;padding:7px 2px;border-radius:12px;cursor:pointer}
+  .mobileBottomNav span{display:block;color:var(--emerald);font-size:17px;line-height:1.15;margin-bottom:2px}
+  .mobileBottomNav a:active,.mobileBottomNav button:active{background:rgba(52,211,153,.16);color:#fff}
+  footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+@media(max-width:640px){
+  .jobGrid{grid-template-columns:1fr;gap:13px}
+  .job{padding:17px;border-radius:16px;gap:8px}
+  .job h3{font-size:20px;line-height:1.25}
+  .job p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0;line-height:1.55}
+  .tags{gap:6px}
+  .tag{font-size:11px;padding:5px 8px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stats span{line-height:1.35}
+  .search{grid-template-columns:minmax(0,1fr) auto}
+  .search .btn{padding-inline:13px}
+}
+@media(max-width:380px){
+  .hero{padding-inline:16px}
+  .section{padding-inline:16px}
+  .categorySection{padding-inline:0}
+  .categoryHead{padding-inline:16px}
+  .catGrid{padding-inline:16px}
+  .brand{font-size:17px}
+  .categoryAllBtn{font-size:12px;padding:8px 10px}
+  .drawerGrid{gap:8px}
+  .drawerCat{padding:10px;min-height:60px}
+}
+@media(min-width:901px){
+  .categoryDrawer,.drawerOverlay,.mobileBottomNav{display:none!important}
+}
+
+/* Mobile screenshot fix: bottom nav clearance, anchor offset, forced-dark contrast */
+:root{--mobile-nav-height:66px;color-scheme:only light}
+html{color-scheme:only light;scroll-padding-top:86px}
+body{background:#fff;color:var(--ink)}
+section[id],main[id]{scroll-margin-top:86px}
+#post-job{background:#f8fafc;color:var(--ink)}
+#post-job .head h2{color:var(--navy)}
+#post-job .head p{color:#334155}
+#postForm,.panel{background:#fff!important;color:var(--ink)!important}
+#postForm label,.panel label{color:#142033!important}
+#postForm input,#postForm select,#postForm textarea,.panel input,.panel select,.panel textarea{background:#fff!important;color:#142033!important;border-color:#94a3b8;caret-color:#065f46}
+#postForm input::placeholder,#postForm textarea::placeholder,.panel input::placeholder,.panel textarea::placeholder{color:#64748b;opacity:1}
+#postForm input,#postForm select{min-height:50px;margin-top:7px}
+#postForm textarea{margin-top:7px}
+#postForm input[type="checkbox"]{width:20px;height:20px;min-height:20px;margin:0 8px 0 0;accent-color:#047857;vertical-align:middle}
+#postForm .checkline{display:flex;align-items:flex-start;gap:4px;line-height:1.55}
+#postMsg{color:#334155;font-weight:700}
+@media(max-width:900px){
+  html{scroll-padding-bottom:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 28px)}
+  body{padding-bottom:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 28px)}
+  main{padding-bottom:8px}
+  section[id]{scroll-margin-bottom:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 28px)}
+  #post-job{padding-bottom:calc(44px + var(--mobile-nav-height) + env(safe-area-inset-bottom))}
+  .mobileBottomNav{left:0;right:0;bottom:0;height:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;border-left:0;border-right:0;border-bottom:0;background:rgba(4,16,31,.94);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+  .mobileBottomNav a,.mobileBottomNav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e2e8f0}
+  footer{padding-bottom:calc(42px + var(--mobile-nav-height) + env(safe-area-inset-bottom) + 28px)}
+}
+
+/* Mobile compact: shorter hero, two jobs per row on phones. */
+.heroCopyShort{display:none}
+.jobSalary{display:inline-block;align-self:flex-start;background:#d1fae5;color:#065f46;border-radius:999px;padding:6px 9px;font-size:12.5px;font-weight:850;line-height:1.35}
+.job .meta span{display:block}
+.jobDeadline{color:#334155;font-weight:750}
+@media(max-width:900px){
+  .top{padding:8px 14px}
+  .brand{font-size:17px;gap:8px}
+  .logo{width:32px;height:32px;border-radius:9px}
+  #menu{width:38px;height:38px;font-size:23px}
+  .hero{padding:20px 16px 18px;gap:0}
+  .hero .eyebrow{font-size:10px;letter-spacing:.11em;margin:0}
+  .hero h1{font-size:clamp(33px,9.5vw,42px);line-height:1.02;margin:6px 0 8px}
+  .heroCopy{font-size:14px!important;line-height:1.5!important;margin:0}
+  .heroCopyFull{display:none}
+  .heroCopyShort{display:inline}
+  .search{grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:14px;padding:6px;border-radius:14px}
+  .search #q{grid-column:auto;min-height:46px;padding:11px 12px;font-size:15px}
+  .search .btn{min-height:46px;padding:0 17px;border-radius:11px}
+  .search select{grid-column:1/-1;min-height:40px;padding:8px 11px;font-size:13.5px;color:#334155;background:#f8fafc}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stats span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:7px 6px;text-align:center;font-size:10.5px;line-height:1.3;color:#dbeafe}
+  .stats b{display:block;font-size:16px;line-height:1.15}
+  .categorySection{padding:13px 0 11px}
+  .categoryHead{padding:0 14px;margin-bottom:9px}
+  .categoryHead h2{font-size:20px}
+  .catGrid{gap:8px;padding:1px 14px 6px}
+  .cat{min-width:98px;max-width:132px;min-height:48px;padding:8px 11px;border-radius:13px}
+  .catShort{font-size:13px}
+  .cat .catCount{margin-top:3px}
+  .notice{margin:12px;padding:12px 14px;font-size:13px;line-height:1.5}
+}
+@media(max-width:640px){
+  #jobs{padding:20px 12px 30px}
+  #jobs .head{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  #jobs .head .eyebrow{font-size:10px}
+  #jobs .head h2{font-size:27px;margin:2px 0 0}
+  #sort{flex:0 0 138px;width:138px;min-height:42px;padding:9px 10px;font-size:13px}
+  .filters{gap:8px;margin-bottom:10px;padding-bottom:6px}
+  .filters select{flex:0 0 140px;width:140px;min-height:42px;padding:9px 10px;font-size:13px;border-radius:999px;background:#fff}
+  #resultCount{margin:2px 2px 11px;font-size:13px;font-weight:750;color:#475569}
+  .jobGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .job{padding:12px;border-radius:15px;gap:7px;min-width:0}
+  .job .tags{gap:5px;align-items:center}
+  .job .tag{font-size:10px;line-height:1.25;padding:4px 6px;white-space:nowrap}
+  .job .tag.verifiedTag{background:transparent;border:0;padding-inline:1px;color:#047857}
+  .job h3{font-size:15.5px;line-height:1.28;min-height:59px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .job .company{font-size:12.5px;line-height:1.35;min-height:34px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .jobSalary{font-size:11.5px;padding:5px 7px;border-radius:9px;min-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .job .meta{font-size:11.5px;line-height:1.45}
+  .jobPlace{min-height:33px;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .jobPosted{display:none!important}
+  .jobDeadline{margin-top:3px}
+  .jobLicence{margin-top:3px;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .jobSummary{display:none!important}
+  .job .btn{width:100%;min-height:42px;padding:10px 6px;border-radius:11px;font-size:13px;text-align:center}
+  .liveNote{font-size:12.5px;margin-top:16px}
+}
+@media(max-width:380px){
+  .hero{padding-inline:14px}
+  .hero h1{font-size:33px}
+  #jobs{padding-inline:10px}
+  .jobGrid{gap:9px}
+  .job{padding:11px}
+  .job h3{font-size:15px;min-height:58px}
+  #sort{flex-basis:128px;width:128px}
+}
+
+
+/* Professional site footer — Emerald Authority */
+.siteFooter{background:radial-gradient(circle at 88% 0,rgba(52,211,153,.20),transparent 30%),linear-gradient(160deg,#04101f,#071a33 58%,#0b2a52);color:#dbeafe;padding:58px 5vw 30px;border-top:4px solid var(--emerald)}
+.footerGrid{display:grid;grid-template-columns:1.65fr .85fr 1.05fr 1fr .9fr;gap:36px;max-width:1440px;margin:0 auto}
+.footerLogo{display:inline-flex;align-items:center;gap:11px;color:#fff;font-size:23px;font-weight:850;letter-spacing:-.02em}
+.footerLogo .logo{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 -3px 0 var(--emerald)}
+.footerLogo b{color:var(--emerald);font-size:inherit}
+.footerBrand p{color:#b9cbe2;line-height:1.7;margin:18px 0;max-width:390px}
+.footerBadges{display:flex;flex-wrap:wrap;gap:8px}
+.footerBadges span{border:1px solid rgba(110,231,183,.38);background:rgba(52,211,153,.10);color:#a7f3d0;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:850}
+.footerCol h3{color:#fff;font-size:13px;letter-spacing:.13em;text-transform:uppercase;margin:4px 0 16px}
+.footerCol a{display:block;color:#c3d4ea;line-height:1.35;padding:6px 0;font-size:14.5px;font-weight:650;transition:color .16s ease,transform .16s ease}
+.footerCol a:hover,.footerCol a:focus-visible{color:var(--emerald);transform:translateX(3px)}
+.footerBottom{max-width:1440px;margin:42px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.footerBottom small{color:#93a9c4;font-size:13px}
+.footerBottom p{color:#b9cbe2;margin:0;line-height:1.55;font-size:13.5px}
+.footerBottom p b{color:#fff;font-size:13.5px}
+.footerTop{color:#a7f3d0;font-weight:850;border:1px solid rgba(110,231,183,.38);border-radius:999px;padding:9px 14px;white-space:nowrap}
+.footerTop:hover{background:rgba(52,211,153,.12);color:#fff}
+@media(max-width:1100px){.footerGrid{grid-template-columns:1.5fr 1fr 1fr}.footerBrand{grid-row:span 2}}
+@media(max-width:900px){
+  .siteFooter{padding:44px 18px calc(34px + var(--mobile-nav-height) + env(safe-area-inset-bottom) + 28px)}
+  .footerGrid{grid-template-columns:1fr 1fr;gap:30px 22px}
+  .footerBrand{grid-column:1/-1;grid-row:auto}
+  .footerBrand p{max-width:620px;margin:14px 0}
+  .footerCol a{padding:7px 0}
+  .footerBottom{align-items:flex-start;flex-direction:column;gap:12px;margin-top:34px}
+}
+@media(max-width:380px){.footerGrid{gap:26px 16px}.footerCol a{font-size:13.5px}.footerLogo{font-size:21px}}
+@media print{.siteFooter{display:none!important}}
+
+
+/* Mobile screenshot regression guard: generic mobile nav rules must not move
+   the bottom navigation, and compact job cards must stay two per row. */
+.jobSummary{color:#475569}
+.job .meta>span{display:block}
+.job .meta .jobDates{margin-top:3px}
+.job .meta .jobLicence{margin-top:3px}
+@media(max-width:900px){
+  nav.mobileBottomNav{
+    position:fixed!important;
+    top:auto!important;
+    right:0!important;
+    bottom:0!important;
+    left:0!important;
+    z-index:80!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    flex-direction:initial!important;
+    width:auto!important;
+    height:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom))!important;
+    margin:0!important;
+    padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;
+    transform:none!important;
+  }
+}
+@media(max-width:640px){
+  #jobGrid.jobGrid,.jobGrid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+  #jobGrid .job{min-width:0!important}
+  #jobGrid .jobSummary{display:none!important}
+  #jobGrid .job .meta{color:#52637a!important}
+  #jobGrid .job .meta>span{display:block!important}
+  #jobGrid .jobPosted{display:none!important}
+}
+
+/* Mobile sections fix: everything below the jobs stacks full width and
+   readable on phones. Jobs stay two per row; admin is untouched.
+   Root guard: the off-canvas category drawer translated past the right
+   edge must not widen the page or make the phone zoom the desktop
+   layout out to fit. */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+.categoryDrawer{visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s}
+.categoryDrawer.open{visibility:visible;transition:transform .24s ease}
+img,svg,video{max-width:100%}
+@media(max-width:900px){
+  .section{padding:36px 18px}
+  #cv-studio,#pricing,#post-job,#trust,#sales-kit,#legal{padding-left:18px;padding-right:18px}
+  .head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:20px}
+  .head h2,#trust>h2{font-size:31px;line-height:1.12;margin:4px 0}
+  .head p{font-size:15.5px;line-height:1.6;margin:0}
+  .notice{font-size:14.5px;line-height:1.6}
+  /* Muse CV Studio: form card, then What Muse improves card, full width */
+  .two{grid-template-columns:1fr!important;gap:18px}
+  .panel{padding:22px 18px;border-radius:18px;min-width:0;overflow-wrap:break-word}
+  .panel h3{font-size:21px;margin:0 0 10px}
+  .panel label{font-size:15px;line-height:1.5;margin:16px 0}
+  .panel input,.panel select,.panel textarea{font-size:16px;max-width:100%}
+  .panel input,.panel select{min-height:52px;padding:13px 14px}
+  .panel textarea{padding:13px 14px;line-height:1.55}
+  .panel ul{padding-left:22px;margin:10px 0}
+  .panel li{font-size:15.5px;line-height:1.65;margin:9px 0}
+  .panel p{font-size:15px;line-height:1.65}
+  .before,.after{font-size:15px;line-height:1.6;padding:15px}
+  #cvForm .btn,#postForm .btn{width:100%;min-height:54px;font-size:16px;text-align:center}
+  .checkline{font-size:14.5px!important;line-height:1.6}
+  /* Pricing: one full-width card per row */
+  .priceGrid{grid-template-columns:1fr!important;gap:16px}
+  .price{padding:24px 20px;min-width:0;overflow-wrap:break-word}
+  .price h3{font-size:20px;margin:0 0 8px}
+  .price b{font-size:34px;line-height:1.15}
+  .price p{font-size:15.5px;line-height:1.65;color:#334155}
+  .price .btn{display:block;text-align:center;min-height:50px;padding-top:14px}
+  #pricing>p{font-size:14.5px;line-height:1.65;color:#334155}
+  /* Post a job: one field per row */
+  .formGrid{grid-template-columns:1fr!important;gap:0}
+  .formGrid label{min-width:0}
+  /* Trust, sales kit, legal: one clean card per row */
+  .trust{grid-template-columns:1fr!important;gap:14px}
+  .trust article{padding:20px;min-width:0;overflow-wrap:break-word}
+  .trust h3{font-size:18px;margin:0 0 8px}
+  .trust p{font-size:15.5px;line-height:1.65;margin:0;color:#334155}
+  #sales-kit>p .btn{display:block;text-align:center;min-height:52px;margin:10px 0;padding-top:15px}
+  /* Footer: brand full width, then link columns two per row */
+  .footerGrid{grid-template-columns:1fr 1fr!important;gap:28px 20px}
+  .footerBrand{grid-column:1/-1}
+  .footerBrand p{font-size:15px;line-height:1.65}
+  .footerCol{min-width:0}
+  .footerCol a{font-size:14.5px;line-height:1.45;padding:8px 0;min-height:40px}
+  .footerBottom p,.footerBottom small{font-size:14px;line-height:1.6}
+}
+@media(max-width:380px){
+  .section{padding-left:16px;padding-right:16px}
+  #cv-studio,#pricing,#post-job,#trust,#sales-kit,#legal{padding-left:16px;padding-right:16px}
+  .head h2,#trust>h2{font-size:29px}
+  .panel{padding:20px 16px}
+  .price{padding:22px 18px}
+  .trust article{padding:18px}
+  .footerGrid{gap:24px 16px}
+}
+/* Separate employer Post a job page */
+.postJobMain{background:#f8fafc;min-height:70vh}
+.postJobHero{background:linear-gradient(135deg,#071a33,#065f46);color:#fff;padding:56px 5vw 42px}
+.postJobHero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,6vw,64px);line-height:1.02;margin:8px 0 14px;max-width:820px}
+.postJobHero p{max-width:780px;color:#dbeafe;font-size:18px;line-height:1.65;margin:0}
+.postJobHero .eyebrow{color:#34d399}
+.postJobLayout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;max-width:1240px;margin:0 auto;padding:34px 5vw 56px}
+.postJobLayout #post-job{padding:0;background:transparent}
+.postJobAside{display:grid;gap:16px}
+.postJobAside .panel{margin:0}
+.postJobAside h2,.postJobAside h3{color:var(--navy)}
+.postJobAside ul{padding-left:20px;line-height:1.65}
+.postJobAside .priceMini{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.postJobAside .priceMini:last-child{border-bottom:0}
+@media(max-width:900px){.postJobHero{padding:38px 18px 30px}.postJobHero h1{font-size:38px}.postJobHero p{font-size:16px}.postJobLayout{grid-template-columns:1fr;padding:24px 18px calc(44px + var(--mobile-nav-height) + env(safe-area-inset-bottom))}.postJobAside{order:2}}
+
+/* Steps 1-7 preview: verification, filters, NYSC, alerts, gov tracker, match */
+.roadmap{background:#fffdf7}
+.roadmap .head{align-items:flex-start}
+.rmGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rmCard{border:1.5px solid #10233b;border-radius:18px;padding:18px;background:#fff;min-width:0}
+.rmCard h3{margin:.2em 0 .4em;font-size:20px}
+.rmCard p{color:#475569;line-height:1.5}
+.rmStatus{display:inline-flex;gap:6px;align-items:center;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
+.rmGreen{background:#dcfce7;color:#166534}.rmAmber{background:#fef3c7;color:#92400e}.rmRed{background:#fee2e2;color:#991b1b}
+.rmTable{width:100%;border-collapse:collapse;font-size:15px}
+.rmTable th,.rmTable td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top;overflow-wrap:anywhere}
+.rmTable th{width:34%;color:#475569;font-weight:700}
+.rmFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.rmFilters label{font-size:13px;font-weight:800;color:#334155;display:grid;gap:6px;min-width:0}
+.rmFilters select,.rmFilters input,.rmForm select,.rmForm input,.rmForm textarea{width:100%;min-height:46px;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:#10233b;box-sizing:border-box}
+.rmResults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rmJob{border:1.5px solid #10233b;border-radius:16px;padding:16px;background:#fff;min-width:0}
+.rmJob h3{margin:.3em 0;font-size:18px;line-height:1.25}
+.rmJob p{margin:.3em 0;color:#475569}
+.rmJob .btn{margin-top:10px}
+.rmNote{background:#fff7ed;border:1.5px solid #f59e0b;border-radius:14px;padding:14px 16px;line-height:1.55}
+.rmForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rmForm label{font-size:13px;font-weight:800;color:#334155;display:grid;gap:6px;min-width:0}
+.rmWide{grid-column:1/-1}
+.rmMatchScore{font-family:Fraunces,serif;font-size:34px;color:#047857}
+.rmMatch ul{margin:.4em 0;padding-left:1.2em;line-height:1.55;color:#334155}
+.rmSavedList{display:grid;gap:8px}
+.rmSavedList a{font-weight:700}
+@media(max-width:900px){.rmGrid,.rmResults{grid-template-columns:repeat(2,minmax(0,1fr))}.rmFilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rmGrid,.rmResults,.rmForm{grid-template-columns:minmax(0,1fr)}.rmFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.rmTable th{width:40%}.rmCard,.rmJob{padding:15px}}
+/* Preview A find faster */
+.rmEditions{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.rmEdition,.rmChip{min-height:44px;border:1.5px solid #10233b;background:#fff;color:#10233b;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer}
+.rmEdition.active{background:#047857;color:#fff;border-color:#047857}
+.rmActiveFilters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.rmChip{min-height:44px;background:#fff8f0}
+.rmChipClear{background:#10233b;color:#fff}
+.rmShowJobs{display:none}
+.rmZero{grid-column:1/-1}
+.rmZero h3{margin:.2em 0}
+.rmFilters select:focus-visible,.rmFilters input:focus-visible,.rmEdition:focus-visible,.rmChip:focus-visible{outline:3px solid #047857;outline-offset:2px}
+@media(max-width:700px){.rmShowJobs{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){.rmEdition,.rmChip{transition:none}}
+
+/* Direct report actions. Loaded last in the preview.
+   Report it card, footer link and job-page buttons all lead somewhere
+   real: the admin report queue for WorkNaija listings, or a prefilled
+   email for scams outside WorkNaija. */
+#report{scroll-margin-top:96px}
+.reportActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.reportBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;background:#b91c1c;color:#fff!important;font-weight:900;text-decoration:none;line-height:1.2;text-align:center}
+.reportBtn:hover{background:#991b1b}
+.reportBtn.ghostBtn{background:#fff;color:#b91c1c!important;border:2px solid #b91c1c}
+.reportBtn.ghostBtn:hover{background:#fef2f2}
+.reportNote{font-size:13.5px;color:#64748b;margin:12px 0 0;line-height:1.5}
+/* Footer: Report a scam reads as an action, not a legal anchor. */
+.siteFooter a.footerReport{color:#fca5a5;font-weight:900}
+.siteFooter a.footerReport:hover{color:#fecaca;text-decoration:underline}
+/* Job page report buttons: clearly a safety action. */
+#reportJob,#reportJobSide,.reportJobBtn{border:2px solid #b91c1c!important;color:#b91c1c!important;background:#fff!important;font-weight:900;cursor:pointer}
+#reportJob:hover,#reportJobSide:hover,.reportJobBtn:hover{background:#fef2f2!important}
+.reportJobBtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;margin-top:10px;font:inherit}
+@media(max-width:620px){
+  .reportActions{flex-direction:column}
+  .reportBtn{width:100%;box-sizing:border-box}
+}
+
+/* Report-link reliability fix: keep the existing look, make the tap target
+   unmistakably interactive, and briefly outline the destination card. */
+a[data-report-link],a.footerReport{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.reportActions{position:relative;z-index:2}
+.reportBtn{position:relative;z-index:2}
+.reportBtn:focus-visible,a.footerReport:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+#report.reportTarget{outline:3px solid #b91c1c;outline-offset:4px;box-shadow:0 0 0 6px #fee2e2}
+@media(max-width:620px){
+  .reportBtn{min-height:54px;padding:12px 16px}
+}
+
+/* Practical assessment batch: compact nav, clickable stats, card badge line,
+   eligibility checker, employers, privacy, alerts coming soon. */
+#mainNav{gap:14px!important}
+#mainNav a{font-size:14px;white-space:nowrap}
+@media(max-width:1100px){#mainNav{gap:10px!important}#mainNav a{font-size:13px}}
+a.honestStat{text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+a.honestStat:hover,a.honestStat:focus-visible{border-color:#047857;transform:translateY(-2px)}
+a.honestStat .statGo{margin-left:auto;color:#047857;font-weight:900}
+.job .cardFacts{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;font-weight:700;color:#047857;margin:2px 0 8px}
+.job .cardFacts .unconf{color:#b45309}
+.alertSoon{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.alertSoon small{flex-basis:100%;opacity:.85}
+.eligCard{border:1px solid var(--line,#d8e2dc);border-radius:16px;padding:18px;margin:18px 0;background:#fff}
+.eligGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.eligGrid label{display:grid;gap:5px;font-size:13px;font-weight:700}
+.eligGrid input,.eligGrid select{padding:10px;border:1px solid #cbd5d1;border-radius:10px;font:inherit;font-weight:400;min-width:0}
+.eligResult{border-radius:12px;padding:14px;margin-top:12px;display:none}
+.eligResult.show{display:block}
+.eligResult.ok{background:#ecfdf5;border:1px solid #34d399}
+.eligResult.maybe{background:#fffbeb;border:1px solid #f59e0b}
+.eligResult.no{background:#fef2f2;border:1px solid #f87171}
+.eligResult ul{margin:8px 0 0;padding-left:18px}
+.empGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.empCard{border:1px solid var(--line,#d8e2dc);border-radius:14px;padding:14px;background:#fff}
+.empCard h3{margin:0 0 4px;font-size:16px}
+.empCard p{margin:2px 0;font-size:13px;color:#52635c}
+.empCard ul{margin:8px 0 0;padding-left:16px;font-size:13.5px}
+.privacyProse{max-width:820px}
+.privacyProse h2{margin:26px 0 8px;font-size:22px}
+.privacyProse p,.privacyProse li{line-height:1.6}
+@media(max-width:900px){.empGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.empGrid{grid-template-columns:1fr}.eligGrid{grid-template-columns:1fr}}
+
+/* Footer repair: generic header nav rules must never lay footer columns sideways. */
+.siteFooter{overflow-x:clip;box-sizing:border-box}
+.siteFooter .footerGrid{display:grid!important;grid-template-columns:minmax(240px,1.55fr) repeat(4,minmax(0,1fr))!important;gap:34px 30px!important;align-items:start;max-width:1320px;margin-inline:auto;width:100%}
+.siteFooter .footerGrid>*{min-width:0!important;max-width:100%}
+.siteFooter .footerBrand{grid-column:auto!important;grid-row:auto!important}
+.siteFooter nav.footerCol,.siteFooter .footerGrid>div:not(.footerBrand){display:block!important;position:static!important;width:auto!important;max-width:100%;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;white-space:normal!important}
+.siteFooter .footerCol h3,.siteFooter .footerGrid>div:not(.footerBrand)>h3{display:block;margin:2px 0 14px;color:#fff;font:800 12px/1.35 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.siteFooter .footerCol a,.siteFooter .footerGrid>div:not(.footerBrand)>a{display:block!important;width:fit-content;max-width:100%;margin:0!important;padding:5px 0!important;color:#c3d4ea;font-size:14px;line-height:1.45;font-weight:650;white-space:normal;overflow-wrap:break-word}
+.siteFooter .footerCol a:hover,.siteFooter .footerCol a:focus-visible,.siteFooter .footerGrid>div:not(.footerBrand)>a:hover{color:#34d399}
+.siteFooter a.footerReport{color:#fca5a5!important;font-weight:900!important}
+.siteFooter .footerBrand p{max-width:380px}
+.siteFooter .footerBadges{max-width:100%}
+.siteFooter .footerBottom{max-width:1320px;margin-inline:auto;box-sizing:border-box}
+.siteFooter .footerBottom>*{min-width:0;overflow-wrap:break-word}
+@media(max-width:1100px){
+ .siteFooter .footerGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:30px 24px!important}
+ .siteFooter .footerBrand{grid-column:1/-1!important}
+ .siteFooter .footerBrand p{max-width:680px}
+}
+@media(max-width:760px){
+ .siteFooter{padding:38px 18px calc(104px + env(safe-area-inset-bottom))!important}
+ .siteFooter .footerGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 20px!important}
+ .siteFooter .footerCol a,.siteFooter .footerGrid>div:not(.footerBrand)>a{font-size:13.5px;padding:6px 0!important}
+ .siteFooter .footerBottom{align-items:flex-start;flex-direction:column;gap:12px}
+}
+@media(max-width:380px){
+ .siteFooter .footerGrid{gap:24px 14px!important}
+ .siteFooter .footerCol h3,.siteFooter .footerGrid>div:not(.footerBrand)>h3{font-size:11px;letter-spacing:.1em}
+ .siteFooter .footerCol a,.siteFooter .footerGrid>div:not(.footerBrand)>a{font-size:13px}
+}
+
+/* Packed footer accordion: headings stay visible, links roll down on click.
+   Scoped to the JS-ready class so the footer still works without JavaScript. */
+.siteFooter.footerAccordionReady .footerGrid{grid-template-columns:minmax(250px,.82fr) minmax(0,1.65fr)!important;gap:26px 38px!important}
+.siteFooter.footerAccordionReady .footerBrand{grid-column:auto!important}
+.siteFooter .footerAccordion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;min-width:0}
+.siteFooter .footerAccordionItem{border:1px solid rgba(195,212,234,.22);border-radius:15px;background:rgba(255,255,255,.035);overflow:hidden;min-width:0}
+.siteFooter .footerAccordionItem>h3{margin:0!important}
+.siteFooter .footerAccordionButton{appearance:none;width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;border:0;background:transparent;color:#fff;font:800 12px/1.35 Inter,system-ui,sans-serif;letter-spacing:.13em;text-align:left;text-transform:uppercase;cursor:pointer}
+.siteFooter .footerAccordionButton:hover,.siteFooter .footerAccordionButton:focus-visible{color:#34d399;outline:2px solid rgba(52,211,153,.65);outline-offset:-2px}
+.siteFooter .footerAccordionChevron{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(52,211,153,.45);border-radius:50%;color:#34d399;font-size:17px;line-height:1;transition:transform .32s ease,background .32s ease,color .32s ease}
+.siteFooter .footerAccordionItem.isOpen .footerAccordionChevron{transform:rotate(180deg);background:#34d399;color:#071a33}
+.siteFooter .footerAccordionPanel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .36s ease,visibility 0s linear .36s}
+.siteFooter .footerAccordionItem.isOpen .footerAccordionPanel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .36s ease}
+.siteFooter .footerAccordionPanelInner{min-height:0;overflow:hidden;padding:0 17px}
+.siteFooter .footerAccordionItem.isOpen .footerAccordionPanelInner{padding-bottom:13px}
+.siteFooter .footerAccordionPanel a{display:block!important;width:fit-content;max-width:100%;padding:6px 0!important;color:#c3d4ea;font-size:14px;line-height:1.45;font-weight:650;overflow-wrap:break-word}
+.siteFooter .footerAccordionPanel a:hover,.siteFooter .footerAccordionPanel a:focus-visible{color:#34d399}
+.siteFooter .footerAccordionPanel a.footerReport{color:#fca5a5!important;font-weight:900!important}
+.siteFooter .footerReportDirect{display:inline-flex!important;align-items:center;gap:7px;margin-top:16px;padding:10px 14px!important;border:1px solid rgba(252,165,165,.55);border-radius:999px;color:#fca5a5!important;font-size:13.5px;font-weight:900;line-height:1.2;text-decoration:none}
+.siteFooter .footerReportDirect:hover,.siteFooter .footerReportDirect:focus-visible{background:rgba(220,38,38,.16);color:#fecaca!important}
+@media(max-width:1100px){
+ .siteFooter.footerAccordionReady .footerGrid{grid-template-columns:minmax(230px,.75fr) minmax(0,1.5fr)!important;gap:24px 28px!important}
+ .siteFooter.footerAccordionReady .footerBrand{grid-column:auto!important}
+}
+@media(max-width:820px){
+ .siteFooter.footerAccordionReady .footerGrid{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ .siteFooter .footerBrand p{max-width:680px}
+}
+@media(max-width:640px){
+ .siteFooter .footerAccordion{grid-template-columns:minmax(0,1fr);gap:10px}
+ .siteFooter .footerAccordionButton{min-height:52px;padding:14px 15px;font-size:11.5px}
+ .siteFooter .footerAccordionPanelInner{padding-inline:15px}
+ .siteFooter .footerAccordionPanel a{font-size:13.5px;padding:7px 0!important}
+ .siteFooter .footerReportDirect{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .siteFooter .footerAccordionPanel,.siteFooter .footerAccordionChevron{transition:none}
+}
+
+/* WorkNaija service pages: rich professional layer, existing navy/emerald design.
+   Covers Prepare Interview, Muse CV Studio, Post a Job, job detail, admin login. */
+
+/* ---------- shared hero treatment (matches tool-pages subHero) ---------- */
+.ivHero,.cvPageHero,.postJobHero,.jobHero{position:relative;overflow:hidden;
+ background:radial-gradient(560px 300px at 88% -40px,rgba(52,211,153,.45),transparent 62%),
+ radial-gradient(420px 260px at -60px 115%,rgba(4,120,87,.55),transparent 60%),
+ linear-gradient(125deg,#071a33,#10233b 55%,#064e3b)!important;
+ box-shadow:0 22px 44px rgba(7,26,51,.22)}
+.ivHero::after,.cvPageHero::after,.postJobHero::after,.jobHero::after{content:"";position:absolute;right:-70px;bottom:-110px;width:300px;height:300px;border:34px solid rgba(52,211,153,.16);border-radius:50%;pointer-events:none}
+.ivHero>* ,.cvPageHero>* ,.postJobHero>* ,.jobHero>*{position:relative;z-index:1}
+.cvPageHero,.postJobHero{margin:18px max(16px,4vw) 6px;border-radius:26px;padding:38px clamp(20px,4vw,48px) 34px!important}
+.ivHero .eyebrow,.cvPageHero .eyebrow,.postJobHero .eyebrow,.jobHero .eyebrow{display:inline-flex;padding:6px 12px;border:1px solid rgba(167,243,208,.5);border-radius:999px;color:#a7f3d0!important;background:rgba(4,120,87,.28);letter-spacing:.14em}
+.ivBadges span{background:rgba(236,253,245,.12)!important;border:1px solid rgba(167,243,208,.35);color:#d1fae5!important;font-weight:800}
+.ivHeroCard{border-top:5px solid #34d399;box-shadow:0 24px 50px rgba(0,0,0,.28)!important}
+.ivHeroCard b{font-family:Fraunces,serif;color:#10233b}
+
+/* ---------- panels / cards ---------- */
+.ivPanel,.cvPageMain .panel,.postJobMain .panel,.sideCard,.eligCard,.rmCard{
+ border:1px solid #dbe7df!important;border-top:4px solid #34d399!important;border-radius:20px!important;background:#fff;
+ box-shadow:0 8px 22px rgba(16,35,59,.07)!important;
+ transition:transform .28s cubic-bezier(.2,.9,.3,1.4),box-shadow .28s,border-color .28s}
+.ivPanel:hover,.cvPageAside .panel:hover,.postJobAside .panel:hover,.sideCard:hover{
+ transform:translateY(-3px);box-shadow:0 18px 34px rgba(16,35,59,.13)!important;border-color:#6ee7b7!important}
+.ivPanel h2,.ivPanel h3,.cvPageMain .panel h2,.cvPageMain .panel h3,
+.postJobMain .panel h2,.postJobMain .panel h3,.sideCard h2,.sideCard h3{font-family:Fraunces,serif;color:#10233b}
+.cvPageMain .head h2,.postJobMain .head h2{font-family:Fraunces,serif;font-size:clamp(27px,3.6vw,40px);line-height:1.08;color:#10233b}
+.cvPageMain .head,.postJobMain .head{border-bottom:3px solid #d1fae5;padding-bottom:14px;margin-bottom:20px}
+.cvPageMain .head .eyebrow,.postJobMain .head .eyebrow{color:#047857;letter-spacing:.14em}
+
+/* ---------- forms ---------- */
+.ivPanel label,.cvPageMain label,.postJobMain label,.eligCard label{
+ text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:800;color:#047857}
+.ivPanel input,.ivPanel textarea,.ivPanel select,
+.cvPageMain input,.cvPageMain textarea,.cvPageMain select,
+.postJobMain input,.postJobMain textarea,.postJobMain select,
+.eligCard input,.eligCard select{
+ border:1.5px solid #cbd5e1!important;border-radius:14px!important;background:#f8fafc;font-weight:600;
+ text-transform:none;letter-spacing:0;color:#10233b}
+.ivPanel input:focus,.ivPanel textarea:focus,.ivPanel select:focus,
+.cvPageMain input:focus,.cvPageMain textarea:focus,.cvPageMain select:focus,
+.postJobMain input:focus,.postJobMain textarea:focus,.postJobMain select:focus,
+.eligCard input:focus,.eligCard select:focus{
+ outline:3px solid #a7f3d0;border-color:#047857!important;background:#fff}
+.cvPageMain input[type=file]{border-style:dashed!important;background:#ecfdf5;padding:14px}
+.checkline{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;color:#334155!important;
+ background:#f0fdf4;border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px}
+.ivMain .btn,.cvPageMain .btn,.postJobMain .btn,.jobMain .btn{border-radius:999px;font-weight:900}
+
+/* ---------- interview specifics ---------- */
+.ivQuestion{font-family:Fraunces,serif;font-size:clamp(22px,3vw,30px);line-height:1.2;color:#10233b;
+ background:linear-gradient(135deg,#ecfdf5,#fff);border:1px solid #a7f3d0;border-left:6px solid #059669;
+ border-radius:18px;padding:18px 20px;margin:10px 0}
+.modeBtn{border-radius:999px!important;font-weight:900;transition:transform .2s,background .2s,color .2s}
+.modeBtn:hover{transform:translateY(-2px)}
+.modeBtn.active{background:#047857!important;color:#fff!important;border-color:#047857!important}
+.timer{background:#071a33;color:#6ee7b7;font-weight:900;border-radius:999px;padding:7px 14px;font-variant-numeric:tabular-nums}
+.timeline{border-left:3px solid #a7f3d0!important}
+.timeline div::before{background:#059669!important;box-shadow:0 0 0 4px #d1fae5}
+.summaryBox{background:linear-gradient(135deg,#071a33,#064e3b)!important;color:#ecfdf5;border-radius:18px!important;padding:18px}
+.summaryBox b{color:#6ee7b7;font-family:Fraunces,serif}
+.summaryBox p{color:#dbeafe}
+.pack{border:1px solid #dbe7df!important;border-top:4px solid #cbd5e1!important;border-radius:22px!important;
+ box-shadow:0 8px 22px rgba(16,35,59,.07);transition:transform .28s cubic-bezier(.2,.9,.3,1.4),box-shadow .28s,border-color .28s}
+.pack:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(16,35,59,.14)}
+.pack h3{font-family:Fraunces,serif;color:#10233b}
+.pack .price{color:#047857!important}
+.pack.featured{border:2px solid #059669!important;border-top:6px solid #34d399!important;
+ background:linear-gradient(180deg,#ecfdf5,#fff)!important;box-shadow:0 18px 38px rgba(4,120,87,.18)}
+
+/* ---------- CV / employer specifics ---------- */
+.before{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:14px;padding:12px 14px;margin:12px 0;color:#7f1d1d}
+.after{background:#ecfdf5;border:1px solid #a7f3d0;border-left:5px solid #059669;border-radius:14px;padding:12px 14px;margin:12px 0;color:#064e3b}
+.priceMini{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #e2e8f0}
+.priceMini a{color:#10233b;font-weight:800;text-decoration:none}
+.priceMini a:hover{color:#047857}
+.priceMini b{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.cvPageAside ul li,.postJobAside ul li{margin:7px 0}
+.cvPageAside ul li::marker,.postJobAside ul li::marker{color:#059669}
+
+/* ---------- job detail ---------- */
+.jobBadges .tag,.jobHero .tag{background:rgba(236,253,245,.14)!important;border:1px solid rgba(167,243,208,.45);color:#d1fae5!important;border-radius:999px;font-weight:800}
+.jobBadges .verifiedTag,.jobHero .verifiedTag{background:#047857!important;color:#fff!important;border-color:#34d399}
+.applyCard{border-top:6px solid #34d399!important;border-radius:24px!important;box-shadow:0 28px 64px rgba(0,0,0,.32)!important}
+.applyCard h2{color:#047857!important}
+.applyPrimary{box-shadow:0 12px 26px rgba(4,120,87,.35)}
+.jobFacts>div,.jobFacts li{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}
+.licenceCallout{background:#fffbeb!important;border:1px solid #fcd34d!important;border-left:6px solid #d97706!important;border-radius:16px!important}
+.safetyMini,.safetyCard{border-top-color:#dc2626!important}
+.museCard{border-top-color:#f59e0b!important;background:linear-gradient(180deg,#fffbeb,#fff)}
+.eligResult{border-radius:16px}
+.similarJobs .job,.similarJobs article{border:1px solid #dbe7df;border-top:4px solid #34d399;border-radius:18px;background:#fff;
+ box-shadow:0 8px 22px rgba(16,35,59,.07);transition:transform .28s,box-shadow .28s}
+.similarJobs .job:hover,.similarJobs article:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(16,35,59,.13)}
+.mobileApplyBar{background:rgba(7,26,51,.96)!important;backdrop-filter:blur(8px);border-top:2px solid #34d399;
+ box-shadow:0 -12px 30px rgba(7,26,51,.3)}
+.reportJobBtn{border-radius:999px!important;font-weight:900}
+
+/* ---------- admin login (login/setup/recovery only; dashboard untouched) ---------- */
+.adminLoginShell,.setupShell{position:relative;overflow:hidden;
+ background:radial-gradient(640px 340px at 88% -60px,rgba(52,211,153,.4),transparent 62%),
+ radial-gradient(460px 280px at -60px 115%,rgba(4,120,87,.5),transparent 60%),
+ linear-gradient(125deg,#04101f,#071a33 55%,#064e3b)!important}
+.adminLoginShell::after,.setupShell::after{content:"";position:absolute;right:-80px;bottom:-120px;width:320px;height:320px;border:36px solid rgba(52,211,153,.15);border-radius:50%;pointer-events:none}
+.loginPanel{position:relative;z-index:1;border:1px solid #dbe7df!important;border-top:6px solid #34d399!important;
+ border-radius:24px!important;box-shadow:0 32px 80px rgba(0,0,0,.45)!important}
+.loginPanel h1{color:#10233b}
+.loginPanel .eyebrow{display:inline-flex;padding:5px 11px;border:1px solid #a7f3d0;border-radius:999px;
+ color:#047857!important;background:#ecfdf5;letter-spacing:.14em}
+.loginPanel label{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:800;color:#047857}
+.loginPanel input,.loginPanel select{border:1.5px solid #cbd5e1!important;border-radius:14px!important;background:#f8fafc;font-weight:600;text-transform:none;letter-spacing:0}
+.loginPanel input:focus,.loginPanel select:focus{outline:3px solid #a7f3d0;border-color:#047857!important;background:#fff}
+.loginTabs{gap:8px}
+.loginTabs button{border-radius:999px!important;font-weight:900;transition:background .2s,color .2s,transform .2s}
+.loginTabs button:hover{transform:translateY(-1px)}
+.loginPanel .btn{border-radius:999px;font-weight:900}
+.setupCard{position:relative;z-index:1;color:#ecfdf5}
+.setupCard h1,.setupCard h2{font-family:Fraunces,serif;color:#fff}
+.setupCard p,.setupCard li{color:#dbeafe}
+
+/* ---------- reveal motion ---------- */
+.spReveal{opacity:0;transform:translateY(18px) scale(.985)}
+.spReveal.spIn{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1.25)}
+
+@media(max-width:760px){
+ .cvPageHero,.postJobHero{margin:12px 12px 2px;padding:28px 20px 26px!important;border-radius:22px}
+ .ivHero{border-radius:22px;padding:26px 20px!important}
+ .jobHero{border-radius:22px;padding:28px 20px!important}
+ .ivQuestion{font-size:21px;padding:15px 16px}
+ .packGrid{gap:12px}
+ .loginPanel{padding:22px 18px 16px!important;border-radius:20px!important}
+ .adminLoginShell{padding:22px 14px 34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .spReveal{opacity:1;transform:none}
+ .ivPanel,.pack,.sideCard,.similarJobs .job,.modeBtn,.loginTabs button{transition:none}
+ .ivPanel:hover,.pack:hover,.sideCard:hover,.similarJobs .job:hover,.modeBtn:hover{transform:none}
+}
+
+/* WorkNaija all-pages compact layer: short heroes, packed cards, folded detail.
+   Existing navy/emerald/paper design preserved. Loaded last. */
+/* --- short heroes everywhere --- */
+.subHero{padding:22px clamp(18px,3.4vw,36px) 20px!important;margin-top:14px!important;border-radius:22px!important}
+.subHero h1{font-size:clamp(27px,3.6vw,40px)!important;line-height:1.08!important;margin:.25em 0 .3em!important}
+.subHero p{font-size:15px!important;line-height:1.5!important;margin:.35em 0!important;max-width:720px}
+.subHero .subBack{margin-top:12px!important}
+.subHero .subBack a{padding:6px 12px!important;font-size:13px!important}
+.tpChips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-top:12px!important;padding-bottom:2px}
+.tpChips::-webkit-scrollbar{display:none}
+.tpChips span{white-space:nowrap;padding:5px 10px!important;font-size:11.5px!important}
+.cvPageHero,.postJobHero,.ivHero,.govHero,.jobHero{padding-top:26px!important;padding-bottom:22px!important}
+.cvPageHero h1,.postJobHero h1,.ivHero h1,.govHero h1,.jobHero h1{font-size:clamp(27px,3.6vw,42px)!important;line-height:1.08!important}
+.cvPageHero p,.postJobHero p,.ivLead,.govHero .lead,.jobSummary{font-size:15px!important;line-height:1.5!important}
+/* homepage hero stays first and a touch tighter */
+.hero{padding-top:34px!important;padding-bottom:30px!important}
+/* --- tighter sections and heads --- */
+.section{padding-top:26px!important;padding-bottom:26px!important}
+.subPage .section{padding-top:20px!important}
+.section .head,.subPage .head{margin-bottom:14px!important;padding-bottom:10px!important}
+.section .head h2,.subPage .head h2{font-size:clamp(23px,3vw,32px)!important;line-height:1.1!important}
+.section .head p{font-size:14.5px!important;line-height:1.5!important}
+.eyebrow{font-size:11px!important;letter-spacing:.13em!important}
+/* --- packed cards --- */
+.rmCard,.rmJob,.intelCard,.intelStat,.empCard,.pathCard,.toolCard,.trust .card,.priceCard,.panel{padding:16px!important;border-radius:18px!important}
+.rmCard h3,.intelCard h3,.empCard h3,.pathCard h3,.toolCard h3{font-size:17px!important;line-height:1.25!important;margin:.2em 0 .35em!important}
+.rmCard p,.intelCard p,.empCard p,.pathCard p,.toolCard p{font-size:14px!important;line-height:1.5!important;margin:.3em 0!important}
+.rmGrid,.intelGrid,.empGrid,.rmResults{gap:12px!important}
+.rmJob{padding:14px 16px!important}
+.rmFilters,.rmForm{padding:16px!important;border-radius:18px!important;gap:12px!important}
+.intelStat b{font-size:30px!important}
+.checkItem{padding:12px 14px!important}
+.checkList{gap:10px!important}
+.riskBox{padding:16px!important}
+.priceMini{padding:10px 12px!important}
+.honestStat{padding:14px!important}
+.toolCard{min-height:0!important}
+/* --- accordion folds (footer/government/interview pattern) --- */
+.acFold{border:1px solid #dbe7df;border-radius:18px;background:#fff;margin:14px max(16px,4vw);box-shadow:0 6px 18px rgba(16,35,59,.05);overflow:hidden}
+aside .acFold,.jobSide .acFold,.cvPageLayout .acFold,.postJobLayout .acFold{margin-left:0;margin-right:0}
+.section>.acFold,.subPage>.acFold{margin-left:max(16px,4vw);margin-right:max(16px,4vw)}
+.acFold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:15px 18px;font-family:Fraunces,serif;font-weight:900;font-size:18px;color:#10233b;min-height:52px}
+.acFold>summary::-webkit-details-marker{display:none}
+.acFold>summary::after{content:"⌄";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+ background:#ecfdf5;color:#047857;font-size:18px;transition:transform .25s ease}
+.acFold[open]>summary::after{transform:rotate(180deg)}
+.acFold>summary:focus-visible{outline:3px solid #a7f3d0;outline-offset:-3px}
+.acFoldBody{padding:2px 18px 18px}
+.acFoldBody>.section{padding:6px 0!important}
+.acFoldBody .head h2{display:none}
+.acFoldBody .head{border:0!important;margin-bottom:8px!important;padding-bottom:0!important}
+/* folds inside filter grids / prose */
+.rmFilters .acFold{grid-column:1/-1;margin:0;box-shadow:none}
+.privacyProse{padding:clamp(16px,3vw,28px)!important}
+.privacyProse .acFold{margin:10px 0;box-shadow:none}
+.privacyProse .acFold>summary{font-size:16.5px;padding:13px 16px}
+.privacyProse p,.privacyProse li{font-size:14.5px!important;line-height:1.6!important}
+/* job detail: compact facts and side cards */
+.jobFacts{gap:10px!important}
+.jobFacts>div,.sideCard,.eligCard,.applyCard{padding:14px 16px!important;border-radius:16px!important}
+.jobArticle h2{font-size:21px!important;margin:1em 0 .4em!important}
+.jobArticle p,.jobArticle li{font-size:15px!important;line-height:1.6!important}
+.detailList{gap:8px!important}
+/* admin: compact panels, dashboard logic untouched */
+.adminLoginShell .panel,.loginPanel,.setupCard{padding:20px!important;border-radius:20px!important}
+.tabPanel .panel{padding:16px!important;border-radius:18px!important}
+.panelHead h2,.panelHead h3{font-size:19px!important}
+.dashTab{padding:8px 13px!important;font-size:13.5px!important}
+/* homepage long sections folded by JS keep their inner spacing tight */
+#how .acFoldBody,#career-tips .acFoldBody,#sales-kit .acFoldBody,#legal .acFoldBody{padding-bottom:8px}
+@media(max-width:760px){
+ .subHero{padding:18px 16px 16px!important;margin:10px 12px 2px!important}
+ .subHero h1{font-size:26px!important}
+ .subHero p{font-size:14px!important}
+ .section{padding-top:20px!important;padding-bottom:20px!important}
+ .section .head h2,.subPage .head h2{font-size:23px!important}
+ .rmCard,.intelCard,.empCard,.pathCard,.toolCard{padding:13px!important}
+ .acFold{margin:12px 12px;border-radius:16px}
+ aside .acFold,.jobSide .acFold,.cvPageLayout .acFold,.postJobLayout .acFold{margin-left:0;margin-right:0}
+ .section>.acFold,.subPage>.acFold{margin-left:12px;margin-right:12px}
+ .acFold>summary{font-size:16.5px;padding:13px 15px}
+ .acFoldBody{padding:2px 15px 15px}
+ .hero{padding-top:24px!important;padding-bottom:22px!important}
+}
+@media(prefers-reduced-motion:reduce){.acFold>summary::after{transition:none}}
+/* consent / checkbox rows: global input width:100% + min-height stretched the
+   CV consent box huge on mobile; keep a small fixed box beside its text */
+.checkline{display:flex!important;align-items:flex-start;gap:10px}
+.checkline input[type=checkbox],.panel input[type=checkbox],input[type=checkbox],
+.checkline input[type=radio],.panel input[type=radio],input[type=radio]{
+ width:22px!important;height:22px!important;min-height:22px!important;max-width:22px;
+ flex:0 0 22px;padding:0!important;margin:2px 0 0!important;accent-color:#047857;vertical-align:top}
+
+/* Job detail calm: one paper, white cards, ink text, one green.
+   Loaded last on job.html only. Apply, facts and description stay open;
+   verification and eligibility fold (job-calm.js). Function untouched. */
+:root{--jc-ink:#16233c;--jc-grey:#5d6675;--jc-line:#e6e1d6;--jc-paper:#faf8f4;--jc-soft:#f4f2ec;--jc-green:#047857}
+body.jobPage{background:var(--jc-paper)}
+.jobMain{max-width:1120px;padding:20px 5vw 72px}
+.breadcrumbs{font-size:13px;color:var(--jc-grey);margin-bottom:8px}
+.breadcrumbs [aria-current]{color:var(--jc-ink)}
+.backLink{color:var(--jc-ink);font-size:14px;margin-bottom:14px}
+
+/* Hero: plain white card, no gradient, no glow, no ring */
+.jobHero{background:#fff!important;color:var(--jc-ink);border:1px solid var(--jc-line);
+ border-radius:20px;box-shadow:none;padding:30px 32px 28px!important;
+ grid-template-columns:minmax(0,1fr) 330px;gap:36px}
+.jobHero::after{display:none!important}
+.jobBadges{margin-bottom:14px}
+.jobBadges .tag,.jobHero .tag{background:#fff!important;border:1px solid #d9d4c8;
+ color:var(--jc-grey)!important;font-size:12px;padding:5px 11px}
+.jobBadges .verifiedTag,.jobHero .verifiedTag{background:var(--jc-green)!important;
+ border-color:var(--jc-green);color:#fff!important}
+.jobHero h1{color:var(--jc-ink);font-size:clamp(30px,4vw,44px)!important;line-height:1.1;
+ letter-spacing:-.015em;margin-bottom:10px}
+.jobCompany{color:var(--jc-ink);font-size:17px;margin-bottom:10px}
+.jobCompany span{color:var(--jc-grey);font-weight:600}
+.jobSummary{color:var(--jc-grey);font-size:15.5px!important;line-height:1.65;max-width:640px}
+
+/* Facts: quiet paper tiles, label over value reads at a glance */
+.jobFacts{gap:10px;margin-top:22px}
+.jobFacts span{background:var(--jc-soft);border:1px solid var(--jc-line);
+ border-radius:14px;padding:13px 15px;min-width:0}
+.jobFacts b{color:var(--jc-ink);font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.jobFacts small{color:var(--jc-grey);font-size:12px;text-transform:uppercase;
+ letter-spacing:.07em;margin-top:3px}
+
+/* Apply card: thin border, salary in ink, one green action */
+.applyCard{border:1px solid var(--jc-line)!important;border-top:1px solid var(--jc-line)!important;
+ border-radius:18px!important;box-shadow:none!important;padding:22px!important;top:88px}
+.applyCard .eyebrow{color:var(--jc-green)}
+.applyCard h2{color:var(--jc-ink)!important;font-size:27px;line-height:1.2;margin:2px 0 14px}
+.applyCard dl{margin-bottom:16px}
+.applyCard dl div{padding:9px 0;border-bottom:1px solid var(--jc-line);gap:14px}
+.applyCard dt{color:var(--jc-grey);font-size:13.5px;font-weight:600}
+.applyCard dd{color:var(--jc-ink);font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.jobMain .btn{border-radius:999px;box-shadow:none}
+.jobMain .btn.accent{background:var(--jc-green)}
+.jobMain .btn.accent:hover{background:#065f46}
+.applyPrimary{box-shadow:none;padding:15px 20px;font-size:16px}
+.applyNote{color:var(--jc-grey);font-size:13px;margin:12px 0 0}
+.tailorBtn{background:#fff;color:var(--jc-ink);border:1px solid #d9d4c8;margin-top:12px}
+.tailorBtn:hover{border-color:var(--jc-ink)}
+.jobActions{margin-top:12px}
+.jobActions button{border:1px solid var(--jc-line);border-radius:999px;padding:10px 4px;
+ color:var(--jc-ink);font-size:13.5px;background:#fff}
+.jobActions button:hover{border-color:var(--jc-green);background:#f3f8f5}
+.jobActionMsg{color:var(--jc-green);font-size:13.5px;min-height:0;margin:10px 0 0}
+.safetyMini{background:var(--jc-soft);border:1px solid var(--jc-line)!important;
+ border-radius:12px;color:var(--jc-grey);font-size:13px;font-weight:600;
+ padding:11px 13px;margin:12px 0 0}
+
+/* Article: description first, calm dividers, readable measure */
+.jobLayout{grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:24px}
+.jobArticle{background:#fff;border:1px solid var(--jc-line);border-radius:20px;
+ box-shadow:none;padding:30px 34px}
+.jobArticle section+section{border-top:1px solid var(--jc-line);margin-top:26px;padding-top:24px}
+.jobArticle h2{color:var(--jc-ink);font-size:22px!important;margin:0 0 10px}
+.jobArticle .eyebrow{color:var(--jc-green);margin:0 0 6px}
+.jobArticle p{color:#333f52;font-size:15.5px!important;line-height:1.7;margin:.4em 0}
+.detailList{color:#333f52;font-size:15.5px;line-height:1.65;padding-left:20px}
+.detailList li{margin:7px 0}
+.detailList li::marker{color:var(--jc-green)}
+.licenceCallout{background:var(--jc-soft)!important;border:1px solid var(--jc-line)!important;
+ border-left:4px solid var(--jc-green)!important;border-radius:12px!important;
+ color:var(--jc-ink);font-size:14.5px;padding:14px 16px}
+.howApply ol{color:#333f52;font-size:15.5px;line-height:1.65}
+.howApply .applyPrimary{margin-top:14px}
+
+/* Verification + eligibility folds: one quiet line each until tapped */
+.jobFold{border:1px solid var(--jc-line);border-radius:16px;background:#fff;margin-top:26px}
+.jobFold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;padding:16px 20px;min-height:56px;
+ font-family:Fraunces,Georgia,serif;font-weight:900;font-size:18px;color:var(--jc-ink)}
+.jobFold>summary::-webkit-details-marker{display:none}
+.jobFold>summary::after{content:"⌄";flex:none;width:30px;height:30px;display:grid;
+ place-items:center;border-radius:50%;background:#f3f8f5;color:var(--jc-green);
+ font-size:18px;transition:transform .25s ease}
+.jobFold[open]>summary::after{transform:rotate(180deg)}
+.jobFold>summary:focus-visible{outline:3px solid #a7f3d0;outline-offset:-3px}
+.jobFold .foldMeta{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;
+ font-size:13px;color:var(--jc-grey);margin-top:2px}
+.jobFoldBody{padding:2px 20px 20px}
+.jobFoldBody .rmCard,.jobFoldBody .eligCard{border:0!important;border-top:0!important;
+ box-shadow:none!important;padding:0!important;margin:0;border-radius:0}
+.jobFoldBody .rmCard h2,.jobFoldBody .eligCard h2{display:none}
+.rmTable{font-size:14.5px}
+.rmTable th{color:var(--jc-grey);width:32%}
+.rmTable th,.rmTable td{border-bottom:1px solid var(--jc-line);padding:9px 10px}
+.rmTable a{color:var(--jc-green);font-weight:700}
+.reportJobBtn{background:#fff;border:1.5px solid #b91c1c;color:#b91c1c;
+ padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;margin-top:6px}
+.reportJobBtn:hover{background:#fef2f2}
+.eligCard label{color:var(--jc-grey);text-transform:none;letter-spacing:0;
+ font-size:13.5px;font-weight:700}
+.eligCard input,.eligCard select{border:1px solid #d9d4c8!important;border-radius:10px!important;
+ background:#fff;min-height:48px}
+.eligCard input:focus,.eligCard select:focus{outline:2px solid #04785733;
+ border-color:var(--jc-green)!important}
+#eligCheck{background:var(--jc-green);color:#fff;margin-top:14px}
+.eligResult{border-radius:12px;font-size:14.5px;line-height:1.6}
+
+/* Side cards: white, thin border, no colour tops, no hover lift */
+.jobSide{gap:16px;top:88px}
+.sideCard{border:1px solid var(--jc-line)!important;border-top:1px solid var(--jc-line)!important;
+ border-radius:18px!important;box-shadow:none!important;padding:22px!important}
+.sideCard:hover{transform:none;box-shadow:none!important;border-color:var(--jc-line)!important}
+.sideCard h2{color:var(--jc-ink);font-size:20px;margin:0 0 8px}
+.sideCard p{color:var(--jc-grey);font-size:14.5px;line-height:1.6}
+.employerMark{background:var(--jc-ink);box-shadow:none;width:48px;height:48px;
+ border-radius:13px;font-size:24px;margin-bottom:12px}
+.employerCard dl div{padding:9px 0;border-bottom:1px solid var(--jc-line)}
+.employerCard dt{color:var(--jc-grey);font-size:13.5px;font-weight:600}
+.employerCard dd{color:var(--jc-ink);font-size:14px}
+/* Muse card text: dark and readable on white at every width.
+   !important beats the pale-on-navy colours left in styles.css
+   (#dbeafe body, #cbd5e1 small) from when this card was dark. */
+.museCard{background:#fff!important;color:var(--jc-ink)!important}
+.museCard h2{color:var(--jc-ink)!important}
+.museCard p{color:#3d4759!important;font-size:15px;line-height:1.65}
+.museCard .eyebrow{color:var(--jc-green)!important;background:none!important;
+ border:0!important;padding:0!important}
+.museCard small{display:block;margin-top:14px;color:var(--jc-grey)!important;
+ font-size:13.5px;font-weight:700;line-height:1.5}
+.museCard .btn{color:#fff!important}
+.museCard .btn.ghost{background:#fff!important;color:var(--jc-ink)!important;
+ border:1px solid #cfd8cc!important;margin-top:10px}
+.museCard .btn.ghost:hover{border-color:var(--jc-ink)!important}
+.safetyCard h2{color:var(--jc-ink)}
+/* all-compact folds around side cards match the calm folds */
+.jobSide .acFold{border-color:var(--jc-line);border-radius:16px;box-shadow:none;margin:0}
+.jobSide .acFold>summary{color:var(--jc-ink);font-size:17px;padding:15px 18px}
+.jobSide .acFoldBody{padding:2px 18px 18px}
+.jobSide .acFold .sideCard{border:0!important;padding:0!important}
+
+/* Similar jobs: compact white cards */
+.similarJobs{margin-top:36px}
+.similarJobs .head{margin-bottom:16px}
+.similarJobs h2{color:var(--jc-ink);font-size:26px;margin:2px 0 0}
+.similarJobs .eyebrow{color:var(--jc-green)}
+.similarJobs .job{border:1px solid var(--jc-line)!important;
+ border-top:1px solid var(--jc-line)!important;border-radius:16px;box-shadow:none!important;
+ padding:18px;gap:6px}
+.similarJobs .job:hover{transform:none;box-shadow:none!important;border-color:#cfd8cc!important}
+.similarJobs .job h3{font-size:17.5px;line-height:1.3;color:var(--jc-ink)}
+.similarJobs .company{color:var(--jc-grey);font-size:14px}
+.similarJobs .meta{color:var(--jc-grey);font-size:13.5px}
+.similarJobs .job .btn{background:#fff;color:var(--jc-ink);border:1px solid #d9d4c8;
+ padding:10px 16px;text-align:center}
+.similarJobs .job .btn:hover{border-color:var(--jc-ink)}
+
+/* Mobile apply bar: white glass, ink salary, one green button */
+.mobileApplyBar{background:rgba(255,255,255,.96)!important;color:var(--jc-ink);
+ border:1px solid var(--jc-line);border-top:1px solid var(--jc-line);
+ backdrop-filter:blur(8px);box-shadow:0 -8px 24px rgba(22,35,60,.12);
+ border-radius:16px;padding:10px 12px}
+.mobileApplyBar b{color:var(--jc-ink);font-size:14.5px;line-height:1.3}
+.mobileApplyBar span{color:var(--jc-grey);font-size:12.5px}
+.mobileApplyBar .btn{padding:12px 18px}
+
+/* Tablet: stacked, apply card facts in two columns, nothing duplicated big */
+@media(max-width:1023px){
+ .jobHero,.jobLayout{grid-template-columns:1fr}
+ .jobHero{gap:22px;padding:26px 24px 24px!important}
+ .applyCard{position:static}
+ .applyCard dl{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+ .jobSide{position:static;grid-template-columns:1fr 1fr;align-items:start}
+ .similarJobs .jobGrid{grid-template-columns:1fr 1fr}
+}
+/* Phone: back link only, facts 2x2, apply card drops repeated facts */
+@media(max-width:640px){
+ .jobMain{padding:16px 14px 104px}
+ .breadcrumbs{display:none}
+ .backLink{margin-bottom:12px}
+ .jobHero{padding:22px 18px 20px!important;border-radius:18px;gap:18px}
+ .jobHero h1{font-size:29px!important}
+ .jobCompany{font-size:16px}
+ .jobSummary{font-size:15px!important}
+ .jobFacts{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+ .jobFacts span{padding:11px 13px;border-radius:12px}
+ .jobFacts b{font-size:15px}
+ .applyCard{padding:18px!important;border-radius:16px!important}
+ .applyCard .eyebrow,.applyCard h2,.applyCard dl{display:none}
+ .applyPrimary{padding:15px 18px}
+ .jobActions button{min-height:44px}
+ .jobLayout{margin-top:18px;gap:16px}
+ .jobArticle{padding:22px 18px;border-radius:18px}
+ .jobArticle section+section{margin-top:22px;padding-top:20px}
+ .jobArticle h2{font-size:20px!important}
+ .jobFold{margin-top:22px;border-radius:14px}
+ .jobFold>summary{font-size:16.5px;padding:14px 16px;min-height:54px}
+ .jobFoldBody{padding:2px 16px 16px}
+ .rmTable th{width:38%}
+ .eligGrid{grid-template-columns:1fr}
+ #eligCheck{width:100%}
+ .jobSide{grid-template-columns:1fr}
+ .similarJobs{margin-top:28px}
+ .similarJobs .jobGrid{grid-template-columns:1fr;gap:12px}
+ .similarJobs .head{align-items:center;flex-direction:row}
+}
+@media(max-width:380px){
+ .jobHero h1{font-size:26px!important}
+ .jobFacts b{font-size:14px}
+ .jobActions button{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .jobFold>summary::after{transition:none}
+ .similarJobs .job,.sideCard{transition:none}
+}
+
+/* WorkNaija advanced bottom navigation: floating glass dock, sliding
+   emerald active pill, real SVG icons. Loaded last; !important only
+   where the old screenshot guard in styles.css forces geometry. */
+@media(max-width:900px){
+  :root{--mobile-nav-height:82px}
+  nav.mobileBottomNav.wnDock{
+    position:fixed!important;top:auto!important;
+    left:12px!important;right:12px!important;
+    bottom:calc(10px + env(safe-area-inset-bottom))!important;
+    z-index:90!important;
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    width:auto!important;height:auto!important;margin:0 auto!important;
+    padding:7px!important;
+    background:linear-gradient(160deg,rgba(10,32,56,.92),rgba(4,16,31,.96))!important;
+    -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid rgba(255,255,255,.16)!important;
+    border-radius:26px!important;
+    box-shadow:0 22px 48px rgba(4,16,31,.38),inset 0 1px 0 rgba(255,255,255,.14)!important;
+    transform:none!important;
+  }
+  .wnDockPill{
+    position:absolute;top:7px;bottom:7px;left:0;width:0;border-radius:19px;
+    background:linear-gradient(150deg,#10b981,#047857);
+    box-shadow:0 10px 22px rgba(4,120,87,.35),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .45s cubic-bezier(.34,1.3,.4,1),width .45s cubic-bezier(.34,1.3,.4,1),opacity .25s ease;
+    opacity:0;pointer-events:none;
+  }
+  .wnDockPill.wnOn{opacity:1}
+  .wnDockPill.wnNoAnim{transition:none}
+  nav.mobileBottomNav.wnDock a{
+    position:relative;z-index:1;min-height:56px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    padding:6px 2px;border-radius:19px;text-decoration:none;
+    color:#c9b8a6!important;font-size:11px;font-weight:700;letter-spacing:.01em;line-height:1;
+    background:transparent;transition:color .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  nav.mobileBottomNav.wnDock a.active{background:transparent;color:#c9b8a6!important}
+  nav.mobileBottomNav.wnDock a .wnDockIcon{
+    position:relative;display:grid;place-items:center;width:26px;height:26px;color:#c9b8a6!important;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1),color .25s ease;
+  }
+  nav.mobileBottomNav.wnDock a .wnDockIcon svg{width:23px;height:23px;display:block}
+  nav.mobileBottomNav.wnDock a .wnDockLabel{color:#c9b8a6!important;transition:transform .25s ease}
+  nav.mobileBottomNav.wnDock a.wnCurrent{color:#fff!important;font-weight:800}
+  nav.mobileBottomNav.wnDock a.wnCurrent .wnDockLabel{color:#fff!important}
+  nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon{color:#fff!important;transform:translateY(-1px) scale(1.08)}
+  nav.mobileBottomNav.wnDock a.wnCurrent .wnDockIcon svg .wnFill{fill:currentColor;fill-opacity:.28}
+  nav.mobileBottomNav.wnDock a.wnCurrent[data-wn-key="saved"] .wnDockIcon svg .wnFill{fill-opacity:1}
+  nav.mobileBottomNav.wnDock a:active .wnDockIcon{transform:scale(.86)}
+  nav.mobileBottomNav.wnDock a.wnCurrent:active .wnDockIcon{transform:translateY(-1px) scale(.94)}
+  nav.mobileBottomNav.wnDock a:focus-visible{outline:2px solid #34d399;outline-offset:-2px}
+  .wnDockBadge{
+    position:absolute;top:-4px;right:-9px;min-width:17px;height:17px;padding:0 4px;
+    display:grid;place-items:center;border-radius:999px;
+    background:#f59e0b;color:#071a33;font-size:10px;font-weight:900;line-height:1;
+    border:2px solid #071a33;box-sizing:border-box;
+  }
+  @keyframes wnDockPop{0%{transform:scale(.6)}55%{transform:translateY(-2px) scale(1.18)}100%{transform:translateY(-1px) scale(1.08)}}
+  nav.mobileBottomNav.wnDock a.wnPop .wnDockIcon{animation:wnDockPop .42s cubic-bezier(.34,1.56,.64,1)}
+}
+/* Tablet: centred dock, not stretched edge to edge */
+@media(min-width:641px) and (max-width:900px){
+  nav.mobileBottomNav.wnDock{left:50%!important;right:auto!important;width:min(560px,calc(100vw - 48px))!important;transform:translateX(-50%)!important}
+  nav.mobileBottomNav.wnDock a{font-size:12px;min-height:58px}
+  nav.mobileBottomNav.wnDock a .wnDockIcon svg{width:24px;height:24px}
+}
+@media(max-width:380px){
+  nav.mobileBottomNav.wnDock{left:8px!important;right:8px!important;border-radius:23px!important;padding:6px!important}
+  .wnDockPill{top:6px;bottom:6px;border-radius:17px}
+  nav.mobileBottomNav.wnDock a{min-height:54px;font-size:10.5px;border-radius:17px}
+  nav.mobileBottomNav.wnDock a .wnDockIcon svg{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wnDockPill{transition:none}
+  nav.mobileBottomNav.wnDock a .wnDockIcon,
+  nav.mobileBottomNav.wnDock a .wnDockLabel{transition:none}
+  nav.mobileBottomNav.wnDock a.wnPop .wnDockIcon{animation:none}
+}
+
+/* WorkNaija editorial pass: retain approved identity; improve proof and readability. */
+:root{--ed-ink:#142033;--ed-muted:#46566b;--ed-line:#d9dee6;--ed-green:#046c4e;--ed-green-dark:#034f3a;--ed-navy:#10233b}
+html{scroll-behavior:smooth}body{color:var(--ed-ink)}
+body,p,li,dd,td{line-height:1.58}.section{scroll-margin-top:92px}
+h1,h2,h3{text-wrap:balance}.head p,.section>p,.company,.meta,.cardFacts,.catCount,.toolCard small{color:var(--ed-muted)!important}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(4,108,78,.30)!important;outline-offset:2px}
+input,select,textarea{color:var(--ed-ink)!important}
+.heroQuote{display:none!important}.heroCopy{max-width:62ch;color:#334155!important}.wnTicker{display:none!important}
+.evidenceLine{display:grid;gap:3px;margin:10px 0 12px;padding-top:9px;border-top:1px solid #e5e9ef;font-size:12px;line-height:1.42;color:var(--ed-muted)}
+.evidenceLine b{color:var(--ed-green-dark);font-weight:800}.evidenceLine a{color:var(--ed-green-dark);font-weight:750;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.cat.active{border-color:var(--ed-green)!important}
+/* Homepage hierarchy only: search, jobs, categories, CV route, then secondary tools. */
+main#home{display:flex!important;flex-direction:column!important}
+main#home>.hero{order:1!important}main#home>#jobs{order:2!important}main#home>.notice{order:3!important}main#home>#categories{order:4!important}main#home>.wnPassport{order:5!important}main#home>#cv-studio-cta{order:6!important}main#home>#paths{order:7!important}main#home>#roadmap-tools{order:8!important}main#home>.wnJourney{order:9!important}main#home>.intentPaths{order:10!important}main#home>.honestStats{order:11!important}main#home>.acFold{order:12!important}main#home>#trust{order:13!important}main#home>#faq{order:14!important}
+@media(max-width:760px){.section{padding-block:30px!important}.evidenceLine{font-size:11.5px}.head{align-items:flex-start!important}.filters select{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Complete editorial audit preview: report form and readable evidence. */
+.reportForm{display:grid;gap:12px;margin:14px 0}.reportForm label{display:grid;gap:6px;font-weight:700;color:var(--ed-ink)}
+.reportForm select,.reportForm textarea,.reportForm input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--ed-line);border-radius:10px;background:#fff;font:inherit}
+.reportForm .btn{justify-self:start;min-height:46px}#reportFormMsg{margin:0;color:var(--ed-muted);font-weight:650}
+.careerCollage img{object-fit:cover}.govCard .evidenceLine{margin-top:12px}
+@media(max-width:760px){.reportForm .btn{width:100%}}
+/* Compact listing cards: proof stays, source stays inside View job. */
+.evidenceLine{margin:5px 0 6px;padding-top:6px;gap:0;line-height:1.3}
+.evidenceLine>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jobGrid{align-items:start}
+.jobGrid .job{min-height:0!important}
+.jobGrid .cardFacts{display:grid;gap:1px;margin:1px 0 2px}
+.jobGrid .cardFacts>span{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){
+ html{scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+ #jobs{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+ footer,.siteFooter{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:820px){
+ .jobGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:start!important}
+ .jobGrid .job{padding:10px!important;gap:3px!important;border-radius:14px!important;min-height:0!important;height:auto!important}
+ .jobGrid .jobTop{margin:0!important}
+ .jobGrid .monogram{width:28px!important;height:28px!important;font-size:11px!important;border-radius:9px!important}
+ .jobGrid .saveBtn{width:28px!important;height:28px!important;font-size:15px!important}
+ .jobGrid .job h3{font-size:14px!important;line-height:1.22!important;margin:1px 0 0!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+ .jobGrid .company{font-size:11.5px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .jobGrid .meta{font-size:11px!important;line-height:1.32!important;gap:0!important}
+ .jobGrid .jobPlace,.jobGrid .jobDeadline{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .jobGrid .cardFacts{font-size:11px!important;line-height:1.32!important;margin:0!important}
+ .jobGrid .evidenceLine{font-size:10.5px!important;margin:3px 0 4px!important;padding-top:5px!important}
+ .jobGrid .job .btn{margin-top:2px!important;padding:7px 0 0!important;font-size:13px!important;line-height:1.25!important}
+ .rmJob .evidenceLine,.govCard .evidenceLine,.similarJobs .evidenceLine{margin:4px 0 6px!important;padding-top:5px!important}
+}
+@media(max-width:380px){
+ .jobGrid{gap:7px!important}
+ .jobGrid .job{padding:9px!important}
+ .jobGrid .job h3{font-size:13.5px!important}
+}
+/* Finer trust and policy cards within the retained design. */
+#trust .trust,#legal .trust{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;align-items:start!important}
+#trust .trust article,#legal .trust article{padding:16px!important;border:1px solid var(--ed-line)!important;border-top:3px solid var(--ed-green)!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;min-height:0!important}
+#trust .trust h3,#legal .trust h3{margin:0 0 6px!important;font-size:16px!important;line-height:1.25!important;color:var(--ed-ink)!important}
+#trust .trust p,#legal .trust p{margin:0!important;font-size:13.5px!important;line-height:1.5!important;color:var(--ed-muted)!important}
+#legal .reportActions{margin-top:12px!important}
+#legal .reportBtn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:48px!important;box-sizing:border-box!important;text-align:center!important}
+@media(max-width:900px){
+ #trust .trust,#legal .trust{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #trust,#legal{scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
+ #legal{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:640px){
+ #trust .trust article,#legal .trust article{padding:12px!important;border-radius:13px!important}
+ #trust .trust h3,#legal .trust h3{font-size:14px!important;margin-bottom:4px!important}
+ #trust .trust p,#legal .trust p{font-size:12.5px!important;line-height:1.45!important}
+ #legal .reportActions{margin-top:10px!important}
+}
+@media(max-width:380px){
+ #trust .trust,#legal .trust{gap:7px!important}
+ #trust .trust article,#legal .trust article{padding:10px!important}
+}
+/* Hero welcome hierarchy: same copy at every width, sizing only changes. */
+.hero .eyebrow{letter-spacing:.12em}
+.hero h1{max-width:13ch;text-wrap:balance}
+.heroCopy{max-width:46ch!important}
+@media(max-width:900px){.hero h1{font-size:clamp(38px,7vw,52px)!important;line-height:1.02!important}}
+@media(max-width:640px){.hero h1{font-size:clamp(34px,10vw,42px)!important}.hero .eyebrow{font-size:11px!important}}
+@media(max-width:380px){.hero h1{font-size:33px!important}}
+/* Clean welcome hero: prominent welcome, one find-work line, no pill/support copy. */
+.hero h1{max-width:12ch!important;font-size:clamp(44px,5.4vw,72px)!important;line-height:1.01!important;letter-spacing:-.025em}
+.heroSub{max-width:34ch;margin:14px 0 22px;font-size:clamp(19px,2vw,25px);line-height:1.35;font-weight:650;color:#334155}
+.wnGreeting,.heroBadge,.heroCopy,.wnTicker{display:none!important}
+@media(max-width:900px){.hero h1{font-size:clamp(42px,8vw,58px)!important}.heroSub{font-size:21px;margin-bottom:18px}}
+@media(max-width:640px){.hero h1{font-size:clamp(38px,11vw,46px)!important}.heroSub{font-size:18px;margin:10px 0 16px}}
+@media(max-width:380px){.hero h1{font-size:36px!important}.heroSub{font-size:17px}}
+/* Homepage cards: title, location, save heart and View job only. */
+#jobGrid .job{display:flex!important;flex-direction:column!important;gap:4px!important;min-height:0!important;height:auto!important;padding:14px!important}
+#jobGrid .jobTop{display:flex!important;justify-content:flex-end!important;margin:0!important;min-height:30px}
+#jobGrid .saveBtn{width:30px!important;height:30px!important}
+#jobGrid .job h3{margin:0!important;font-size:17px!important;line-height:1.25!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#jobGrid .meta{margin:0!important;font-size:13px!important;line-height:1.35!important}
+#jobGrid .jobPlace{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#jobGrid .job .btn{margin-top:8px!important;padding:8px 0 0!important;font-size:14px!important;line-height:1.25!important}
+@media(max-width:820px){
+ #jobGrid .job{padding:11px!important;gap:3px!important}
+ #jobGrid .jobTop{min-height:28px}
+ #jobGrid .saveBtn{width:28px!important;height:28px!important}
+ #jobGrid .job h3{font-size:14.5px!important}
+ #jobGrid .meta{font-size:11.5px!important}
+ #jobGrid .job .btn{margin-top:5px!important;padding-top:6px!important;font-size:13px!important}
+}
+@media(max-width:380px){#jobGrid .job{padding:10px!important}#jobGrid .job h3{font-size:14px!important}}
+/* Minimal trio cards: label, title and button only. */
+#paths{scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
+#paths .pathTrio{align-items:stretch!important}
+#paths .pathCard{min-height:190px!important;padding:20px!important}
+#paths .pathTop{margin-bottom:12px!important}
+#paths .pathCard h3{margin:0 0 18px!important}
+#paths .pathCard a{margin-top:auto!important;min-height:48px;box-sizing:border-box}
+#paths .pathCard a span{overflow-wrap:break-word}
+@media(max-width:900px){
+ #paths{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+ #paths .pathCard{min-height:176px!important;padding:18px!important}
+}
+@media(max-width:640px){
+ #paths .pathCard{min-height:158px!important;padding:15px 13px!important}
+ #paths .pathTop{margin-bottom:9px!important}
+ #paths .pathCard h3{margin-bottom:13px!important}
+ #paths .pathCard a{min-height:46px;padding:7px 7px 7px 12px!important}
+}
+/* Listing count stays readable on the dark jobs panel. */
+#jobs #resultCount{margin:6px 0 12px!important;color:#e8f0f7!important;font-size:14px!important;font-weight:750!important;line-height:1.45!important;opacity:1!important}
+@media(max-width:640px){#jobs #resultCount{font-size:13.5px!important}}
+/* Hero text contrast: old dark-hero pale rules must not wash out on cream. */
+.hero h1{color:#10233b!important;opacity:1!important}
+.hero .heroSub{color:#24344d!important;opacity:1!important}
+.hero .eyebrow{color:#046c4e!important;opacity:1!important}
+.hero .popularSearches,.hero .popularSearches span{color:#334155!important;opacity:1!important}
+.hero .popularSearches button{color:#10233b!important;background:#fff!important;opacity:1!important}
+.hero .search input,.hero .search select{color:#142033!important;opacity:1!important}
+.hero .search input::placeholder{color:#52657c!important;opacity:1!important}
+.hero .heroClosing{color:#10233b!important;opacity:1!important}
+.hero .heroClosing small{color:#334155!important;opacity:1!important}
+/* Compact tools section: no repeated label, support copy or dock-sized gap. */
+#paths{padding-bottom:clamp(24px,4vw,44px)!important}
+#roadmap-tools{padding-top:clamp(24px,4vw,44px)!important;padding-bottom:clamp(28px,4vw,48px)!important}
+#roadmap-tools .head{margin:0 0 16px!important;align-items:flex-start!important}
+#roadmap-tools h2{margin:0!important}
+#roadmap-tools .toolGrid{gap:10px!important}
+#roadmap-tools .toolCard{min-height:0!important;padding:14px!important}
+@media(max-width:900px){
+ #paths{padding-bottom:28px!important}
+ #roadmap-tools{padding-top:26px!important;padding-bottom:32px!important}
+ #roadmap-tools .head{margin-bottom:13px!important}
+}
+@media(max-width:640px){
+ #paths{padding-bottom:22px!important}
+ #roadmap-tools{padding-top:22px!important;padding-bottom:28px!important}
+ #roadmap-tools .toolGrid{gap:8px!important}
+ #roadmap-tools .toolCard{padding:12px!important}
+}
+/* Journey carousel: compact continuous strip, paused by interaction. */
+main#home>.wnJourney{padding:clamp(24px,4vw,40px) clamp(16px,4vw,56px)!important;margin:0!important;overflow:hidden}
+.wnJourneyHead{align-items:end!important;gap:8px 24px!important;margin:0 0 14px!important}
+.wnJourneyHead h2{margin:2px 0 0!important;font-size:clamp(25px,3vw,36px)!important;line-height:1.08!important}
+.wnJourneyHead>p{margin:0!important;color:#46566b!important;font-size:14px!important}
+.wnCarousel{overflow:hidden;outline-offset:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.wnTrack{--wn-gap:12px;display:flex!important;gap:var(--wn-gap);width:max-content;animation:wnJourneyMove 30s linear infinite;will-change:transform}
+.wnTrackClone{display:flex;gap:var(--wn-gap)}
+.wnJourney .wnStep{flex:0 0 clamp(220px,24vw,270px);min-height:138px;box-sizing:border-box}
+.wnCarousel:hover .wnTrack,.wnCarousel:focus-within .wnTrack,.wnCarousel:active .wnTrack{animation-play-state:paused}
+@keyframes wnJourneyMove{to{transform:translateX(calc(-50% - var(--wn-gap) / 2))}}
+@media(max-width:900px){main#home>.wnJourney{padding:24px 16px!important}.wnJourney .wnStep{flex-basis:min(72vw,250px);min-height:132px}}
+@media(max-width:640px){.wnJourneyHead{display:block!important}.wnJourneyHead>p{margin-top:5px!important}.wnTrack{--wn-gap:10px;animation-duration:26s}.wnJourney .wnStep{flex-basis:min(76vw,240px);min-height:128px}}
+@media(prefers-reduced-motion:reduce){.wnCarousel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.wnTrack{animation:none!important;transform:none!important}}
+/* Sort/select contrast: never dark text on the dark jobs panel. */
+#jobs #sort{appearance:none;-webkit-appearance:none;height:44px!important;min-height:44px!important;padding:8px 42px 8px 16px!important;border:1.5px solid rgba(255,255,255,.72)!important;border-radius:999px!important;background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23071a33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;color:#071a33!important;font:inherit;font-weight:800!important;line-height:1.35!important;opacity:1!important;cursor:pointer}
+#jobs #sort option{background:#fff;color:#071a33}
+#jobs #sort:focus-visible{outline:3px solid #34d399!important;outline-offset:3px}
+.roadmapPage select,.filterSheet select{background-color:#fff!important;color:#071a33!important;opacity:1!important}
+.roadmapPage select option,.filterSheet select option{background:#fff;color:#071a33}
+@media(max-width:640px){#jobs #sort{height:42px!important;min-height:42px!important;padding:8px 38px 8px 14px!important;font-size:14px!important;background-position:right 14px center!important}}
+/* Finer hamburger menu: compact branded drawer, one close control. */
+.menuBrand{display:none}
+@media(max-width:820px){
+ header.top{position:relative}
+ header.top nav#mainNav.open{display:flex!important;position:absolute;top:calc(100% + 8px);right:12px;left:auto;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;gap:0;z-index:90;background:#fffdf7;border:1px solid #d8e2dc;border-radius:18px;padding:10px;box-shadow:0 18px 44px rgba(7,26,51,.22);scroll-padding-bottom:18px}
+ header.top nav#mainNav.open .menuBrand{display:flex;align-items:center;gap:10px;padding:4px 4px 11px;margin:0 0 6px;border-bottom:1px solid #e2e8e4}
+ header.top nav#mainNav.open .menuLogo{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#071a33;color:#fff;font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:800;box-shadow:inset 0 -3px 0 #34d399}
+ header.top nav#mainNav.open .menuWordmark{margin-right:auto;color:#071a33;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:800;line-height:1;letter-spacing:-.02em}
+ header.top nav#mainNav.open .menuWordmark b{color:#047857}
+ header.top nav#mainNav.open .menuClose{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #d8e2dc;border-radius:11px;background:#fff;color:#071a33;font-size:23px;line-height:1;cursor:pointer}
+ header.top nav#mainNav.open>a{display:flex;align-items:center;gap:11px;min-height:44px;padding:8px 10px;border-bottom:1px solid #edf1ee;border-radius:10px;color:#10233b;font-size:15.5px;font-weight:750;line-height:1.2;text-decoration:none}
+ header.top nav#mainNav.open>a::before{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#e7f6ee;color:#047857;font-size:16px;font-weight:900}
+ header.top nav#mainNav.open>a[href$="#jobs"]::before{content:"▣"}
+ header.top nav#mainNav.open>a[href$="#categories"]::before{content:"⊞"}
+ header.top nav#mainNav.open>a[href="government-tracker.html"]::before{content:"⌂"}
+ header.top nav#mainNav.open>a[href="cv-studio.html"]::before{content:"✎"}
+ header.top nav#mainNav.open>a[href="prepare-interview.html"]::before{content:"◉"}
+ header.top nav#mainNav.open>a[href$="#roadmap-tools"]::before{content:"⚙"}
+ header.top nav#mainNav.open>a::after{content:"›";margin-left:auto;color:#7a8a99;font-size:20px;line-height:1}
+ header.top nav#mainNav.open>a:hover,header.top nav#mainNav.open>a:focus-visible,header.top nav#mainNav.open>a[aria-current="page"]{background:#e7f6ee;color:#065f46;outline:none}
+ header.top nav#mainNav.open>a[aria-current="page"]{box-shadow:inset 3px 0 0 #047857}
+ header.top nav#mainNav.open>a[href="post-job.html"]{justify-content:center;min-height:46px;margin-top:10px;border:0;background:#071a33;color:#fff}
+ header.top nav#mainNav.open>a[href="post-job.html"]::before{content:"+";background:#047857;color:#fff}
+ header.top nav#mainNav.open>a[href="post-job.html"]::after{content:"→";color:#fff}
+ header.top nav#mainNav.open .menuClose:focus-visible,header.top #menu:focus-visible{outline:3px solid rgba(52,211,153,.65);outline-offset:2px}
+}
+@media(max-width:380px){header.top nav#mainNav.open{right:8px;width:calc(100vw - 16px);padding:9px}header.top nav#mainNav.open>a{min-height:43px;font-size:15px}}
+/* Trust and safety: same compact horizontal auto-moving carousel as journey. */
+#trust{overflow:hidden}
+#trust .trustCarousel{overflow:hidden;outline-offset:4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+#trust .trustTrack{--trust-gap:12px;display:flex!important;gap:var(--trust-gap);width:max-content;animation:wnTrustMove 28s linear infinite;will-change:transform}
+#trust .trustGroup{display:flex;gap:var(--trust-gap)}
+#trust .trustCarousel:hover .trustTrack,#trust .trustCarousel:focus-within .trustTrack,#trust .trustCarousel:active .trustTrack{animation-play-state:paused}
+#trust .trustTrack article{flex:0 0 clamp(230px,24vw,280px);min-height:118px;box-sizing:border-box}
+@keyframes wnTrustMove{to{transform:translateX(calc(-50% - var(--trust-gap) / 2))}}
+@media(max-width:900px){#trust .trustTrack article{flex-basis:min(72vw,260px);min-height:112px}}
+@media(max-width:640px){#trust .trustTrack{--trust-gap:10px;animation-duration:24s}#trust .trustTrack article{flex-basis:min(76vw,245px);min-height:108px}}
+@media(prefers-reduced-motion:reduce){#trust .trustCarousel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}#trust .trustTrack{animation:none!important;transform:none!important}}
+#trust .trustTrack article{padding:14px 16px!important;border:1px solid var(--ed-line)!important;border-top:3px solid var(--ed-green)!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important}
+#trust .trustTrack h3{margin:0 0 6px!important;font-size:16px!important;line-height:1.25!important;color:var(--ed-ink)!important}
+#trust .trustTrack p{margin:0!important;font-size:13.5px!important;line-height:1.45!important;color:var(--ed-muted)!important}
+@media(max-width:640px){#trust .trustTrack article{padding:12px!important}#trust .trustTrack h3{font-size:15px!important}#trust .trustTrack p{font-size:12.5px!important}}
+
+/* Hero spacing: remove the tall-image centring gap above and below Popular. */
+main#home>.hero{padding-top:24px!important;padding-bottom:26px!important;gap:clamp(24px,4vw,48px)!important}
+main#home>.hero h1{margin:0 0 18px!important}
+main#home>.hero .search{display:grid!important;grid-template-columns:minmax(190px,1.25fr) minmax(132px,.65fr) auto;gap:0;width:100%;max-width:680px;margin:0!important}
+main#home>.hero .search input{min-width:0!important;padding-inline:14px!important}
+main#home>.hero .search select{min-width:0!important;max-width:none!important;padding-inline:10px!important}
+main#home>.hero .search .btn{padding-inline:18px!important;white-space:nowrap}
+main#home>.hero .popularSearches{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;align-items:center;max-width:680px;margin:10px 0 0!important;overflow-x:auto;overflow-y:hidden;padding:0 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+main#home>.hero .popularSearches::-webkit-scrollbar{display:none}
+main#home>.hero .popularSearches>*{flex:0 0 auto}
+main#home>.hero .popularSearches button{min-height:34px;padding:6px 10px!important;font-size:12.5px!important;line-height:1.2;white-space:nowrap}
+main#home>.hero .heroIllustration img{height:clamp(320px,34vw,390px)!important;object-fit:cover}
+@media(max-width:900px){
+ main#home>.hero{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;padding:18px 24px 20px!important}
+ main#home>.hero>div:first-child{display:contents}
+ main#home>.hero h1{order:3;margin:0!important}
+ main#home>.hero .heroVisual{order:6;width:100%;margin:12px 0 0!important}
+ main#home>.hero .heroIllustration img{height:260px!important}
+ main#home>.hero .search{order:7;max-width:none;margin:12px 0 0!important}
+ main#home>.hero .popularSearches{order:8;max-width:none;margin:8px 0 0!important}
+}
+@media(max-width:640px){
+ main#home>.hero{padding:14px 16px 16px!important}
+ main#home>.hero .heroVisual{margin-top:12px!important}
+ main#home>.hero .heroIllustration img{height:220px!important}
+ main#home>.hero .search{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px!important}
+ main#home>.hero .search input{grid-column:1/-1}
+ main#home>.hero .search select{padding-inline:10px!important}
+ main#home>.hero .search .btn{padding-inline:16px!important}
+ main#home>.hero .popularSearches{margin-top:8px!important}
+}
+@media(max-width:400px){main#home>.hero .heroIllustration img{height:200px!important}}
+
+/* Editorial menu refinement: white and ink first, green only as a quiet active accent. */
+@media(max-width:820px){
+ header.top nav#mainNav.open{background:#fff!important;border-color:#d9dee6!important;border-radius:16px!important;padding:8px!important;box-shadow:0 14px 36px rgba(16,35,59,.16)!important}
+ header.top nav#mainNav.open .menuBrand{padding:5px 6px 10px!important;margin-bottom:4px!important;border-bottom-color:#e6eaee!important}
+ header.top nav#mainNav.open .menuLogo{width:34px!important;height:34px!important;flex-basis:34px!important;border-radius:9px!important;background:#10233b!important;font-size:19px!important;box-shadow:inset 0 -2px 0 #2f8f6b!important}
+ header.top nav#mainNav.open .menuWordmark{font-size:18px!important;color:#10233b!important}
+ header.top nav#mainNav.open .menuWordmark b{color:#176b4d!important}
+ header.top nav#mainNav.open .menuClose{width:34px!important;height:34px!important;flex-basis:34px!important;border-color:#d9dee6!important;border-radius:9px!important;background:#fff!important;color:#334155!important;font-size:20px!important}
+ header.top nav#mainNav.open>a{min-height:42px!important;padding:7px 8px!important;border-bottom:1px solid #eef1f3!important;border-radius:8px!important;color:#1c2b3d!important;font-size:15px!important;font-weight:650!important;letter-spacing:-.01em}
+ header.top nav#mainNav.open>a::before{width:26px!important;height:26px!important;flex-basis:26px!important;border-radius:7px!important;background:transparent!important;color:#64748b!important;font-size:15px!important}
+ header.top nav#mainNav.open>a::after{color:#9aa7b4!important;font-size:18px!important}
+ header.top nav#mainNav.open>a:hover{background:#f7f8f7!important;color:#10233b!important}
+ header.top nav#mainNav.open>a:focus-visible{background:#f7f8f7!important;color:#10233b!important;outline:2px solid rgba(23,107,77,.35)!important;outline-offset:-2px}
+ header.top nav#mainNav.open>a[aria-current="page"]{background:#f3f7f4!important;color:#10233b!important;box-shadow:inset 2px 0 0 #176b4d!important}
+ header.top nav#mainNav.open>a[aria-current="page"]::before{color:#176b4d!important}
+ header.top nav#mainNav.open>a[aria-current="page"]::after{color:#176b4d!important}
+ header.top nav#mainNav.open>a[href="post-job.html"]{min-height:44px!important;margin-top:8px!important;border-radius:11px!important;background:#10233b!important;color:#fff!important;font-weight:750!important}
+ header.top nav#mainNav.open>a[href="post-job.html"]::before{background:transparent!important;color:#fff!important}
+ header.top nav#mainNav.open>a[href="post-job.html"]::after{color:#fff!important}
+ header.top nav#mainNav.open>a[href="post-job.html"]:hover{background:#18304d!important;color:#fff!important}
+}
+
+/* Footer ending: one dock clearance only, no doubled blank navy area. */
+footer.siteFooter{padding-bottom:30px!important}
+footer.siteFooter .footerBottom{margin-top:26px!important;padding-top:16px!important}
+@media(max-width:900px){
+ body{padding-bottom:0!important}
+ footer.siteFooter{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+ footer.siteFooter .footerBottom{margin-top:24px!important}
+}
+@media(max-width:640px){footer.siteFooter .footerBottom{gap:10px!important}}
+
+/* Homepage copy corrections: direct headings, one safety row, footer line. */
+main#home>.hero .heroSub{margin:-8px 0 18px!important;color:#334155!important;font-size:clamp(17px,2vw,21px)!important;line-height:1.45!important;font-weight:650}
+#trust .trustInfoRow{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:14px 16px;border:1px solid var(--ed-line);border-radius:14px;background:#fff;color:#334155;font-size:14px;line-height:1.5}
+#trust .trustInfoRow span{position:relative;padding-left:16px}
+#trust .trustInfoRow span::before{content:"✓";position:absolute;left:0;color:var(--ed-green);font-weight:900}
+@media(max-width:900px){main#home>.hero .heroSub{order:4;margin:8px 0 0!important}}
+@media(max-width:640px){main#home>.hero .heroSub{font-size:16px!important}#trust .trustInfoRow{display:grid;gap:8px;padding:13px 14px;font-size:13.5px}}
+/* Restore 26 Dec: compact FAQ, warm surface, no tall cards */
+#faq details{padding:12px 16px!important;margin-bottom:8px!important;border-radius:12px!important;background:#fffdf9!important}
+#faq summary{font-size:15px;line-height:1.35;padding:2px 0}
+#faq details p{margin:8px 0 2px!important;font-size:14px;line-height:1.55}
+@media(max-width:640px){#faq details{padding:11px 14px!important}#faq summary{font-size:14.5px}}
+
+/* Skip link: visually hidden until keyboard focus (26 Dec fix). */
+.skipLink{position:absolute!important;left:12px;top:12px;z-index:999;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;background:#10233b;color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
+.skipLink:focus,.skipLink:focus-visible{width:auto;height:auto;margin:0;padding:10px 14px;overflow:visible;clip:auto;clip-path:none;white-space:normal;outline:3px solid #047857;outline-offset:2px}
+
+/* Job detail editorial: decision facts once, calm paper, one green.
+   Preview layer loaded last on job.html. Main job open, proof folded. */
+body.jobPage{background:#faf8f4}
+.jobMain{max-width:1080px;padding:18px 5vw 36px}
+.backLink{display:inline-block;color:#16233c;font-weight:700;font-size:14px;margin:0 0 14px}
+.backLink:hover{color:#047857}
+
+/* Hero: plain white, title first, no badges, no gradient */
+.jobHero{background:#fff!important;border:1px solid #e6e1d6;border-radius:18px;
+ box-shadow:none!important;padding:28px 30px!important;gap:32px;
+ grid-template-columns:minmax(0,1fr) 300px}
+.jobHero::after{display:none!important}
+.jobCategory{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.06em;
+ text-transform:uppercase}
+.jobCategory a{color:#047857}
+.jobHero h1{color:#16233c;font-size:clamp(30px,4vw,42px)!important;line-height:1.12;
+ letter-spacing:-.015em;margin:0 0 8px}
+.jobCompany{color:#16233c;font-size:16.5px;font-weight:700;margin:0 0 10px}
+.jobCompany span{color:#5d6675;font-weight:600}
+.jobSummary{color:#3d4759;font-size:15.5px!important;line-height:1.65;max-width:620px;margin:0}
+
+/* Facts: one ruled strip, label over value, shown once */
+.jobFacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+ margin:22px 0 0;border-top:1px solid #e6e1d6;padding-top:16px}
+.jobFacts>div{padding:0 16px 0 0;min-width:0}
+.jobFacts dt{color:#5d6675;font-size:11.5px;font-weight:800;letter-spacing:.07em;
+ text-transform:uppercase;margin:0 0 4px}
+.jobFacts dd{color:#16233c;font-size:15px;font-weight:800;line-height:1.35;
+ margin:0;overflow-wrap:anywhere}
+
+/* Apply card: deadline, one green action, quiet secondary row */
+.applyCard{border:1px solid #e6e1d6!important;border-top:3px solid #047857!important;
+ border-radius:16px!important;box-shadow:none!important;padding:20px!important;
+ position:sticky;top:88px;background:#fff}
+.applyCard h2{color:#16233c!important;font-size:20px;margin:0 0 4px}
+.applyDeadline{color:#5d6675;font-size:14px;font-weight:700;margin:0 0 14px}
+.applyLicence{color:#16233c;font-size:14px;background:#f4f2ec;border:1px solid #e6e1d6;
+ border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.jobMain .btn{border-radius:999px;box-shadow:none}
+.jobMain .btn.accent{background:#047857;color:#fff}
+.jobMain .btn.accent:hover{background:#065f46}
+.applyPrimary{display:block;text-align:center;padding:15px 20px;font-size:16px}
+.applyNote{color:#5d6675;font-size:13px;margin:10px 0 0;text-align:center}
+.tailorBtn{display:block;width:100%;background:#fff;color:#16233c;
+ border:1px solid #d9d4c8;margin-top:12px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer}
+.tailorBtn:hover{border-color:#16233c}
+.jobActions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.jobActions button{border:1px solid #e6e1d6;border-radius:999px;padding:10px 4px;
+ color:#16233c;font-size:13px;font-weight:700;background:#fff;cursor:pointer;min-height:44px}
+.jobActions button:hover{border-color:#047857;background:#f3f8f5}
+.jobActionMsg{color:#047857;font-size:13.5px;margin:10px 0 0}
+.jobActionMsg:empty{margin:0}
+.safetyMini{background:#f4f2ec;border:1px solid #e6e1d6!important;border-radius:10px;
+ color:#3d4759;font-size:13px;font-weight:600;padding:10px 12px;margin:12px 0 0}
+
+/* Article: readable measure, plain headings, calm dividers */
+.jobLayout{grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:24px;align-items:start}
+.jobArticle{background:#fff;border:1px solid #e6e1d6;border-radius:18px;
+ box-shadow:none;padding:28px 32px}
+.jobArticle section+section{border-top:1px solid #e6e1d6;margin-top:24px;padding-top:22px}
+.jobArticle h2{color:#16233c;font-size:21px!important;margin:0 0 10px}
+.jobArticle p{color:#333f52;font-size:15.5px!important;line-height:1.7;margin:.4em 0;max-width:68ch}
+.detailList{color:#333f52;font-size:15.5px;line-height:1.65;padding-left:20px;max-width:68ch}
+.detailList li{margin:7px 0}
+.detailList li::marker{color:#047857}
+.licenceCallout{background:#f4f2ec!important;border:1px solid #e6e1d6!important;
+ border-left:4px solid #047857!important;border-radius:10px!important;
+ color:#16233c;font-size:14.5px;padding:14px 16px}
+.howApply .applyPrimary{margin-top:14px;max-width:340px}
+
+/* Folds: verification + eligibility, one quiet line each */
+.jobFold{border:1px solid #e6e1d6;border-radius:14px;background:#fff;margin-top:24px}
+.jobFold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+ justify-content:space-between;gap:12px;padding:15px 18px;min-height:54px;
+ font-family:Fraunces,Georgia,serif;font-weight:900;font-size:17.5px;color:#16233c}
+.jobFold>summary::-webkit-details-marker{display:none}
+.jobFold>summary::after{content:"⌄";flex:none;width:30px;height:30px;display:grid;
+ place-items:center;border-radius:50%;background:#f3f8f5;color:#047857;
+ font-size:18px;transition:transform .25s ease}
+.jobFold[open]>summary::after{transform:rotate(180deg)}
+.jobFold>summary:focus-visible{outline:3px solid #a7f3d0;outline-offset:-3px}
+.jobFold .foldMeta{display:block;font-family:Inter,system-ui,sans-serif;font-weight:600;
+ font-size:13px;color:#5d6675;margin-top:2px}
+.jobFoldBody{padding:2px 18px 18px}
+.jobFoldBody .rmCard,.jobFoldBody .eligCard{border:0!important;box-shadow:none!important;
+ padding:0!important;margin:0;border-radius:0}
+.jobFoldBody .rmCard h2,.jobFoldBody .eligCard h2{display:none}
+.rmTable{width:100%;border-collapse:collapse;font-size:14.5px}
+.rmTable th{color:#5d6675;text-align:left;width:32%;font-weight:700}
+.rmTable th,.rmTable td{border-bottom:1px solid #e6e1d6;padding:9px 10px;color:#16233c}
+.rmTable a{color:#047857;font-weight:800}
+.reportJobBtn{background:#fff;border:1.5px solid #b91c1c;color:#b91c1c;border-radius:999px;
+ padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;margin-top:14px;min-height:44px}
+.reportJobBtn:hover{background:#fef2f2}
+.eligCard label{color:#3d4759;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700}
+.eligCard input,.eligCard select{border:1px solid #d9d4c8!important;border-radius:10px!important;
+ background:#fff;min-height:48px;color:#16233c}
+.eligCard input:focus,.eligCard select:focus{outline:2px solid #04785733;border-color:#047857!important}
+#eligCheck{background:#047857;color:#fff;margin-top:14px}
+.eligResult{border-radius:12px;font-size:14.5px;line-height:1.6}
+
+/* Side: employer note + CV help, no colour tops, no lift */
+.jobSide{display:grid;gap:16px;position:sticky;top:88px}
+.sideCard{border:1px solid #e6e1d6!important;border-top:1px solid #e6e1d6!important;
+ border-radius:16px!important;box-shadow:none!important;padding:20px!important;background:#fff}
+.sideCard:hover{transform:none;box-shadow:none!important}
+.sideCard h2{color:#16233c;font-size:19px;margin:0 0 8px}
+.sideCard p{color:#3d4759;font-size:14.5px;line-height:1.6}
+.sideMeta{color:#5d6675!important;font-size:13.5px;font-weight:700}
+.museCard{background:#fff!important;color:#16233c!important}
+.museCard h2{color:#16233c!important}
+.museCard p{color:#3d4759!important}
+.museCard .btn.ghost{background:#fff!important;color:#16233c!important;
+ border:1px solid #cfd8cc!important;margin-top:10px}
+.museCard .btn.ghost:hover{border-color:#16233c!important}
+.jobSide .acFold{border:1px solid #e6e1d6;border-radius:14px;box-shadow:none;margin:0;background:#fff}
+.jobSide .acFold>summary{color:#16233c;font-size:16.5px;padding:14px 18px;cursor:pointer}
+.jobSide .acFoldBody{padding:2px 18px 18px}
+.jobSide .acFold .sideCard{border:0!important;padding:0!important}
+
+/* Similar: title, location, View job. Natural card height, no blank stretch. */
+.similarJobs{margin-top:24px}
+.similarJobs .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.similarJobs h2{color:#16233c;font-size:23px;margin:0}
+.similarJobs .jobGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.similarJobs .job{border:1px solid #e6e1d6!important;border-top:1px solid #e6e1d6!important;
+ border-radius:14px;box-shadow:none!important;padding:14px!important;gap:4px!important;background:#fff;
+ display:flex;flex-direction:column;min-height:0!important;height:auto!important}
+.similarJobs .job:hover{transform:none;box-shadow:none!important;border-color:#cfd8cc!important}
+.similarJobs .job h3{font-size:16px;line-height:1.3;color:#16233c;margin:0;min-height:0!important}
+.similarJobs .meta{color:#5d6675;font-size:13.5px;line-height:1.35;margin:0}
+.similarJobs .meta .jobPlace{min-height:0!important}
+.similarJobs .job .btn{margin-top:8px;background:#fff;color:#16233c;
+ border:1px solid #d9d4c8;padding:8px 14px;text-align:center;min-height:40px}
+.similarJobs .job .btn:hover{border-color:#16233c}
+
+/* Mobile apply bar sits above the bottom dock, never under it */
+.mobileApplyBar{background:rgba(255,255,255,.97)!important;color:#16233c;
+ border:1px solid #e6e1d6!important;backdrop-filter:blur(8px);
+ box-shadow:0 -8px 24px rgba(22,35,60,.14);border-radius:16px;padding:10px 12px}
+.mobileApplyBar b{color:#16233c;font-size:14px;line-height:1.3}
+.mobileApplyBar span{color:#5d6675;font-size:12.5px}
+.mobileApplyBar .btn{padding:12px 18px}
+
+@media(max-width:1023px){
+ .jobHero,.jobLayout{grid-template-columns:1fr}
+ .jobHero{gap:20px;padding:24px!important}
+ .applyCard{position:static}
+ .jobSide{position:static;grid-template-columns:1fr 1fr;align-items:start}
+ .similarJobs .jobGrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:980px){
+ .mobileApplyBar{display:flex;position:fixed;left:12px;right:12px;z-index:65;
+  bottom:calc(86px + env(safe-area-inset-bottom));align-items:center;
+  justify-content:space-between;gap:14px}
+ /* Footer follows main, so clearance lives in the footer, not a cream gap. */
+ .jobMain{padding-bottom:24px}
+ body.jobPage footer.siteFooter{padding-bottom:calc(178px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:640px){
+ .jobMain{padding:14px 14px 20px}
+ .jobHero{padding:20px 18px!important;border-radius:16px;gap:16px}
+ .jobHero h1{font-size:28px!important}
+ .jobCompany{font-size:15.5px}
+ .jobSummary{font-size:15px!important}
+ .jobFacts{grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:18px;padding-top:14px}
+ .jobFacts dd{font-size:14.5px}
+ .applyCard{padding:18px!important;border-radius:14px!important}
+ .jobLayout{margin-top:16px;gap:14px}
+ .jobArticle{padding:20px 18px;border-radius:16px}
+ .jobArticle section+section{margin-top:20px;padding-top:18px}
+ .jobArticle h2{font-size:19.5px!important}
+ .jobFold{margin-top:20px}
+ .jobFold>summary{font-size:16px;padding:13px 15px;min-height:52px}
+ .jobFoldBody{padding:2px 15px 15px}
+ .rmTable th{width:38%}
+ .eligGrid{grid-template-columns:1fr}
+ #eligCheck{width:100%}
+ .jobSide{grid-template-columns:1fr}
+ .similarJobs{margin-top:20px}
+ .similarJobs .head{margin-bottom:9px}
+ .similarJobs h2{font-size:21px}
+ .similarJobs .jobGrid{grid-template-columns:1fr;gap:10px}
+ .similarJobs .job{padding:13px!important}
+ .similarJobs .job h3{font-size:15.5px}
+ .howApply .applyPrimary{max-width:none}
+}
+@media(max-width:380px){
+ .jobHero h1{font-size:25px!important}
+ .jobActions button{font-size:12px}
+ .mobileApplyBar b{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .jobFold>summary::after{transition:none}
+}
+
+/* Constant WorkNaija Daily logo: exact homepage header treatment on every page. */
+header.top{background:rgba(246,241,231,.94)!important;backdrop-filter:blur(10px);border-bottom:1px solid #ddd3c0!important;box-shadow:none!important}
+header.top .brand,.brand{font-family:Fraunces,Georgia,serif!important;letter-spacing:-.03em!important;color:#0a1f33!important;font-weight:800!important}
+header.top .brand b,.brand b{color:#047857!important}
+header.top .logo,.brand .logo{width:38px!important;height:38px!important;flex:0 0 38px;border-radius:11px!important;background:#0a1f33!important;color:#fff!important;display:grid!important;place-items:center!important;font-family:Fraunces,Georgia,serif!important;font-size:22px!important;font-weight:800!important;box-shadow:inset 0 -3px 0 #34d399!important}
+header.top nav#mainNav.open .menuLogo{background:#0a1f33!important;color:#fff!important;box-shadow:inset 0 -3px 0 #34d399!important}
+header.top nav#mainNav.open .menuWordmark{color:#0a1f33!important}
+header.top nav#mainNav.open .menuWordmark b{color:#047857!important}
+.footerLogo{font-family:Fraunces,Georgia,serif!important;letter-spacing:-.03em!important;color:#fff!important;font-weight:800!important;font-size:19px!important}
+.footerLogo b{color:#34d399!important}
+.footerLogo .logo{width:38px!important;height:38px!important;flex:0 0 38px;border-radius:11px!important;background:#fff!important;color:#0a1f33!important;display:grid!important;place-items:center!important;font-family:Fraunces,Georgia,serif!important;font-size:22px!important;font-weight:800!important;box-shadow:inset 0 -3px 0 #34d399!important}
+@media(max-width:560px){header.top .brand,.brand{font-size:16px!important}}
+
