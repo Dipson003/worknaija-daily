@@ -122,7 +122,7 @@ function render(j) {
       ${j.licence ? `<p class="applyLicence"><b>Licence:</b> ${esc(j.licence)}</p>` : ''}
       ${applyButton}
       <p class="applyNote">${left!==null&&left<0?'This listing is expired. Do not apply through old links.':'Opens the employer application page in a new tab.'} Source: ${esc((()=>{try{return new URL(j.sourceUrl||j.applyUrl).hostname.replace(/^www\./,'')}catch(e){return 'not confirmed'}})())}.</p>
-      <button class="btn ghost tailorBtn" type="button" id="tailorCv">Check my CV against this job</button>
+      <button class="btn ghost tailorBtn" type="button" id="tailorCv">Check my CV against this job</button><button class="btn ghost tailorBtn" type="button" id="interviewJob">Practise interview for this job</button>
       <div class="jobActions">
         <button type="button" id="saveJob" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save job'}</button>
         <button type="button" id="shareJob">Share</button>
@@ -226,7 +226,7 @@ function render(j) {
       <section class="sideCard museCard">
         <h2>CV help for this job</h2>
         <p>Free Basic review marks missing keywords and weak bullets. Premium rewrite ₦3,000. Nothing is added that you cannot prove.</p>
-        <button class="btn accent" type="button" id="tailorCvSide">Check my CV against this job</button>
+        <button class="btn accent" type="button" id="tailorCvSide">Check my CV against this job</button><button class="btn ghost" type="button" id="interviewJobSide">Practise interview questions</button>
       </section>
     </aside>
   </div>
@@ -264,6 +264,9 @@ function render(j) {
   document.querySelector('#tailorCv')?.addEventListener('click', tailor);
   document.querySelector('#tailorCvSide')?.addEventListener('click', tailor);
   document.querySelector('#mobileTailor')?.addEventListener('click', tailor);
+  const interview = () => { localStorage.setItem('worknaijaInterviewTarget', JSON.stringify({jobId:j.id,title:j.title,company:j.company,category:j.category,location:j.location,licence:j.licence||'',salary:j.salaryDisplay||''})); location.href='/prepare-interview#practice'; };
+  document.querySelector('#interviewJob')?.addEventListener('click', interview);
+  document.querySelector('#interviewJobSide')?.addEventListener('click', interview);
 
   document.querySelector('#saveJob')?.addEventListener('click', event => {
     const savedJobs = new Set([].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]'),JSON.parse(localStorage.getItem('wn-saved')||'[]')).map(String));

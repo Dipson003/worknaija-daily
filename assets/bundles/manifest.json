@@ -560,8 +560,8 @@
       "sourceBytes": 127831
     },
     "js": {
-      "name": "js-a78494efbae8d5a5.js",
-      "hash": "a78494efbae8d5a5",
+      "name": "js-c7dc74c9f37b0605.js",
+      "hash": "c7dc74c9f37b0605",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -574,8 +574,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 142432,
-      "sourceBytes": 142404
+      "bytes": 143082,
+      "sourceBytes": 143054
     }
   },
   "post-job.html": {
@@ -617,8 +617,8 @@
   },
   "prepare-interview.html": {
     "css": {
-      "name": "css-3a44d724e8abf49c.css",
-      "hash": "3a44d724e8abf49c",
+      "name": "css-50cade62d0c4db2f.css",
+      "hash": "50cade62d0c4db2f",
       "files": [
         "assets/styles.css",
         "assets/interview.css",
@@ -637,12 +637,12 @@
         "assets/interview-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 133249,
-      "sourceBytes": 133233
+      "bytes": 135059,
+      "sourceBytes": 135043
     },
     "js": {
-      "name": "js-75bf883386c1d504.js",
-      "hash": "75bf883386c1d504",
+      "name": "js-6960b8a6207a2263.js",
+      "hash": "6960b8a6207a2263",
       "files": [
         "assets/interview.js",
         "assets/interview-compact.js",
@@ -654,8 +654,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 90772,
-      "sourceBytes": 90747
+      "bytes": 110151,
+      "sourceBytes": 110126
     }
   },
   "privacy.html": {

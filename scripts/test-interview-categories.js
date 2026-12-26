@@ -1,0 +1,7 @@
+'use strict';const assert=require('assert');const fs=require('fs');const path=require('path');
+const m=require('../assets/interview.js');const cats=Object.keys(m.CATEGORY_BANK);assert.strictEqual(cats.length,23);
+for(const c of cats){const qs=m.buildCategoryQuestions(c,{role:'Test Role',company:'Test Co',experience:'1-2',nysc:'yet',location:'Abeokuta',licence:'none yet',salary:'₦300,000'});assert.strictEqual(qs.length,9,c);for(const g of ['Technical','Behavioural','Licence and eligibility','Salary and location','Questions to ask employer'])assert(qs.some(q=>q.group===g),c+' '+g);assert(qs.every(q=>q.q&&q.why&&q.hint.includes('STAR')||q.group!=='Technical'));}
+const html=fs.readFileSync(path.join(__dirname,'../prepare-interview.html'),'utf8');for(const id of ['categorySelect','experienceSelect','nyscSelect','locationInput','licenceInput','salaryInput','generatedQuestions','generateQuestions'])assert(html.includes('id="'+id+'"'),id);assert.strictEqual((html.match(/<option value="(Medicine|Law|Engineering|Finance|Tech|Education|Government|NGO|Creative|Sales|HR|Logistics|Hospitality|Agriculture|Energy|Real Estate|Customer|Operations|Remote|Relocation|Internships|Freelance|Executive)/g)||[]).length,23);
+assert(fs.readFileSync(path.join(__dirname,'../assets/job.js'),'utf8').includes('worknaijaInterviewTarget'));
+assert(fs.readFileSync(path.join(__dirname,'../api/_lib/seo.js'),'utf8').includes('/prepare-interview?category='));
+console.log('Interview category tests passed: 23 banks, 9 questions each, setup and job prefill');

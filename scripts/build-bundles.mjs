@@ -4,7 +4,8 @@ import crypto from 'node:crypto';
 const root = process.cwd();
 const outDir = path.join(root, 'assets/bundles');
 fs.mkdirSync(outDir, {recursive:true});
-const manifest = {};
+const manifestPath = path.join(outDir,'manifest.json');
+const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath,'utf8')) : {};
 function localAssets(html, kind) {
   const re = kind === 'css'
     ? /<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>|<link\b[^>]*href="([^"]+)"[^>]*rel="stylesheet"[^>]*>/g
@@ -31,9 +32,17 @@ function bundle(page, kind, assets) {
 }
 for (const page of fs.readdirSync(root).filter(f=>f.endsWith('.html')).sort()) {
   let html = fs.readFileSync(path.join(root,page),'utf8');
+  const previous = manifest[page] || {};
   manifest[page] = {};
   for (const kind of ['css','js']) {
-    const assets = localAssets(html, kind);
+    let assets = localAssets(html, kind);
+    if (!assets.length && previous[kind]?.files?.length) {
+      assets = previous[kind].files.map(file => ({tag:'', href:file, file}));
+      const b = bundle(page, kind, assets);
+      manifest[page][kind] = b;
+      if (b) html = html.replace(new RegExp('/assets/bundles/'+kind+'-[a-f0-9]+\.'+kind), '/assets/bundles/'+b.name);
+      continue;
+    }
     const b = bundle(page, kind, assets);
     manifest[page][kind] = b;
     if (!b) continue;
