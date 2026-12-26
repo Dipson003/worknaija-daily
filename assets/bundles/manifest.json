@@ -13,16 +13,16 @@
       "sourceBytes": 38314
     },
     "js": {
-      "name": "js-1c22207c670fd98f.js",
-      "hash": "1c22207c670fd98f",
+      "name": "js-2b7cd5dff4a1522d.js",
+      "hash": "2b7cd5dff4a1522d",
       "files": [
         "assets/auth-config.js",
         "assets/admin.js",
         "assets/service-pages.js",
         "assets/all-compact.js"
       ],
-      "bytes": 83538,
-      "sourceBytes": 83528
+      "bytes": 83805,
+      "sourceBytes": 83795
     }
   },
   "alerts.html": {
@@ -73,8 +73,8 @@
       "sourceBytes": 188995
     },
     "js": {
-      "name": "js-1e08eaea30ed33f7.js",
-      "hash": "1e08eaea30ed33f7",
+      "name": "js-41714ff55438ce34.js",
+      "hash": "41714ff55438ce34",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -86,14 +86,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 104518,
-      "sourceBytes": 104493
+      "bytes": 104785,
+      "sourceBytes": 104760
     }
   },
   "cv-studio.html": {
     "css": {
-      "name": "css-bdeae93fbfbf8a2b.css",
-      "hash": "bdeae93fbfbf8a2b",
+      "name": "css-a437eef8f7e88006.css",
+      "hash": "a437eef8f7e88006",
       "files": [
         "assets/styles.css",
         "assets/cv-studio.css",
@@ -110,12 +110,12 @@
         "assets/cv-match.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 121667,
-      "sourceBytes": 121653
+      "bytes": 122831,
+      "sourceBytes": 122817
     },
     "js": {
-      "name": "js-7fb5f567b7632a6f.js",
-      "hash": "7fb5f567b7632a6f",
+      "name": "js-db0850e5197b882a.js",
+      "hash": "db0850e5197b882a",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -129,8 +129,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 133115,
-      "sourceBytes": 133084
+      "bytes": 133519,
+      "sourceBytes": 133488
     }
   },
   "employers.html": {
@@ -180,8 +180,8 @@
       "sourceBytes": 184537
     },
     "js": {
-      "name": "js-55fd8a9dcdeedd91.js",
-      "hash": "55fd8a9dcdeedd91",
+      "name": "js-1f2c3f551638306f.js",
+      "hash": "1f2c3f551638306f",
       "files": [
         "assets/data.js",
         "assets/data.js",
@@ -193,8 +193,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 163432,
-      "sourceBytes": 163407
+      "bytes": 163699,
+      "sourceBytes": 163674
     }
   },
   "find-jobs.html": {
@@ -245,8 +245,8 @@
       "sourceBytes": 188995
     },
     "js": {
-      "name": "js-1e08eaea30ed33f7.js",
-      "hash": "1e08eaea30ed33f7",
+      "name": "js-41714ff55438ce34.js",
+      "hash": "41714ff55438ce34",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -258,8 +258,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 104518,
-      "sourceBytes": 104493
+      "bytes": 104785,
+      "sourceBytes": 104760
     }
   },
   "government-tracker.html": {
@@ -312,8 +312,8 @@
       "sourceBytes": 200421
     },
     "js": {
-      "name": "js-5c94aff776f03832.js",
-      "hash": "5c94aff776f03832",
+      "name": "js-58f1d3cc90b1a60e.js",
+      "hash": "58f1d3cc90b1a60e",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -326,8 +326,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 110999,
-      "sourceBytes": 110971
+      "bytes": 111266,
+      "sourceBytes": 111238
     }
   },
   "graduate-nysc.html": {
@@ -378,8 +378,8 @@
       "sourceBytes": 188995
     },
     "js": {
-      "name": "js-1e08eaea30ed33f7.js",
-      "hash": "1e08eaea30ed33f7",
+      "name": "js-41714ff55438ce34.js",
+      "hash": "41714ff55438ce34",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -391,8 +391,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 104518,
-      "sourceBytes": 104493
+      "bytes": 104785,
+      "sourceBytes": 104760
     }
   },
   "index.html": {
@@ -450,8 +450,8 @@
       "sourceBytes": 206928
     },
     "js": {
-      "name": "js-9fbb2ad435472c93.js",
-      "hash": "9fbb2ad435472c93",
+      "name": "js-13452cfa80c5d7c2.js",
+      "hash": "13452cfa80c5d7c2",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -468,8 +468,8 @@
         "assets/editorial.js",
         "assets/tools-carousel.js"
       ],
-      "bytes": 162682,
-      "sourceBytes": 162642
+      "bytes": 162949,
+      "sourceBytes": 162909
     }
   },
   "job-match.html": {
@@ -519,8 +519,8 @@
       "sourceBytes": 184537
     },
     "js": {
-      "name": "js-a7c4545184a09d90.js",
-      "hash": "a7c4545184a09d90",
+      "name": "js-ede59762bd6a7575.js",
+      "hash": "ede59762bd6a7575",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -533,8 +533,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 106766,
-      "sourceBytes": 106738
+      "bytes": 107033,
+      "sourceBytes": 107005
     }
   },
   "job.html": {
@@ -560,8 +560,8 @@
       "sourceBytes": 127831
     },
     "js": {
-      "name": "js-c7dc74c9f37b0605.js",
-      "hash": "c7dc74c9f37b0605",
+      "name": "js-74994ee36acf3867.js",
+      "hash": "74994ee36acf3867",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -574,8 +574,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 143082,
-      "sourceBytes": 143054
+      "bytes": 143349,
+      "sourceBytes": 143321
     }
   },
   "post-job.html": {
@@ -598,8 +598,8 @@
       "sourceBytes": 102253
     },
     "js": {
-      "name": "js-1e2d9eba65004b5a.js",
-      "hash": "1e2d9eba65004b5a",
+      "name": "js-a464f0e38d7dc781.js",
+      "hash": "a464f0e38d7dc781",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -611,14 +611,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 116920,
-      "sourceBytes": 116895
+      "bytes": 117187,
+      "sourceBytes": 117162
     }
   },
   "prepare-interview.html": {
     "css": {
-      "name": "css-50cade62d0c4db2f.css",
-      "hash": "50cade62d0c4db2f",
+      "name": "css-43e557f49212c96c.css",
+      "hash": "43e557f49212c96c",
       "files": [
         "assets/styles.css",
         "assets/interview.css",
@@ -637,12 +637,12 @@
         "assets/interview-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 135059,
-      "sourceBytes": 135043
+      "bytes": 136460,
+      "sourceBytes": 136444
     },
     "js": {
-      "name": "js-6960b8a6207a2263.js",
-      "hash": "6960b8a6207a2263",
+      "name": "js-a62f44f8f57533de.js",
+      "hash": "a62f44f8f57533de",
       "files": [
         "assets/interview.js",
         "assets/interview-compact.js",
@@ -654,8 +654,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 110151,
-      "sourceBytes": 110126
+      "bytes": 110559,
+      "sourceBytes": 110534
     }
   },
   "privacy.html": {
@@ -705,8 +705,8 @@
       "sourceBytes": 184537
     },
     "js": {
-      "name": "js-c7101b895a12d9ad.js",
-      "hash": "c7101b895a12d9ad",
+      "name": "js-8ab51cc72ddc8a94.js",
+      "hash": "8ab51cc72ddc8a94",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -717,8 +717,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 92734,
-      "sourceBytes": 92712
+      "bytes": 93001,
+      "sourceBytes": 92979
     }
   },
   "salary-intelligence.html": {
@@ -769,8 +769,8 @@
       "sourceBytes": 187197
     },
     "js": {
-      "name": "js-dfaeb3785d5ba6a4.js",
-      "hash": "dfaeb3785d5ba6a4",
+      "name": "js-14e2abca759d3547.js",
+      "hash": "14e2abca759d3547",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -783,8 +783,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 111564,
-      "sourceBytes": 111536
+      "bytes": 111831,
+      "sourceBytes": 111803
     }
   },
   "scam-checker.html": {
@@ -835,8 +835,8 @@
       "sourceBytes": 187197
     },
     "js": {
-      "name": "js-b4d61771b5186541.js",
-      "hash": "b4d61771b5186541",
+      "name": "js-b8f5f82c6874103f.js",
+      "hash": "b8f5f82c6874103f",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -851,8 +851,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 136281,
-      "sourceBytes": 136247
+      "bytes": 136548,
+      "sourceBytes": 136514
     }
   },
   "verification.html": {
@@ -902,8 +902,8 @@
       "sourceBytes": 184537
     },
     "js": {
-      "name": "js-1e08eaea30ed33f7.js",
-      "hash": "1e08eaea30ed33f7",
+      "name": "js-41714ff55438ce34.js",
+      "hash": "41714ff55438ce34",
       "files": [
         "assets/data.js",
         "assets/hamburger-menu.js",
@@ -915,8 +915,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 104518,
-      "sourceBytes": 104493
+      "bytes": 104785,
+      "sourceBytes": 104760
     }
   }
 }

@@ -69,6 +69,12 @@ if(page==="privacy"){
     });
   }
 }
+if(page==="cv-studio"){
+  /* Packages stay open on desktop, fold on phone/tablet so the
+     request form is not followed by a long price list. */
+  var pkg=q("main .cvPageAside .cvAsideBlock");
+  if(pkg)fold(pkg,headingText(pkg,"Packages"),window.innerWidth>760);
+}
 if(page==="cv-studio"||page==="post-job"){
   /* Form stays open. Aside guidance and package panels fold. */
   qa("main aside .panel, main aside.panel").forEach(function(p){

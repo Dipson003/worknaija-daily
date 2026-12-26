@@ -91,10 +91,11 @@ function render(r){
  grid.append(chips('Evidence found in your CV',r.found,'found','No advert requirement was clearly evidenced yet.'),
  chips('Missing or weak',r.missing,'missing','No major listed requirement is missing from the pasted CV.'));
  result.appendChild(grid);
+ const fold=el('details',null,'instantFold');fold.appendChild(el('summary','ATS readability and rewrite preview'));result.appendChild(fold);
  const ats=el('section',null,'instantAts');ats.appendChild(el('h3','ATS readability'));
  r.atsChecks.forEach(([label,ok,fix])=>{const row=el('div',null,'instantAtsRow '+(ok?'pass':'warn'));row.append(el('b',ok?'Pass':'Fix'),el('span',label+(ok?'':' — '+fix)));ats.appendChild(row)});
- result.appendChild(ats);
- if(r.rewrite){const rw=el('section',null,'instantRewrite');rw.append(el('h3','One rewrite preview'),el('p','Before','instantEyebrow'),el('blockquote',r.rewrite.before),el('p','After, using only your supplied facts','instantEyebrow'),el('blockquote',r.rewrite.after,'after'));result.appendChild(rw)}
+ fold.appendChild(ats);
+ if(r.rewrite){const rw=el('section',null,'instantRewrite');rw.append(el('h3','One rewrite preview'),el('p','Before','instantEyebrow'),el('blockquote',r.rewrite.before),el('p','After, using only your supplied facts','instantEyebrow'),el('blockquote',r.rewrite.after,'after'));fold.appendChild(rw)}
  const next=el('div',null,'instantNext');
  next.append(el('p','Want the full CV fixed against this advert?'),el('a','Premium CV rewrite ₦3,000','instantNextBtn'));
  next.lastChild.href='#cv-studio';next.lastChild.addEventListener('click',()=>{const p=$('#cvPackage');if(p)p.value='premium';const t=$('#cvText'),d=$('#jobDesc');if(t&&!t.value)t.value=cvEl.value;if(d&&!d.value)d.value=adEl.value;});

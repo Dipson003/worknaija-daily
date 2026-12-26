@@ -1,0 +1,1970 @@
+/* WorkNaija Daily live verified jobs. Checked 25-26 Dec 2026.
+   Every listing below is a real vacancy verified on the official employer
+   careers page or trusted ATS in sourceUrl. Apply only through applyUrl.
+   Salary, deadline and licence are shown exactly as stated by the employer;
+   where the employer did not state them, the listing says so plainly. */
+window.WORKNAIJA_UPDATED = "2026-12-26";
+window.WORKNAIJA_CATEGORIES = [{"name": "Medicine Healthcare Nursing Pharmacy", "desc": "Doctors, nurses, pharmacists, lab and hospital roles"}, {"name": "Law Legal", "desc": "Lawyers, legal officers, compliance and paralegal"}, {"name": "Engineering Construction", "desc": "Civil, electrical, mechanical, site and project roles"}, {"name": "Finance Accounting Banking", "desc": "Accountants, bankers, auditors, finance and insurance"}, {"name": "Tech Software Data AI", "desc": "Software, data, product, support and AI roles"}, {"name": "Education", "desc": "Teachers, lecturers, admissions and EdTech"}, {"name": "Government Public Service", "desc": "Federal, state, agency and public sector"}, {"name": "NGO Development", "desc": "Programme, M&E, grants and humanitarian"}, {"name": "Creative Media Design", "desc": "Content, video, design, social and brand"}, {"name": "Sales Marketing", "desc": "Sales, BD, growth and marketing"}, {"name": "HR Admin", "desc": "Human resources, admin and executive support"}, {"name": "Logistics Procurement Supply Chain", "desc": "Fleet, warehouse, procurement and supply"}, {"name": "Hospitality Tourism", "desc": "Hotels, restaurants, travel and events"}, {"name": "Agriculture", "desc": "Farm, agro processing and extension"}, {"name": "Energy Oil Gas", "desc": "Oil, gas, power and renewables"}, {"name": "Real Estate", "desc": "Property, facilities and construction sales"}, {"name": "Customer Service", "desc": "Support, success and call centre"}, {"name": "Operations", "desc": "Operations, project and business management"}, {"name": "Remote Worldwide", "desc": "Remote jobs open to Nigeria and worldwide"}, {"name": "Relocation Sponsorship", "desc": "Visa sponsorship and relocation roles"}, {"name": "Internships Graduate Trainee", "desc": "NYSC, graduate trainee and internships"}, {"name": "Freelance Contract", "desc": "Contract, gig and consulting"}, {"name": "Executive Leadership", "desc": "Manager, head, director and C level"}];
+window.WORKNAIJA_JOBS = [
+ {
+  "id": 1,
+  "title": "Nutrition Specialist (Diets and Practices), NO-3",
+  "company": "UNICEF Nigeria",
+  "location": "Abuja, Nigeria",
+  "category": "Medicine Healthcare Nursing Pharmacy",
+  "type": "Contract",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": "2026-12-28",
+  "posted": "2026-12-16",
+  "licence": "",
+  "experience": "Minimum 5 years nutrition programming",
+  "education": "Advanced university degree in nutrition, public health or related field",
+  "summary": "Technical and programme support to improve diets and nutrition practices for children, adolescents and women, with focus on the First 1,000 Days.",
+  "description": "Working under the Nutrition Manager, the specialist supports design, implementation, monitoring and scale-up of evidence-based nutrition interventions across health, food and social protection systems. The role works with government and partners on maternal and child nutrition, complementary feeding, fortification and food systems.",
+  "responsibilities": [
+   "Support nutrition programme development and planning",
+   "Support implementation, monitoring and delivery of results",
+   "Provide technical support to nutrition interventions",
+   "Strengthen enabling food systems and access to nutritious diets",
+   "Build advocacy, coordination and partnerships",
+   "Support knowledge management, innovation and capacity building"
+  ],
+  "requirements": [
+   "Advanced degree in nutrition, public health nutrition, public health, food systems or related field",
+   "Minimum 5 years progressively responsible nutrition programming experience",
+   "Experience with maternal and child nutrition, complementary feeding or food systems",
+   "Experience working with government and partners",
+   "Strong analytical, partnership and communication skills",
+   "Proficiency in English"
+  ],
+  "benefits": [
+   "Attractive compensation and benefits package per UNICEF terms",
+   "Paid parental leave and reasonable accommodation"
+  ],
+  "applyUrl": "https://careers.pageuppeople.com/671/ci/en-us/job/597618",
+  "sourceUrl": "https://careers.pageuppeople.com/671/ci/en-us/job/597618",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "nutrition-specialist-diets-and-practices-no-3-unicef-nigeria"
+ },
+ {
+  "id": 2,
+  "title": "Postdoctoral Scientist, Feed and Forage Technologies",
+  "company": "International Livestock Research Institute (ILRI)",
+  "location": "Abuja, Nigeria",
+  "category": "Agriculture",
+  "type": "Contract",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Competitive international package, amount not stated",
+  "deadline": "2026-12-30",
+  "posted": "2026-12-24",
+  "licence": "",
+  "experience": "PhD awarded within last 4 years",
+  "education": "PhD in forage, animal nutrition, agronomy or related field",
+  "summary": "Lead deployment of improved forage, cassava-peel feed and black soldier fly technologies for youth-led feed enterprises in Nigeria.",
+  "description": "ILRI's REAP programme helps young people, especially young women, build work in sustainable feed and livestock value chains. This scientist turns proven feed technologies into practical training, standards and businesses with farmers, millers, universities and partners.",
+  "responsibilities": [
+   "Lead technical rollout of HQCP, BSFL and forage technologies",
+   "Design hands-on training for youth enterprises",
+   "Adapt feeding advice to Nigeria agro-ecological zones",
+   "Create training materials, protocols and scalable business models",
+   "Track jobs and income outcomes and publish research and policy briefs"
+  ],
+  "requirements": [
+   "PhD awarded within last 4 years in a relevant field",
+   "Hands-on HQCP, BSFL or forage experience",
+   "Knowledge of Nigerian livestock and feed systems",
+   "Experience training youth or women and running field trials",
+   "Peer-reviewed publications and statistics skills"
+  ],
+  "benefits": [
+   "Pension, medical and life insurance",
+   "Education, housing, security and relocation allowances"
+  ],
+  "applyUrl": "https://ilri.simplicant.com/jobs/63156-postdoctoral-scientist-feed-and-forage-technologies-feed-expert/detail",
+  "sourceUrl": "https://ilri.simplicant.com/jobs/63156-postdoctoral-scientist-feed-and-forage-technologies-feed-expert/detail",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "postdoctoral-scientist-feed-and-forage-technologies-international-livestock-research-institute-ilri"
+ },
+ {
+  "id": 3,
+  "title": "Senior Product Manager",
+  "company": "GiveDirectly",
+  "location": "Remote, Nigeria eligible",
+  "category": "Remote Worldwide",
+  "type": "Remote",
+  "workMode": "Remote",
+  "salary": 0,
+  "salaryDisplay": "Nigeria pay shared at screening",
+  "deadline": "2027-01-21",
+  "posted": "2026-12-18",
+  "licence": "",
+  "experience": "5+ years software product management",
+  "education": "No specific degree stated",
+  "summary": "Build remote enrolment, verification, anti-fraud, case-management and payments capabilities for a cash-delivery platform. Nigeria is explicitly listed among priority hiring countries.",
+  "description": "GiveDirectly sends money directly to people in extreme poverty. You will own platform product vision and roadmap with engineers and field teams, designing for users with low literacy, limited connectivity or no ID. At least 3 hours overlap with East Africa Time and US Eastern Time is required.",
+  "responsibilities": [
+   "Define product vision for platform components",
+   "Own roadmap for KYC, fraud, payments, survey and case tools",
+   "Set quarterly goals and success metrics",
+   "Lead discovery, PRDs, prototypes and launch",
+   "Align programmes, audit, safeguarding, engineering and field teams"
+  ],
+  "requirements": [
+   "5+ years software product management",
+   "3+ years on technical, workflow or API products shipped to production",
+   "Strong technical fluency in architecture, APIs and data models",
+   "Data-driven prioritisation and influence without authority",
+   "Depth in identity, KYC, fraud, payments or messaging products"
+  ],
+  "benefits": [
+   "Benefits stipend",
+   "15% bonus index, amounts vary by location"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/privategdcareers/jobs/4765959005",
+  "sourceUrl": "https://job-boards.greenhouse.io/privategdcareers/jobs/4765959005",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "senior-product-manager-givedirectly"
+ },
+ {
+  "id": 4,
+  "title": "Senior Developer (Interweave)",
+  "company": "Humber Teaching NHS Foundation Trust",
+  "location": "Hull, United Kingdom",
+  "category": "Relocation Sponsorship",
+  "type": "Relocation",
+  "workMode": "Flexible, home or remote working",
+  "salary": 0,
+  "salaryDisplay": "£49,387 to £56,515 per year",
+  "deadline": "2027-01-07",
+  "posted": "2026-12-24",
+  "licence": "UK Skilled Worker sponsorship applications welcome",
+  "experience": "Senior-level development experience",
+  "education": "Degree-level qualification or equivalent experience",
+  "summary": "Design and build secure, scalable NHS data products, APIs and integrations for the shared care record. The advert welcomes applicants who require Skilled Worker sponsorship.",
+  "description": "Lead Interweave products from discovery and prototyping to production, modernising applications that connect clinical and operational users with data and analytical tools, while improving testing, documentation and engineering practice. Sponsorship depends on offer, occupation code and visa eligibility. Never pay for a Certificate of Sponsorship.",
+  "responsibilities": [
+   "Develop and maintain Interweave apps with Node.js, JavaScript, Python and TypeScript",
+   "Own full software lifecycle and code reviews",
+   "Work with clinical and operational stakeholders on priorities",
+   "Maintain live services, monitoring and incident resolution",
+   "Manage CI/CD releases, Docker and GitHub DevOps"
+  ],
+  "requirements": [
+   "Degree-level qualification or equivalent developer experience",
+   "APIs and microservices experience, ideally Node.js",
+   "Large-database design and querying with SQL or Postgres",
+   "Continuous delivery experience",
+   "Autonomous working and coaching junior staff"
+  ],
+  "benefits": [
+   "NHS Agenda for Change Band 7 salary",
+   "Enhanced leave and health and wellbeing support"
+  ],
+  "applyUrl": "https://www.jobs.nhs.uk/candidate/jobadvert/C9338-26-00083",
+  "sourceUrl": "https://www.jobs.nhs.uk/candidate/jobadvert/C9338-26-00083",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "senior-developer-interweave-humber-teaching-nhs-foundation-trust"
+ },
+ {
+  "id": 5,
+  "title": "Organic Growth Manager",
+  "company": "Renmoney",
+  "location": "Lagos, Nigeria",
+  "category": "Sales Marketing",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-21",
+  "licence": "",
+  "experience": "6+ years SEO experience",
+  "education": "Not stated",
+  "summary": "Own SEO, GEO/AEO and app-store growth to convert organic visibility into installs, loan applications and savings sign-ups.",
+  "description": "This role leads technical SEO, search content, AI-search visibility, authority building and ASO across Google Play, the App Store and Renmoney website. Success is measured by acquisition and conversion, not traffic alone.",
+  "responsibilities": [
+   "Own technical SEO, crawlability, indexing, schema and Core Web Vitals",
+   "Lead keyword, search-intent and topic-cluster content strategy",
+   "Run GEO and AEO audits across AI search platforms",
+   "Lead link acquisition and digital PR authority building",
+   "Own ASO metadata, experiments, ratings and conversion"
+  ],
+  "requirements": [
+   "6+ years SEO experience, fintech or consumer app preferred",
+   "Proven technical SEO, ideally including migration or redesign",
+   "Hands-on ASO on Google Play and App Store",
+   "Practical GEO and AEO experience",
+   "Semrush or Ahrefs, Screaming Frog, GA4, GTM and Looker Studio"
+  ],
+  "benefits": [
+   "Opportunity to shape organic strategy",
+   "Collaborative flat structure"
+  ],
+  "applyUrl": "https://apply.workable.com/renmoney/j/7633B2A1CD/apply",
+  "sourceUrl": "https://apply.workable.com/renmoney/jobs/view/7633B2A1CD.md",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "organic-growth-manager-renmoney"
+ },
+ {
+  "id": 6,
+  "title": "Education Officer II (GL 08)",
+  "company": "Kaduna State Universal Basic Education Board (KadSUBEB)",
+  "location": "Kaduna State, Nigeria",
+  "category": "Education",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Grade Level 08, amount not stated",
+  "deadline": "2027-01-03",
+  "posted": "2026-12-21",
+  "licence": "TRCN certificate is an added advantage",
+  "experience": "Not stated",
+  "education": "B.Ed. from an accredited institution",
+  "summary": "Graduate teacher cadre in Kaduna 10,000-teacher recruitment for public basic education schools across 23 LGAs. Application is free.",
+  "description": "Successful candidates will teach in Kaduna public basic schools and progress through screening and CBT stages managed on the KadSUBEB portal. Applicants choose cadre, preferred LGA, ward, schools and CBT centre during application.",
+  "responsibilities": [
+   "Teach assigned classes in a public basic education school",
+   "Prepare lessons and assess learners",
+   "Keep class and learner records",
+   "Support school and board programmes",
+   "Take part in screening, CBT and deployment processes"
+  ],
+  "requirements": [
+   "B.Ed. from an accredited, reputable institution",
+   "NYSC discharge certificate",
+   "Age 40 or below",
+   "Computer literate",
+   "TRCN certificate is an advantage"
+  ],
+  "benefits": [
+   "Public service appointment per Kaduna State terms"
+  ],
+  "applyUrl": "https://portal.subeb.kdsg.gov.ng/",
+  "sourceUrl": "https://recruitment.kdsg.gov.ng/",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "education-officer-ii-gl-08-kaduna-state-universal-basic-education-board-kadsubeb"
+ },
+ {
+  "id": 7,
+  "title": "Supply Chain Officer (NOB)",
+  "company": "World Food Programme",
+  "location": "Maiduguri, Nigeria",
+  "category": "Logistics Procurement Supply Chain",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": "2026-12-27",
+  "posted": "2026-12-14",
+  "licence": "",
+  "experience": "3 years with advanced degree or 5 years with first degree",
+  "education": "Advanced or first degree in Supply Chain, Engineering, Economics, Business or Logistics",
+  "summary": "Humanitarian supply-chain officer planning and coordinating field operations for timely, cost-effective food assistance and partner services.",
+  "description": "Based in Maiduguri and reporting to the Head of Area Office, the role covers transport, dispatches, CBT retail support, inventory controls, risk mitigation and emergency operations. It also supports Logistics Sector coordination, reporting and capacity strengthening.",
+  "responsibilities": [
+   "Plan and oversee timely, efficient food-assistance delivery",
+   "Support CBT retail operations and market price monitoring",
+   "Coordinate transport, dispatches, deliveries and returns",
+   "Ensure internal controls, documentation and audit readiness",
+   "Identify and mitigate supply-chain and commodity-loss risks"
+  ],
+  "requirements": [
+   "Advanced degree with 3 years managerial experience, or first degree with 5 years",
+   "Fluency in English",
+   "Experience coordinating end-to-end supply-chain operations",
+   "Analytical, stakeholder-coordination and risk-management skills"
+  ],
+  "benefits": [
+   "Attractive compensation package per vacancy terms",
+   "Training, coaching, mentorship and internal mobility"
+  ],
+  "applyUrl": "https://wfp.wd3.myworkdayjobs.com/job_openings/job/Maiduguri-Nigeria-The-Federal-RepO/Supply-Chain-Officer--NOB--Maiduguri_JR129260",
+  "sourceUrl": "https://wfp.wd3.myworkdayjobs.com/job_openings/job/Maiduguri-Nigeria-The-Federal-RepO/Supply-Chain-Officer--NOB--Maiduguri_JR129260",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "supply-chain-officer-nob-world-food-programme"
+ },
+ {
+  "id": 8,
+  "title": "Coordinator, Research Learning and Evaluation",
+  "company": "TaRL Africa",
+  "location": "Kaduna, Nigeria",
+  "category": "Education",
+  "type": "Full time",
+  "workMode": "Kaduna based with field travel",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": "2027-01-10",
+  "posted": "2026-12-24",
+  "licence": "",
+  "experience": "Minimum 5 years research experience",
+  "education": "Bachelor degree in Economics, Public Policy, Education or related quantitative field",
+  "summary": "Education research coordinator leading rigorous studies of foundational learning programmes in Nigeria, especially Kaduna.",
+  "description": "About half the role supports an evaluation of two Teaching at the Right Level models in grades 1 to 3 across 150 Kaduna schools, with further work on out-of-school children research. The coordinator manages research design, field data quality, analysis and evidence sharing with government and academic partners.",
+  "responsibilities": [
+   "Lead implementation of a large randomised trial in Nigeria",
+   "Handle ethics applications, field plans and data-flow plans",
+   "Develop and pilot assessments and surveys",
+   "Oversee data collection, high-frequency checks and cleaning in Stata or R",
+   "Analyse data and write reports and presentations"
+  ],
+  "requirements": [
+   "Bachelor degree in a quantitative field, Master degree advantageous",
+   "Minimum 5 years research-focused work, preferably education research",
+   "Quantitative and RCT design and implementation experience",
+   "Stata or R proficiency required",
+   "Nigeria experience required, Hausa an advantage"
+  ],
+  "benefits": [
+   "No recruitment fees charged by employer"
+  ],
+  "applyUrl": "https://teachingattherightlevel.bamboohr.com/careers/121",
+  "sourceUrl": "https://teachingattherightlevel.bamboohr.com/careers/121",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "coordinator-research-learning-and-evaluation-tarl-africa"
+ },
+ {
+  "id": 9,
+  "title": "2027 Management Trainee Programme",
+  "company": "Chemical and Allied Products Plc (CAP Plc)",
+  "location": "Lagos, Nigeria",
+  "category": "Internships Graduate Trainee",
+  "type": "Internship",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": "2027-01-05",
+  "posted": "2026-12-22",
+  "licence": "",
+  "experience": "At least 2 years work experience including NYSC",
+  "education": "Bachelor degree minimum Second Class Upper or HND Upper Credit",
+  "summary": "One-year structured rotations, mentoring and real business projects to develop CAP next generation of leaders.",
+  "description": "CAP, a UAC of Nigeria subsidiary and AkzoNobel technology licensee, recruits young graduates to build technical, commercial and leadership capability across its paints and coatings business.",
+  "responsibilities": [
+   "Rotate across business functions",
+   "Complete structured learning and professional development",
+   "Deliver practical assignments and real business projects",
+   "Learn from mentors and experienced staff",
+   "Build technical, commercial and leadership skills"
+  ],
+  "requirements": [
+   "Bachelor degree minimum Second Class Upper or HND Upper Credit",
+   "At least 2 years work experience including NYSC",
+   "Not older than 26 as at April 2027",
+   "Postgraduate degree is an advantage"
+  ],
+  "benefits": [
+   "Structured graduate development and mentoring"
+  ],
+  "applyUrl": "https://mt2027.capplc.com/",
+  "sourceUrl": "https://mt2027.capplc.com/",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "2027-management-trainee-programme-chemical-and-allied-products-plc-cap-plc"
+ },
+ {
+  "id": 10,
+  "title": "ICT and Digital Technology Staff, ZITDA",
+  "company": "Zamfara State Government",
+  "location": "Zamfara State, Nigeria",
+  "category": "Government Public Service",
+  "type": "Full time",
+  "workMode": "Zamfara based",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": "2026-12-31",
+  "posted": "2026-12-22",
+  "licence": "",
+  "experience": "Per vacancy on portal",
+  "education": "Relevant ICT or digital qualification, level per vacancy",
+  "summary": "Zamfara Information Technology Development Agency hiring within a 269+ post recruitment across six state MDAs, with 73 ZITDA places.",
+  "description": "ZITDA vacancies cover software, networking, cybersecurity, AI and data, cloud, databases, UI/UX and digital media. Applicants select the MDA and specific vacancy on the official state e-recruitment portal and must meet that listing discipline requirements. Check the exact vacancy on the portal before applying.",
+  "responsibilities": [
+   "Build and support state software and digital services",
+   "Maintain networks, systems and cloud infrastructure",
+   "Protect systems through cybersecurity and compliance work",
+   "Manage data, databases and analytics",
+   "Provide ICT support, training and digital media support"
+  ],
+  "requirements": [
+   "Qualification in a relevant ICT discipline for the chosen stream",
+   "Meet the exact vacancy requirements on the portal",
+   "Submit genuine credentials through the official portal only"
+  ],
+  "benefits": [
+   "State public service terms per vacancy"
+  ],
+  "applyUrl": "https://recruitment.zamfara.gov.ng",
+  "sourceUrl": "https://recruitment.zamfara.gov.ng",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "ict-and-digital-technology-staff-zitda-zamfara-state-government"
+ },
+ {
+  "id": 11,
+  "title": "Enhanced Problem-Solving Engineer",
+  "company": "Renaissance Africa Energy Company Limited",
+  "location": "Port Harcourt, Nigeria",
+  "category": "Energy Oil Gas",
+  "type": "Full time",
+  "workMode": "On site with site travel",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": "2026-12-31",
+  "posted": "2026-12-21",
+  "licence": "",
+  "experience": "Typically 5+ years oil and gas",
+  "education": "Degree in Engineering, Science or related technical field",
+  "summary": "Lead root-cause investigations into production losses, equipment failures and safety threats across upstream, processing and export assets.",
+  "description": "Join the Enhanced Problem Solving Team applying structured causal analysis across wells, flow stations, gas plants, pipelines, offshore assets and support operations to improve reliability, safety and production.",
+  "responsibilities": [
+   "Lead multidisciplinary causal investigations",
+   "Define scope and secure leadership endorsement",
+   "Develop risk-based improvement plans",
+   "Monitor corrective actions and verify effectiveness",
+   "Use Power BI and analytics and share lessons across assets"
+  ],
+  "requirements": [
+   "Degree in Engineering, Science or related field",
+   "Typically 5+ years in production, reliability, maintenance or operations",
+   "Causal-learning and root-cause skills",
+   "Power BI, Power Apps, SAP or CMMS proficiency",
+   "Willingness to travel at short notice"
+  ],
+  "benefits": [
+   "Employer states it never requests payment for training or job offers"
+  ],
+  "applyUrl": "https://renaissanceafricacom.careers.flair.hr/positions/a2dTY000009LWCbYAO",
+  "sourceUrl": "https://renaissanceafricacom.careers.flair.hr/positions/a2dTY000009LWCbYAO",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "enhanced-problem-solving-engineer-renaissance-africa-energy-company-limited"
+ },
+ {
+  "id": 12,
+  "title": "Administrative Assistant, ESGBV",
+  "company": "International IDEA",
+  "location": "Abuja, Nigeria",
+  "category": "NGO Development",
+  "type": "Contract",
+  "workMode": "Abuja office based",
+  "salary": 0,
+  "salaryDisplay": "990 monthly gross, currency not stated",
+  "deadline": "2027-01-17",
+  "posted": "2026-12-23",
+  "licence": "Must be legally authorised to live and work in Nigeria",
+  "experience": "Minimum 3 years project logistics",
+  "education": "OND minimum, degree advantageous",
+  "summary": "Administration and logistics support for the EU Support to End Sexual and Gender-Based Violence programme in Abuja. Fixed term until 31 December 2028.",
+  "description": "The assistant keeps the Abuja project office running through procurement, travel, meetings, inventory, protocol and document processes. The role works with state offices and International IDEA regional office.",
+  "responsibilities": [
+   "Provide admin and logistics support to staff and consultants",
+   "Process procurements for services, goods and events",
+   "Organise meetings, workshops, venues and travel",
+   "Raise purchase requisitions and support invoice processing",
+   "Manage office inventory, service contracts and driver schedule"
+  ],
+  "requirements": [
+   "OND, preferably business or secretarial education",
+   "Minimum 3 years project-logistics experience for an international organisation",
+   "NGO or intergovernmental experience an advantage",
+   "Applications in English"
+  ],
+  "benefits": [
+   "Fixed-term appointment until 31 December 2028"
+  ],
+  "applyUrl": "https://careers.idea.int/jobs/8943062-administrative-assistant-esgbv-abuja-nigeria",
+  "sourceUrl": "https://careers.idea.int/jobs/8943062-administrative-assistant-esgbv-abuja-nigeria",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "administrative-assistant-esgbv-international-idea"
+ },
+ {
+  "id": 13,
+  "title": "Research Associate",
+  "company": "Precision Development (PxD)",
+  "location": "Abuja, Nigeria",
+  "category": "NGO Development",
+  "type": "Full time",
+  "workMode": "Abuja based with field travel",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": "2027-01-15",
+  "posted": "2026-12-17",
+  "licence": "Nigeria work authorisation required",
+  "experience": "Field research experience required",
+  "education": "Bachelor degree in economics, agricultural economics, public policy or statistics",
+  "summary": "Early-career research role supporting studies and programme monitoring for digital advisory services for smallholder farmers.",
+  "description": "The associate works with PxD and affiliated researchers on projects that test farmer advisory ideas and measure impact, plus monitoring with government partners. Day-to-day work is data, surveys, documentation and evidence communication.",
+  "responsibilities": [
+   "Support research workstreams with moderate oversight",
+   "Clean and merge datasets for analysis",
+   "Produce descriptive statistics and simple regression summaries",
+   "Support data collection, enumerator training and high-frequency checks",
+   "Maintain project documentation and experiment registry entries"
+  ],
+  "requirements": [
+   "Bachelor degree in a relevant quantitative field",
+   "Strong economics, econometrics and randomised-evaluation familiarity",
+   "Excellent Stata or R",
+   "Field research experience and SurveyCTO or similar",
+   "Willing to be based in Nigeria and travel"
+  ],
+  "benefits": [
+   "Flexible working arrangements"
+  ],
+  "applyUrl": "https://precisiondev.bamboohr.com/careers/217",
+  "sourceUrl": "https://precisiondev.bamboohr.com/careers/217",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "research-associate-precision-development-pxd"
+ },
+ {
+  "id": 14,
+  "title": "Junior Legal and Compliance Officer",
+  "company": "Tetra Maritime",
+  "location": "Apapa, Lagos, Nigeria",
+  "category": "Law Legal",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-18",
+  "licence": "",
+  "experience": "At least 1 year legal or compliance work",
+  "education": "Not stated",
+  "summary": "Junior legal, governance and compliance support role for a Nigerian marine-logistics group.",
+  "description": "The officer supports corporate administration, statutory filings, entity management and KYC checks across several jurisdictions. The role also involves board documentation, registers, restructurings and liaison with banks, auditors and external counsel.",
+  "responsibilities": [
+   "Prepare statutory filings and corporate-registry submissions",
+   "Maintain statutory registers, board minutes and resolutions",
+   "Conduct KYC and AML onboarding and compliance checks",
+   "Prepare KYC packs and group-structure charts",
+   "Coordinate incorporations, dissolutions and corporate changes"
+  ],
+  "requirements": [
+   "At least 1 year in legal, compliance or corporate-services work",
+   "Exposure to company-secretarial and statutory-filing work",
+   "Knowledge of KYC and compliance processes",
+   "Strong drafting and document-preparation skills",
+   "High organisation and attention to detail"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/tetramaritime/j/F6FD9508C0/apply",
+  "sourceUrl": "https://apply.workable.com/tetramaritime/jobs/view/F6FD9508C0.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "junior-legal-and-compliance-officer-tetra-maritime"
+ },
+ {
+  "id": 15,
+  "title": "Staff, ITTS Transfer Pricing",
+  "company": "EY",
+  "location": "Lagos, Nigeria",
+  "category": "Finance Accounting Banking",
+  "type": "Not stated",
+  "workMode": "Not stated",
+  "salary": 0,
+  "salaryDisplay": "Competitive, amount not stated",
+  "deadline": null,
+  "posted": "2026-12-17",
+  "licence": "",
+  "experience": "Minimum 2 years transfer pricing",
+  "education": "Bachelor degree in Accounting, Finance, Economics, Law or related field",
+  "summary": "Experienced Associate role in EY Lagos transfer-pricing team.",
+  "description": "The associate prepares transfer-pricing documentation, benchmarking studies and returns for clients across industries. The role also supports advisory work, audits, controversy matters and transfer-pricing policy development.",
+  "responsibilities": [
+   "Support transfer-pricing and Country-by-Country Reporting filings",
+   "Prepare Master Files, Local Files and report reviews",
+   "Conduct economic and functional analyses",
+   "Perform benchmarking and comparability studies",
+   "Support transfer-pricing audits and controversy matters"
+  ],
+  "requirements": [
+   "Bachelor degree in a relevant field, minimum second-class upper",
+   "Minimum 2 years transfer-pricing experience",
+   "Understanding of OECD and local transfer-pricing rules",
+   "Strong analytical, research and problem-solving skills",
+   "Microsoft Excel, Word and PowerPoint proficiency"
+  ],
+  "benefits": [],
+  "applyUrl": "https://careers.ey.com/ey/job/Lagos-Staff-,-ITTS-Transfer-Pricing/1378917033/",
+  "sourceUrl": "https://careers.ey.com/ey/job/Lagos-Staff-,-ITTS-Transfer-Pricing/1378917033/",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "staff-itts-transfer-pricing-ey"
+ },
+ {
+  "id": 16,
+  "title": "Field Sales Officer",
+  "company": "FairMoney",
+  "location": "Lagos, Nigeria",
+  "category": "Sales Marketing",
+  "type": "Not stated",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-17",
+  "licence": "",
+  "experience": "Direct sales experience",
+  "education": "Not stated",
+  "summary": "Field role driving customer acquisition, onboarding, account funding, deposits, card adoption and transactions in assigned Lagos locations.",
+  "description": "The officer prospects in markets, workplaces and communities, opens accounts through approved CRM and KYC processes, and activates customers. The role also builds merchant and employer referral relationships and maintains accurate field records.",
+  "responsibilities": [
+   "Prospect customers to meet acquisition targets",
+   "Open accounts, complete KYC and guide activation",
+   "Drive funding, deposits, card adoption and repeat transactions",
+   "Build merchant, employer and community referral relationships",
+   "Maintain CRM records and follow up inactive customers"
+  ],
+  "requirements": [
+   "Strong direct sales and prospecting skills",
+   "Customer acquisition and digital onboarding ability",
+   "Understanding of deposit mobilisation and transaction activation",
+   "CRM, KYC and data privacy familiarity",
+   "Excellent communication and integrity"
+  ],
+  "benefits": [
+   "Private health insurance and pension",
+   "Paid time off, training and performance bonus"
+  ],
+  "applyUrl": "https://apply.workable.com/fairmoney/j/84A97A583A/apply",
+  "sourceUrl": "https://apply.workable.com/fairmoney/jobs/view/84A97A583A.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "field-sales-officer-fairmoney"
+ },
+ {
+  "id": 17,
+  "title": "Construction Works Superintendent",
+  "company": "Alaro City",
+  "location": "Epe, Lagos, Nigeria",
+  "category": "Engineering Construction",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-16",
+  "licence": "Registration with COREN, NSE or international equivalent",
+  "experience": "Minimum 10 years construction supervision",
+  "education": "Bachelor degree in Civil or Structural Engineering",
+  "summary": "Senior site-supervision role overseeing contractor and in-house construction delivery at Alaro City.",
+  "description": "The superintendent monitors construction against approved designs, specifications, quality standards, safety requirements and programme dates. The role is the main on-site representative for progress reporting, defect closure, HSE and QA/QC compliance.",
+  "responsibilities": [
+   "Inspect daily construction work and verify quality and progress",
+   "Review shop drawings, method statements and material approvals",
+   "Identify design deviations, risks, delays and corrective actions",
+   "Monitor contractor performance against milestones",
+   "Enforce HSE, permit-to-work and QA/QC requirements"
+  ],
+  "requirements": [
+   "Civil or Structural Engineering degree",
+   "Professional registration such as COREN or NSE",
+   "Minimum 10 years construction supervision and execution",
+   "At least 5 years senior supervisory or client-representative experience",
+   "CAD, scheduling tools and Microsoft Office proficiency"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/alaro-city/j/01A773C995/apply",
+  "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/01A773C995.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "construction-works-superintendent-alaro-city"
+ },
+ {
+  "id": 18,
+  "title": "Head of Utilities",
+  "company": "Alaro City",
+  "location": "Epe, Lagos, Nigeria",
+  "category": "Engineering Construction",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-16",
+  "licence": "COREN or equivalent preferred",
+  "experience": "Minimum 15 years engineering or utilities",
+  "education": "Bachelor degree in engineering or related field",
+  "summary": "Senior leadership role for city-scale water, power, gas, telecom and ICT utilities.",
+  "description": "The head sets utilities strategy and oversees planning, engineering, construction, commissioning, operations and maintenance. The role also owns budgets, tariffs, contracts, regulation, HSE and team performance.",
+  "responsibilities": [
+   "Define utilities strategy, business model and phased roadmap",
+   "Lead capacity planning, design review and technical standards",
+   "Integrate utilities into procurement, construction and commissioning",
+   "Ensure reliable operations, maintenance, KPIs and incident response",
+   "Own budgets, tariffs, metering, billing and major contracts"
+  ],
+  "requirements": [
+   "Engineering degree, master degree or MBA advantageous",
+   "Minimum 15 years in engineering or utility infrastructure",
+   "Experience constructing, operating and maintaining utilities",
+   "Knowledge of Nigerian utility regulation and licensing",
+   "Strong budgeting, P&L and commercial skills"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/alaro-city/j/BD750DD913/apply",
+  "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/BD750DD913.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "head-of-utilities-alaro-city"
+ },
+ {
+  "id": 19,
+  "title": "Brand Designer",
+  "company": "Apex Network",
+  "location": "Lekki, Lagos, Nigeria",
+  "category": "Creative Media Design",
+  "type": "Full time",
+  "workMode": "Hybrid",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-15",
+  "licence": "",
+  "experience": "4 to 6 years brand design",
+  "education": "Professional portfolio required",
+  "summary": "Brand design role shaping visual identity across social, marketing and digital channels for a virtual-asset services provider.",
+  "description": "The designer turns briefs and complex fintech and Web3 products into clear graphic and motion visuals. The role covers campaign, social, presentation, landing-page and product-interface assets while keeping brand consistency.",
+  "responsibilities": [
+   "Produce graphic content, media creatives and campaign visuals",
+   "Create social, paid-campaign, presentation and corporate assets",
+   "Build reusable web and mobile components and templates",
+   "Translate briefs into visual concepts and stories",
+   "Create animated assets, explainers and short-form motion content"
+  ],
+  "requirements": [
+   "4 to 6 years professional brand design experience",
+   "Strong portfolio in brand identity and digital design",
+   "Advanced typography, composition, colour and hierarchy skills",
+   "Figma and Adobe Illustrator or Photoshop proficiency",
+   "Must reside in Lagos"
+  ],
+  "benefits": [
+   "Private health insurance and pension",
+   "Paid time off, work from home and performance bonus"
+  ],
+  "applyUrl": "https://apply.workable.com/apex-network-1/j/9D0582CD96/apply",
+  "sourceUrl": "https://apply.workable.com/apex-network-1/jobs/view/9D0582CD96.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "brand-designer-apex-network"
+ },
+ {
+  "id": 20,
+  "title": "Procurement Officer",
+  "company": "Alaro City",
+  "location": "Lagos, Nigeria",
+  "category": "Logistics Procurement Supply Chain",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-15",
+  "licence": "CIPS or procurement and supply chain certification",
+  "experience": "Minimum 5 years procurement",
+  "education": "Bachelor degree minimum",
+  "summary": "Procurement role covering planning, strategic sourcing, tendering, negotiations, contracts, expediting and logistics for a major Lagos urban-development project.",
+  "description": "The officer ensures timely acquisition of goods, services and works within budget and project timelines. The role also manages supplier performance, freight and customs delivery, governance, reporting and sustainable sourcing.",
+  "responsibilities": [
+   "Develop and implement procurement plans with stakeholders",
+   "Identify, prequalify and evaluate local and international suppliers",
+   "Manage EOIs, RFQs, RFPs and commercial evaluations",
+   "Negotiate pricing, payment terms, warranties and delivery",
+   "Coordinate contracts and purchase orders with Legal and Finance"
+  ],
+  "requirements": [
+   "Bachelor degree minimum",
+   "Minimum 5 years procurement experience",
+   "CIPS or procurement and supply-chain certification",
+   "Very strong analytical skills",
+   "Real estate or construction experience highly desirable"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/alaro-city/j/5C73A09F15/apply",
+  "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/5C73A09F15.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "procurement-officer-alaro-city"
+ },
+ {
+  "id": 21,
+  "title": "Finance Coordinator",
+  "company": "Médecins du Monde",
+  "location": "Abuja, Nigeria",
+  "category": "Finance Accounting Banking",
+  "type": "Contract",
+  "workMode": "Abuja based with field visits",
+  "salary": 0,
+  "salaryDisplay": "€3,392 gross per month",
+  "deadline": null,
+  "posted": "2026-12-14",
+  "licence": "",
+  "experience": "At least 4 years in a similar role",
+  "education": "Not stated",
+  "summary": "Senior finance leadership role for Médecins du Monde Nigeria mission. Fixed-term contract for 10 months starting 1 March 2027.",
+  "description": "The coordinator leads financial planning, budgeting, accounting, treasury, audits, donor reporting and internal controls. The role also manages the finance team, supports partners and coordinates with headquarters and other departments.",
+  "responsibilities": [
+   "Oversee financial planning, forecasting, grant budgets and cost analysis",
+   "Manage accounting, cash flow, bank transactions and monthly closures",
+   "Ensure donor and organisational compliance and coordinate audits",
+   "Prepare financial reports and donor budgets",
+   "Supervise, train and evaluate finance staff"
+  ],
+  "requirements": [
+   "At least 4 years in a similar role, preferably international NGO",
+   "Experience with multi-donor budgets",
+   "Strong accounting and budget-analysis skills",
+   "Strong Excel proficiency, SAGA is an asset",
+   "Fluent English"
+  ],
+  "benefits": [
+   "13th-month salary after more than 6 months seniority",
+   "Expatriation allowance and guesthouse accommodation",
+   "Health and repatriation insurance"
+  ],
+  "applyUrl": "https://apply.workable.com/medecins-du-monde/j/B0A864361C",
+  "sourceUrl": "https://apply.workable.com/medecins-du-monde/j/B0A864361C",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "finance-coordinator-m-decins-du-monde"
+ },
+ {
+  "id": 22,
+  "title": "Associate, Global Admin",
+  "company": "Tetra Maritime",
+  "location": "Lagos, Nigeria",
+  "category": "HR Admin",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-13",
+  "licence": "",
+  "experience": "6 years broad administrative experience",
+  "education": "University degree",
+  "summary": "Administrative associate owning office operations, projects, vendor processes, travel logistics and regulatory compliance to global standards.",
+  "description": "The role delivers office projects end-to-end on time and budget while ensuring procurement, travel, fleet and compliance processes follow company SOPs. It requires strong stakeholder management with vendors, regulators and executives.",
+  "responsibilities": [
+   "Own office projects from initiation to formal close",
+   "Define scope, timelines, budgets, dependencies and risks",
+   "Execute procurement, vendor onboarding and invoice processing",
+   "Coordinate travel, accommodation and local transport",
+   "Ensure local regulatory and global compliance adherence"
+  ],
+  "requirements": [
+   "6 years broad administrative experience, especially project-based",
+   "Proven multi-workstream project management",
+   "Vendor, regulator and executive stakeholder experience",
+   "Highly organised and delivery-focused",
+   "Eligible to work in Nigeria"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/tetramaritime/j/B51988629E/?utm_source=jobgigo",
+  "sourceUrl": "https://apply.workable.com/tetramaritime/j/B51988629E/?utm_source=jobgigo",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "associate-global-admin-tetra-maritime"
+ },
+ {
+  "id": 23,
+  "title": "Community Associate, Lagos",
+  "company": "ALX Africa",
+  "location": "Lagos, Nigeria",
+  "category": "Operations",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-10",
+  "licence": "",
+  "experience": "3 to 5 years community, events or customer experience",
+  "education": "No specific degree stated",
+  "summary": "Run day-to-day community operations, events and learner and alumni engagement for ALX Nigeria Lagos hub.",
+  "description": "Working with the Community Manager, you execute programmes and events, keep the hub welcoming and active, manage community channels, and track participation data to improve member experience.",
+  "responsibilities": [
+   "Execute community programmes and events to playbook",
+   "Support daily Lagos hub operations",
+   "Coordinate event logistics and participants",
+   "Manage communication channels and member enquiries",
+   "Track attendance, engagement and feedback and report"
+  ],
+  "requirements": [
+   "3 to 5 years community management, events or customer experience",
+   "Strong organisation and follow-through",
+   "Excellent interpersonal and communication skills",
+   "Google Workspace, AI tools and BI tools"
+  ],
+  "benefits": [],
+  "applyUrl": "https://job-boards.greenhouse.io/alxafrica/jobs/7738799?utm_source=latestjobs.ng&utm_medium=referral&utm_campaign=job_listing&utm_content=vac_13d26dbdb55f",
+  "sourceUrl": "https://job-boards.greenhouse.io/alxafrica/jobs/7738799?utm_source=latestjobs.ng&utm_medium=referral&utm_campaign=job_listing&utm_content=vac_13d26dbdb55f",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "community-associate-lagos-alx-africa"
+ },
+ {
+  "id": 24,
+  "title": "Senior DevSecOps Engineer",
+  "company": "Helium Health",
+  "location": "Lagos, Nigeria",
+  "category": "Freelance Contract",
+  "type": "Contract",
+  "workMode": "Hybrid",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-08",
+  "licence": "",
+  "experience": "7+ years DevOps, 2+ years security",
+  "education": "Bachelor degree in Computer Science, IT or related field",
+  "summary": "Senior contract role embedding security into Helium Health software delivery and cloud infrastructure.",
+  "description": "The engineer makes secure development and deployment routine across CI/CD, infrastructure automation and compliance work. It suits a senior DevOps specialist with a strong security background in a fast-moving healthtech environment.",
+  "responsibilities": [
+   "Add security tooling and checks to CI/CD pipelines",
+   "Automate static, dynamic, dependency and infrastructure scanning",
+   "Set secure Infrastructure-as-Code and cloud configuration standards",
+   "Support incident response and vulnerability remediation",
+   "Help with audits, regulatory compliance and team training"
+  ],
+  "requirements": [
+   "Bachelor degree in Computer Science, IT or related field",
+   "At least 7 years DevOps, including 2+ years security",
+   "Docker and Kubernetes experience",
+   "AWS, Azure or GCP and Terraform or CloudFormation",
+   "ISO 27001, SOC 2 or GDPR awareness"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/helium-health/j/A8840FB325/apply",
+  "sourceUrl": "https://apply.workable.com/helium-health/jobs/view/A8840FB325.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "senior-devsecops-engineer-helium-health"
+ },
+ {
+  "id": 25,
+  "title": "Senior BI Data Analyst",
+  "company": "Cellulant",
+  "location": "Lagos, Nigeria",
+  "category": "Tech Software Data AI",
+  "type": "Full time",
+  "workMode": "Hybrid",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-08",
+  "licence": "",
+  "experience": "6+ years analytics or data",
+  "education": "Not stated",
+  "summary": "Senior analytics role building reusable data models, metrics and BI products for a pan-African payments business.",
+  "description": "The analyst turns complex payments and commercial data into decision-ready models and dashboards for leaders across markets. The focus is scalable metric definitions and self-service analytics, not one-off reporting.",
+  "responsibilities": [
+   "Translate business problems into data models and frameworks",
+   "Agree decision-driving metrics with other functions",
+   "Build customer, product and market performance views",
+   "Deliver Oracle BI and DV assets and reusable metric layers",
+   "Own data quality and governance for analytics"
+  ],
+  "requirements": [
+   "6+ years analytics in fintech, payments or consulting",
+   "Advanced SQL, ideally Oracle or MySQL",
+   "Proven decision-grade dashboards in Oracle BI, DV or equivalent",
+   "Working Excel or Google Sheets",
+   "Python, R and predictive analytics are valued extras"
+  ],
+  "benefits": [],
+  "applyUrl": "https://cellulant.bamboohr.com/careers/357",
+  "sourceUrl": "https://cellulant.bamboohr.com/careers/357",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "senior-bi-data-analyst-cellulant"
+ },
+ {
+  "id": 26,
+  "title": "EBC Executive, Sheraton Lagos Hotel",
+  "company": "Sheraton Lagos Hotel, Marriott International",
+  "location": "Ikeja, Lagos, Nigeria",
+  "category": "Hospitality Tourism",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-08",
+  "licence": "",
+  "experience": "At least 2 years related work experience",
+  "education": "High school diploma or G.E.D. equivalent",
+  "summary": "Guest-facing Event Booking Centre executive handling reservations, enquiries, loyalty rewards and sales support at Sheraton Lagos Hotel.",
+  "description": "The role resolves guest calls and requests, processes reservations, changes and cancellations, promotes brand awareness and uses sales techniques including up-selling. It also supports Sales and Marketing with general office duties.",
+  "responsibilities": [
+   "Resolve guest calls, requests and problems",
+   "Process reservation requests, changes and cancellations",
+   "Process Marriott Rewards points and complimentaries",
+   "Use sales and up-selling techniques while maintaining guest loyalty",
+   "Answer and record guest enquiries accurately"
+  ],
+  "requirements": [
+   "High school diploma or G.E.D. equivalent",
+   "At least 2 years related work experience",
+   "Professional appearance, confidentiality and guest-service standards"
+  ],
+  "benefits": [],
+  "applyUrl": "https://careers.marriott.com/ebc-executive-sheraton-lagos-hotel/job/P1-7833479-0",
+  "sourceUrl": "https://careers.marriott.com/ebc-executive-sheraton-lagos-hotel/job/P1-7833479-0",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "ebc-executive-sheraton-lagos-hotel-sheraton-lagos-hotel-marriott-international"
+ },
+ {
+  "id": 27,
+  "title": "Head of Compliance and MLRO, Nigeria",
+  "company": "OKX",
+  "location": "Nigeria",
+  "category": "Executive Leadership",
+  "type": "Full time",
+  "workMode": "Not stated",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-10-29",
+  "licence": "MLRO responsibility, CAMS, ICA or CFE strongly preferred",
+  "experience": "Minimum 8 years compliance, 3+ years senior leadership",
+  "education": "Bachelor degree in Law, Finance, Business or related field",
+  "summary": "Build OKX Nigeria compliance programme from the ground up and act as designated Money Laundering Reporting Officer.",
+  "description": "Senior leadership role owning regulatory engagement, AML and CFT, KYC and CDD, transaction monitoring and compliance culture for a virtual-asset business, advising senior management and the Board.",
+  "responsibilities": [
+   "Serve as primary regulator contact and advise the Board",
+   "Design and maintain compliance framework and monitoring programme",
+   "Act as MLRO, review STRs and oversee sanctions monitoring",
+   "Deliver AML and CFT training",
+   "Own regulatory reporting, records and inspection readiness"
+  ],
+  "requirements": [
+   "Bachelor degree in Law, Finance, Business or related field",
+   "Minimum 8 years compliance, AML or financial crime experience",
+   "3+ years senior or leadership experience",
+   "VASP, crypto, fintech or regulated-finance experience",
+   "Regulator and FIU engagement experience"
+  ],
+  "benefits": [],
+  "applyUrl": "https://job-boards.greenhouse.io/okx/jobs/8091184003",
+  "sourceUrl": "https://job-boards.greenhouse.io/okx/jobs/8091184003",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-25",
+  "slug": "head-of-compliance-and-mlro-nigeria-okx"
+ },
+ {
+  "id": 28,
+  "title": "Real Estate Sales Advisor",
+  "company": "Alaro City",
+  "location": "Epe, Lagos, Nigeria",
+  "category": "Real Estate",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-15",
+  "licence": "",
+  "experience": "5+ years commercial or industrial sales",
+  "education": "Bachelor degree in sales, marketing or business studies is an added advantage",
+  "summary": "Commercial and industrial sales role for the Alaro City development in the Lekki Free Zone.",
+  "description": "Lead commercial and industrial sales activity, client presentations, site visits, negotiations and closure, while tracking targets and pipeline data in Salesforce and supporting after-sales service.",
+  "responsibilities": [
+   "Develop and deliver a sales plan and targets",
+   "Manage presentations, site visits, negotiations, closure and administration",
+   "Track weekly sales targets and pipeline data",
+   "Lead and train sales team members",
+   "Resolve customer problems and provide after-sales support"
+  ],
+  "requirements": [
+   "5+ years commercial or industrial sales or real estate business development experience",
+   "Strong Nigerian and international business network",
+   "Excellent sales, negotiation and communication skills",
+   "Good planning, reporting and IT skills"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/alaro-city/j/5E708836A9",
+  "sourceUrl": "https://apply.workable.com/alaro-city/j/5E708836A9",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "real-estate-sales-advisor-alaro-city-2qn3bl"
+ },
+ {
+  "id": 29,
+  "title": "Customer Service Advisor",
+  "company": "DHL",
+  "location": "Lagos, Nigeria",
+  "category": "Customer Service",
+  "type": "Not stated",
+  "workMode": "Contact centre",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-15",
+  "licence": "",
+  "experience": "2 years customer contact centre or telesales preferred",
+  "education": "University degree or Higher Diploma",
+  "summary": "Provide DHL booking, enquiry, shipment status and tracking support through the customer service hotline and other contact modes.",
+  "description": "Respond promptly and accurately to customer enquiries, register bookings, explain customs requirements, transit times and prices, and liaise with Operations to resolve issues.",
+  "responsibilities": [
+   "Accept and register bookings",
+   "Provide accurate customs, transit time and price information",
+   "Turn suitable information calls into sales leads or optional services",
+   "Liaise with Operations and other departments",
+   "Suggest service improvements"
+  ],
+  "requirements": [
+   "University degree or Higher Diploma",
+   "2 years customer contact centre or telesales experience preferred",
+   "Excellent telephone, conflict resolution and communication skills",
+   "Typing speed of at least 30 words per minute preferred"
+  ],
+  "benefits": [],
+  "applyUrl": "https://dpdhlgroup.avature.net/en_US/jobs/JobDetail/Customer-Service-Advisor/393112",
+  "sourceUrl": "https://dpdhlgroup.avature.net/en_US/jobs/JobDetail/Customer-Service-Advisor/393112",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "customer-service-advisor-dhl-kzy6sx"
+ },
+ {
+  "id": 30,
+  "title": "POS Field Support Officer",
+  "company": "Renmoney",
+  "location": "Lagos, Nigeria",
+  "category": "Customer Service",
+  "type": "Not stated",
+  "workMode": "Field based",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-16",
+  "licence": "",
+  "experience": "1-2 years POS, field support, merchant management or agency banking",
+  "education": "Minimum OND in any discipline",
+  "summary": "Support SME merchants using Renmoney POS terminals across Lagos.",
+  "description": "Deploy and activate terminals, train merchants, visit assigned merchants, monitor usage, resolve basic terminal issues and submit daily field reports.",
+  "responsibilities": [
+   "Deliver, install and activate POS terminals",
+   "Train merchants and cashiers",
+   "Visit assigned merchants at least twice weekly",
+   "Resolve network, charging and paper roll issues",
+   "Submit daily field visit reports"
+  ],
+  "requirements": [
+   "Minimum OND, HND or BSc is an advantage",
+   "1-2 years relevant field or POS experience",
+   "Basic POS troubleshooting knowledge",
+   "Must reside in Lagos and travel daily"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/renmoney/j/6910A3CEC4/apply",
+  "sourceUrl": "https://apply.workable.com/renmoney/jobs/view/6910A3CEC4.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "pos-field-support-officer-renmoney-zuwju9"
+ },
+ {
+  "id": 31,
+  "title": "Relationship Manager, Business Banking",
+  "company": "FairMoney",
+  "location": "Ibadan, Abeokuta, Lagos, Onitsha and Calabar, Nigeria",
+  "category": "Sales Marketing",
+  "type": "Full time",
+  "workMode": "Hybrid",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-01",
+  "licence": "",
+  "experience": "8+ years merchant or SME lending and business banking",
+  "education": "Bachelor degree in Sales, Marketing, Finance, Business Administration or related field",
+  "summary": "Drive merchant and SME lending sales and manage a profitable business banking portfolio. Locations listed include Ibadan and Abeokuta.",
+  "description": "Originate and close merchant and SME loans, manage onboarding, credit documentation, disbursement and repayment monitoring, and drive POS adoption among assigned merchants.",
+  "responsibilities": [
+   "Originate and close merchant and SME loan deals",
+   "Manage onboarding, credit documentation and disbursement",
+   "Monitor portfolio utilisation and repayment",
+   "Drive POS adoption and transaction growth",
+   "Track market and competitor activity"
+  ],
+  "requirements": [
+   "8+ years merchant lending, SME lending, business banking or fintech credit sales",
+   "Experience managing a lending portfolio of at least ₦2 billion",
+   "Strong credit, portfolio and relationship management skills"
+  ],
+  "benefits": [
+   "Private health insurance",
+   "Performance bonus",
+   "Pension",
+   "Training and development"
+  ],
+  "applyUrl": "https://apply.workable.com/fairmoney/j/9A6A0510DC/",
+  "sourceUrl": "https://apply.workable.com/fairmoney/j/9A6A0510DC/",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "relationship-manager-business-banking-fairmoney-gx33n1"
+ },
+ {
+  "id": 32,
+  "title": "Teaching Intern, OgunTEACh",
+  "company": "Ogun State Government",
+  "location": "Ogun State, Nigeria",
+  "category": "Education",
+  "type": "Internship",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Monthly stipend, amount not stated",
+  "deadline": "2026-12-28",
+  "posted": "2026-12-07",
+  "licence": "Teaching qualification required; TRCN not stated",
+  "experience": "Not stated",
+  "education": "NCE, education degree, PGDE or relevant technical qualification",
+  "summary": "Two-year paid teaching internship in public primary and secondary schools and technical colleges across Ogun State.",
+  "description": "Teach in an assigned public school or technical college, with deployment weighted to rural shortage areas. Current OgunTEACh interns must not reapply. NYSC status is not stated in the notice.",
+  "responsibilities": [
+   "Teach assigned classes in a public school or technical college",
+   "Support learning in shortage subject areas",
+   "Take part in programme assessment"
+  ],
+  "requirements": [
+   "NCE with at least Merit, education degree, relevant degree plus PGDE, or relevant technical qualification",
+   "Preference subjects include English, Mathematics, Physics, Chemistry and Computer",
+   "Current OgunTEACh interns are not eligible"
+  ],
+  "benefits": [
+   "Monthly stipend for two years",
+   "Possible consideration for full employment afterwards, subject to vacancies and assessment"
+  ],
+  "applyUrl": "https://diper.ogunstate.gov.ng/ogun-teach",
+  "sourceUrl": "https://diper.ogunstate.gov.ng/ogun-teach",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "teaching-intern-ogunteach-ogun-state-government-ynnaph"
+ },
+ {
+  "id": 33,
+  "title": "Resident Internal Control Officer, Ibadan",
+  "company": "Moniepoint",
+  "location": "Ibadan, Oyo, Nigeria",
+  "category": "Finance Accounting Banking",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-11-30",
+  "licence": "CBN Microfinance Certification, ACA or ACIB required; ACCA or CFE is an advantage",
+  "experience": "Minimum 3 years internal control or internal audit in banking or fintech",
+  "education": "Bachelor degree or HND in Accounting, Banking and Finance, Economics or related discipline",
+  "summary": "Independent on-site control presence monitoring daily transaction integrity at the Ibadan branch.",
+  "description": "Monitor cash, vault, teller, reconciliation, account servicing and electronic channel controls, investigate exceptions and report branch risk trends.",
+  "responsibilities": [
+   "Perform cash, vault, till and petty cash counts",
+   "Review transactions, exceptions, reversals and overrides",
+   "Verify reconciliations and control accounts",
+   "Conduct surprise checks and investigations",
+   "Submit daily, weekly and monthly control reports"
+  ],
+  "requirements": [
+   "Bachelor degree or HND in a relevant discipline",
+   "Minimum 3 years internal control or audit experience",
+   "Required professional certification as stated",
+   "Knowledge of CBN microfinance branch controls"
+  ],
+  "benefits": [],
+  "applyUrl": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5054907101",
+  "sourceUrl": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5054907101",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "resident-internal-control-officer-ibadan-moniepoint-mr4jtk"
+ },
+ {
+  "id": 34,
+  "title": "Autonomous Maintenance Capability Coach",
+  "company": "British American Tobacco Nigeria",
+  "location": "Ibadan, Oyo, Nigeria",
+  "category": "Operations",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-18",
+  "licence": "",
+  "experience": "3-8 years IWS and Autonomous Maintenance experience",
+  "education": "Bachelor degree in Mechanical Engineering or related field",
+  "summary": "Build Autonomous Maintenance capability and coach cross-functional deployment teams at the Ibadan factory.",
+  "description": "Act as AM Deployment Lead for Ibadan, identify capability gaps, run coaching and workshops, embed standard work processes and maintain qualification evidence.",
+  "responsibilities": [
+   "Coordinate AM capability across departmental teams",
+   "Support IWS Phase 1 readiness",
+   "Coach teams using train-the-trainer methods",
+   "Identify capability gaps and learning priorities",
+   "Maintain learning materials and qualification records"
+  ],
+  "requirements": [
+   "Bachelor degree in Mechanical Engineering or related field",
+   "3-8 years IWS and Autonomous Maintenance experience",
+   "Coaching and train-the-trainer skills",
+   "Diagnostic and problem-solving skills"
+  ],
+  "benefits": [
+   "Market-leading annual performance bonus subject to eligibility",
+   "Health plans and transportation support"
+  ],
+  "applyUrl": "https://careers.bat.com/en/job/ibadan/autonomous-maintenance-capability-coach/1045/47872992960",
+  "sourceUrl": "https://careers.bat.com/en/job/ibadan/autonomous-maintenance-capability-coach/1045/47872992960",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "autonomous-maintenance-capability-coach-british-american-tobacco-nigeria-pzw124"
+ },
+ {
+  "id": 35,
+  "title": "Internal Control Senior, Industrial",
+  "company": "HBM Nigeria Plc",
+  "location": "Sagamu, Ogun, Nigeria",
+  "category": "Finance Accounting Banking",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-23",
+  "licence": "",
+  "experience": "Minimum 3 years relevant experience in advert body; board header says 4-5 years",
+  "education": "Graduate in any discipline",
+  "summary": "Independent appraisal of industrial and logistics controls at Sagamu.",
+  "description": "Plan audit assignments, assess key controls, perform verification procedures, report findings and follow action plans to closure, including logistics and depot controls.",
+  "responsibilities": [
+   "Plan and prepare audit assignments",
+   "Define and monitor key controls",
+   "Perform audit and verification procedures",
+   "Report to management and audit committee",
+   "Follow up action plans and special investigations"
+  ],
+  "requirements": [
+   "Graduate in any discipline",
+   "Relevant internal audit experience, preferably multinational or Big Four",
+   "Process review, testing and sampling skills",
+   "Concise report writing"
+  ],
+  "benefits": [],
+  "applyUrl": "https://hbmngplcnigeria.zohorecruit.com/jobs/Careers/843568000006138029",
+  "sourceUrl": "https://hbmngplcnigeria.zohorecruit.com/jobs/Careers/843568000006138029",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "internal-control-senior-industrial-hbm-nigeria-plc-8v8vzn"
+ },
+ {
+  "id": 36,
+  "title": "Programme Manager",
+  "company": "REFA, Rethinking Economic Futures for Africa",
+  "location": "Remote within Nigeria, Lagos, Oyo, Edo, Ekiti or Abuja",
+  "category": "NGO Development",
+  "type": "Full time",
+  "workMode": "Remote",
+  "salary": 250000,
+  "salaryDisplay": "₦250,000 to ₦350,000 per month, normally starting towards the lower end",
+  "deadline": "2027-01-10",
+  "posted": "2026-11-09",
+  "licence": "",
+  "experience": "Project, programme or event management across several workstreams",
+  "education": "Postgraduate degree welcome but not required",
+  "summary": "Central operational role across REFA research network, seminars, publications, partnerships, funding and planning.",
+  "description": "Work with the Founder to keep the whole programme moving, prepare cluster meetings and policy events, manage publications, develop partnerships and funding proposals, and maintain plans and records. Both application steps must be completed by 10 January 2027.",
+  "responsibilities": [
+   "Prepare cluster meetings, briefs and decision papers",
+   "Plan seminars, policy events and the Annual Assembly",
+   "Manage publications and communications pipeline",
+   "Develop partnership and funding proposals",
+   "Maintain programme plan, deadlines and records"
+  ],
+  "requirements": [
+   "Must live in Lagos, Oyo, Edo, Ekiti or Abuja",
+   "Experience managing projects, programmes or events",
+   "Clear writing and confident communication",
+   "Reliable internet and availability during Nigerian working hours"
+  ],
+  "benefits": [],
+  "applyUrl": "https://refahub.org/programme-manager/",
+  "sourceUrl": "https://refahub.org/programme-manager/",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "programme-manager-refa-rethinking-economic-futures-for-africa-b7life"
+ },
+ {
+  "id": 37,
+  "title": "Graphic Designer and Visual Content Creator",
+  "company": "BusinessCabal",
+  "location": "Remote, worldwide",
+  "category": "Creative Media Design",
+  "type": "Full time, part time or contract",
+  "workMode": "Remote",
+  "salary": 0,
+  "salaryDisplay": "Competitive compensation, amount not stated",
+  "deadline": "2027-02-28",
+  "posted": "2026-12-22",
+  "licence": "",
+  "experience": "Demonstrable graphic design and visual communication ability",
+  "education": "Accessible design portfolio required",
+  "summary": "Create clear visual designs for BusinessCabal articles, social platforms, newsletters and campaigns.",
+  "description": "Design carousels, charts, infographics and promotional graphics, maintain brand consistency and build reusable templates while respecting image licensing and factual accuracy.",
+  "responsibilities": [
+   "Create visuals for articles, social, newsletters and campaigns",
+   "Design carousels, charts and infographics",
+   "Maintain brand consistency",
+   "Build reusable design templates",
+   "Prepare assets in platform-appropriate formats"
+  ],
+  "requirements": [
+   "Canva, Figma, Adobe or similar tools",
+   "Typography, layout, colour and composition skills",
+   "Accessible work portfolio",
+   "Attention to detail and reliability"
+  ],
+  "benefits": [],
+  "applyUrl": "https://businesscabal.com/careers/graphic-designer-visual-content-creator/",
+  "sourceUrl": "https://businesscabal.com/careers/graphic-designer-visual-content-creator/",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "graphic-designer-and-visual-content-creator-businesscabal-r55iu0"
+ }
+];
+
+;
+/* Functioning hamburger menu: toggle, close button, link click,
+   outside click, Escape, and resize past the mobile breakpoint.
+   Runs after app.js and replaces its bare class toggle so
+   aria-expanded, the icon and focus stay truthful. */
+(function () {
+  var btn = document.getElementById('menu');
+  var nav = document.getElementById('mainNav');
+  if (!btn || !nav) return;
+  var closeBtn = document.getElementById('menuClose');
+
+  function isOpen() { return nav.classList.contains('open'); }
+  function setOpen(open, refocus) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.textContent = '☰';
+    if (open && closeBtn) closeBtn.focus();
+    if (!open && refocus) btn.focus();
+  }
+
+  btn.onclick = function () { setOpen(!isOpen(), false); };
+  if (closeBtn) closeBtn.onclick = function () { setOpen(false, true); };
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false, false); });
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false, false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) setOpen(false, true);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 820 && isOpen()) setOpen(false, false);
+  });
+})();
+
+;
+/* Packed footer accordion.
+   Explore, Popular categories, Employers & CV and Trust & legal stay packed
+   under their headings. Clicking a heading rolls its links down; opening one
+   closes the others so the footer never becomes long again. */
+(function () {
+  document.querySelectorAll('.siteFooter .footerGrid').forEach(function (grid, footerIndex) {
+    var brand = grid.querySelector(':scope > .footerBrand');
+    var columns = Array.prototype.filter.call(grid.children, function (child) {
+      return child !== brand && child.querySelector(':scope > h3');
+    });
+    if (!brand || !columns.length) return;
+
+    var accordion = document.createElement('div');
+    accordion.className = 'footerAccordion';
+    grid.insertBefore(accordion, columns[0]);
+
+    columns.forEach(function (column, columnIndex) {
+      var heading = column.querySelector(':scope > h3');
+      var label = heading.textContent.trim();
+      var panelId = 'footer-panel-' + footerIndex + '-' + columnIndex;
+      var buttonId = 'footer-button-' + footerIndex + '-' + columnIndex;
+      var panel = document.createElement('div');
+      var inner = document.createElement('div');
+      var button = document.createElement('button');
+      var title = document.createElement('span');
+      var chevron = document.createElement('span');
+
+      column.classList.add('footerAccordionItem');
+      panel.className = 'footerAccordionPanel';
+      panel.id = panelId;
+      panel.setAttribute('role', 'region');
+      panel.setAttribute('aria-labelledby', buttonId);
+      inner.className = 'footerAccordionPanelInner';
+
+      Array.prototype.slice.call(column.children).forEach(function (child) {
+        if (child !== heading) inner.appendChild(child);
+      });
+      panel.appendChild(inner);
+
+      button.type = 'button';
+      button.id = buttonId;
+      button.className = 'footerAccordionButton';
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', panelId);
+      title.textContent = label;
+      chevron.className = 'footerAccordionChevron';
+      chevron.setAttribute('aria-hidden', 'true');
+      chevron.textContent = '⌄';
+      button.appendChild(title);
+      button.appendChild(chevron);
+      heading.textContent = '';
+      heading.appendChild(button);
+      column.appendChild(panel);
+      accordion.appendChild(column);
+
+      button.addEventListener('click', function () {
+        var willOpen = !column.classList.contains('isOpen');
+        accordion.querySelectorAll('.footerAccordionItem.isOpen').forEach(function (openItem) {
+          openItem.classList.remove('isOpen');
+          openItem.querySelector('.footerAccordionButton').setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          column.classList.add('isOpen');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* Report stays visible and direct, never hidden inside the accordion. */
+    if (!brand.querySelector('.footerReportDirect')) {
+      var report = document.createElement('a');
+      report.className = 'footerReportDirect';
+      report.href = '/scam-checker#report';
+      report.setAttribute('data-report-link', '');
+      report.textContent = '🚩 Report a scam';
+      brand.appendChild(report);
+    }
+
+    grid.closest('.siteFooter').classList.add('footerAccordionReady');
+  });
+})();
+
+;
+/* Reliable scam-report navigation.
+   Production uses Vercel clean URLs, so report links go straight to
+   /scam-checker#report instead of /scam-checker.html#report. The extra
+   redirect from the .html URL can lose the #report fragment on some
+   mobile browsers, landing people at the top of the checker or making
+   the tap look dead. Local/preview copies still resolve to the sibling
+   scam-checker.html file so the preview remains clickable. */
+(function () {
+  function reportUrl() {
+    var path = window.location.pathname || '';
+    var isFilePreview = window.location.protocol === 'file:' || /\.html$/i.test(path) || path.indexOf('/worknaija-daily-preview/') !== -1;
+    return isFilePreview ? 'scam-checker.html#report' : '/scam-checker#report';
+  }
+
+  function goToReport(event) {
+    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.location.assign(reportUrl());
+  }
+
+  document.querySelectorAll('a[data-report-link], a.footerReport').forEach(function (link) {
+    link.setAttribute('href', reportUrl());
+    link.addEventListener('click', goToReport);
+  });
+
+  function showReportSection() {
+    if (window.location.hash !== '#report') return;
+    var target = document.getElementById('report');
+    if (!target) return;
+    target.classList.add('reportTarget');
+    target.setAttribute('tabindex', '-1');
+    window.setTimeout(function () {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.focus({ preventScroll: true });
+    }, 60);
+    window.setTimeout(function () { target.classList.remove('reportTarget'); }, 2600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showReportSection);
+  } else {
+    showReportSection();
+  }
+  window.addEventListener('load', showReportSection);
+  window.addEventListener('hashchange', showReportSection);
+})();
+
+;
+/* Tool pages: trust chips in hero + staggered reveal. No data sent or stored. */
+(function(){
+  var hero=document.querySelector('.subHero');
+  if(hero&&!hero.querySelector('.tpChips')){
+    var chips=document.createElement('div');chips.className='tpChips';
+    chips.innerHTML='<span>✓ Official routes checked</span><span>₦0 to apply</span><span>Salary as stated</span><span>Deadline shown</span>';
+    hero.appendChild(chips);
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tag(){
+    var els=document.querySelectorAll('.subPage .rmCard,.subPage .rmJob,.subPage .intelCard,.subPage .intelStat,.subPage .empCard,.subPage .checkItem,.subPage .rmFilters,.subPage .rmForm,.subPage .privacyProse');
+    els.forEach(function(el,i){
+      if(el.classList.contains('tpReveal'))return;
+      el.classList.add('tpReveal');
+      el.style.transitionDelay=Math.min(i%9,8)*55+'ms';
+      if(reduce||!('IntersectionObserver' in window)){el.classList.add('tpIn');return;}
+      io.observe(el);
+    });
+  }
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tpIn');io.unobserve(e.target);}});
+  },{threshold:.08}):null;
+  tag();
+  /* dynamic result cards render after data loads: re-tag on DOM changes, debounced */
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(tag,120);})
+    .observe(document.querySelector('.subPage')||document.body,{childList:true,subtree:true});
+})();
+
+;
+/* WorkNaija all-pages compact: fold secondary detail, keep the task open.
+   Nothing entered is sent or stored. IDs and form controls are preserved. */
+(function(){
+"use strict";
+function fold(el,title,open){
+  if(!el||el.closest(".acFold"))return null;
+  var d=document.createElement("details");d.className="acFold";if(open)d.open=true;
+  try{d.style.order=getComputedStyle(el).order}catch(e){}
+  var s=document.createElement("summary");s.textContent=title;
+  var b=document.createElement("div");b.className="acFoldBody";
+  el.parentNode.insertBefore(d,el);b.appendChild(el);d.appendChild(s);d.appendChild(b);
+  return d;
+}
+function headingText(el,fallback){
+  var h=el&&el.querySelector("h1,h2,h3");
+  return h?h.textContent.replace(/\s+/g," ").trim():fallback;
+}
+var page=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"")||"index";
+function q(s,r){return (r||document).querySelector(s)}
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+if(page==="index"){
+  /* Hero, jobs, categories, stats, paths, tools, trust stay open.
+     Long explanatory sections fold like the footer. */
+  fold(q("#how"),"How we check job vacancies");
+  fold(q("#career-tips"),"Advice for preparing stronger job applications");
+  fold(q("#legal"),"Terms, privacy and refunds");
+}
+if(page==="find-jobs"){
+  var filters=q(".rmFilters");
+  if(filters){
+    var labels=qa(":scope > label",filters);
+    if(labels.length>4){
+      var d=document.createElement("details");d.className="acFold";
+      var s=document.createElement("summary");s.textContent="More filters";
+      var b=document.createElement("div");b.className="acFoldBody rmFilters";
+      b.style.border="0";b.style.boxShadow="none";b.style.padding="4px 0 8px";
+      labels.slice(4).forEach(function(l){b.appendChild(l)});
+      d.appendChild(s);d.appendChild(b);filters.appendChild(d);
+    }
+  }
+}
+if(page==="salary-intelligence"){
+  var table=q(".intelTableWrap");
+  fold(table,"See the stated-pay table");
+  qa("main .section.roadmap").slice(1).forEach(function(sec){
+    fold(sec,headingText(sec,"More salary detail"));
+  });
+}
+if(page==="scam-checker"){
+  /* Checklist, paste-check and Report it stay open; the four steps fold. */
+  qa("main .section.roadmap").forEach(function(sec){
+    if(/four steps/i.test(sec.textContent))fold(sec,"Verify it yourself in four steps");
+  });
+}
+if(page==="privacy"){
+  var prose=q(".privacyProse");
+  if(prose){
+    var heads=qa(":scope > h2",prose);
+    heads.forEach(function(h,i){
+      var nodes=[h],n=h.nextSibling;
+      while(n&&!(n.nodeType===1&&n.tagName==="H2")){var next=n.nextSibling;nodes.push(n);n=next}
+      var d=document.createElement("details");d.className="acFold";if(i===0)d.open=true;
+      var s=document.createElement("summary");s.textContent=h.textContent.trim();
+      var b=document.createElement("div");b.className="acFoldBody";
+      h.parentNode.insertBefore(d,h);
+      nodes.forEach(function(node){if(node!==h)b.appendChild(node)});
+      h.remove();d.appendChild(s);d.appendChild(b);
+    });
+  }
+}
+if(page==="cv-studio"){
+  /* Packages stay open on desktop, fold on phone/tablet so the
+     request form is not followed by a long price list. */
+  var pkg=q("main .cvPageAside .cvAsideBlock");
+  if(pkg)fold(pkg,headingText(pkg,"Packages"),window.innerWidth>760);
+}
+if(page==="cv-studio"||page==="post-job"){
+  /* Form stays open. Aside guidance and package panels fold. */
+  qa("main aside .panel, main aside.panel").forEach(function(p){
+    fold(p,headingText(p,"Guidance"));
+  });
+  qa("main section.panel").forEach(function(p){
+    fold(p,headingText(p,"Packages"));
+  });
+}
+if(page==="graduate-nysc"||page==="verification"||page==="job-match"||page==="employers"||page==="alerts"){
+  qa("main .rmNote").forEach(function(note){
+    fold(note,"Good to know");
+  });
+}
+if(page==="job"){
+  /* Job detail renders dynamically: fold safety/Muse side cards when present,
+     keep apply card, facts, description and eligibility open. */
+  var done=false;
+  function foldSide(){
+    if(done)return;
+    var safety=q(".safetyCard"),muse=q(".museCard");
+    if(safety)fold(safety,"Stay safe on this application");
+    if(muse)fold(muse,"Tailor with Muse");
+    if(safety||muse)done=true;
+  }
+  foldSide();
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){foldSide();if(done)mo.disconnect()});
+    mo.observe(document.body,{childList:true,subtree:true});
+    setTimeout(function(){mo.disconnect()},8000);
+  }
+}
+/* Anchor links to folded sections open their fold. */
+function openHash(){
+  if(!location.hash)return;
+  var t=document.getElementById(location.hash.slice(1));
+  if(!t)return;
+  var d=t.closest(".acFold");
+  if(d)d.open=true;
+  if(t.classList&&t.classList.contains("acFold"))t.open=true;
+}
+window.addEventListener("hashchange",openHash);openHash();
+})();
+
+;
+/* WorkNaija advanced bottom navigation.
+   One consistent dock everywhere: Jobs, Saved, CV, Interview.
+   Real SVG icons, sliding active pill, saved-count badge.
+   Stores nothing; reads only the saved-jobs list already on device. */
+(function () {
+  var nav = document.querySelector('.mobileBottomNav');
+  if (!nav) return;
+
+  var ICONS = {
+    jobs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="wnFill" x="3" y="7.5" width="18" height="12.5" rx="2.5" fill="none"/><path d="M9 7.5V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1.5"/><path d="M3 13h18"/></svg>',
+    saved: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="wnFill" fill="none" d="M12 20.3 4.7 13a4.9 4.9 0 1 1 7.3-6.2A4.9 4.9 0 1 1 19.3 13Z"/></svg>',
+    cv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="wnFill" fill="none" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13.5h6M9 17h4"/></svg>',
+    interview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="wnFill" x="9" y="3" width="6" height="11" rx="3" fill="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg>'
+  };
+
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  if (page === '') page = 'index.html';
+  var onHome = page === 'index.html';
+
+  var ITEMS = [
+    { key: 'jobs', label: 'Jobs', href: onHome ? '#jobs' : '/#jobs', pages: ['index.html', 'find-jobs.html', 'job.html', 'job', 'find-jobs', ''] },
+    { key: 'saved', label: 'Saved', href: '/alerts', pages: ['alerts.html', 'alerts'] },
+    { key: 'cv', label: 'CV', href: '/cv-studio', pages: ['cv-studio.html', 'cv-studio'] },
+    { key: 'interview', label: 'Interview', href: '/prepare-interview', pages: ['prepare-interview.html', 'prepare-interview'] }
+  ];
+
+  var savedCount = 0;
+  try {
+    var saved = [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]'),JSON.parse(localStorage.getItem('wn-saved') || '[]'));
+    savedCount = new Set(saved.map(String)).size;
+  } catch (e) { savedCount = 0; }
+
+  nav.classList.add('wnDock');
+  nav.setAttribute('aria-label', 'Main navigation');
+  nav.innerHTML = '<span class="wnDockPill" aria-hidden="true"></span>' + ITEMS.map(function (item) {
+    var current = item.pages.indexOf(page) !== -1;
+    var badge = item.key === 'saved' && savedCount > 0
+      ? '<span class="wnDockBadge" aria-label="' + savedCount + ' saved jobs">' + (savedCount > 9 ? '9+' : savedCount) + '</span>' : '';
+    return '<a href="' + item.href + '" data-wn-key="' + item.key + '"' +
+      (current ? ' class="wnCurrent" aria-current="page"' : '') + '>' +
+      '<span class="wnDockIcon">' + ICONS[item.key] + badge + '</span>' +
+      '<span class="wnDockLabel">' + item.label + '</span></a>';
+  }).join('');
+
+  var pill = nav.querySelector('.wnDockPill');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+
+  function movePill(link, animate) {
+    if (!link) { pill.classList.remove('wnOn'); return; }
+    if (!animate) pill.classList.add('wnNoAnim');
+    pill.style.width = link.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+    pill.classList.add('wnOn');
+    if (!animate) requestAnimationFrame(function () { pill.classList.remove('wnNoAnim'); });
+  }
+
+  function currentLink() { return nav.querySelector('a.wnCurrent'); }
+
+  function place() { movePill(currentLink(), false); }
+  place();
+  window.addEventListener('resize', place);
+  window.addEventListener('orientationchange', function () { setTimeout(place, 60); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+
+  links.forEach(function (link) {
+    link.addEventListener('click', function () {
+      links.forEach(function (l) { l.classList.remove('wnCurrent', 'wnPop'); });
+      link.classList.add('wnCurrent', 'wnPop');
+      movePill(link, true);
+    });
+  });
+})();
+
+;
+/* Editorial pass helpers: salary controls appear only when stated-pay data can support them. */
+(function(){
+"use strict";
+var jobs=window.WORKNAIJA_JOBS||[];
+var numeric=jobs.filter(function(j){return Number(j.salary)>0}).length;
+var ready=numeric>=10&&jobs.length>0&&(numeric/jobs.length)>=0.25;
+window.WORKNAIJA_SALARY_READY=ready;
+window.WORKNAIJA_SALARY_EVIDENCE={numericNaira:numeric,liveJobs:jobs.length,minimumCount:10,minimumShare:0.25};
+function hide(el){if(!el)return;el.hidden=true;el.setAttribute("aria-hidden","true");if("value" in el)el.value=el.id==="salaryFilter"||el.id==="fsSalary"?"0":"";}
+function applySalaryRule(){
+ if(ready)return;
+ hide(document.getElementById("salaryFilter"));
+ var sort=document.getElementById("sort");
+ if(sort){var opt=sort.querySelector('option[value="salary"]');if(opt)opt.remove();if(sort.value==="salary")sort.value="new";}
+ var rm=document.getElementById("rmSalary");if(rm)hide(rm.closest("label")||rm);
+ var match=document.querySelector('input[name="salary"]');if(match)hide(match.closest("label")||match);
+ document.querySelectorAll('[data-chip="salary"]').forEach(hide);
+ var fs=document.getElementById("fsSalary");
+ if(fs){hide(fs);var lab=document.querySelector('label[for="fsSalary"]');hide(lab);fs.value="0";}
+ if(window.WN_FILTERS)window.WN_FILTERS.salaryStated=false;
+}
+document.querySelectorAll("[data-footer-category]").forEach(function(link){
+ var category=link.getAttribute("data-footer-category");
+ if(category)link.href="/category/"+encodeURIComponent(category.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""));
+});
+applySalaryRule();
+if(window.MutationObserver){
+ var observer=new MutationObserver(function(){applySalaryRule()});
+ observer.observe(document.body,{childList:true,subtree:true});
+ setTimeout(function(){observer.disconnect()},8000);
+}
+})();
+/* Compact branded hamburger menu on every public page. */
+(function(){
+"use strict";
+var btn=document.getElementById("menu"),nav=document.getElementById("mainNav");
+if(!btn||!nav)return;
+var closeBtn=document.getElementById("menuClose");
+if(!nav.querySelector(".menuBrand")){
+ var brand=document.createElement("div");brand.className="menuBrand";
+ brand.innerHTML='<span class="menuLogo" aria-hidden="true">W</span><span class="menuWordmark">WorkNaija <b>Daily</b></span>';
+ if(closeBtn)brand.appendChild(closeBtn);
+ nav.insertBefore(brand,nav.firstChild);
+}
+btn.setAttribute("aria-controls","mainNav");
+function markCurrent(){
+ var path=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"");
+ if(!path)path="index";
+ var hash=location.hash;
+ nav.querySelectorAll("a").forEach(function(a){
+  var href=a.getAttribute("href")||"",page=href.split("#")[0].replace(/\.html$/,""),frag=href.indexOf("#")>=0?"#"+href.split("#")[1]:"";
+  if(!page)page="index";
+  var current=frag?(page===path&&frag===hash):(page===path);
+  if(current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+ });
+}
+markCurrent();
+window.addEventListener("hashchange",markCurrent);
+function isOpen(){return nav.classList.contains("open")}
+function setOpen(open,refocus){
+ nav.classList.toggle("open",open);
+ btn.setAttribute("aria-expanded",String(open));
+ btn.setAttribute("aria-label",open?"Close menu":"Open menu");
+ btn.textContent="☰";
+ if(open&&closeBtn)closeBtn.focus();
+ if(!open&&refocus)btn.focus();
+}
+btn.onclick=function(){setOpen(!isOpen(),false)};
+if(closeBtn)closeBtn.onclick=function(){setOpen(false,true)};
+nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setTimeout(markCurrent,0);setOpen(false,false)})});
+document.addEventListener("click",function(e){if(isOpen()&&!nav.contains(e.target)&&!btn.contains(e.target))setOpen(false,false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&isOpen())setOpen(false,true)});
+window.addEventListener("resize",function(){if(window.innerWidth>820&&isOpen())setOpen(false,false)});
+})();
+/* Trust and safety carousel, matching the journey strip. */
+(function(){
+"use strict";
+var trust=document.querySelector("#trust .trustCarouselSource");
+if(!trust||trust.closest(".trustCarousel"))return;
+var cards=Array.prototype.slice.call(trust.children);
+if(!cards.length)return;
+var carousel=document.createElement("div");carousel.className="trustCarousel";carousel.tabIndex=0;carousel.setAttribute("aria-label","Trust and safety");
+var track=document.createElement("div");track.className="trustTrack";
+var group=document.createElement("div");group.className="trustGroup";
+cards.forEach(function(card){group.appendChild(card)});
+var clone=group.cloneNode(true);clone.setAttribute("aria-hidden","true");
+track.appendChild(group);track.appendChild(clone);carousel.appendChild(track);
+trust.replaceWith(carousel);
+})();
+

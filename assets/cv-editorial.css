@@ -83,9 +83,10 @@
  .cvPageHero{padding:28px 18px 20px!important}
  .cvPageHero h1{font-size:34px!important}
  .cvPageHero>p:not(.cvKicker){font-size:15.5px!important}
- .cvSteps{display:grid;gap:9px}
- .cvSteps li{padding:0;margin:0}
- .cvSteps li+li{border-left:0;padding-left:0}
+ .cvSteps{display:flex;flex-wrap:nowrap;gap:0;margin-top:18px;padding-top:12px}
+ .cvSteps li{flex:1 1 0;padding-right:8px;margin-right:8px;font-size:12px;line-height:1.35;align-items:flex-start}
+ .cvSteps li+li{border-left:1px solid #d8d2c7;padding-left:8px}
+ .cvSteps b{flex:0 0 24px}
  .cvPageLayout{grid-template-columns:1fr;gap:26px;padding:4px 18px calc(104px + env(safe-area-inset-bottom))!important}
  .cvFieldGrid{grid-template-columns:1fr}
  .cvPageMain .panel.cvForm{padding:18px!important}
@@ -95,3 +96,8 @@
 @media(prefers-reduced-motion:reduce){
  .cvPageMain *, .cvPageMain *::before, .cvPageMain *::after{transition:none!important;animation:none!important}
 }
+
+/* Packages fold: summary replaces the duplicate heading */
+.cvPageAside .acFold{margin:0 0 14px}
+.cvPageAside .acFoldBody .cvAsideBlock>h2{display:none}
+.cvPageAside .acFoldBody .cvAsideBlock{border-bottom:0;margin-bottom:0;padding-bottom:4px}

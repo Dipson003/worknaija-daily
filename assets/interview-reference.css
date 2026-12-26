@@ -72,3 +72,20 @@ header.top nav#mainNav.open>a[href="post-job.html"]::before{background:var(--iv-
 .categorySetupHead{display:flex;justify-content:space-between;gap:18px;align-items:start;margin-bottom:16px}.categorySetupHead h2{font-family:Inter,system-ui,sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px;color:var(--iv-ink)}.categorySetupHead p{color:#526176;line-height:1.5;margin:0}.categoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.categoryGrid label{display:grid;gap:6px;font-size:13px;font-weight:800}.categoryGrid select,.categoryGrid input{width:100%;box-sizing:border-box;min-height:48px}.generatedHead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px;color:var(--iv-ink)}.generatedHead span{color:#64748b}.questionGroup{margin-top:14px}.questionGroup h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8a5a36;margin:0 0 8px}.generatedQ{display:block;width:100%;text-align:left;background:#fffdf9;border:1px solid var(--iv-line);border-radius:16px;padding:13px 15px;margin:0 0 8px;color:var(--iv-ink);cursor:pointer}.generatedQ b{display:block;line-height:1.35}.generatedQ small{display:block;color:#64748b;line-height:1.45;margin-top:5px}.generatedQ:hover,.generatedQ:focus-visible{border-color:var(--iv-peach-deep);outline:2px solid rgba(232,168,124,.45);outline-offset:2px}.generatedQ.active{border-left:4px solid var(--iv-accent);background:#fffaf4}
 @media(max-width:900px){.categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.categorySetupHead{align-items:stretch;flex-direction:column}.categorySetupHead .btn{align-self:flex-start}}
 @media(max-width:620px){.categoryGrid{grid-template-columns:1fr}.generatedHead{display:block}.generatedHead span{display:block;margin-top:4px}.generatedQ{padding:12px}}
+
+/* Overwhelm check 26 Dec: secondary setup and the 9 generated
+   questions fold away; main task (setup + practice) stays open. */
+.categoryMore{grid-column:1/-1;border:1px solid var(--iv-line);border-radius:16px;background:#fffdf9;padding:2px 14px}
+.categoryMore>summary{cursor:pointer;font-weight:800;color:#334155;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.categoryMore>summary::-webkit-details-marker{display:none}
+.categoryMore>summary::after{content:"▾";color:#8a5a36;transition:transform .2s}
+.categoryMore[open]>summary::after{transform:rotate(180deg)}
+.categoryGridMore{padding:4px 0 14px}
+.generatedFold{margin-top:16px;border:1px solid var(--iv-line);border-radius:16px;background:#fffdf9;padding:2px 14px 6px}
+.generatedFold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 0;color:var(--iv-ink)}
+.generatedFold>summary::-webkit-details-marker{display:none}
+.generatedFold>summary span{color:#64748b;font-weight:650}
+.generatedFold>summary::after{content:"▾";color:#8a5a36;transition:transform .2s}
+.generatedFold[open]>summary::after{transform:rotate(180deg)}
+@media(max-width:620px){.generatedFold>summary{display:block}.generatedFold>summary span{display:block;margin-top:3px}}
+@media(max-width:620px){.ivSteps{display:none}.ivHeroCompact{padding:22px 18px!important}}

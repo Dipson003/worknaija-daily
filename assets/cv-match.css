@@ -56,3 +56,11 @@
  .instantScoreHead h3{font-size:27px}.instantNext{display:block}.instantNextBtn{display:inline-block;margin-top:13px}
 }
 @media(prefers-reduced-motion:reduce){.instantMatch *{transition:none!important;animation:none!important}}
+/* Overwhelm check 26 Dec: shorter paste boxes on phones */
+@media(max-width:760px){.instantInputs{gap:12px;margin-top:16px}.instantInputs textarea{min-height:118px}.instantMatchCard{padding:18px 16px}.instantMatch{padding-bottom:22px}}
+.instantFold{margin-top:18px;border:1px solid #e4ded2;border-radius:10px;background:#fffdf9;padding:2px 16px 8px}
+.instantFold>summary{cursor:pointer;font-weight:800;color:#263248;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.instantFold>summary::-webkit-details-marker{display:none}
+.instantFold>summary::after{content:"▾";color:#046c4e;transition:transform .2s}
+.instantFold[open]>summary::after{transform:rotate(180deg)}
+.instantFold .instantAts{margin-top:4px}
