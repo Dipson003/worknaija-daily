@@ -21,7 +21,7 @@ function applySalaryRule(){
 }
 document.querySelectorAll("[data-footer-category]").forEach(function(link){
  var category=link.getAttribute("data-footer-category");
- if(category)link.href="index.html?category="+encodeURIComponent(category)+"#jobs";
+ if(category)link.href="/category/"+encodeURIComponent(category.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""));
 });
 applySalaryRule();
 if(window.MutationObserver){

@@ -47,7 +47,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://careers.pageuppeople.com/671/ci/en-us/job/597618",
   "featured": true,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "nutrition-specialist-diets-and-practices-no-3-unicef-nigeria"
  },
  {
   "id": 2,
@@ -88,7 +89,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://ilri.simplicant.com/jobs/63156-postdoctoral-scientist-feed-and-forage-technologies-feed-expert/detail",
   "featured": true,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "postdoctoral-scientist-feed-and-forage-technologies-international-livestock-research-institute-ilri"
  },
  {
   "id": 3,
@@ -101,7 +103,7 @@ window.WORKNAIJA_JOBS = [
   "salary": 0,
   "salaryDisplay": "Nigeria pay shared at screening",
   "deadline": "2027-01-21",
-  "posted": null,
+  "posted": "2026-12-18",
   "licence": "",
   "experience": "5+ years software product management",
   "education": "No specific degree stated",
@@ -129,7 +131,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://job-boards.greenhouse.io/privategdcareers/jobs/4765959005",
   "featured": true,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "senior-product-manager-givedirectly"
  },
  {
   "id": 4,
@@ -170,7 +173,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://www.jobs.nhs.uk/candidate/jobadvert/C9338-26-00083",
   "featured": true,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "senior-developer-interweave-humber-teaching-nhs-foundation-trust"
  },
  {
   "id": 5,
@@ -211,7 +215,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/renmoney/jobs/view/7633B2A1CD.md",
   "featured": true,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "organic-growth-manager-renmoney"
  },
  {
   "id": 6,
@@ -251,7 +256,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://recruitment.kdsg.gov.ng/",
   "featured": true,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "education-officer-ii-gl-08-kaduna-state-universal-basic-education-board-kadsubeb"
  },
  {
   "id": 7,
@@ -291,7 +297,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://wfp.wd3.myworkdayjobs.com/job_openings/job/Maiduguri-Nigeria-The-Federal-RepO/Supply-Chain-Officer--NOB--Maiduguri_JR129260",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "supply-chain-officer-nob-world-food-programme"
  },
  {
   "id": 8,
@@ -331,7 +338,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://teachingattherightlevel.bamboohr.com/careers/121",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "coordinator-research-learning-and-evaluation-tarl-africa"
  },
  {
   "id": 9,
@@ -370,7 +378,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://mt2027.capplc.com/",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "2027-management-trainee-programme-chemical-and-allied-products-plc-cap-plc"
  },
  {
   "id": 10,
@@ -408,7 +417,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://recruitment.zamfara.gov.ng",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "ict-and-digital-technology-staff-zitda-zamfara-state-government"
  },
  {
   "id": 11,
@@ -448,7 +458,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://renaissanceafricacom.careers.flair.hr/positions/a2dTY000009LWCbYAO",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "enhanced-problem-solving-engineer-renaissance-africa-energy-company-limited"
  },
  {
   "id": 12,
@@ -487,7 +498,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://careers.idea.int/jobs/8943062-administrative-assistant-esgbv-abuja-nigeria",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "administrative-assistant-esgbv-international-idea"
  },
  {
   "id": 13,
@@ -527,7 +539,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://precisiondev.bamboohr.com/careers/217",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "research-associate-precision-development-pxd"
  },
  {
   "id": 14,
@@ -565,7 +578,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/tetramaritime/jobs/view/F6FD9508C0.md",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "junior-legal-and-compliance-officer-tetra-maritime"
  },
  {
   "id": 15,
@@ -603,7 +617,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://careers.ey.com/ey/job/Lagos-Staff-,-ITTS-Transfer-Pricing/1378917033/",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "staff-itts-transfer-pricing-ey"
  },
  {
   "id": 16,
@@ -644,7 +659,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/fairmoney/jobs/view/84A97A583A.md",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "field-sales-officer-fairmoney"
  },
  {
   "id": 17,
@@ -682,7 +698,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/01A773C995.md",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "construction-works-superintendent-alaro-city"
  },
  {
   "id": 18,
@@ -720,7 +737,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/BD750DD913.md",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "head-of-utilities-alaro-city"
  },
  {
   "id": 19,
@@ -761,7 +779,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/apex-network-1/jobs/view/9D0582CD96.md",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "brand-designer-apex-network"
  },
  {
   "id": 20,
@@ -799,7 +818,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/5C73A09F15.md",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "procurement-officer-alaro-city"
  },
  {
   "id": 21,
@@ -841,7 +861,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/medecins-du-monde/j/B0A864361C",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "finance-coordinator-m-decins-du-monde"
  },
  {
   "id": 22,
@@ -879,7 +900,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/tetramaritime/j/B51988629E/?utm_source=jobgigo",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "associate-global-admin-tetra-maritime"
  },
  {
   "id": 23,
@@ -916,7 +938,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://job-boards.greenhouse.io/alxafrica/jobs/7738799?utm_source=latestjobs.ng&utm_medium=referral&utm_campaign=job_listing&utm_content=vac_13d26dbdb55f",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "community-associate-lagos-alx-africa"
  },
  {
   "id": 24,
@@ -954,7 +977,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://apply.workable.com/helium-health/jobs/view/A8840FB325.md",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "senior-devsecops-engineer-helium-health"
  },
  {
   "id": 25,
@@ -992,7 +1016,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://cellulant.bamboohr.com/careers/357",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "senior-bi-data-analyst-cellulant"
  },
  {
   "id": 26,
@@ -1028,7 +1053,8 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://careers.marriott.com/ebc-executive-sheraton-lagos-hotel/job/P1-7833479-0",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "ebc-executive-sheraton-lagos-hotel-sheraton-lagos-hotel-marriott-international"
  },
  {
   "id": 27,
@@ -1041,7 +1067,7 @@ window.WORKNAIJA_JOBS = [
   "salary": 0,
   "salaryDisplay": "Salary not stated",
   "deadline": null,
-  "posted": null,
+  "posted": "2026-10-29",
   "licence": "MLRO responsibility, CAMS, ICA or CFE strongly preferred",
   "experience": "Minimum 8 years compliance, 3+ years senior leadership",
   "education": "Bachelor degree in Law, Finance, Business or related field",
@@ -1066,393 +1092,394 @@ window.WORKNAIJA_JOBS = [
   "sourceUrl": "https://job-boards.greenhouse.io/okx/jobs/8091184003",
   "featured": false,
   "verifiedEmployer": true,
-  "verifiedDate": "2026-12-25"
+  "verifiedDate": "2026-12-25",
+  "slug": "head-of-compliance-and-mlro-nigeria-okx"
  },
-{
- "id": 28,
- "title": "Real Estate Sales Advisor",
- "company": "Alaro City",
- "location": "Epe, Lagos, Nigeria",
- "category": "Real Estate",
- "type": "Full time",
- "workMode": "On site",
- "salary": 0,
- "salaryDisplay": "Salary not stated",
- "deadline": null,
- "posted": "2026-12-15",
- "licence": "",
- "experience": "5+ years commercial or industrial sales",
- "education": "Bachelor degree in sales, marketing or business studies is an added advantage",
- "summary": "Commercial and industrial sales role for the Alaro City development in the Lekki Free Zone.",
- "description": "Lead commercial and industrial sales activity, client presentations, site visits, negotiations and closure, while tracking targets and pipeline data in Salesforce and supporting after-sales service.",
- "responsibilities": [
-  "Develop and deliver a sales plan and targets",
-  "Manage presentations, site visits, negotiations, closure and administration",
-  "Track weekly sales targets and pipeline data",
-  "Lead and train sales team members",
-  "Resolve customer problems and provide after-sales support"
- ],
- "requirements": [
-  "5+ years commercial or industrial sales or real estate business development experience",
-  "Strong Nigerian and international business network",
-  "Excellent sales, negotiation and communication skills",
-  "Good planning, reporting and IT skills"
- ],
- "benefits": [],
- "applyUrl": "https://apply.workable.com/alaro-city/j/5E708836A9",
- "sourceUrl": "https://apply.workable.com/alaro-city/j/5E708836A9",
- "featured": false,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 29,
- "title": "Customer Service Advisor",
- "company": "DHL",
- "location": "Lagos, Nigeria",
- "category": "Customer Service",
- "type": "Not stated",
- "workMode": "Contact centre",
- "salary": 0,
- "salaryDisplay": "Salary not stated",
- "deadline": null,
- "posted": "2026-12-15",
- "licence": "",
- "experience": "2 years customer contact centre or telesales preferred",
- "education": "University degree or Higher Diploma",
- "summary": "Provide DHL booking, enquiry, shipment status and tracking support through the customer service hotline and other contact modes.",
- "description": "Respond promptly and accurately to customer enquiries, register bookings, explain customs requirements, transit times and prices, and liaise with Operations to resolve issues.",
- "responsibilities": [
-  "Accept and register bookings",
-  "Provide accurate customs, transit time and price information",
-  "Turn suitable information calls into sales leads or optional services",
-  "Liaise with Operations and other departments",
-  "Suggest service improvements"
- ],
- "requirements": [
-  "University degree or Higher Diploma",
-  "2 years customer contact centre or telesales experience preferred",
-  "Excellent telephone, conflict resolution and communication skills",
-  "Typing speed of at least 30 words per minute preferred"
- ],
- "benefits": [],
- "applyUrl": "https://dpdhlgroup.avature.net/en_US/jobs/JobDetail/Customer-Service-Advisor/393112",
- "sourceUrl": "https://dpdhlgroup.avature.net/en_US/jobs/JobDetail/Customer-Service-Advisor/393112",
- "featured": false,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 30,
- "title": "POS Field Support Officer",
- "company": "Renmoney",
- "location": "Lagos, Nigeria",
- "category": "Customer Service",
- "type": "Not stated",
- "workMode": "Field based",
- "salary": 0,
- "salaryDisplay": "Salary not stated",
- "deadline": null,
- "posted": "2026-12-16",
- "licence": "",
- "experience": "1-2 years POS, field support, merchant management or agency banking",
- "education": "Minimum OND in any discipline",
- "summary": "Support SME merchants using Renmoney POS terminals across Lagos.",
- "description": "Deploy and activate terminals, train merchants, visit assigned merchants, monitor usage, resolve basic terminal issues and submit daily field reports.",
- "responsibilities": [
-  "Deliver, install and activate POS terminals",
-  "Train merchants and cashiers",
-  "Visit assigned merchants at least twice weekly",
-  "Resolve network, charging and paper roll issues",
-  "Submit daily field visit reports"
- ],
- "requirements": [
-  "Minimum OND, HND or BSc is an advantage",
-  "1-2 years relevant field or POS experience",
-  "Basic POS troubleshooting knowledge",
-  "Must reside in Lagos and travel daily"
- ],
- "benefits": [],
- "applyUrl": "https://apply.workable.com/renmoney/j/6910A3CEC4/apply",
- "sourceUrl": "https://apply.workable.com/renmoney/jobs/view/6910A3CEC4.md",
- "featured": false,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 31,
- "title": "Relationship Manager, Business Banking",
- "company": "FairMoney",
- "location": "Ibadan, Abeokuta, Lagos, Onitsha and Calabar, Nigeria",
- "category": "Sales Marketing",
- "type": "Full time",
- "workMode": "Hybrid",
- "salary": 0,
- "salaryDisplay": "Salary not stated",
- "deadline": null,
- "posted": "2026-12-01",
- "licence": "",
- "experience": "8+ years merchant or SME lending and business banking",
- "education": "Bachelor degree in Sales, Marketing, Finance, Business Administration or related field",
- "summary": "Drive merchant and SME lending sales and manage a profitable business banking portfolio. Locations listed include Ibadan and Abeokuta.",
- "description": "Originate and close merchant and SME loans, manage onboarding, credit documentation, disbursement and repayment monitoring, and drive POS adoption among assigned merchants.",
- "responsibilities": [
-  "Originate and close merchant and SME loan deals",
-  "Manage onboarding, credit documentation and disbursement",
-  "Monitor portfolio utilisation and repayment",
-  "Drive POS adoption and transaction growth",
-  "Track market and competitor activity"
- ],
- "requirements": [
-  "8+ years merchant lending, SME lending, business banking or fintech credit sales",
-  "Experience managing a lending portfolio of at least ₦2 billion",
-  "Strong credit, portfolio and relationship management skills"
- ],
- "benefits": [
-  "Private health insurance",
-  "Performance bonus",
-  "Pension",
-  "Training and development"
- ],
- "applyUrl": "https://apply.workable.com/fairmoney/j/9A6A0510DC/",
- "sourceUrl": "https://apply.workable.com/fairmoney/j/9A6A0510DC/",
- "featured": false,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 32,
- "title": "Teaching Intern, OgunTEACh",
- "company": "Ogun State Government",
- "location": "Ogun State, Nigeria",
- "category": "Education",
- "type": "Internship",
- "workMode": "On site",
- "salary": 0,
- "salaryDisplay": "Monthly stipend, amount not stated",
- "deadline": "2026-12-28",
- "posted": "2026-12-07",
- "licence": "Teaching qualification required; TRCN not stated",
- "experience": "Not stated",
- "education": "NCE, education degree, PGDE or relevant technical qualification",
- "summary": "Two-year paid teaching internship in public primary and secondary schools and technical colleges across Ogun State.",
- "description": "Teach in an assigned public school or technical college, with deployment weighted to rural shortage areas. Current OgunTEACh interns must not reapply. NYSC status is not stated in the notice.",
- "responsibilities": [
-  "Teach assigned classes in a public school or technical college",
-  "Support learning in shortage subject areas",
-  "Take part in programme assessment"
- ],
- "requirements": [
-  "NCE with at least Merit, education degree, relevant degree plus PGDE, or relevant technical qualification",
-  "Preference subjects include English, Mathematics, Physics, Chemistry and Computer",
-  "Current OgunTEACh interns are not eligible"
- ],
- "benefits": [
-  "Monthly stipend for two years",
-  "Possible consideration for full employment afterwards, subject to vacancies and assessment"
- ],
- "applyUrl": "https://diper.ogunstate.gov.ng/ogun-teach",
- "sourceUrl": "https://diper.ogunstate.gov.ng/ogun-teach",
- "featured": true,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 33,
- "title": "Resident Internal Control Officer, Ibadan",
- "company": "Moniepoint",
- "location": "Ibadan, Oyo, Nigeria",
- "category": "Finance Accounting Banking",
- "type": "Full time",
- "workMode": "On site",
- "salary": 0,
- "salaryDisplay": "Salary not stated",
- "deadline": null,
- "posted": null,
- "licence": "CBN Microfinance Certification, ACA or ACIB required; ACCA or CFE is an advantage",
- "experience": "Minimum 3 years internal control or internal audit in banking or fintech",
- "education": "Bachelor degree or HND in Accounting, Banking and Finance, Economics or related discipline",
- "summary": "Independent on-site control presence monitoring daily transaction integrity at the Ibadan branch.",
- "description": "Monitor cash, vault, teller, reconciliation, account servicing and electronic channel controls, investigate exceptions and report branch risk trends.",
- "responsibilities": [
-  "Perform cash, vault, till and petty cash counts",
-  "Review transactions, exceptions, reversals and overrides",
-  "Verify reconciliations and control accounts",
-  "Conduct surprise checks and investigations",
-  "Submit daily, weekly and monthly control reports"
- ],
- "requirements": [
-  "Bachelor degree or HND in a relevant discipline",
-  "Minimum 3 years internal control or audit experience",
-  "Required professional certification as stated",
-  "Knowledge of CBN microfinance branch controls"
- ],
- "benefits": [],
- "applyUrl": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5054907101",
- "sourceUrl": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5054907101",
- "featured": false,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 34,
- "title": "Autonomous Maintenance Capability Coach",
- "company": "British American Tobacco Nigeria",
- "location": "Ibadan, Oyo, Nigeria",
- "category": "Operations",
- "type": "Full time",
- "workMode": "On site",
- "salary": 0,
- "salaryDisplay": "Salary not stated",
- "deadline": null,
- "posted": "2026-12-18",
- "licence": "",
- "experience": "3-8 years IWS and Autonomous Maintenance experience",
- "education": "Bachelor degree in Mechanical Engineering or related field",
- "summary": "Build Autonomous Maintenance capability and coach cross-functional deployment teams at the Ibadan factory.",
- "description": "Act as AM Deployment Lead for Ibadan, identify capability gaps, run coaching and workshops, embed standard work processes and maintain qualification evidence.",
- "responsibilities": [
-  "Coordinate AM capability across departmental teams",
-  "Support IWS Phase 1 readiness",
-  "Coach teams using train-the-trainer methods",
-  "Identify capability gaps and learning priorities",
-  "Maintain learning materials and qualification records"
- ],
- "requirements": [
-  "Bachelor degree in Mechanical Engineering or related field",
-  "3-8 years IWS and Autonomous Maintenance experience",
-  "Coaching and train-the-trainer skills",
-  "Diagnostic and problem-solving skills"
- ],
- "benefits": [
-  "Market-leading annual performance bonus subject to eligibility",
-  "Health plans and transportation support"
- ],
- "applyUrl": "https://careers.bat.com/en/job/ibadan/autonomous-maintenance-capability-coach/1045/47872992960",
- "sourceUrl": "https://careers.bat.com/en/job/ibadan/autonomous-maintenance-capability-coach/1045/47872992960",
- "featured": false,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 35,
- "title": "Internal Control Senior, Industrial",
- "company": "HBM Nigeria Plc",
- "location": "Sagamu, Ogun, Nigeria",
- "category": "Finance Accounting Banking",
- "type": "Full time",
- "workMode": "On site",
- "salary": 0,
- "salaryDisplay": "Salary not stated",
- "deadline": null,
- "posted": "2026-12-23",
- "licence": "",
- "experience": "Minimum 3 years relevant experience in advert body; board header says 4-5 years",
- "education": "Graduate in any discipline",
- "summary": "Independent appraisal of industrial and logistics controls at Sagamu.",
- "description": "Plan audit assignments, assess key controls, perform verification procedures, report findings and follow action plans to closure, including logistics and depot controls.",
- "responsibilities": [
-  "Plan and prepare audit assignments",
-  "Define and monitor key controls",
-  "Perform audit and verification procedures",
-  "Report to management and audit committee",
-  "Follow up action plans and special investigations"
- ],
- "requirements": [
-  "Graduate in any discipline",
-  "Relevant internal audit experience, preferably multinational or Big Four",
-  "Process review, testing and sampling skills",
-  "Concise report writing"
- ],
- "benefits": [],
- "applyUrl": "https://hbmngplcnigeria.zohorecruit.com/jobs/Careers/843568000006138029",
- "sourceUrl": "https://hbmngplcnigeria.zohorecruit.com/jobs/Careers/843568000006138029",
- "featured": false,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 36,
- "title": "Programme Manager",
- "company": "REFA, Rethinking Economic Futures for Africa",
- "location": "Remote within Nigeria, Lagos, Oyo, Edo, Ekiti or Abuja",
- "category": "NGO Development",
- "type": "Full time",
- "workMode": "Remote",
- "salary": 250000,
- "salaryDisplay": "₦250,000 to ₦350,000 per month, normally starting towards the lower end",
- "deadline": "2027-01-10",
- "posted": null,
- "licence": "",
- "experience": "Project, programme or event management across several workstreams",
- "education": "Postgraduate degree welcome but not required",
- "summary": "Central operational role across REFA research network, seminars, publications, partnerships, funding and planning.",
- "description": "Work with the Founder to keep the whole programme moving, prepare cluster meetings and policy events, manage publications, develop partnerships and funding proposals, and maintain plans and records. Both application steps must be completed by 10 January 2027.",
- "responsibilities": [
-  "Prepare cluster meetings, briefs and decision papers",
-  "Plan seminars, policy events and the Annual Assembly",
-  "Manage publications and communications pipeline",
-  "Develop partnership and funding proposals",
-  "Maintain programme plan, deadlines and records"
- ],
- "requirements": [
-  "Must live in Lagos, Oyo, Edo, Ekiti or Abuja",
-  "Experience managing projects, programmes or events",
-  "Clear writing and confident communication",
-  "Reliable internet and availability during Nigerian working hours"
- ],
- "benefits": [],
- "applyUrl": "https://refahub.org/programme-manager/",
- "sourceUrl": "https://refahub.org/programme-manager/",
- "featured": true,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-},
-{
- "id": 37,
- "title": "Graphic Designer and Visual Content Creator",
- "company": "BusinessCabal",
- "location": "Remote, worldwide",
- "category": "Creative Media Design",
- "type": "Full time, part time or contract",
- "workMode": "Remote",
- "salary": 0,
- "salaryDisplay": "Competitive compensation, amount not stated",
- "deadline": "2027-02-28",
- "posted": "2026-12-22",
- "licence": "",
- "experience": "Demonstrable graphic design and visual communication ability",
- "education": "Accessible design portfolio required",
- "summary": "Create clear visual designs for BusinessCabal articles, social platforms, newsletters and campaigns.",
- "description": "Design carousels, charts, infographics and promotional graphics, maintain brand consistency and build reusable templates while respecting image licensing and factual accuracy.",
- "responsibilities": [
-  "Create visuals for articles, social, newsletters and campaigns",
-  "Design carousels, charts and infographics",
-  "Maintain brand consistency",
-  "Build reusable design templates",
-  "Prepare assets in platform-appropriate formats"
- ],
- "requirements": [
-  "Canva, Figma, Adobe or similar tools",
-  "Typography, layout, colour and composition skills",
-  "Accessible work portfolio",
-  "Attention to detail and reliability"
- ],
- "benefits": [],
- "applyUrl": "https://businesscabal.com/careers/graphic-designer-visual-content-creator/",
- "sourceUrl": "https://businesscabal.com/careers/graphic-designer-visual-content-creator/",
- "featured": false,
- "verifiedEmployer": true,
- "verifiedDate": "2026-12-26"
-}
+ {
+  "id": 28,
+  "title": "Real Estate Sales Advisor",
+  "company": "Alaro City",
+  "location": "Epe, Lagos, Nigeria",
+  "category": "Real Estate",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-15",
+  "licence": "",
+  "experience": "5+ years commercial or industrial sales",
+  "education": "Bachelor degree in sales, marketing or business studies is an added advantage",
+  "summary": "Commercial and industrial sales role for the Alaro City development in the Lekki Free Zone.",
+  "description": "Lead commercial and industrial sales activity, client presentations, site visits, negotiations and closure, while tracking targets and pipeline data in Salesforce and supporting after-sales service.",
+  "responsibilities": [
+   "Develop and deliver a sales plan and targets",
+   "Manage presentations, site visits, negotiations, closure and administration",
+   "Track weekly sales targets and pipeline data",
+   "Lead and train sales team members",
+   "Resolve customer problems and provide after-sales support"
+  ],
+  "requirements": [
+   "5+ years commercial or industrial sales or real estate business development experience",
+   "Strong Nigerian and international business network",
+   "Excellent sales, negotiation and communication skills",
+   "Good planning, reporting and IT skills"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/alaro-city/j/5E708836A9",
+  "sourceUrl": "https://apply.workable.com/alaro-city/j/5E708836A9",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "real-estate-sales-advisor-alaro-city-2qn3bl"
+ },
+ {
+  "id": 29,
+  "title": "Customer Service Advisor",
+  "company": "DHL",
+  "location": "Lagos, Nigeria",
+  "category": "Customer Service",
+  "type": "Not stated",
+  "workMode": "Contact centre",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-15",
+  "licence": "",
+  "experience": "2 years customer contact centre or telesales preferred",
+  "education": "University degree or Higher Diploma",
+  "summary": "Provide DHL booking, enquiry, shipment status and tracking support through the customer service hotline and other contact modes.",
+  "description": "Respond promptly and accurately to customer enquiries, register bookings, explain customs requirements, transit times and prices, and liaise with Operations to resolve issues.",
+  "responsibilities": [
+   "Accept and register bookings",
+   "Provide accurate customs, transit time and price information",
+   "Turn suitable information calls into sales leads or optional services",
+   "Liaise with Operations and other departments",
+   "Suggest service improvements"
+  ],
+  "requirements": [
+   "University degree or Higher Diploma",
+   "2 years customer contact centre or telesales experience preferred",
+   "Excellent telephone, conflict resolution and communication skills",
+   "Typing speed of at least 30 words per minute preferred"
+  ],
+  "benefits": [],
+  "applyUrl": "https://dpdhlgroup.avature.net/en_US/jobs/JobDetail/Customer-Service-Advisor/393112",
+  "sourceUrl": "https://dpdhlgroup.avature.net/en_US/jobs/JobDetail/Customer-Service-Advisor/393112",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "customer-service-advisor-dhl-kzy6sx"
+ },
+ {
+  "id": 30,
+  "title": "POS Field Support Officer",
+  "company": "Renmoney",
+  "location": "Lagos, Nigeria",
+  "category": "Customer Service",
+  "type": "Not stated",
+  "workMode": "Field based",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-16",
+  "licence": "",
+  "experience": "1-2 years POS, field support, merchant management or agency banking",
+  "education": "Minimum OND in any discipline",
+  "summary": "Support SME merchants using Renmoney POS terminals across Lagos.",
+  "description": "Deploy and activate terminals, train merchants, visit assigned merchants, monitor usage, resolve basic terminal issues and submit daily field reports.",
+  "responsibilities": [
+   "Deliver, install and activate POS terminals",
+   "Train merchants and cashiers",
+   "Visit assigned merchants at least twice weekly",
+   "Resolve network, charging and paper roll issues",
+   "Submit daily field visit reports"
+  ],
+  "requirements": [
+   "Minimum OND, HND or BSc is an advantage",
+   "1-2 years relevant field or POS experience",
+   "Basic POS troubleshooting knowledge",
+   "Must reside in Lagos and travel daily"
+  ],
+  "benefits": [],
+  "applyUrl": "https://apply.workable.com/renmoney/j/6910A3CEC4/apply",
+  "sourceUrl": "https://apply.workable.com/renmoney/jobs/view/6910A3CEC4.md",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "pos-field-support-officer-renmoney-zuwju9"
+ },
+ {
+  "id": 31,
+  "title": "Relationship Manager, Business Banking",
+  "company": "FairMoney",
+  "location": "Ibadan, Abeokuta, Lagos, Onitsha and Calabar, Nigeria",
+  "category": "Sales Marketing",
+  "type": "Full time",
+  "workMode": "Hybrid",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-01",
+  "licence": "",
+  "experience": "8+ years merchant or SME lending and business banking",
+  "education": "Bachelor degree in Sales, Marketing, Finance, Business Administration or related field",
+  "summary": "Drive merchant and SME lending sales and manage a profitable business banking portfolio. Locations listed include Ibadan and Abeokuta.",
+  "description": "Originate and close merchant and SME loans, manage onboarding, credit documentation, disbursement and repayment monitoring, and drive POS adoption among assigned merchants.",
+  "responsibilities": [
+   "Originate and close merchant and SME loan deals",
+   "Manage onboarding, credit documentation and disbursement",
+   "Monitor portfolio utilisation and repayment",
+   "Drive POS adoption and transaction growth",
+   "Track market and competitor activity"
+  ],
+  "requirements": [
+   "8+ years merchant lending, SME lending, business banking or fintech credit sales",
+   "Experience managing a lending portfolio of at least ₦2 billion",
+   "Strong credit, portfolio and relationship management skills"
+  ],
+  "benefits": [
+   "Private health insurance",
+   "Performance bonus",
+   "Pension",
+   "Training and development"
+  ],
+  "applyUrl": "https://apply.workable.com/fairmoney/j/9A6A0510DC/",
+  "sourceUrl": "https://apply.workable.com/fairmoney/j/9A6A0510DC/",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "relationship-manager-business-banking-fairmoney-gx33n1"
+ },
+ {
+  "id": 32,
+  "title": "Teaching Intern, OgunTEACh",
+  "company": "Ogun State Government",
+  "location": "Ogun State, Nigeria",
+  "category": "Education",
+  "type": "Internship",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Monthly stipend, amount not stated",
+  "deadline": "2026-12-28",
+  "posted": "2026-12-07",
+  "licence": "Teaching qualification required; TRCN not stated",
+  "experience": "Not stated",
+  "education": "NCE, education degree, PGDE or relevant technical qualification",
+  "summary": "Two-year paid teaching internship in public primary and secondary schools and technical colleges across Ogun State.",
+  "description": "Teach in an assigned public school or technical college, with deployment weighted to rural shortage areas. Current OgunTEACh interns must not reapply. NYSC status is not stated in the notice.",
+  "responsibilities": [
+   "Teach assigned classes in a public school or technical college",
+   "Support learning in shortage subject areas",
+   "Take part in programme assessment"
+  ],
+  "requirements": [
+   "NCE with at least Merit, education degree, relevant degree plus PGDE, or relevant technical qualification",
+   "Preference subjects include English, Mathematics, Physics, Chemistry and Computer",
+   "Current OgunTEACh interns are not eligible"
+  ],
+  "benefits": [
+   "Monthly stipend for two years",
+   "Possible consideration for full employment afterwards, subject to vacancies and assessment"
+  ],
+  "applyUrl": "https://diper.ogunstate.gov.ng/ogun-teach",
+  "sourceUrl": "https://diper.ogunstate.gov.ng/ogun-teach",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "teaching-intern-ogunteach-ogun-state-government-ynnaph"
+ },
+ {
+  "id": 33,
+  "title": "Resident Internal Control Officer, Ibadan",
+  "company": "Moniepoint",
+  "location": "Ibadan, Oyo, Nigeria",
+  "category": "Finance Accounting Banking",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-11-30",
+  "licence": "CBN Microfinance Certification, ACA or ACIB required; ACCA or CFE is an advantage",
+  "experience": "Minimum 3 years internal control or internal audit in banking or fintech",
+  "education": "Bachelor degree or HND in Accounting, Banking and Finance, Economics or related discipline",
+  "summary": "Independent on-site control presence monitoring daily transaction integrity at the Ibadan branch.",
+  "description": "Monitor cash, vault, teller, reconciliation, account servicing and electronic channel controls, investigate exceptions and report branch risk trends.",
+  "responsibilities": [
+   "Perform cash, vault, till and petty cash counts",
+   "Review transactions, exceptions, reversals and overrides",
+   "Verify reconciliations and control accounts",
+   "Conduct surprise checks and investigations",
+   "Submit daily, weekly and monthly control reports"
+  ],
+  "requirements": [
+   "Bachelor degree or HND in a relevant discipline",
+   "Minimum 3 years internal control or audit experience",
+   "Required professional certification as stated",
+   "Knowledge of CBN microfinance branch controls"
+  ],
+  "benefits": [],
+  "applyUrl": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5054907101",
+  "sourceUrl": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5054907101",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "resident-internal-control-officer-ibadan-moniepoint-mr4jtk"
+ },
+ {
+  "id": 34,
+  "title": "Autonomous Maintenance Capability Coach",
+  "company": "British American Tobacco Nigeria",
+  "location": "Ibadan, Oyo, Nigeria",
+  "category": "Operations",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-18",
+  "licence": "",
+  "experience": "3-8 years IWS and Autonomous Maintenance experience",
+  "education": "Bachelor degree in Mechanical Engineering or related field",
+  "summary": "Build Autonomous Maintenance capability and coach cross-functional deployment teams at the Ibadan factory.",
+  "description": "Act as AM Deployment Lead for Ibadan, identify capability gaps, run coaching and workshops, embed standard work processes and maintain qualification evidence.",
+  "responsibilities": [
+   "Coordinate AM capability across departmental teams",
+   "Support IWS Phase 1 readiness",
+   "Coach teams using train-the-trainer methods",
+   "Identify capability gaps and learning priorities",
+   "Maintain learning materials and qualification records"
+  ],
+  "requirements": [
+   "Bachelor degree in Mechanical Engineering or related field",
+   "3-8 years IWS and Autonomous Maintenance experience",
+   "Coaching and train-the-trainer skills",
+   "Diagnostic and problem-solving skills"
+  ],
+  "benefits": [
+   "Market-leading annual performance bonus subject to eligibility",
+   "Health plans and transportation support"
+  ],
+  "applyUrl": "https://careers.bat.com/en/job/ibadan/autonomous-maintenance-capability-coach/1045/47872992960",
+  "sourceUrl": "https://careers.bat.com/en/job/ibadan/autonomous-maintenance-capability-coach/1045/47872992960",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "autonomous-maintenance-capability-coach-british-american-tobacco-nigeria-pzw124"
+ },
+ {
+  "id": 35,
+  "title": "Internal Control Senior, Industrial",
+  "company": "HBM Nigeria Plc",
+  "location": "Sagamu, Ogun, Nigeria",
+  "category": "Finance Accounting Banking",
+  "type": "Full time",
+  "workMode": "On site",
+  "salary": 0,
+  "salaryDisplay": "Salary not stated",
+  "deadline": null,
+  "posted": "2026-12-23",
+  "licence": "",
+  "experience": "Minimum 3 years relevant experience in advert body; board header says 4-5 years",
+  "education": "Graduate in any discipline",
+  "summary": "Independent appraisal of industrial and logistics controls at Sagamu.",
+  "description": "Plan audit assignments, assess key controls, perform verification procedures, report findings and follow action plans to closure, including logistics and depot controls.",
+  "responsibilities": [
+   "Plan and prepare audit assignments",
+   "Define and monitor key controls",
+   "Perform audit and verification procedures",
+   "Report to management and audit committee",
+   "Follow up action plans and special investigations"
+  ],
+  "requirements": [
+   "Graduate in any discipline",
+   "Relevant internal audit experience, preferably multinational or Big Four",
+   "Process review, testing and sampling skills",
+   "Concise report writing"
+  ],
+  "benefits": [],
+  "applyUrl": "https://hbmngplcnigeria.zohorecruit.com/jobs/Careers/843568000006138029",
+  "sourceUrl": "https://hbmngplcnigeria.zohorecruit.com/jobs/Careers/843568000006138029",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "internal-control-senior-industrial-hbm-nigeria-plc-8v8vzn"
+ },
+ {
+  "id": 36,
+  "title": "Programme Manager",
+  "company": "REFA, Rethinking Economic Futures for Africa",
+  "location": "Remote within Nigeria, Lagos, Oyo, Edo, Ekiti or Abuja",
+  "category": "NGO Development",
+  "type": "Full time",
+  "workMode": "Remote",
+  "salary": 250000,
+  "salaryDisplay": "₦250,000 to ₦350,000 per month, normally starting towards the lower end",
+  "deadline": "2027-01-10",
+  "posted": "2026-11-09",
+  "licence": "",
+  "experience": "Project, programme or event management across several workstreams",
+  "education": "Postgraduate degree welcome but not required",
+  "summary": "Central operational role across REFA research network, seminars, publications, partnerships, funding and planning.",
+  "description": "Work with the Founder to keep the whole programme moving, prepare cluster meetings and policy events, manage publications, develop partnerships and funding proposals, and maintain plans and records. Both application steps must be completed by 10 January 2027.",
+  "responsibilities": [
+   "Prepare cluster meetings, briefs and decision papers",
+   "Plan seminars, policy events and the Annual Assembly",
+   "Manage publications and communications pipeline",
+   "Develop partnership and funding proposals",
+   "Maintain programme plan, deadlines and records"
+  ],
+  "requirements": [
+   "Must live in Lagos, Oyo, Edo, Ekiti or Abuja",
+   "Experience managing projects, programmes or events",
+   "Clear writing and confident communication",
+   "Reliable internet and availability during Nigerian working hours"
+  ],
+  "benefits": [],
+  "applyUrl": "https://refahub.org/programme-manager/",
+  "sourceUrl": "https://refahub.org/programme-manager/",
+  "featured": true,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "programme-manager-refa-rethinking-economic-futures-for-africa-b7life"
+ },
+ {
+  "id": 37,
+  "title": "Graphic Designer and Visual Content Creator",
+  "company": "BusinessCabal",
+  "location": "Remote, worldwide",
+  "category": "Creative Media Design",
+  "type": "Full time, part time or contract",
+  "workMode": "Remote",
+  "salary": 0,
+  "salaryDisplay": "Competitive compensation, amount not stated",
+  "deadline": "2027-02-28",
+  "posted": "2026-12-22",
+  "licence": "",
+  "experience": "Demonstrable graphic design and visual communication ability",
+  "education": "Accessible design portfolio required",
+  "summary": "Create clear visual designs for BusinessCabal articles, social platforms, newsletters and campaigns.",
+  "description": "Design carousels, charts, infographics and promotional graphics, maintain brand consistency and build reusable templates while respecting image licensing and factual accuracy.",
+  "responsibilities": [
+   "Create visuals for articles, social, newsletters and campaigns",
+   "Design carousels, charts and infographics",
+   "Maintain brand consistency",
+   "Build reusable design templates",
+   "Prepare assets in platform-appropriate formats"
+  ],
+  "requirements": [
+   "Canva, Figma, Adobe or similar tools",
+   "Typography, layout, colour and composition skills",
+   "Accessible work portfolio",
+   "Attention to detail and reliability"
+  ],
+  "benefits": [],
+  "applyUrl": "https://businesscabal.com/careers/graphic-designer-visual-content-creator/",
+  "sourceUrl": "https://businesscabal.com/careers/graphic-designer-visual-content-creator/",
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "graphic-designer-and-visual-content-creator-businesscabal-r55iu0"
+ }
 ];
-(function enrichJobs(){
-  window.WORKNAIJA_JOBS = window.WORKNAIJA_JOBS.map(job => ({
-    ...job,
-    slug: (job.title + ' ' + job.company).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),
-    qualifications: [job.education, job.experience, job.licence ? job.licence : 'No professional licence stated for this role'].filter(Boolean),
-    employmentType: job.type,
-    verificationNote: 'Verified on the official employer careers page or trusted applicant tracking system on ' + (job.verifiedDate === '2026-12-26' ? '26 Dec 2026' : '25 Dec 2026') + '. Apply only through the official link on this page.',
-    howToApply: ['Review the requirements and licence gate carefully.','Tailor your CV to the role without inventing experience.','Apply only through the official employer link on this page.','Never pay an application, training or recruitment fee.']
-  }));
-})();

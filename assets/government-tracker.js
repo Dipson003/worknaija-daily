@@ -16,12 +16,12 @@ function status(j){const d=days(j);if(d!==null&&d<0)return['🔴 Expired','expir
 function card(j){const s=status(j),req=(j.requirements||[]).join(' ');
  const gate=/nysc/i.test(req)?'NYSC mentioned by employer':(j.licence||'Not stated in advert');
  return `<article class="govCard"><div class="govBadges"><span class="govBadge">${esc(j._lane)} lane</span><span class="govBadge ${s[1]}">${esc(s[0])}</span></div>
- <h4><a href="job.html?id=${encodeURIComponent(j.id)}">${esc(j.title)}</a></h4><p class="govEmployer">${esc(j.company)}</p>
+ <h4><a href="${j.slug?'/jobs/'+encodeURIComponent(j.slug):'/job?id='+encodeURIComponent(j.id)}">${esc(j.title)}</a></h4><p class="govEmployer">${esc(j.company)}</p>
  <p class="govSummary">${esc(j.summary||'')}</p>
  <dl class="govMeta"><div><dt>Location</dt><dd>${esc(j.location)}</dd></div><div><dt>Deadline</dt><dd><b>${esc(nice(j.deadline))}</b></dd></div>
  <div><dt>Pay / grade</dt><dd>${esc(/salary not stated/i.test(j.salaryDisplay||'')?'Pay not stated':(j.salaryDisplay||'Pay not stated'))}</dd></div><div><dt>Qualification</dt><dd>${esc(j.education||'Not stated')}</dd></div>
  <div><dt>NYSC / licence</dt><dd>${esc(gate)}</dd></div></dl>
- <div class="evidenceLine"><span><b>${j.verifiedDate?'Checked '+esc(nice(j.verifiedDate)):'Checked date not recorded'}</b></span></div><div class="govActions"><a class="primary" href="job.html?id=${encodeURIComponent(j.id)}">View job →</a></div></article>`;}
+ <div class="evidenceLine"><span><b>${j.verifiedDate?'Checked '+esc(nice(j.verifiedDate)):'Checked date not recorded'}</b></span></div><div class="govActions"><a class="primary" href="${j.slug?'/jobs/'+encodeURIComponent(j.slug):'/job?id='+encodeURIComponent(j.id)}">View job →</a></div></article>`;}
 const lanes={
  Federal:{desc:'Civil Service, agencies, federal universities, teaching hospitals',watch:['Federal Civil Service Commission','Federal agencies','Federal universities','Teaching hospitals','Paramilitary and uniformed services']},
  State:{desc:'State commissions, agencies, SUBEBs, universities, hospitals',watch:['Lagos State','Ogun State','Oyo State','Kaduna State','Zamfara State','All 36 states + FCT']},

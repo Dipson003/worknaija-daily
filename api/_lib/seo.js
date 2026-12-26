@@ -1,0 +1,124 @@
+'use strict';
+const fallback = require('./fallback-jobs.json');
+const bundles = require('./bundle-manifest.json');
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://worknaija-daily.vercel.app').replace(/\/+$/,'');
+const postedOverrides = {
+  'senior-product-manager-givedirectly':'2026-12-18',
+  'head-of-compliance-and-mlro-nigeria-okx':'2026-10-29',
+  'resident-internal-control-officer-ibadan-moniepoint-mr4jtk':'2026-11-30',
+  'programme-manager-refa-rethinking-economic-futures-for-africa-b7life':'2026-11-09'
+};
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify = v => String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const dateOnly = v => v ? String(v).slice(0,10) : '';
+const nice = v => { if(!v) return 'Not stated'; const d=new Date(dateOnly(v)+'T00:00:00Z'); return Number.isNaN(d)?v:d.toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}); };
+const expired = j => Boolean(j.deadline && new Date(dateOnly(j.deadline)+'T23:59:59+01:00') < new Date());
+const list = v => Array.isArray(v) ? v.map(String).filter(Boolean) : !v ? [] : String(v).split(/\r?\n|;/).map(s=>s.replace(/^[-•*\s]+/,'').trim()).filter(Boolean);
+function salaryText(j){ if(j.salaryDisplay) return j.salaryDisplay; if(j.salary_text) return j.salary_text; const min=Number(j.salary_min||j.salary||0),max=Number(j.salary_max||j.salary||0); const f=n=>'₦'+n.toLocaleString('en-NG'); if(min&&max&&min!==max)return `${f(min)} – ${f(max)} per month`; if(min||max)return `${f(min||max)} per month`; return 'Salary not stated'; }
+function normalize(row,cats={}){
+  const slug=row.slug||slugify(`${row.title||''} ${row.company||''}`);
+  return {
+    id:row.id, legacyId:row.legacy_id||row.legacyId||null, slug,
+    title:row.title||'Untitled role', company:row.company||'Employer', location:row.location||'Nigeria',
+    category:row.category||row.category_name||cats[row.category_id]||'General Jobs',
+    type:row.work_type||row.type||row.employment_type||'Not stated', workMode:row.work_mode||row.workMode||'Not stated',
+    salary:Number(row.salary_min||row.salary||0), salaryMax:Number(row.salary_max||row.salary||0), salaryDisplay:salaryText(row),
+    deadline:dateOnly(row.deadline), posted:dateOnly(row.posted_at||row.posted)||postedOverrides[slug]||'',
+    licence:row.licence_gate||row.licence||'', experience:row.experience||'See requirements', education:row.education||'',
+    summary:row.summary||String(row.description||'').slice(0,220), description:row.description||row.summary||'',
+    responsibilities:list(row.responsibilities), requirements:list(row.requirements), qualifications:list(row.qualifications),
+    benefits:list(row.benefits), applyUrl:row.apply_url||row.applyUrl||'', sourceUrl:row.source_url||row.sourceUrl||row.apply_url||row.applyUrl||'',
+    verifiedDate:dateOnly(row.verified_at||row.verified_date||row.verifiedDate||row.updated_at||row.created_at),
+    updatedAt:row.updated_at||row.verified_at||row.created_at||'', featured:Boolean(row.featured), status:row.status||'published'
+  };
+}
+async function fetchJobs(){
+  const base=(process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/+$/,'');
+  const key=process.env.SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||'';
+  if(base&&key){
+    try{
+      const h={apikey:key,Authorization:'Bearer '+key,Accept:'application/json'};
+      const [jr,cr]=await Promise.all([
+        fetch(base+'/rest/v1/jobs?select=*&status=eq.published&order=featured.desc,posted_at.desc.nullslast,created_at.desc&limit=500',{headers:h}),
+        fetch(base+'/rest/v1/categories?select=id,name',{headers:h})
+      ]);
+      if(jr.ok){ const rows=await jr.json(); const cats={}; if(cr.ok)(await cr.json()).forEach(c=>cats[c.id]=c.name); if(Array.isArray(rows)&&rows.length)return rows.map(r=>normalize(r,cats)); }
+    }catch(e){}
+  }
+  return fallback.jobs.map(j=>normalize(j));
+}
+const jobUrl=j=>`${SITE}/jobs/${encodeURIComponent(j.slug)}`;
+function head({title,description,canonical,robots='index,follow',schema}){
+ return `<meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${esc(canonical)}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WorkNaija Daily: jobs in Nigeria checked on employer websites">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${SITE}/og.png">
+<link rel="icon" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#fff8f0">${schema?`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}`;
+}
+function shell({title,description,canonical,robots,schema,css,body,bodyClass=''}){
+ return `<!doctype html><html lang="en"><head>${head({title,description,canonical,robots,schema})}<link rel="stylesheet" href="/assets/bundles/${css}"></head>
+<body class="${esc(bodyClass)}" id="top"><a class="skipLink" href="#mainContent">Skip to content</a>
+<header class="top"><a class="brand" href="/" aria-label="WorkNaija Daily home"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a><nav id="mainNav" aria-label="Main navigation"><a href="/#jobs">Jobs</a><a href="/#categories">Categories</a><a href="/government-tracker">Government</a><a href="/cv-studio">Muse CV</a><a href="/prepare-interview">Interview</a><a href="/#roadmap-tools">Tools</a><a href="/post-job">Post a Job</a></nav></header>
+${body}
+<footer class="siteFooter" id="footer"><div class="footerGrid"><div class="footerBrand"><a class="footerLogo" href="/" aria-label="WorkNaija Daily home"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a></div><nav class="footerCol" aria-label="Explore WorkNaija Daily"><h3>Explore</h3><a href="/#jobs">Latest jobs</a><a href="/find-jobs">Find Jobs</a><a href="/cv-studio">Muse CV</a><a href="/prepare-interview">Interview</a><a href="/post-job">Post a job</a><a href="/verification">Verification Report</a><a href="/privacy">Privacy</a></nav></div><div class="footerBottom"><small>© 2026 WorkNaija Daily.</small><a class="footerTop" href="#top">Back to top ↑</a></div></footer>
+<nav class="mobileBottomNav" aria-label="Mobile navigation"><a href="/#jobs"><span aria-hidden="true">▦</span>Jobs</a><a href="/alerts"><span aria-hidden="true">♥</span>Saved</a><a href="/cv-studio"><span aria-hidden="true">✎</span>CV</a><a href="/prepare-interview"><span aria-hidden="true">◉</span>Interview</a></nav>
+</body></html>`;
+}
+function jobSchema(j){
+ if(expired(j))return null;
+ const typeText=String(j.type||'').toUpperCase();
+ const employmentType=[/FULL[ -]?TIME/.test(typeText)?'FULL_TIME':null,/PART[ -]?TIME/.test(typeText)?'PART_TIME':null,/CONTRACT/.test(typeText)?'CONTRACTOR':null,/INTERN/.test(typeText)?'INTERN':null,/TEMPORARY/.test(typeText)?'TEMPORARY':null].filter(Boolean);
+ const s={'@context':'https://schema.org','@type':'JobPosting',title:j.title,description:[j.summary,j.description,j.education?'Education: '+j.education:'',j.licence?'Licence: '+j.licence:'',...j.responsibilities,...j.requirements,...j.benefits].filter(Boolean).join(' '),identifier:{'@type':'PropertyValue',name:'WorkNaija Daily',value:String(j.legacyId||j.id)},datePosted:j.posted||undefined,employmentType:employmentType.length?employmentType:undefined,industry:j.category,occupationalCategory:j.category,hiringOrganization:{'@type':'Organization',name:j.company},jobLocation:{'@type':'Place',address:{'@type':'PostalAddress',addressLocality:j.location,addressCountry:/Nigeria/i.test(j.location)?'NG':/United Kingdom/i.test(j.location)?'GB':undefined}},qualifications:[j.education,j.licence,...j.qualifications].filter(Boolean).join('; ')||undefined,responsibilities:j.responsibilities.join('; ')||undefined,jobBenefits:j.benefits.join('; ')||undefined,url:jobUrl(j),directApply:false};
+ if(j.deadline)s.validThrough=dateOnly(j.deadline)+'T23:59:59+01:00';
+ if(j.salary)s.baseSalary={'@type':'MonetaryAmount',currency:'NGN',value:{'@type':'QuantitativeValue',minValue:j.salary,maxValue:j.salaryMax||j.salary,unitText:'MONTH'}};
+ if(/remote/i.test(j.workMode)){s.jobLocationType='TELECOMMUTE';if(/nigeria/i.test(j.location))s.applicantLocationRequirements={'@type':'Country',name:'Nigeria'};}
+ return s;
+}
+const ul=items=>`<ul class="detailList">${(items.length?items:['See the official employer advert.']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function renderJob(j,jobs){
+ const isExp=expired(j), title=`${j.title} at ${j.company} in ${j.location} | WorkNaija Daily`;
+ const description=`${j.title} job in ${j.location}. ${j.salaryDisplay}, ${j.type}, ${j.deadline?'deadline '+nice(j.deadline):'deadline not stated'}. View responsibilities, requirements${j.licence?', licence gate':''} and the official application route.`;
+ const similar=jobs.filter(x=>x.slug!==j.slug&&!expired(x)).sort((a,b)=>(b.category===j.category)-(a.category===j.category)).slice(0,3);
+ const apply=isExp?`<button class="btn accent applyPrimary" type="button" disabled>Deadline passed</button>`:`<a class="btn accent applyPrimary applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on employer site ↗</a>`;
+ const host=(()=>{try{return new URL(j.sourceUrl||j.applyUrl).hostname.replace(/^www\./,'')}catch(e){return 'not confirmed'}})();
+ const body=`<main id="mainContent" class="jobMain"><a class="backLink" href="/#jobs">← Latest jobs</a>
+<section class="jobHero"><div class="jobHeroText"><p class="jobCategory"><a href="/category/${slugify(j.category)}">${esc(j.category)}</a></p><h1>${esc(j.title)}</h1><p class="jobCompany">${esc(j.company)} <span>• ${esc(j.location)}</span></p><p class="jobSummary">${esc(j.summary)}</p><dl class="jobFacts" aria-label="Job facts"><div><dt>Pay</dt><dd>${esc(j.salaryDisplay)}</dd></div><div><dt>Deadline</dt><dd>${j.deadline?esc(nice(j.deadline)):'Not stated'}</dd></div><div><dt>Experience</dt><dd>${esc(j.experience)}</dd></div><div><dt>Source checked</dt><dd>${esc(nice(j.verifiedDate))}</dd></div></dl></div>
+<aside class="applyCard" aria-label="Apply for this job"><h2>Apply</h2><p class="applyDeadline">${j.deadline?'Closes '+esc(nice(j.deadline)):'Deadline not stated by employer'}</p>${j.licence?`<p class="applyLicence"><b>Licence:</b> ${esc(j.licence)}</p>`:''}${apply}<p class="applyNote">${isExp?'This listing is expired. Do not apply through old links.':'Opens the employer application page in a new tab.'} Source: ${esc(host)}.</p><p class="safetyMini">Never pay an application fee. Never send BVN, OTP or bank details.</p></aside></section>
+<div class="jobLayout"><article class="jobArticle"><section class="rmCard" aria-label="Verification report"><h2>Verification report</h2><table class="rmTable"><tr><th>Source</th><td>${j.sourceUrl?`<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(host)} ↗</a>`:'Source not recorded'}</td></tr><tr><th>Status</th><td>${isExp?'Expired: deadline passed':'Source checked'}</td></tr><tr><th>Last checked</th><td>${esc(nice(j.verifiedDate))}</td></tr><tr><th>Published</th><td>${j.posted?esc(nice(j.posted)):'Date not stated by employer'}</td></tr><tr><th>NYSC</th><td>${/nysc/i.test(JSON.stringify(j))?'Mentioned by employer, read requirements carefully':'Not mentioned by employer, eligibility unconfirmed'}</td></tr></table><p>Pay, deadline and requirements are shown as the employer stated them.</p></section>
+<section><h2>About the role</h2><p>${esc(j.description)}</p></section><section><h2>Key responsibilities</h2>${ul(j.responsibilities)}</section><section><h2>Requirements</h2>${ul(j.requirements)}</section><section><h2>Qualifications</h2>${ul(j.qualifications)}${j.licence?`<div class="licenceCallout"><b>Licence requirement</b><span>${esc(j.licence)}. Apply only if you meet this requirement or the employer confirms an accepted alternative.</span></div>`:''}</section><section><h2>Benefits</h2>${ul(j.benefits)}</section><section class="howApply"><h2>How to apply</h2><p>Apply on the employer page${j.deadline?' before '+esc(nice(j.deadline)):''}. WorkNaija does not receive your application, and applying is free.</p>${apply}</section></article>
+<aside class="jobSide"><section class="sideCard employerCard"><h2>About ${esc(j.company)}</h2><p>Source and checked date are shown on this listing.</p><p class="sideMeta">${esc(j.category)} · ${esc(j.location)}</p></section><section class="sideCard museCard"><h2>CV help for this job</h2><p>Free Basic review marks missing keywords and weak bullets. Premium rewrite ₦3,000. Nothing is added that you cannot prove.</p><a class="btn accent" href="/cv-studio">Tailor my CV</a></section></aside></div>
+<section class="similarJobs"><div class="head"><h2>Similar jobs</h2><a class="btn ghost" href="/find-jobs">View all jobs</a></div><div class="jobGrid">${similar.map(x=>`<article class="job"><h3><a href="/jobs/${encodeURIComponent(x.slug)}">${esc(x.title)}</a></h3><div class="meta"><span class="jobPlace">${esc(x.location)}</span></div><a class="btn" href="/jobs/${encodeURIComponent(x.slug)}">View job →</a></article>`).join('')}</div></section></main>`;
+ return shell({title,description,canonical:jobUrl(j),robots:isExp?'noindex,follow':'index,follow',schema:jobSchema(j),css:bundles.jobCss,body,bodyClass:'jobPage'});
+}
+function locationKey(j){
+ const s=(j.location+' '+j.workMode).toLowerCase();
+ if(/remote/.test(s)&&/nigeria/.test(s))return 'remote-nigeria';
+ if(/lagos|epe|apapa|lekki|ikeja/.test(s))return 'lagos';
+ if(/abuja/.test(s))return 'abuja';
+ if(/ibadan|oyo/.test(s))return 'ibadan';
+ if(/ogun|sagamu|abeokuta/.test(s))return 'ogun';
+ if(/kaduna/.test(s))return 'kaduna';
+ if(/port harcourt/.test(s))return 'port-harcourt';
+ if(/remote/.test(s))return 'remote-worldwide';
+ return slugify(j.location.split(',')[0])||'nigeria';
+}
+const locationNames={'remote-nigeria':'Remote jobs in Nigeria','lagos':'Jobs in Lagos','abuja':'Jobs in Abuja','ibadan':'Jobs in Ibadan','ogun':'Jobs in Ogun State','kaduna':'Jobs in Kaduna','port-harcourt':'Jobs in Port Harcourt','remote-worldwide':'Remote jobs worldwide'};
+function groups(jobs){
+ const cats=new Map(),locs=new Map();
+ for(const j of jobs.filter(x=>!expired(x))){
+  const cs=slugify(j.category); if(!cats.has(cs))cats.set(cs,{slug:cs,name:j.category,jobs:[]}); cats.get(cs).jobs.push(j);
+  const ls=locationKey(j); if(!locs.has(ls))locs.set(ls,{slug:ls,name:locationNames[ls]||('Jobs in '+j.location.split(',')[0]),jobs:[]}); locs.get(ls).jobs.push(j);
+ }
+ return {cats,locs};
+}
+function renderLanding(kind,group){
+ const canonical=`${SITE}/${kind}/${group.slug}`, count=group.jobs.length;
+ const title=`${group.name} | WorkNaija Daily`;
+ const description=`${count} current ${group.name.toLowerCase()} checked on employer websites. Salary, deadline and licence requirements are shown as stated, and applying is free.`;
+ const schema={'@context':'https://schema.org','@type':'ItemList',name:group.name,url:canonical,numberOfItems:count,itemListElement:group.jobs.map((j,i)=>({'@type':'ListItem',position:i+1,url:jobUrl(j),name:`${j.title} at ${j.company}`}))};
+ const body=`<main id="mainContent" class="subPage listingPage"><section class="listingHero"><div class="listingHeroCopy"><h1>${esc(group.name)}</h1><p>${count} current ${count===1?'vacancy':'vacancies'} checked on employer websites. Pay, deadline and work type are shown as the employer stated them.</p><p class="subBack"><a href="/find-jobs">← All jobs</a> · <a href="/">Homepage</a></p></div><figure class="listingHeroArt"><img src="/assets/listing-top.svg" alt="Illustrated Nigerian professionals at work" width="640" height="520" decoding="async"></figure></section>
+<section class="section roadmap"><div class="head"><div><p class="eyebrow">${kind==='category'?'Category':'Location'}</p><h2>Current vacancies</h2></div><p>${count} listed</p></div><div class="rmResults">${group.jobs.map(j=>`<article class="job"><p class="jobCategory">${esc(j.category)}</p><h3><a href="/jobs/${encodeURIComponent(j.slug)}">${esc(j.title)}</a></h3><p>${esc(j.company)}</p><div class="meta"><span class="jobPlace">${esc(j.location)}</span><span>${esc(j.salaryDisplay)}</span><span>${j.deadline?'Deadline '+esc(nice(j.deadline)):'Deadline not stated'}</span></div><a class="btn" href="/jobs/${encodeURIComponent(j.slug)}">View job →</a></article>`).join('')||'<p>No current vacancy is listed here.</p>'}</div></section></main>`;
+ return shell({title,description,canonical,robots:count>=3?'index,follow':'noindex,follow',schema,css:bundles.listingCss,body});
+}
+module.exports={SITE,esc,slugify,expired,fetchJobs,jobUrl,renderJob,renderLanding,groups,locationKey};

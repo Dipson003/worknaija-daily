@@ -16,7 +16,7 @@ const sourceHost = j => { try { return new URL(j.sourceUrl || j.applyUrl).hostna
 const evidenceHtml = j => `<div class="evidenceLine"><span><b>${j.verifiedDate ? 'Checked ' + esc(niceDate(j.verifiedDate)) : 'Checked date not recorded'}</b></span></div>`;
 const cardSalaryText = j => /salary not stated/i.test(j.salaryDisplay || '') ? 'Pay not stated' : salaryText(j);
 const postedText = j => j.posted ? 'Posted ' + niceDate(j.posted) : (j.verifiedDate ? 'Checked ' + niceDate(j.verifiedDate) : 'Checked date not recorded');
-const jobHref = j => `job.html?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
+const jobHref = j => j.slug ? `/jobs/${encodeURIComponent(j.slug)}` : `/job?id=${encodeURIComponent(j.id)}`;
 
 
 /* Advanced UI V2 helpers */

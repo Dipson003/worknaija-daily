@@ -18,10 +18,10 @@
   var onHome = page === 'index.html';
 
   var ITEMS = [
-    { key: 'jobs', label: 'Jobs', href: onHome ? '#jobs' : 'index.html#jobs', pages: ['index.html', 'find-jobs.html', 'job.html', 'job'] },
-    { key: 'saved', label: 'Saved', href: 'alerts.html', pages: ['alerts.html'] },
-    { key: 'cv', label: 'CV', href: 'cv-studio.html', pages: ['cv-studio.html'] },
-    { key: 'interview', label: 'Interview', href: 'prepare-interview.html', pages: ['prepare-interview.html'] }
+    { key: 'jobs', label: 'Jobs', href: onHome ? '#jobs' : '/#jobs', pages: ['index.html', 'find-jobs.html', 'job.html', 'job', 'find-jobs', ''] },
+    { key: 'saved', label: 'Saved', href: '/alerts', pages: ['alerts.html', 'alerts'] },
+    { key: 'cv', label: 'CV', href: '/cv-studio', pages: ['cv-studio.html', 'cv-studio'] },
+    { key: 'interview', label: 'Interview', href: '/prepare-interview', pages: ['prepare-interview.html', 'prepare-interview'] }
   ];
 
   var savedCount = 0;

@@ -23,7 +23,7 @@ const daysLeft = value => {
   return Math.ceil((deadline - today) / 86400000);
 };
 const list = items => `<ul class="detailList">${(items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
-const detailUrl = j => `job?id=${encodeURIComponent(j.id)}${j.slug ? '&slug=' + encodeURIComponent(j.slug) : ''}`;
+const detailUrl = j => j.slug ? `/jobs/${encodeURIComponent(j.slug)}` : `/job?id=${encodeURIComponent(j.id)}`;
 const isExpiredJob=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59')<new Date());
 const isExternalApply = j => !isExpiredJob(j)&&/^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer !== false;
 
@@ -88,7 +88,7 @@ function similarJobs(j) {
 function render(j) {
   currentJob = j || null;
   if (!j) {
-    main.innerHTML = `<section class="jobEmpty"><p class="eyebrow">Job not found</p><h1>This job is no longer available.</h1><p>Browse current listings, or search by category and location.</p><a class="btn" href="index.html#jobs">Browse latest jobs</a></section>`;
+    main.innerHTML = `<section class="jobEmpty"><p class="eyebrow">Job not found</p><h1>This job is no longer available.</h1><p>Browse current listings, or search by category and location.</p><a class="btn" href="/#jobs">Browse latest jobs</a></section>`;
     return;
   }
 
@@ -101,11 +101,11 @@ function render(j) {
     : `<button class="btn accent applyPrimary" type="button" disabled>${left!==null&&left<0?'Deadline passed':'Apply link being verified'}</button>`;
 
   main.innerHTML = `
-  <a class="backLink" href="index.html#jobs">← Latest jobs</a>
+  <a class="backLink" href="/#jobs">← Latest jobs</a>
 
   <section class="jobHero">
     <div class="jobHeroText">
-      <p class="jobCategory"><a href="index.html?category=${encodeURIComponent(j.category)}#jobs">${esc(j.category)}</a></p>
+      <p class="jobCategory"><a href="/category/${encodeURIComponent(String(j.category).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))}">${esc(j.category)}</a></p>
       <h1>${esc(j.title)}</h1>
       <p class="jobCompany">${esc(j.company)} <span>• ${esc(j.location)}</span></p>
       <p class="jobSummary">${esc(j.summary)}</p>
@@ -232,7 +232,7 @@ function render(j) {
   </div>
 
   <section class="similarJobs">
-    <div class="head"><h2>Similar jobs</h2><a class="btn ghost" href="index.html#jobs">View all jobs</a></div>
+    <div class="head"><h2>Similar jobs</h2><a class="btn ghost" href="/#jobs">View all jobs</a></div>
     <div class="jobGrid">
       ${similarJobs(j).map(x => `
         <article class="job">
@@ -259,7 +259,7 @@ function render(j) {
       category:j.category,
       description:[j.summary, 'Responsibilities:', ...(j.responsibilities || []), 'Requirements:', ...(j.requirements || [])].join('\n')
     }));
-    location.href = 'cv-studio.html';
+    location.href = '/cv-studio';
   };
   document.querySelector('#tailorCv')?.addEventListener('click', tailor);
   document.querySelector('#tailorCvSide')?.addEventListener('click', tailor);
