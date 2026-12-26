@@ -2,8 +2,8 @@
 /**
  * Generate supabase/003_seed_real_jobs.sql from assets/data.js.
  *
- * assets/data.js is the current source of truth for live listings (27 real,
- * verified jobs checked 25 Dec 2026). This script reads it in a VM sandbox,
+ * assets/data.js is the current source of truth for live listings (37 real,
+ * verified jobs checked 25-26 Dec 2026). This script reads it in a VM sandbox,
  * validates every listing, and emits deterministic, idempotent seed SQL:
  * verified employers first, then published jobs joined to categories by name.
  *

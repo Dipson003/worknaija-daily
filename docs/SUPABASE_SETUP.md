@@ -1,7 +1,7 @@
 # WorkNaija Daily — Supabase setup (production, free tier)
 
 This is the exact setup for the WorkNaija Daily backend: Supabase Postgres +
-Auth + private Storage, behind the static Vercel site. It covers the 27 real
+Auth + private Storage, behind the static Vercel site. It covers the 37 real
 verified jobs and 23 categories currently in `assets/data.js`, the editorial
 workflow (Muse Poster drafts, Owner/Admin approve), Muse CV Studio requests,
 manual-approval payments, scam reports, analytics events and an audit log.
@@ -24,7 +24,7 @@ Owner: Adeyemi. Nothing here needs a paid Supabase plan to launch.
 | --- | --- |
 | `supabase/001_schema.sql` | 11 tables, enums, indexes, RLS policies (50), guard/audit triggers, private `cv-uploads` + `payment-proofs` buckets |
 | `supabase/002_seed_categories.sql` | The 23 categories, exact names/descriptions from `assets/data.js` |
-| `supabase/003_seed_real_jobs.sql` | 24 verified employers + 27 published jobs (6 featured), generated from `assets/data.js` |
+| `supabase/003_seed_real_jobs.sql` | 31 verified employers + 37 published jobs (8 featured), generated from `assets/data.js` |
 | `supabase/004_owner_bootstrap.sql` | Assigns `owner` to Adeyemi's Auth user (placeholder email must be edited first) |
 | `supabase/schema.sql` | Pointer only. The old prototype schema is gone; running this file does nothing |
 
@@ -107,7 +107,7 @@ file is applied — fix the cause and re-run the same file.
    - Re-running 001 on a project built from 001 is safe (idempotent-ish).
 2. **`supabase/002_seed_categories.sql`** — 23 categories. Fails loudly if
    the active count is not 23.
-3. **`supabase/003_seed_real_jobs.sql`** — 24 verified employers, 27
+3. **`supabase/003_seed_real_jobs.sql`** — 31 verified employers, 37
    published jobs. Fails loudly if any seeded job is missing (e.g. 002 was
    skipped). Re-running is safe: `ON CONFLICT DO NOTHING` by slug, so it
    never republishes a job the owner expired or overwrites editorial edits.
@@ -176,8 +176,8 @@ Run in the SQL Editor after §4. Expected counts on a fresh setup:
 ```sql
 select
   (select count(*) from public.categories where is_active)        as categories,       -- 23
-  (select count(*) from public.jobs where submission_source='seed') as seeded_jobs,    -- 27
-  (select count(*) from public.jobs where status='published')     as published_jobs,   -- 27
+  (select count(*) from public.jobs where submission_source='seed') as seeded_jobs,    -- 37
+  (select count(*) from public.jobs where status='published')     as published_jobs,   -- 37
   (select count(*) from public.employers where verification_status='verified') as employers, -- 24
   (select count(*) from public.profiles where role='owner')       as owners;           -- 1
 
@@ -339,7 +339,7 @@ delete audit rows through the API.
   Supabase env vars are configured in Vercel and the SQL/owner steps are
   complete, admin login is disabled with setup instructions and the public
   site serves the static verified jobs in `assets/data.js`.
-- **Seeded deadlines pass.** The 27 seeded jobs were verified 25 Dec 2026;
+- **Seeded deadlines pass.** The 37 seeded jobs were verified 25-26 Dec 2026;
   several deadlines fall in late Dec 2026 / Jan 2027. Public RLS hides
   past-deadline jobs automatically, but the daily workflow must keep
   adding fresh verified jobs or the board empties.
@@ -357,7 +357,7 @@ delete audit rows through the API.
 - **`004` raises "replace the placeholder"** — edit the email/name first.
 - **`004` raises "No Supabase Auth user found"** — create/invite the owner
   in Authentication → Users with exactly that email, then re-run.
-- **003 raises "Expected 27 seeded jobs"** — 002 did not run, or a category
+- **003 raises "Expected 37 seeded jobs"** — 002 did not run, or a category
   name differs between `assets/data.js` and `002`. Fix names, re-run 002
   then 003 (both are safe to re-run).
 - **A policy/trigger error mentioning a role** — that is the guard working.

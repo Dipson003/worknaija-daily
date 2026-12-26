@@ -138,8 +138,8 @@ check(categoryRows === 23, `002: expected 23 category rows, found ${categoryRows
 
 const seed = contents.get('supabase/003_seed_real_jobs.sql') ?? '';
 const legacyIds = [...seed.matchAll(/^ {2}\((\d+)::integer,/gm)].map((m) => Number(m[1]));
-check(legacyIds.length === 27,
-  `003: expected 27 seeded jobs, found ${legacyIds.length}`);
+check(legacyIds.length === 37,
+  `003: expected 37 seeded jobs, found ${legacyIds.length}`);
 check(new Set(legacyIds).size === legacyIds.length, '003: duplicate legacy_id values');
 check(seed.includes('on conflict (slug) do nothing'),
   '003: seed is not idempotent by slug');
