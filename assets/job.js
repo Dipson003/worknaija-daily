@@ -88,7 +88,7 @@ function similarJobs(j) {
 function render(j) {
   currentJob = j || null;
   if (!j) {
-    main.innerHTML = `<section class="jobEmpty"><p class="eyebrow">Job not found</p><h1>This job is no longer available.</h1><p>Browse current listings, or search by category and location.</p><a class="btn" href="/#jobs">Browse latest jobs</a></section>`;
+    main.innerHTML = `<section class="jobEmpty"><p class="eyebrow">Job not found</p><h1>This job is no longer available.</h1><p>Browse current listings, or search by category and location.</p><a class="btn" href="/jobs">Browse latest jobs</a></section>`;
     return;
   }
 
@@ -101,7 +101,7 @@ function render(j) {
     : `<button class="btn accent applyPrimary" type="button" disabled>${left!==null&&left<0?'Deadline passed':'Apply link being verified'}</button>`;
 
   main.innerHTML = `
-  <a class="backLink" href="/#jobs">← Latest jobs</a>
+  <a class="backLink" href="/jobs">← Latest jobs</a>
 
   <section class="jobHero">
     <div class="jobHeroText">
@@ -232,7 +232,7 @@ function render(j) {
   </div>
 
   <section class="similarJobs">
-    <div class="head"><h2>Similar jobs</h2><a class="btn ghost" href="/#jobs">View all jobs</a></div>
+    <div class="head"><h2>Similar jobs</h2><a class="btn ghost" href="/jobs">View all jobs</a></div>
     <div class="jobGrid">
       ${similarJobs(j).map(x => `
         <article class="job">
