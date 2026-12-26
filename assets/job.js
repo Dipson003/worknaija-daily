@@ -122,7 +122,7 @@ function render(j) {
       ${j.licence ? `<p class="applyLicence"><b>Licence:</b> ${esc(j.licence)}</p>` : ''}
       ${applyButton}
       <p class="applyNote">${left!==null&&left<0?'This listing is expired. Do not apply through old links.':'Opens the employer application page in a new tab.'} Source: ${esc((()=>{try{return new URL(j.sourceUrl||j.applyUrl).hostname.replace(/^www\./,'')}catch(e){return 'not confirmed'}})())}.</p>
-      <button class="btn ghost tailorBtn" type="button" id="tailorCv">Tailor my CV with Muse</button>
+      <button class="btn ghost tailorBtn" type="button" id="tailorCv">Check my CV against this job</button>
       <div class="jobActions">
         <button type="button" id="saveJob" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save job'}</button>
         <button type="button" id="shareJob">Share</button>
@@ -226,7 +226,7 @@ function render(j) {
       <section class="sideCard museCard">
         <h2>CV help for this job</h2>
         <p>Free Basic review marks missing keywords and weak bullets. Premium rewrite ₦3,000. Nothing is added that you cannot prove.</p>
-        <button class="btn accent" type="button" id="tailorCvSide">Tailor my CV</button>
+        <button class="btn accent" type="button" id="tailorCvSide">Check my CV against this job</button>
       </section>
     </aside>
   </div>
@@ -247,7 +247,7 @@ function render(j) {
     <div><b>${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) : 'Deadline not stated'}</b><span>${esc(deadlineText)}</span></div>
     ${isExternalApply(j)
       ? `<a class="btn accent applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply now ↗</a>`
-      : left!==null&&left<0?'<button class="btn accent" type="button" disabled>Expired</button>':'<button class="btn accent" type="button" id="mobileTailor">Tailor CV</button>'}
+      : left!==null&&left<0?'<button class="btn accent" type="button" disabled>Expired</button>':'<button class="btn accent" type="button" id="mobileTailor">Check CV</button>'}
   </div>`;
 
   const msg = document.querySelector('#jobActionMsg');
@@ -257,9 +257,9 @@ function render(j) {
       title:j.title,
       company:j.company,
       category:j.category,
-      description:[j.summary, 'Responsibilities:', ...(j.responsibilities || []), 'Requirements:', ...(j.requirements || [])].join('\n')
+      description:[j.summary,j.description,j.education?'Education: '+j.education:'',j.licence?'Licence: '+j.licence:'','Responsibilities:', ...(j.responsibilities || []), 'Requirements:', ...(j.requirements || [])].filter(Boolean).join('\n')
     }));
-    location.href = '/cv-studio';
+    location.href = '/cv-studio#instant-match';
   };
   document.querySelector('#tailorCv')?.addEventListener('click', tailor);
   document.querySelector('#tailorCvSide')?.addEventListener('click', tailor);

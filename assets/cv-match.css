@@ -1,0 +1,58 @@
+/* Instant CV Match Check, approved warm editorial design */
+.instantMatch{max-width:1240px;margin:0 auto;padding:8px clamp(18px,5vw,64px) 34px}
+.instantMatchCard{background:#fff;border:1px solid #ddd6ca;border-top:3px solid #046c4e;border-radius:12px;padding:26px}
+.instantMatchHead{display:flex;justify-content:space-between;gap:24px;align-items:start}
+.instantEyebrow{margin:0 0 6px!important;color:#046c4e;font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.instantMatch h2{margin:0;color:#172033;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3.4vw,40px);line-height:1.08}
+.instantMatchHead p{max-width:720px;margin:10px 0 0;color:#46536a;line-height:1.6}
+.instantPrivacy{flex:0 0 auto;padding:8px 11px;border:1px solid #cfe3d9;border-radius:999px;background:#f2f8f5;color:#046c4e;font-size:13px;font-weight:800}
+.instantInputs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.instantInputs label{display:block;color:#263248;font-size:14px;font-weight:800}
+.instantInputs textarea{width:100%;min-height:190px;margin-top:8px;padding:13px;border:1px solid #aeb8c6;border-radius:8px;background:#fffdf9;color:#172033;font:inherit;font-size:15px;line-height:1.55;resize:vertical}
+.instantInputs textarea:focus{outline:3px solid rgba(4,108,78,.22);border-color:#046c4e}
+.instantActions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.instantPrimary{min-height:50px;padding:13px 22px;border:0;border-radius:8px;background:#046c4e;color:#fff;font:inherit;font-weight:850;cursor:pointer}
+.instantPrimary:hover{background:#03573f}
+.instantSample{min-height:50px;padding:12px 18px;border:1px solid #aeb8c6;border-radius:8px;background:#fff;color:#263248;font:inherit;font-weight:800;cursor:pointer}
+#instantMsg{margin:0;color:#46536a;font-size:14px;font-weight:650}
+.instantResult{margin-top:26px;padding-top:24px;border-top:1px solid #e4ded2}
+.instantScoreHead{display:flex;gap:22px;align-items:center}
+.instantRing{--score:0;width:132px;height:132px;flex:0 0 auto;display:grid;place-content:center;text-align:center;border-radius:50%;background:radial-gradient(circle,#fff 58%,transparent 59%),conic-gradient(#046c4e calc(var(--score)*1%),#e8dfd2 0);color:#172033}
+.instantRing strong{font-family:Fraunces,Georgia,serif;font-size:44px;line-height:1}
+.instantRing small{color:#667085;font-weight:800}
+.instantScoreHead h3{margin:0;color:#172033;font-family:Fraunces,Georgia,serif;font-size:32px}
+.instantScoreHead p{margin:7px 0 0;color:#46536a;line-height:1.6}
+.instantSubs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.instantSub{position:relative;padding:14px;border:1px solid #e4ded2;border-radius:9px;background:#faf8f4;overflow:hidden}
+.instantSub span{display:block;color:#667085;font-size:13px;font-weight:750}
+.instantSub b{display:block;margin-top:4px;color:#172033;font-size:22px}
+.instantSub i{position:absolute;left:0;bottom:0;height:4px;background:#046c4e}
+.instantGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.instantChips,.instantAts,.instantRewrite{padding:18px;border:1px solid #e4ded2;border-radius:10px;background:#fffdf9}
+.instantChips h3,.instantAts h3,.instantRewrite h3{margin:0 0 13px;color:#172033;font-size:18px}
+.instantChipWrap{display:flex;flex-wrap:wrap;gap:8px}
+.instantChip{padding:7px 10px;border-radius:999px;font-size:13px;font-weight:750}
+.instantChip.found{background:#e7f4ed;color:#046c4e;border:1px solid #bcdccb}
+.instantChip.missing{background:#fff3df;color:#8a5200;border:1px solid #f0d2a0}
+.instantEmpty{margin:0;color:#667085;line-height:1.55}
+.instantAts{margin-top:18px}
+.instantAtsRow{display:flex;gap:12px;padding:10px 0;border-top:1px solid #eee6da;color:#46536a;line-height:1.5}
+.instantAtsRow:first-of-type{border-top:0}
+.instantAtsRow b{flex:0 0 44px;color:#046c4e}
+.instantAtsRow.warn b{color:#9a5b00}
+.instantRewrite{margin-top:18px}
+.instantRewrite blockquote{margin:0 0 14px;padding:13px 15px;border-left:3px solid #d8d2c7;background:#faf8f4;color:#334155;line-height:1.6}
+.instantRewrite blockquote.after{border-left-color:#046c4e;background:#f2f8f5}
+.instantNext{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-top:18px;padding:18px;border-radius:10px;background:#172033;color:#fff}
+.instantNext p{margin:0;font-weight:800}
+.instantNextBtn{padding:11px 16px;border-radius:8px;background:#fff;color:#172033;font-weight:850;text-decoration:none;white-space:nowrap}
+.instantHonest{margin:14px 0 0;color:#667085;font-size:13.5px;line-height:1.6}
+@media(max-width:900px){.instantSubs{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .instantMatch{padding:4px 18px 28px}.instantMatchCard{padding:20px 18px}
+ .instantMatchHead{display:block}.instantPrivacy{display:inline-block;margin-top:14px}
+ .instantInputs,.instantGrid{grid-template-columns:1fr}.instantInputs textarea{min-height:160px}
+ .instantScoreHead{align-items:flex-start}.instantRing{width:104px;height:104px}.instantRing strong{font-size:36px}
+ .instantScoreHead h3{font-size:27px}.instantNext{display:block}.instantNextBtn{display:inline-block;margin-top:13px}
+}
+@media(prefers-reduced-motion:reduce){.instantMatch *{transition:none!important;animation:none!important}}
