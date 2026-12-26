@@ -63,6 +63,7 @@ function shell({title,description,canonical,robots,schema,css,body,bodyClass=''}
 ${body}
 <footer class="siteFooter" id="footer"><div class="footerGrid"><div class="footerBrand"><a class="footerLogo" href="/" aria-label="WorkNaija Daily home"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a></div><nav class="footerCol" aria-label="Explore WorkNaija Daily"><h3>Explore</h3><a href="/#jobs">Latest jobs</a><a href="/find-jobs">Find Jobs</a><a href="/cv-studio">Muse CV</a><a href="/prepare-interview">Interview</a><a href="/post-job">Post a job</a><a href="/verification">Verification Report</a><a href="/privacy">Privacy</a></nav></div><div class="footerBottom"><small>© 2026 WorkNaija Daily.</small><a class="footerTop" href="#top">Back to top ↑</a></div></footer>
 <nav class="mobileBottomNav" aria-label="Mobile navigation"><a href="/#jobs"><span aria-hidden="true">▦</span>Jobs</a><a href="/alerts"><span aria-hidden="true">♥</span>Saved</a><a href="/cv-studio"><span aria-hidden="true">✎</span>CV</a><a href="/prepare-interview"><span aria-hidden="true">◉</span>Interview</a></nav>
+<script src="/assets/bottom-nav.js"></script>
 </body></html>`;
 }
 function jobSchema(j){

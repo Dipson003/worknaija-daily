@@ -110,6 +110,9 @@ body.jobPage{background:#faf8f4}
 .museCard{background:#fff!important;color:#16233c!important}
 .museCard h2{color:#16233c!important}
 .museCard p{color:#3d4759!important}
+.museCard .btn.ghost{background:#fff!important;color:#16233c!important;
+ border:1px solid #cfd8cc!important;margin-top:10px}
+.museCard .btn.ghost:hover{border-color:#16233c!important}
 .jobSide .acFold{border:1px solid #e6e1d6;border-radius:14px;box-shadow:none;margin:0;background:#fff}
 .jobSide .acFold>summary{color:#16233c;font-size:16.5px;padding:14px 18px;cursor:pointer}
 .jobSide .acFoldBody{padding:2px 18px 18px}

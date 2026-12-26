@@ -15,6 +15,9 @@
 
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (page === '') page = 'index.html';
+  /* Server pages (/jobs/<slug>, /category/<slug>, /location/<slug>)
+     count as Jobs, same dock and active pill as the homepage. */
+  if (/^\/(jobs?|category|location)\//.test(location.pathname)) page = 'job.html';
   var onHome = page === 'index.html';
 
   var ITEMS = [

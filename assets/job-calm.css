@@ -130,6 +130,9 @@ body.jobPage{background:var(--jc-paper)}
 .museCard small{display:block;margin-top:14px;color:var(--jc-grey)!important;
  font-size:13.5px;font-weight:700;line-height:1.5}
 .museCard .btn{color:#fff!important}
+.museCard .btn.ghost{background:#fff!important;color:var(--jc-ink)!important;
+ border:1px solid #cfd8cc!important;margin-top:10px}
+.museCard .btn.ghost:hover{border-color:var(--jc-ink)!important}
 .safetyCard h2{color:var(--jc-ink)}
 /* all-compact folds around side cards match the calm folds */
 .jobSide .acFold{border-color:var(--jc-line);border-radius:16px;box-shadow:none;margin:0}
