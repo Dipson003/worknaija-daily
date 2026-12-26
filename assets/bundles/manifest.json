@@ -400,8 +400,8 @@
   },
   "index.html": {
     "css": {
-      "name": "css-cda43f99fb62319c.css",
-      "hash": "cda43f99fb62319c",
+      "name": "css-db436e127897865a.css",
+      "hash": "db436e127897865a",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -447,14 +447,15 @@
         "assets/bottom-nav.css",
         "assets/editorial.css",
         "assets/tools-carousel.css",
-        "assets/logo-constant.css"
+        "assets/logo-constant.css",
+        "assets/hero-rotate.css"
       ],
-      "bytes": 206973,
-      "sourceBytes": 206928
+      "bytes": 209062,
+      "sourceBytes": 209016
     },
     "js": {
-      "name": "js-fa899b62b3d2228f.js",
-      "hash": "fa899b62b3d2228f",
+      "name": "js-ba08a9ab613182a5.js",
+      "hash": "ba08a9ab613182a5",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -471,8 +472,8 @@
         "assets/editorial.js",
         "assets/tools-carousel.js"
       ],
-      "bytes": 163789,
-      "sourceBytes": 163749
+      "bytes": 166210,
+      "sourceBytes": 166170
     }
   },
   "job-match.html": {

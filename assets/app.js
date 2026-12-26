@@ -137,12 +137,45 @@ function closeCategoryDrawer() {
   document.body.classList.remove('drawerOpen');
 }
 
+let heroRotateTimer=null,heroRotateIndex=0,heroRotateJobs=[],heroRotateHeld=false;
+function heroRotateShow(i){
+  const slides=[...document.querySelectorAll('.heroSlide')];
+  if(slides.length){heroRotateIndex=((i%slides.length)+slides.length)%slides.length;slides.forEach((img,n)=>img.classList.toggle('active',n===heroRotateIndex));}
+  const el=$('#heroClosing'); if(!el||!heroRotateJobs.length)return;
+  const job=heroRotateJobs[heroRotateIndex%heroRotateJobs.length];
+  const link=el.querySelector('.closingJob');
+  const paint=()=>{
+    el.querySelector('.closingTitle').textContent=job.title;
+    el.querySelector('.closingMeta span').textContent=job.company+' · '+(job.location||'')+' · Closes '+niceDate(job.deadline);
+    el.querySelector('.closingCount').textContent=(heroRotateIndex%heroRotateJobs.length+1)+' / '+heroRotateJobs.length;
+    link.href=jobHref(job);
+    el.querySelectorAll('.closingDots button').forEach((d,n)=>d.classList.toggle('active',n===heroRotateIndex%heroRotateJobs.length));
+    link.classList.remove('fading');
+  };
+  if(link.textContent.trim()){link.classList.add('fading');setTimeout(paint,180);}else paint();
+}
 function renderHeroClosing(){
   const el=$('#heroClosing'); if(!el)return;
-  const soon=jobs.filter(j=>{const d=daysUntil(j.deadline);return d!==null&&d>=0;}).sort((x,y)=>String(x.deadline).localeCompare(String(y.deadline))).slice(0,2);
-  if(!soon.length){el.hidden=true;return;}
-  el.innerHTML='Closing soon<small>'+soon.map(j=>esc(j.company)+' '+esc(niceDate(j.deadline).replace(/ \d{4}$/,''))).join(' · ')+'</small>';
-  el.hidden=false;
+  heroRotateJobs=jobs.filter(j=>{const d=daysUntil(j.deadline);return d!==null&&d>=0;}).sort((x,y)=>String(x.deadline).localeCompare(String(y.deadline))).slice(0,4);
+  if(!heroRotateJobs.length){el.hidden=true;return;}
+  if(!el.dataset.ready){
+    el.innerHTML='<div class="closingTop"><span class="closingDot"></span>Closing soon<span class="closingCount"></span></div><a class="closingJob" href="#"><span class="closingTitle"></span><span class="closingMeta"><span></span><b>View job →</b></span></a><div class="closingDots" aria-label="Closing soon jobs">'+heroRotateJobs.map((j,n)=>'<button type="button" aria-label="Show closing job '+(n+1)+'"></button>').join('')+'</div>';
+    el.dataset.ready='1';
+    el.querySelectorAll('.closingDots button').forEach((d,n)=>d.addEventListener('click',()=>heroRotateShow(n)));
+    const box=$('#heroRotate');
+    if(box&&!box.dataset.rotateReady){
+      box.dataset.rotateReady='1';
+      const hold=()=>{heroRotateHeld=true;}; const release=()=>{heroRotateHeld=false;};
+      box.addEventListener('mouseenter',hold);box.addEventListener('mouseleave',release);
+      box.addEventListener('touchstart',hold,{passive:true});box.addEventListener('touchend',()=>setTimeout(release,2500),{passive:true});
+      box.addEventListener('focusin',hold);box.addEventListener('focusout',release);
+    }
+  }
+  el.hidden=false; heroRotateShow(heroRotateIndex);
+  if(heroRotateTimer)clearInterval(heroRotateTimer);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    heroRotateTimer=setInterval(()=>{if(!heroRotateHeld&&!document.hidden)heroRotateShow(heroRotateIndex+1);},3500);
+  }
 }
 
 function renderCategories() {
