@@ -817,6 +817,21 @@
     };
     if (!payload.title || !payload.company || !payload.location || !payload.category_id) throw new Error("Title, company, location and category are required.");
     if (!payload.description) throw new Error("Description is required. Paste the real role description from the official listing.");
+    if (["pending_review", "approved", "published"].includes(payload.status)) {
+      const missing = [];
+      if (payload.description.length < 120) missing.push("a full role description");
+      if (payload.responsibilities.length < 3) missing.push("at least 3 key responsibilities");
+      if (payload.requirements.length < 3) missing.push("at least 3 requirements");
+      if (payload.qualifications.length < 1) missing.push("qualifications");
+      if (payload.benefits.length < 1) missing.push("benefits, or an explicit note that the employer did not state benefits");
+      if (!payload.summary) missing.push("a summary");
+      if (!payload.source_url) missing.push("the official source URL");
+      if (missing.length) throw new Error("Complete the listing before review or publishing. Missing: " + missing.join(", ") + ". Do not use placeholder text such as See the official employer advert.");
+      const placeholder = /see (the )?(full job description|official employer advert)/i;
+      if ([payload.description, ...payload.responsibilities, ...payload.requirements, ...payload.qualifications, ...payload.benefits].some((x) => placeholder.test(x))) {
+        throw new Error("Remove placeholder text and enter the actual responsibilities, requirements, qualifications and benefits from the official advert.");
+      }
+    }
     if (!safeUrl(payload.apply_url)) throw new Error("Official apply URL must be a valid http or https link.");
     if (payload.source_url && !safeUrl(payload.source_url)) throw new Error("Source URL must be a valid http or https link.");
     if (payload.salary_min != null && payload.salary_max != null && payload.salary_max < payload.salary_min) {
@@ -878,6 +893,12 @@
       } else {
         const transition = transitions[action];
         if (!transition?.allowed) throw new Error("Your role cannot perform that action on this listing.");
+        if (["approve", "publish"].includes(action)) {
+          const list = (v) => Array.isArray(v) ? v.filter(Boolean) : v ? [v] : [];
+          if (!job.description || list(job.responsibilities).length < 3 || list(job.requirements).length < 3 || list(job.qualifications).length < 1 || list(job.benefits).length < 1) {
+            throw new Error("This listing is incomplete. Edit it and add the full description, responsibilities, requirements, qualifications and benefits from the official advert before approving or publishing.");
+          }
+        }
         const payload = { status: transition.status };
         if (["approve", "publish"].includes(action)) payload.approved_by = profile.id;
         await writeRow("jobs", "PATCH", `?id=eq.${encodeURIComponent(id)}`, payload);
