@@ -152,14 +152,13 @@ function graphSvg(story, large) {
   const data = story.chart.slice(0, 5);
   if (!data.length) return '';
   const max = Math.max(...data.map(d => d.value), 1);
-  const w = large ? 920 : 520, rowH = large ? 64 : 52, h = 56 + data.length * rowH;
-  const labelW = large ? 300 : 190, barX = labelW + 16, barW = w - barX - 110;
+  const w = large ? 920 : 520, rowH = large ? 66 : 52, h = 12 + data.length * rowH;
   const rows = data.map((d, i) => {
-    const y = 42 + i * rowH, bw = Math.max(8, Math.round(barW * d.value / max));
+    const y = 6 + i * rowH, bw = Math.max(10, Math.round(w * d.value / max));
     const fill = i === data.length - 1 ? '#0f7a4d' : '#e8a33d';
-    return `<text x="0" y="${y + 22}" textLength="${labelW - 6}" lengthAdjust="spacingAndGlyphs" class="lnGraphLabel">${esc(d.label)}</text><rect x="${barX}" y="${y}" width="${bw}" height="30" rx="8" fill="${fill}"></rect><text x="${barX + bw + 10}" y="${y + 22}" class="lnGraphValue">${esc(d.display)}</text>`;
+    return `<text x="0" y="${y + (large ? 22 : 17)}" class="lnGraphLabel">${esc(d.label)}</text><text x="${w}" y="${y + (large ? 22 : 17)}" text-anchor="end" class="lnGraphValue">${esc(d.display)}</text><rect x="0" y="${y + (large ? 34 : 26)}" width="${bw}" height="${large ? 20 : 16}" rx="${large ? 10 : 8}" fill="${fill}"></rect>`;
   }).join('');
-  return `<svg class="lnGraph" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(story.graphCaption || story.title)}" preserveAspectRatio="xMidYMid meet"><style>.lnGraphLabel{font:600 ${large ? 19 : 17}px Inter,Arial,sans-serif;fill:#243044}.lnGraphValue{font:800 ${large ? 20 : 18}px Inter,Arial,sans-serif;fill:#132238}</style>${rows}</svg>`;
+  return `<svg class="lnGraph" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(story.graphCaption || story.title)}" preserveAspectRatio="xMidYMid meet"><style>.lnGraphLabel{font:600 ${large ? 22 : 17}px Inter,Arial,sans-serif;fill:#243044}.lnGraphValue{font:800 ${large ? 24 : 18}px Inter,Arial,sans-serif;fill:#132238}</style>${rows}</svg>`;
 }
 
 function shell({ title, description, canonical, schema, body }) {
