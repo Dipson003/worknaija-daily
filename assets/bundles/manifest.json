@@ -27,8 +27,8 @@
   },
   "alerts.html": {
     "css": {
-      "name": "css-6b2a017cbd59d0d7.css",
-      "hash": "6b2a017cbd59d0d7",
+      "name": "css-458e21eb2e57ce6c.css",
+      "hash": "458e21eb2e57ce6c",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -70,8 +70,8 @@
         "assets/tracker.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 192864,
-      "sourceBytes": 192825
+      "bytes": 194401,
+      "sourceBytes": 194362
     },
     "js": {
       "name": "js-66c02e11a9a91a77.js",
