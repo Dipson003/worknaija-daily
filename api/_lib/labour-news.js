@@ -148,7 +148,7 @@ function parseBody(body) {
 const readMinutes = story => Math.max(1, Math.round((story.summary + ' ' + story.body).split(/\s+/).filter(Boolean).length / 200));
 const storyUrl = s => `${SITE}/labour-news/${encodeURIComponent(s.slug)}`;
 
-function graphSvg(story, large) {
+function graphSvg(story, large, cls) {
   const data = story.chart.slice(0, 5);
   if (!data.length) return '';
   const max = Math.max(...data.map(d => d.value), 1);
@@ -156,9 +156,9 @@ function graphSvg(story, large) {
   const rows = data.map((d, i) => {
     const y = 6 + i * rowH, bw = Math.max(10, Math.round(w * d.value / max));
     const fill = i === data.length - 1 ? '#0f7a4d' : '#e8a33d';
-    return `<text x="0" y="${y + (large ? 22 : 17)}" class="lnGraphLabel">${esc(d.label)}</text><text x="${w}" y="${y + (large ? 22 : 17)}" text-anchor="end" class="lnGraphValue">${esc(d.display)}</text><rect x="0" y="${y + (large ? 34 : 26)}" width="${bw}" height="${large ? 20 : 16}" rx="${large ? 10 : 8}" fill="${fill}"></rect>`;
+    return `<text x="0" y="${y + (large ? 22 : 18)}" class="lnGraphLabel">${esc(d.label)}</text><text x="${w}" y="${y + (large ? 22 : 18)}" text-anchor="end" class="lnGraphValue">${esc(d.display)}</text><rect x="0" y="${y + (large ? 34 : 26)}" width="${bw}" height="${large ? 20 : 16}" rx="${large ? 10 : 8}" fill="${fill}"></rect>`;
   }).join('');
-  return `<svg class="lnGraph" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(story.graphCaption || story.title)}" preserveAspectRatio="xMidYMid meet"><style>.lnGraphLabel{font:600 ${large ? 22 : 17}px Inter,Arial,sans-serif;fill:#243044}.lnGraphValue{font:800 ${large ? 24 : 18}px Inter,Arial,sans-serif;fill:#132238}</style>${rows}</svg>`;
+  return `<svg class="lnGraph${cls ? ' ' + cls : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(story.graphCaption || story.title)}" preserveAspectRatio="xMidYMid meet"><style>.lnGraphLabel{font:600 ${large ? 22 : 18}px Inter,Arial,sans-serif;fill:#243044}.lnGraphValue{font:800 ${large ? 24 : 19}px Inter,Arial,sans-serif;fill:#132238}</style>${rows}</svg>`;
 }
 
 function shell({ title, description, canonical, schema, body }) {
@@ -219,7 +219,7 @@ function renderStory(story, stories, jobs) {
       <a class="lnShareBtn" href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
     </div>
   </header>
-  <figure class="lnHeroFigure">${story.heroImage ? `<img src="${esc(story.heroImage)}" alt="" decoding="async">` : graphSvg(story, true)}${story.graphCaption ? `<figcaption>${esc(story.graphCaption)}</figcaption>` : ''}</figure>
+  <figure class="lnHeroFigure">${story.heroImage ? `<img src="${esc(story.heroImage)}" alt="" decoding="async">` : `<span class="lnGraphDesk">${graphSvg(story, true)}</span><span class="lnGraphMob" aria-hidden="true">${graphSvg(story, false)}</span>`}${story.graphCaption ? `<figcaption>${esc(story.graphCaption)}</figcaption>` : ''}</figure>
   <div class="lnStoryLayout">
     <div class="lnStoryBody">
       <div class="lnArticle">${sections}</div>

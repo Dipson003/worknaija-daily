@@ -31,8 +31,8 @@
     var rows = data.map(function (d, i) {
       var y = 4 + i * rowH, bw = Math.max(10, Math.round(520 * (Number(d.value) || 0) / max));
       var fill = i === data.length - 1 ? '#0f7a4d' : '#e8a33d';
-      return '<text x="0" y="' + (y + 17) + '" style="font:600 17px Inter,Arial,sans-serif;fill:#243044">' + esc(d.label) + '</text>' +
-        '<text x="520" y="' + (y + 17) + '" text-anchor="end" style="font:800 18px Inter,Arial,sans-serif;fill:#132238">' + esc(d.display) + '</text>' +
+      return '<text x="0" y="' + (y + 17) + '" style="font:600 18px Inter,Arial,sans-serif;fill:#243044">' + esc(d.label) + '</text>' +
+        '<text x="520" y="' + (y + 17) + '" text-anchor="end" style="font:800 19px Inter,Arial,sans-serif;fill:#132238">' + esc(d.display) + '</text>' +
         '<rect x="0" y="' + (y + 26) + '" width="' + bw + '" height="16" rx="8" fill="' + fill + '"></rect>';
     }).join('');
     return '<svg viewBox="0 0 520 ' + h + '" role="img" aria-label="' + esc(story.graphCaption || story.title) + '">' + rows + '</svg>';

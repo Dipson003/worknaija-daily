@@ -71,6 +71,8 @@ for (const f of ['assets/labour-news.js', 'api/_lib/labour-news.js', 'index.html
 }
 assert.ok(!/\.labourSlideGraph svg[^}]*max-height/.test(labourCss), 'carousel svg height is never capped/distorted');
 const graphOut = labour.graphSvg(stories[0], false) + labour.graphSvg(stories[1], true);
+assert.ok(labourCss.includes('flex-wrap:nowrap') && labourCss.includes('overflow-x:auto'), 'categories one swipeable row, never stacked');
+assert.ok(story.includes('lnGraphDesk') && story.includes('lnGraphMob'), 'story graph sized per interface');
 assert.ok(graphOut.includes('text-anchor="end"') && graphOut.includes('2019 floor') && graphOut.includes('Informal employment Q2 2024'), 'label and value above full-width bar');
 const manifest = JSON.parse(read('assets/bundles/manifest.json'));
 assert.ok(manifest['index.html'].css.files.includes('assets/labour-news.css'), 'homepage css bundle includes labour');

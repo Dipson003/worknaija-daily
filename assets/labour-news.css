@@ -33,8 +33,13 @@ main#home>#labour-news{order:15!important}
 .lnHero{text-align:center;max-width:760px;margin:10px auto 24px}
 .lnHero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:8px 0 12px;color:#132238}
 .lnHero p{color:#46536a;font-size:18px;line-height:1.55;margin:0}
-.lnCategories{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px auto 30px}
-.lnCat{border:1px solid #e5d2b2;background:#fffdf8;color:#243044;border-radius:999px;padding:9px 15px;font:700 14px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;min-height:40px}
+.lnCategories{display:flex;justify-content:flex-start;flex-wrap:nowrap;gap:8px;margin:18px auto 24px;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 6px}
+.lnCategories::-webkit-scrollbar{display:none}
+.lnCat{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;scroll-snap-align:start;border:1px solid #e5d2b2;background:#fffdf8;color:#243044;border-radius:999px;padding:9px 15px;font:700 14px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none;min-height:40px}
+@media(min-width:1101px){.lnCategories{justify-content:center}}
+.lnStoryCats{margin-top:0;margin-bottom:20px}
+.lnGraphMob{display:none}
+@media(max-width:860px){.lnGraphDesk{display:none}.lnGraphMob{display:block}.lnCategories{gap:7px;margin-bottom:18px}.lnCat{padding:8px 13px;font-size:13.5px;min-height:38px}}
 .lnCat.active{background:#0f7a4d;border-color:#0f7a4d;color:#fff}
 .lnGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .lnCard{background:#fffdf8;border:1px solid #f0dfc8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}

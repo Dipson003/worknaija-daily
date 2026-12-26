@@ -405,8 +405,8 @@
   },
   "index.html": {
     "css": {
-      "name": "css-69b1cdd0aeb6f681.css",
-      "hash": "69b1cdd0aeb6f681",
+      "name": "css-c2ed0904354ad24a.css",
+      "hash": "c2ed0904354ad24a",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -457,12 +457,12 @@
         "assets/job-card-variant-a.css",
         "assets/labour-news.css"
       ],
-      "bytes": 222996,
-      "sourceBytes": 222948
+      "bytes": 223591,
+      "sourceBytes": 223543
     },
     "js": {
-      "name": "js-1f353f5e84811ca8.js",
-      "hash": "1f353f5e84811ca8",
+      "name": "js-fc2724573dc56075.js",
+      "hash": "fc2724573dc56075",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
