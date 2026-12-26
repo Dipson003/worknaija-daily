@@ -21,7 +21,7 @@
   var onHome = page === 'index.html';
 
   var ITEMS = [
-    { key: 'jobs', label: 'Jobs', href: '/jobs', pages: ['index.html', 'find-jobs.html', 'job.html', 'job', 'find-jobs', 'jobs', 'categories', 'tools', ''] },
+    { key: 'jobs', label: 'Jobs', href: '/jobs', pages: ['index.html', 'find-jobs.html', 'job.html', 'job', 'find-jobs', 'jobs', ''] },
     { key: 'saved', label: 'Saved', href: '/alerts', pages: ['alerts.html', 'alerts'] },
     { key: 'cv', label: 'CV', href: '/cv-studio', pages: ['cv-studio.html', 'cv-studio'] },
     { key: 'interview', label: 'Interview', href: '/prepare-interview', pages: ['prepare-interview.html', 'prepare-interview'] }
@@ -74,57 +74,43 @@
   });
 })();
 
-/* Clean URLs (26 Dec 2026): homepage sections live at /jobs, /categories
-   and /tools instead of /#jobs-style hash links. Same design and sections;
-   only the address bar changes. Old hash links still work: they scroll to
-   the section, then the URL is rewritten clean. Functional deep links
-   (#instant-match, #practice, #report) open first, then the hash is
-   stripped so shared/copied links stay clean. */
+/* Proper pages (26 Dec 2026): /jobs is the Find Jobs page, /categories
+   and /tools are their own pages. They are real links now, never a
+   homepage scroll. Old hash links land on the proper page; functional
+   deep links (#instant-match, #practice, #report) open first, then the
+   hash is stripped so shared/copied links stay clean. */
 (function () {
-  var SECTIONS = { '/jobs': 'jobs', '/categories': 'categories', '/tools': 'roadmap-tools' };
-  var HASH_CLEAN = { jobs: '/jobs', categories: '/categories', 'roadmap-tools': '/tools', home: '/', trust: '/verification', legal: '/privacy' };
+  var HASH_PAGE = { jobs: '/jobs', categories: '/categories', 'roadmap-tools': '/tools', trust: '/verification', legal: '/privacy' };
   function scrollToId(id, smooth) {
     var el = document.getElementById(id);
     if (!el) return false;
     el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     return true;
   }
-  function cleanPath() { return location.pathname + location.search; }
-  /* Arrived on a clean section URL: scroll to that homepage section.
-     Repeat once after async listings render so position holds. */
-  var sectionId = SECTIONS[location.pathname];
-  if (sectionId && document.getElementById(sectionId)) {
-    setTimeout(function () { scrollToId(sectionId, false); }, 30);
-    setTimeout(function () { scrollToId(sectionId, false); }, 650);
-  }
-  /* Arrived on an old hash link: honour it, then rewrite clean. */
   if (location.hash.length > 1) {
     var hash = location.hash.slice(1);
+    if (HASH_PAGE[hash] && location.pathname !== HASH_PAGE[hash]) {
+      location.replace(HASH_PAGE[hash] + location.search);
+      return;
+    }
     setTimeout(function () {
-      if (HASH_CLEAN[hash] && document.getElementById(hash)) {
-        scrollToId(hash, false);
-        history.replaceState(null, '', HASH_CLEAN[hash] + location.search);
+      if (hash === 'home') {
+        history.replaceState(null, '', '/' + location.search);
       } else if (document.getElementById(hash)) {
         scrollToId(hash, false);
-        history.replaceState(null, '', cleanPath());
+        history.replaceState(null, '', location.pathname + location.search);
       }
     }, 700);
   }
-  /* Same-page clean-section and anchor clicks: scroll, no hash, no reload. */
+  /* Same-page anchor clicks: scroll, no hash left in the address bar. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href]') : null;
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var href = a.getAttribute('href') || '';
-    if (SECTIONS[href] && document.getElementById(SECTIONS[href])) {
-      e.preventDefault();
-      history.pushState(null, '', href);
-      scrollToId(SECTIONS[href], true);
-      return;
-    }
     if (href.charAt(0) === '#' && href.length > 1 && document.getElementById(href.slice(1))) {
       e.preventDefault();
       scrollToId(href.slice(1), true);
-      if (location.hash) history.replaceState(null, '', cleanPath());
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     }
   });
 })();

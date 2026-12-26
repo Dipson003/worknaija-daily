@@ -287,7 +287,7 @@ const loadMoreBtn = $('#loadMoreJobs');
 if (loadMoreBtn) loadMoreBtn.onclick = () => { visibleJobCount += HOME_JOB_LIMIT; render(); };
 document.querySelectorAll('[data-salary="0"]').forEach(b => b.addEventListener('click', () => { showAllJobs = true; }));
 $('#searchForm').onsubmit = e => {
-  e.preventDefault(); render(); history.pushState(null,'','/jobs'); document.querySelector('#jobs').scrollIntoView({behavior:'smooth',block:'start'});
+  e.preventDefault(); render(); document.querySelector('#jobs').scrollIntoView({behavior:'smooth',block:'start'});
   if (db) db.trackEvent('search', null, { query: $('#q').value.trim(), location: $('#location').value, results: filtered().length });
 };
 window.WN_RENDER=render; window.WN_FILTERED_COUNT=()=>filtered().length;

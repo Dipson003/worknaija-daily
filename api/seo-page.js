@@ -9,7 +9,7 @@ module.exports=async(req,res)=>{
  let html=null;
  if(kind==='jobs'){const job=jobs.find(j=>j.slug===slug); if(job)html=renderJob(job,jobs);}
  else if(kind==='category'||kind==='location'){const g=groups(jobs);const group=(kind==='category'?g.cats:g.locs).get(slug); if(group)html=renderLanding(kind,group);}
- if(!html)return res.status(404).send('<!doctype html><title>Not found | WorkNaija Daily</title><meta name="robots" content="noindex,follow"><h1>Page not found</h1><p><a href="/find-jobs">Browse current jobs</a></p>');
+ if(!html)return res.status(404).send('<!doctype html><title>Not found | WorkNaija Daily</title><meta name="robots" content="noindex,follow"><h1>Page not found</h1><p><a href="/jobs">Browse current jobs</a></p>');
  if(req.method==='HEAD')return res.status(200).end();
  return res.status(200).send(html);
 };

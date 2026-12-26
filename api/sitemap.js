@@ -1,6 +1,6 @@
 'use strict';
 const {SITE,esc,fetchJobs,jobUrl,groups,expired}=require('./_lib/seo');
-const pages=['/','/find-jobs','/graduate-nysc','/government-tracker','/job-match','/salary-intelligence','/scam-checker','/employers','/verification','/cv-studio','/prepare-interview','/post-job','/privacy'];
+const pages=['/','/jobs','/categories','/tools','/graduate-nysc','/government-tracker','/job-match','/salary-intelligence','/scam-checker','/employers','/verification','/cv-studio','/prepare-interview','/post-job','/privacy'];
 module.exports=async(req,res)=>{
  res.setHeader('Content-Type','application/xml; charset=utf-8');
  res.setHeader('Cache-Control','public, max-age=300, s-maxage=900, stale-while-revalidate=3600');

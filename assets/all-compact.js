@@ -16,7 +16,7 @@ function headingText(el,fallback){
   return h?h.textContent.replace(/\s+/g," ").trim():fallback;
 }
 var page=(location.pathname.split("/").pop()||"index.html").replace(/\.html$/,"")||"index";
-if(page==="jobs"||page==="categories"||page==="tools")page="index";
+if(page==="jobs")page="find-jobs"; /* /jobs is the Find Jobs page */
 function q(s,r){return (r||document).querySelector(s)}
 function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 

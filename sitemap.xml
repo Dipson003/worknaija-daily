@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://worknaija-daily.vercel.app/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://worknaija-daily.vercel.app/find-jobs</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://worknaija-daily.vercel.app/jobs</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://worknaija-daily.vercel.app/graduate-nysc</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://worknaija-daily.vercel.app/government-tracker</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://worknaija-daily.vercel.app/job-match</loc><lastmod>2026-12-26</lastmod></url>
@@ -56,4 +56,6 @@
   <url><loc>https://worknaija-daily.vercel.app/jobs/internal-control-senior-industrial-hbm-nigeria-plc-8v8vzn</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://worknaija-daily.vercel.app/jobs/programme-manager-refa-rethinking-economic-futures-for-africa-b7life</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://worknaija-daily.vercel.app/jobs/graphic-designer-and-visual-content-creator-businesscabal-r55iu0</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://worknaija-daily.vercel.app/categories</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://worknaija-daily.vercel.app/tools</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
