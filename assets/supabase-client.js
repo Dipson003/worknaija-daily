@@ -182,10 +182,10 @@
       education: row.education || '',
       summary: summary,
       description: description || summary,
-      responsibilities: toList(row.responsibilities).length ? toList(row.responsibilities) : ['See the full job description and the official employer advert.'],
-      requirements: requirements.length ? requirements : ['See the official employer advert for full requirements.'],
-      benefits: toList(row.benefits).length ? toList(row.benefits) : ['Benefits as stated by the employer in the official advert.'],
-      qualifications: toList(row.qualifications).length ? toList(row.qualifications) : requirements,
+      responsibilities: toList(row.responsibilities).length ? toList(row.responsibilities) : ['The employer did not publish a separate responsibilities list. The role description above is the complete summary checked by WorkNaija.'],
+      requirements: requirements.length ? requirements : ['The employer did not publish a separate requirements list. Check the education, experience and licence facts on this page before applying.'],
+      benefits: toList(row.benefits).length ? toList(row.benefits) : ['The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer.'],
+      qualifications: toList(row.qualifications).length ? toList(row.qualifications) : [row.education, row.licence_gate || row.licence].concat(requirements).filter(Boolean),
       howToApply: toList(row.how_to_apply || row.howToApply).length
         ? toList(row.how_to_apply || row.howToApply)
         : ['Open the official employer application page.', 'Complete the application honestly with your real qualifications.', 'Never pay any application fee.'],

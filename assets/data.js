@@ -48,7 +48,15 @@ window.WORKNAIJA_JOBS = [
   "featured": true,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "nutrition-specialist-diets-and-practices-no-3-unicef-nigeria"
+  "slug": "nutrition-specialist-diets-and-practices-no-3-unicef-nigeria",
+  "qualifications": [
+   "Advanced university degree in nutrition, public health or related field",
+   "Minimum 5 years nutrition programming",
+   "Advanced degree in nutrition, public health nutrition, public health, food systems or related field",
+   "Minimum 5 years progressively responsible nutrition programming experience",
+   "Experience with maternal and child nutrition, complementary feeding or food systems",
+   "Experience working with government and partners"
+  ]
  },
  {
   "id": 2,
@@ -90,7 +98,15 @@ window.WORKNAIJA_JOBS = [
   "featured": true,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "postdoctoral-scientist-feed-and-forage-technologies-international-livestock-research-institute-ilri"
+  "slug": "postdoctoral-scientist-feed-and-forage-technologies-international-livestock-research-institute-ilri",
+  "qualifications": [
+   "PhD in forage, animal nutrition, agronomy or related field",
+   "PhD awarded within last 4 years",
+   "PhD awarded within last 4 years in a relevant field",
+   "Hands-on HQCP, BSFL or forage experience",
+   "Knowledge of Nigerian livestock and feed systems",
+   "Experience training youth or women and running field trials"
+  ]
  },
  {
   "id": 3,
@@ -132,7 +148,15 @@ window.WORKNAIJA_JOBS = [
   "featured": true,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "senior-product-manager-givedirectly"
+  "slug": "senior-product-manager-givedirectly",
+  "qualifications": [
+   "No specific degree stated",
+   "5+ years software product management",
+   "3+ years on technical, workflow or API products shipped to production",
+   "Strong technical fluency in architecture, APIs and data models",
+   "Data-driven prioritisation and influence without authority",
+   "Depth in identity, KYC, fraud, payments or messaging products"
+  ]
  },
  {
   "id": 4,
@@ -174,7 +198,15 @@ window.WORKNAIJA_JOBS = [
   "featured": true,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "senior-developer-interweave-humber-teaching-nhs-foundation-trust"
+  "slug": "senior-developer-interweave-humber-teaching-nhs-foundation-trust",
+  "qualifications": [
+   "Degree-level qualification or equivalent experience",
+   "UK Skilled Worker sponsorship applications welcome",
+   "Senior-level development experience",
+   "Degree-level qualification or equivalent developer experience",
+   "APIs and microservices experience, ideally Node.js",
+   "Large-database design and querying with SQL or Postgres"
+  ]
  },
  {
   "id": 5,
@@ -216,7 +248,15 @@ window.WORKNAIJA_JOBS = [
   "featured": true,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "organic-growth-manager-renmoney"
+  "slug": "organic-growth-manager-renmoney",
+  "qualifications": [
+   "Not stated",
+   "6+ years SEO experience",
+   "6+ years SEO experience, fintech or consumer app preferred",
+   "Proven technical SEO, ideally including migration or redesign",
+   "Hands-on ASO on Google Play and App Store",
+   "Practical GEO and AEO experience"
+  ]
  },
  {
   "id": 6,
@@ -257,7 +297,15 @@ window.WORKNAIJA_JOBS = [
   "featured": true,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "education-officer-ii-gl-08-kaduna-state-universal-basic-education-board-kadsubeb"
+  "slug": "education-officer-ii-gl-08-kaduna-state-universal-basic-education-board-kadsubeb",
+  "qualifications": [
+   "B.Ed. from an accredited institution",
+   "TRCN certificate is an added advantage",
+   "Not stated",
+   "B.Ed. from an accredited, reputable institution",
+   "NYSC discharge certificate",
+   "Age 40 or below"
+  ]
  },
  {
   "id": 7,
@@ -298,7 +346,15 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "supply-chain-officer-nob-world-food-programme"
+  "slug": "supply-chain-officer-nob-world-food-programme",
+  "qualifications": [
+   "Advanced or first degree in Supply Chain, Engineering, Economics, Business or Logistics",
+   "3 years with advanced degree or 5 years with first degree",
+   "Advanced degree with 3 years managerial experience, or first degree with 5 years",
+   "Fluency in English",
+   "Experience coordinating end-to-end supply-chain operations",
+   "Analytical, stakeholder-coordination and risk-management skills"
+  ]
  },
  {
   "id": 8,
@@ -339,7 +395,15 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "coordinator-research-learning-and-evaluation-tarl-africa"
+  "slug": "coordinator-research-learning-and-evaluation-tarl-africa",
+  "qualifications": [
+   "Bachelor degree in Economics, Public Policy, Education or related quantitative field",
+   "Minimum 5 years research experience",
+   "Bachelor degree in a quantitative field, Master degree advantageous",
+   "Minimum 5 years research-focused work, preferably education research",
+   "Quantitative and RCT design and implementation experience",
+   "Stata or R proficiency required"
+  ]
  },
  {
   "id": 9,
@@ -379,7 +443,13 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "2027-management-trainee-programme-chemical-and-allied-products-plc-cap-plc"
+  "slug": "2027-management-trainee-programme-chemical-and-allied-products-plc-cap-plc",
+  "qualifications": [
+   "Bachelor degree minimum Second Class Upper or HND Upper Credit",
+   "At least 2 years work experience including NYSC",
+   "Not older than 26 as at April 2027",
+   "Postgraduate degree is an advantage"
+  ]
  },
  {
   "id": 10,
@@ -418,7 +488,14 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "ict-and-digital-technology-staff-zitda-zamfara-state-government"
+  "slug": "ict-and-digital-technology-staff-zitda-zamfara-state-government",
+  "qualifications": [
+   "Relevant ICT or digital qualification, level per vacancy",
+   "Per vacancy on portal",
+   "Qualification in a relevant ICT discipline for the chosen stream",
+   "Meet the exact vacancy requirements on the portal",
+   "Submit genuine credentials through the official portal only"
+  ]
  },
  {
   "id": 11,
@@ -459,7 +536,15 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "enhanced-problem-solving-engineer-renaissance-africa-energy-company-limited"
+  "slug": "enhanced-problem-solving-engineer-renaissance-africa-energy-company-limited",
+  "qualifications": [
+   "Degree in Engineering, Science or related technical field",
+   "Typically 5+ years oil and gas",
+   "Degree in Engineering, Science or related field",
+   "Typically 5+ years in production, reliability, maintenance or operations",
+   "Causal-learning and root-cause skills",
+   "Power BI, Power Apps, SAP or CMMS proficiency"
+  ]
  },
  {
   "id": 12,
@@ -499,7 +584,15 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "administrative-assistant-esgbv-international-idea"
+  "slug": "administrative-assistant-esgbv-international-idea",
+  "qualifications": [
+   "OND minimum, degree advantageous",
+   "Must be legally authorised to live and work in Nigeria",
+   "Minimum 3 years project logistics",
+   "OND, preferably business or secretarial education",
+   "Minimum 3 years project-logistics experience for an international organisation",
+   "NGO or intergovernmental experience an advantage"
+  ]
  },
  {
   "id": 13,
@@ -540,7 +633,15 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "research-associate-precision-development-pxd"
+  "slug": "research-associate-precision-development-pxd",
+  "qualifications": [
+   "Bachelor degree in economics, agricultural economics, public policy or statistics",
+   "Nigeria work authorisation required",
+   "Field research experience required",
+   "Bachelor degree in a relevant quantitative field",
+   "Strong economics, econometrics and randomised-evaluation familiarity",
+   "Excellent Stata or R"
+  ]
  },
  {
   "id": 14,
@@ -573,13 +674,23 @@ window.WORKNAIJA_JOBS = [
    "Strong drafting and document-preparation skills",
    "High organisation and attention to detail"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://apply.workable.com/tetramaritime/j/F6FD9508C0/apply",
   "sourceUrl": "https://apply.workable.com/tetramaritime/jobs/view/F6FD9508C0.md",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "junior-legal-and-compliance-officer-tetra-maritime"
+  "slug": "junior-legal-and-compliance-officer-tetra-maritime",
+  "qualifications": [
+   "Not stated",
+   "At least 1 year legal or compliance work",
+   "At least 1 year in legal, compliance or corporate-services work",
+   "Exposure to company-secretarial and statutory-filing work",
+   "Knowledge of KYC and compliance processes",
+   "Strong drafting and document-preparation skills"
+  ]
  },
  {
   "id": 15,
@@ -612,13 +723,23 @@ window.WORKNAIJA_JOBS = [
    "Strong analytical, research and problem-solving skills",
    "Microsoft Excel, Word and PowerPoint proficiency"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://careers.ey.com/ey/job/Lagos-Staff-,-ITTS-Transfer-Pricing/1378917033/",
   "sourceUrl": "https://careers.ey.com/ey/job/Lagos-Staff-,-ITTS-Transfer-Pricing/1378917033/",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "staff-itts-transfer-pricing-ey"
+  "slug": "staff-itts-transfer-pricing-ey",
+  "qualifications": [
+   "Bachelor degree in Accounting, Finance, Economics, Law or related field",
+   "Minimum 2 years transfer pricing",
+   "Bachelor degree in a relevant field, minimum second-class upper",
+   "Minimum 2 years transfer-pricing experience",
+   "Understanding of OECD and local transfer-pricing rules",
+   "Strong analytical, research and problem-solving skills"
+  ]
  },
  {
   "id": 16,
@@ -660,7 +781,15 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "field-sales-officer-fairmoney"
+  "slug": "field-sales-officer-fairmoney",
+  "qualifications": [
+   "Not stated",
+   "Direct sales experience",
+   "Strong direct sales and prospecting skills",
+   "Customer acquisition and digital onboarding ability",
+   "Understanding of deposit mobilisation and transaction activation",
+   "CRM, KYC and data privacy familiarity"
+  ]
  },
  {
   "id": 17,
@@ -693,13 +822,23 @@ window.WORKNAIJA_JOBS = [
    "At least 5 years senior supervisory or client-representative experience",
    "CAD, scheduling tools and Microsoft Office proficiency"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://apply.workable.com/alaro-city/j/01A773C995/apply",
   "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/01A773C995.md",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "construction-works-superintendent-alaro-city"
+  "slug": "construction-works-superintendent-alaro-city",
+  "qualifications": [
+   "Bachelor degree in Civil or Structural Engineering",
+   "Registration with COREN, NSE or international equivalent",
+   "Minimum 10 years construction supervision",
+   "Civil or Structural Engineering degree",
+   "Professional registration such as COREN or NSE",
+   "Minimum 10 years construction supervision and execution"
+  ]
  },
  {
   "id": 18,
@@ -732,13 +871,23 @@ window.WORKNAIJA_JOBS = [
    "Knowledge of Nigerian utility regulation and licensing",
    "Strong budgeting, P&L and commercial skills"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://apply.workable.com/alaro-city/j/BD750DD913/apply",
   "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/BD750DD913.md",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "head-of-utilities-alaro-city"
+  "slug": "head-of-utilities-alaro-city",
+  "qualifications": [
+   "Bachelor degree in engineering or related field",
+   "COREN or equivalent preferred",
+   "Minimum 15 years engineering or utilities",
+   "Engineering degree, master degree or MBA advantageous",
+   "Minimum 15 years in engineering or utility infrastructure",
+   "Experience constructing, operating and maintaining utilities"
+  ]
  },
  {
   "id": 19,
@@ -780,7 +929,15 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "brand-designer-apex-network"
+  "slug": "brand-designer-apex-network",
+  "qualifications": [
+   "Professional portfolio required",
+   "4 to 6 years brand design",
+   "4 to 6 years professional brand design experience",
+   "Strong portfolio in brand identity and digital design",
+   "Advanced typography, composition, colour and hierarchy skills",
+   "Figma and Adobe Illustrator or Photoshop proficiency"
+  ]
  },
  {
   "id": 20,
@@ -813,13 +970,23 @@ window.WORKNAIJA_JOBS = [
    "Very strong analytical skills",
    "Real estate or construction experience highly desirable"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://apply.workable.com/alaro-city/j/5C73A09F15/apply",
   "sourceUrl": "https://apply.workable.com/alaro-city/jobs/view/5C73A09F15.md",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "procurement-officer-alaro-city"
+  "slug": "procurement-officer-alaro-city",
+  "qualifications": [
+   "Bachelor degree minimum",
+   "CIPS or procurement and supply chain certification",
+   "Minimum 5 years procurement",
+   "Minimum 5 years procurement experience",
+   "CIPS or procurement and supply-chain certification",
+   "Very strong analytical skills"
+  ]
  },
  {
   "id": 21,
@@ -862,7 +1029,15 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "finance-coordinator-m-decins-du-monde"
+  "slug": "finance-coordinator-m-decins-du-monde",
+  "qualifications": [
+   "Not stated",
+   "At least 4 years in a similar role",
+   "At least 4 years in a similar role, preferably international NGO",
+   "Experience with multi-donor budgets",
+   "Strong accounting and budget-analysis skills",
+   "Strong Excel proficiency, SAGA is an asset"
+  ]
  },
  {
   "id": 22,
@@ -895,13 +1070,23 @@ window.WORKNAIJA_JOBS = [
    "Highly organised and delivery-focused",
    "Eligible to work in Nigeria"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://apply.workable.com/tetramaritime/j/B51988629E/?utm_source=jobgigo",
   "sourceUrl": "https://apply.workable.com/tetramaritime/j/B51988629E/?utm_source=jobgigo",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "associate-global-admin-tetra-maritime"
+  "slug": "associate-global-admin-tetra-maritime",
+  "qualifications": [
+   "University degree",
+   "6 years broad administrative experience",
+   "6 years broad administrative experience, especially project-based",
+   "Proven multi-workstream project management",
+   "Vendor, regulator and executive stakeholder experience",
+   "Highly organised and delivery-focused"
+  ]
  },
  {
   "id": 23,
@@ -933,13 +1118,23 @@ window.WORKNAIJA_JOBS = [
    "Excellent interpersonal and communication skills",
    "Google Workspace, AI tools and BI tools"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://job-boards.greenhouse.io/alxafrica/jobs/7738799?utm_source=latestjobs.ng&utm_medium=referral&utm_campaign=job_listing&utm_content=vac_13d26dbdb55f",
   "sourceUrl": "https://job-boards.greenhouse.io/alxafrica/jobs/7738799?utm_source=latestjobs.ng&utm_medium=referral&utm_campaign=job_listing&utm_content=vac_13d26dbdb55f",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "community-associate-lagos-alx-africa"
+  "slug": "community-associate-lagos-alx-africa",
+  "qualifications": [
+   "No specific degree stated",
+   "3 to 5 years community, events or customer experience",
+   "3 to 5 years community management, events or customer experience",
+   "Strong organisation and follow-through",
+   "Excellent interpersonal and communication skills",
+   "Google Workspace, AI tools and BI tools"
+  ]
  },
  {
   "id": 24,
@@ -972,13 +1167,23 @@ window.WORKNAIJA_JOBS = [
    "AWS, Azure or GCP and Terraform or CloudFormation",
    "ISO 27001, SOC 2 or GDPR awareness"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://apply.workable.com/helium-health/j/A8840FB325/apply",
   "sourceUrl": "https://apply.workable.com/helium-health/jobs/view/A8840FB325.md",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "senior-devsecops-engineer-helium-health"
+  "slug": "senior-devsecops-engineer-helium-health",
+  "qualifications": [
+   "Bachelor degree in Computer Science, IT or related field",
+   "7+ years DevOps, 2+ years security",
+   "At least 7 years DevOps, including 2+ years security",
+   "Docker and Kubernetes experience",
+   "AWS, Azure or GCP and Terraform or CloudFormation",
+   "ISO 27001, SOC 2 or GDPR awareness"
+  ]
  },
  {
   "id": 25,
@@ -1011,13 +1216,23 @@ window.WORKNAIJA_JOBS = [
    "Working Excel or Google Sheets",
    "Python, R and predictive analytics are valued extras"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://cellulant.bamboohr.com/careers/357",
   "sourceUrl": "https://cellulant.bamboohr.com/careers/357",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "senior-bi-data-analyst-cellulant"
+  "slug": "senior-bi-data-analyst-cellulant",
+  "qualifications": [
+   "Not stated",
+   "6+ years analytics or data",
+   "6+ years analytics in fintech, payments or consulting",
+   "Advanced SQL, ideally Oracle or MySQL",
+   "Proven decision-grade dashboards in Oracle BI, DV or equivalent",
+   "Working Excel or Google Sheets"
+  ]
  },
  {
   "id": 26,
@@ -1048,13 +1263,20 @@ window.WORKNAIJA_JOBS = [
    "At least 2 years related work experience",
    "Professional appearance, confidentiality and guest-service standards"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://careers.marriott.com/ebc-executive-sheraton-lagos-hotel/job/P1-7833479-0",
   "sourceUrl": "https://careers.marriott.com/ebc-executive-sheraton-lagos-hotel/job/P1-7833479-0",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "ebc-executive-sheraton-lagos-hotel-sheraton-lagos-hotel-marriott-international"
+  "slug": "ebc-executive-sheraton-lagos-hotel-sheraton-lagos-hotel-marriott-international",
+  "qualifications": [
+   "High school diploma or G.E.D. equivalent",
+   "At least 2 years related work experience",
+   "Professional appearance, confidentiality and guest-service standards"
+  ]
  },
  {
   "id": 27,
@@ -1087,13 +1309,23 @@ window.WORKNAIJA_JOBS = [
    "VASP, crypto, fintech or regulated-finance experience",
    "Regulator and FIU engagement experience"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://job-boards.greenhouse.io/okx/jobs/8091184003",
   "sourceUrl": "https://job-boards.greenhouse.io/okx/jobs/8091184003",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-25",
-  "slug": "head-of-compliance-and-mlro-nigeria-okx"
+  "slug": "head-of-compliance-and-mlro-nigeria-okx",
+  "qualifications": [
+   "Bachelor degree in Law, Finance, Business or related field",
+   "MLRO responsibility, CAMS, ICA or CFE strongly preferred",
+   "Minimum 8 years compliance, 3+ years senior leadership",
+   "Minimum 8 years compliance, AML or financial crime experience",
+   "3+ years senior or leadership experience",
+   "VASP, crypto, fintech or regulated-finance experience"
+  ]
  },
  {
   "id": 28,
@@ -1125,13 +1357,23 @@ window.WORKNAIJA_JOBS = [
    "Excellent sales, negotiation and communication skills",
    "Good planning, reporting and IT skills"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://apply.workable.com/alaro-city/j/5E708836A9",
   "sourceUrl": "https://apply.workable.com/alaro-city/j/5E708836A9",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "real-estate-sales-advisor-alaro-city-2qn3bl"
+  "slug": "real-estate-sales-advisor-alaro-city-2qn3bl",
+  "qualifications": [
+   "Bachelor degree in sales, marketing or business studies is an added advantage",
+   "5+ years commercial or industrial sales",
+   "5+ years commercial or industrial sales or real estate business development experience",
+   "Strong Nigerian and international business network",
+   "Excellent sales, negotiation and communication skills",
+   "Good planning, reporting and IT skills"
+  ]
  },
  {
   "id": 29,
@@ -1163,13 +1405,22 @@ window.WORKNAIJA_JOBS = [
    "Excellent telephone, conflict resolution and communication skills",
    "Typing speed of at least 30 words per minute preferred"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://dpdhlgroup.avature.net/en_US/jobs/JobDetail/Customer-Service-Advisor/393112",
   "sourceUrl": "https://dpdhlgroup.avature.net/en_US/jobs/JobDetail/Customer-Service-Advisor/393112",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "customer-service-advisor-dhl-kzy6sx"
+  "slug": "customer-service-advisor-dhl-kzy6sx",
+  "qualifications": [
+   "University degree or Higher Diploma",
+   "2 years customer contact centre or telesales preferred",
+   "2 years customer contact centre or telesales experience preferred",
+   "Excellent telephone, conflict resolution and communication skills",
+   "Typing speed of at least 30 words per minute preferred"
+  ]
  },
  {
   "id": 30,
@@ -1201,13 +1452,23 @@ window.WORKNAIJA_JOBS = [
    "Basic POS troubleshooting knowledge",
    "Must reside in Lagos and travel daily"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://apply.workable.com/renmoney/j/6910A3CEC4/apply",
   "sourceUrl": "https://apply.workable.com/renmoney/jobs/view/6910A3CEC4.md",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "pos-field-support-officer-renmoney-zuwju9"
+  "slug": "pos-field-support-officer-renmoney-zuwju9",
+  "qualifications": [
+   "Minimum OND in any discipline",
+   "1-2 years POS, field support, merchant management or agency banking",
+   "Minimum OND, HND or BSc is an advantage",
+   "1-2 years relevant field or POS experience",
+   "Basic POS troubleshooting knowledge",
+   "Must reside in Lagos and travel daily"
+  ]
  },
  {
   "id": 31,
@@ -1249,7 +1510,14 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "relationship-manager-business-banking-fairmoney-gx33n1"
+  "slug": "relationship-manager-business-banking-fairmoney-gx33n1",
+  "qualifications": [
+   "Bachelor degree in Sales, Marketing, Finance, Business Administration or related field",
+   "8+ years merchant or SME lending and business banking",
+   "8+ years merchant lending, SME lending, business banking or fintech credit sales",
+   "Experience managing a lending portfolio of at least ₦2 billion",
+   "Strong credit, portfolio and relationship management skills"
+  ]
  },
  {
   "id": 32,
@@ -1287,7 +1555,15 @@ window.WORKNAIJA_JOBS = [
   "featured": true,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "teaching-intern-ogunteach-ogun-state-government-ynnaph"
+  "slug": "teaching-intern-ogunteach-ogun-state-government-ynnaph",
+  "qualifications": [
+   "NCE, education degree, PGDE or relevant technical qualification",
+   "Teaching qualification required; TRCN not stated",
+   "Not stated",
+   "NCE with at least Merit, education degree, relevant degree plus PGDE, or relevant technical qualification",
+   "Preference subjects include English, Mathematics, Physics, Chemistry and Computer",
+   "Current OgunTEACh interns are not eligible"
+  ]
  },
  {
   "id": 33,
@@ -1319,13 +1595,23 @@ window.WORKNAIJA_JOBS = [
    "Required professional certification as stated",
    "Knowledge of CBN microfinance branch controls"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5054907101",
   "sourceUrl": "https://job-boards.eu.greenhouse.io/moniepoint/jobs/5054907101",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "resident-internal-control-officer-ibadan-moniepoint-mr4jtk"
+  "slug": "resident-internal-control-officer-ibadan-moniepoint-mr4jtk",
+  "qualifications": [
+   "Bachelor degree or HND in Accounting, Banking and Finance, Economics or related discipline",
+   "CBN Microfinance Certification, ACA or ACIB required; ACCA or CFE is an advantage",
+   "Minimum 3 years internal control or internal audit in banking or fintech",
+   "Bachelor degree or HND in a relevant discipline",
+   "Minimum 3 years internal control or audit experience",
+   "Required professional certification as stated"
+  ]
  },
  {
   "id": 34,
@@ -1366,7 +1652,13 @@ window.WORKNAIJA_JOBS = [
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "autonomous-maintenance-capability-coach-british-american-tobacco-nigeria-pzw124"
+  "slug": "autonomous-maintenance-capability-coach-british-american-tobacco-nigeria-pzw124",
+  "qualifications": [
+   "Bachelor degree in Mechanical Engineering or related field",
+   "3-8 years IWS and Autonomous Maintenance experience",
+   "Coaching and train-the-trainer skills",
+   "Diagnostic and problem-solving skills"
+  ]
  },
  {
   "id": 35,
@@ -1398,13 +1690,22 @@ window.WORKNAIJA_JOBS = [
    "Process review, testing and sampling skills",
    "Concise report writing"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://hbmngplcnigeria.zohorecruit.com/jobs/Careers/843568000006138029",
   "sourceUrl": "https://hbmngplcnigeria.zohorecruit.com/jobs/Careers/843568000006138029",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "internal-control-senior-industrial-hbm-nigeria-plc-8v8vzn"
+  "slug": "internal-control-senior-industrial-hbm-nigeria-plc-8v8vzn",
+  "qualifications": [
+   "Graduate in any discipline",
+   "Minimum 3 years relevant experience in advert body; board header says 4-5 years",
+   "Relevant internal audit experience, preferably multinational or Big Four",
+   "Process review, testing and sampling skills",
+   "Concise report writing"
+  ]
  },
  {
   "id": 36,
@@ -1436,13 +1737,23 @@ window.WORKNAIJA_JOBS = [
    "Clear writing and confident communication",
    "Reliable internet and availability during Nigerian working hours"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://refahub.org/programme-manager/",
   "sourceUrl": "https://refahub.org/programme-manager/",
   "featured": true,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "programme-manager-refa-rethinking-economic-futures-for-africa-b7life"
+  "slug": "programme-manager-refa-rethinking-economic-futures-for-africa-b7life",
+  "qualifications": [
+   "Postgraduate degree welcome but not required",
+   "Project, programme or event management across several workstreams",
+   "Must live in Lagos, Oyo, Edo, Ekiti or Abuja",
+   "Experience managing projects, programmes or events",
+   "Clear writing and confident communication",
+   "Reliable internet and availability during Nigerian working hours"
+  ]
  },
  {
   "id": 37,
@@ -1474,12 +1785,508 @@ window.WORKNAIJA_JOBS = [
    "Accessible work portfolio",
    "Attention to detail and reliability"
   ],
-  "benefits": [],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
   "applyUrl": "https://businesscabal.com/careers/graphic-designer-visual-content-creator/",
   "sourceUrl": "https://businesscabal.com/careers/graphic-designer-visual-content-creator/",
   "featured": false,
   "verifiedEmployer": true,
   "verifiedDate": "2026-12-26",
-  "slug": "graphic-designer-and-visual-content-creator-businesscabal-r55iu0"
+  "slug": "graphic-designer-and-visual-content-creator-businesscabal-r55iu0",
+  "qualifications": [
+   "Accessible design portfolio required",
+   "Demonstrable graphic design and visual communication ability",
+   "Canva, Figma, Adobe or similar tools",
+   "Typography, layout, colour and composition skills",
+   "Accessible work portfolio",
+   "Attention to detail and reliability"
+  ]
+ },
+ {
+  "title": "Pharmacist",
+  "company": "David Umahi Federal University Teaching Hospital (DUFUTH)",
+  "location": "Uburu, Ebonyi, Nigeria",
+  "category": "Medicine Healthcare Nursing Pharmacy",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "CONHESS 9 (grade stated, amount not stated)",
+  "deadline": "2027-01-07",
+  "posted": "2026-12-24",
+  "licence": "Practising licence where applicable",
+  "experience": "Experience years not stated in the advert",
+  "education": "Degree in a relevant discipline",
+  "summary": "Pharmacist post on CONHESS 9 at the federal teaching hospital in Uburu, Ebonyi State.",
+  "description": "David Umahi Federal University Teaching Hospital invited applications for a Pharmacist post under Category D, CONHESS 9, in its 24 December 2026 recruitment advert. The hospital is a tertiary teaching hospital in Uburu. The advert states the qualification and application documents in detail but does not publish a separate duty list for this post, so WorkNaija has not invented responsibilities. Shortlisted candidates will be contacted for examination and interview dates.",
+  "responsibilities": [
+   "The advert did not publish a separate duty list for this Pharmacist post.",
+   "The post is a full-time CONHESS 9 appointment at DUFUTH, Uburu.",
+   "Conditions of service are those applicable in the Federal Public Service, as stated in the advert.",
+   "Only shortlisted candidates will be contacted for examination and interview."
+  ],
+  "requirements": [
+   "Degree in a relevant discipline",
+   "State and Local Government Area of origin stated, with a valid local government identification letter",
+   "Detailed CV and photocopies of academic qualifications",
+   "Professional certificates and practising licence where applicable",
+   "Birth certificate or age declaration",
+   "NYSC discharge or exemption certificate where applicable",
+   "Letters from three referees addressed to the Chief Medical Director",
+   "Do not submit multiple applications; holders of certificates higher than the advert requirement will be disqualified"
+  ],
+  "qualifications": [
+   "Degree in a relevant discipline",
+   "Practising licence where applicable",
+   "NYSC discharge or exemption certificate where applicable"
+  ],
+  "benefits": [
+   "CONHESS 9 salary grade",
+   "Conditions of service applicable in the Federal Public Service",
+   "Pension arrangements in accordance with the Pension Reform Act 2014, as reported from the advert"
+  ],
+  "applyUrl": "mailto:registry.cmd@dufuth.gov.ng",
+  "sourceUrl": "https://www.myjobmag.com/job/pharmacist-david-umahi-federal-university-teaching-hospital",
+  "id": 38,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "pharmacist-david-umahi-federal-university-teaching-hospital-dufuth"
+ },
+ {
+  "title": "Legal Officer II",
+  "company": "Nnamdi Azikiwe University (UNIZIK)",
+  "location": "Awka, Anambra, Nigeria",
+  "category": "Law Legal",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "CONTISS 08 (grade stated, amount not stated)",
+  "deadline": "2027-01-29",
+  "posted": "2026-12-18",
+  "licence": "Professional certification where required",
+  "experience": "Experience years not stated in the advert",
+  "education": "Minimum BSc; relevant degree as applicable",
+  "summary": "One full-time Legal Officer II appointment in the non-teaching Administrative cadre at Awka Campus, CONTISS 08.",
+  "description": "Nnamdi Azikiwe University advertised one Legal Officer II vacancy, reference UNIZIK/2026/NACAD/008, in its non-teaching Administrative cadre at Awka Campus. The official portal states the grade, qualification and computer literacy requirement and checks eligibility automatically against the applicant profile. The portal does not publish a separate duty list for this post, so WorkNaija has not invented responsibilities.",
+  "responsibilities": [
+   "The official portal did not publish a separate duty list for this Legal Officer II post.",
+   "The appointment is full time in the Administrative cadre at Awka Campus on CONTISS 08.",
+   "Applications are assessed through the university portal eligibility check, certificate review, shortlisting and interview process."
+  ],
+  "requirements": [
+   "Relevant degree as applicable to the position",
+   "Professional certification where required",
+   "Computer literacy is compulsory",
+   "Eligibility is checked automatically against the applicant profile"
+  ],
+  "qualifications": [
+   "Minimum BSc shown in the eligibility panel",
+   "Relevant degree as applicable",
+   "Professional certification where required"
+  ],
+  "benefits": [
+   "CONTISS 08 salary grade",
+   "Separate benefits were not stated on the official vacancy page. Confirm pension, health cover, leave and allowances with the university before accepting an offer."
+  ],
+  "applyUrl": "https://careers.unizik.edu.ng/vacancies/legal-officer-ii",
+  "sourceUrl": "https://careers.unizik.edu.ng/vacancies/legal-officer-ii",
+  "id": 39,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "legal-officer-ii-nnamdi-azikiwe-university-unizik"
+ },
+ {
+  "title": "Data Engineer",
+  "company": "QED.ai",
+  "location": "Abuja, Nigeria",
+  "category": "Tech Software Data AI",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "Salary not stated",
+  "deadline": "",
+  "posted": "2026-12-16",
+  "licence": "",
+  "experience": "Programming and database or SQL experience; years not stated",
+  "education": "No degree requirement stated",
+  "summary": "Build medical data pipelines and analyse national-scale healthcare data for public health programmes.",
+  "description": "QED.ai works on public health and food security in Sub-Saharan Africa, building digital and AI infrastructure for epidemiological surveillance, maternal and child health, and control of HIV, TB, malaria and vaccine-preventable diseases. The Abuja Data Engineer helps design data collection, build processing pipelines and present national-scale healthcare data clearly.",
+  "responsibilities": [
+   "Help design data collection forms",
+   "Build medical data processing pipelines",
+   "Analyse national-scale healthcare data",
+   "Present data clearly through numbers, technology and visualisations"
+  ],
+  "requirements": [
+   "Interest in public health and using data to improve health outcomes",
+   "Strong logical reasoning, critical thinking, puzzle solving and attention to detail",
+   "Experience with computer programming",
+   "Experience with databases and writing SQL queries",
+   "Fluency with Excel or Google Sheets and analysing numbers",
+   "Clear spoken and written English",
+   "Typing speed of at least 35 words per minute",
+   "Full-time availability of at least 40 hours per week"
+  ],
+  "qualifications": [
+   "No formal qualification stated; assessed on programming, SQL, spreadsheet and analytical skills",
+   "Medicine, human health, basic statistics or monitoring and evaluation experience is an advantage"
+  ],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer.",
+   "Full-time employment of at least 40 hours per week"
+  ],
+  "applyUrl": "https://jobs.ashbyhq.com/qed-ai/4c424dd9-0a94-4c6f-982a-334a05ef1312",
+  "sourceUrl": "https://jobs.ashbyhq.com/qed-ai/4c424dd9-0a94-4c6f-982a-334a05ef1312",
+  "id": 40,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "data-engineer-qed-ai"
+ },
+ {
+  "title": "Administrative Officer II",
+  "company": "Federal University Oye-Ekiti (FUOYE)",
+  "location": "Oye-Ekiti, Ekiti, Nigeria",
+  "category": "Government Public Service",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "CONTISS 7 (grade stated, amount not stated)",
+  "deadline": "2027-01-12",
+  "posted": "2026-12-15",
+  "licence": "NYSC discharge certificate required",
+  "experience": "Experience years not stated in the advert retrieved",
+  "education": "Bachelor degree, minimum Second Class Lower, in Humanities, Law, Social or Management Sciences",
+  "summary": "Non-teaching Administrative Officer II post on CONTISS 7 through the FUOYE careers portal.",
+  "description": "Federal University Oye-Ekiti advertised Administrative Officer II among its non-teaching vacancies, reference FUOYE/REG/PEO/ADV/04/Vol.2/240, dated 15 December 2026 with applications within four weeks. The advert states the degree, NYSC and computer competence requirements. It does not publish a separate duty list for this post in the text checked, so WorkNaija has not invented responsibilities. Applicants need a device with a working camera and microphone for the portal process.",
+  "responsibilities": [
+   "The advert text checked did not publish a separate duty list for this Administrative Officer II post.",
+   "The appointment is a full-time non-teaching post on CONTISS 7 at FUOYE.",
+   "Applications are submitted through the official FUOYE careers portal using a device with camera and microphone."
+  ],
+  "requirements": [
+   "Bachelor degree with at least Second Class Lower from a recognised university",
+   "Degree in Humanities, Law, Social Sciences or Management Sciences",
+   "NYSC discharge certificate",
+   "Competence in office operations and computer packages"
+  ],
+  "qualifications": [
+   "Bachelor degree, minimum Second Class Lower, in Humanities, Law, Social or Management Sciences",
+   "NYSC discharge certificate",
+   "Computer competence"
+  ],
+  "benefits": [
+   "CONTISS 7 salary grade",
+   "Separate benefits were not stated in the advert checked. Confirm pension, health cover, leave and allowances with the university before accepting an offer."
+  ],
+  "applyUrl": "https://careers.fuoye.edu.ng/",
+  "sourceUrl": "https://careers.fuoye.edu.ng/",
+  "id": 41,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "administrative-officer-ii-federal-university-oye-ekiti-fuoye"
+ },
+ {
+  "title": "Talent Manager",
+  "company": "Dangote Cement Plc",
+  "location": "Ibese, Ogun, Nigeria",
+  "category": "HR Admin",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "Salary not stated",
+  "deadline": "",
+  "posted": "2026-12-23",
+  "licence": "SPHR or CIPM is an advantage",
+  "experience": "Minimum 10 years relevant experience",
+  "education": "Bachelor degree plus Master degree in an HR-related discipline",
+  "summary": "Lead talent, performance, career management and learning systems at Dangote Cement, Ibese.",
+  "description": "The Talent Manager identifies, develops and retains high-performing employees so Dangote Cement Ibese has the talent for its strategic goals, working closely with the Head HAM and department heads on talent management strategy, performance, career management and learning.",
+  "responsibilities": [
+   "Implement talent management policies covering career management, performance management and learning and development",
+   "Coordinate the performance management process and communicate approved outcomes",
+   "Monitor appraisals and feedback against the agreed schedule",
+   "Drive compliance with the group mentorship system",
+   "Coordinate appointments, redeployments, relief assignments and promotions",
+   "Collate learning needs aligned to competency requirements and performance gaps",
+   "Ensure approved training curricula and plans are adopted",
+   "Evaluate third-party training providers and recommend selections"
+  ],
+  "requirements": [
+   "Bachelor degree or equivalent in any discipline",
+   "Master degree in an HR-related discipline",
+   "Minimum ten years relevant work experience",
+   "Strong knowledge of performance management, reward, recognition and retention",
+   "Leadership, relationship management, communication and presentation skills",
+   "High professionalism and integrity"
+  ],
+  "qualifications": [
+   "Bachelor degree or equivalent",
+   "Master degree in an HR-related discipline",
+   "SPHR or CIPM is an added advantage"
+  ],
+  "benefits": [
+   "Private health insurance",
+   "Paid time off",
+   "Training and development"
+  ],
+  "applyUrl": "https://careers.dangote.com/job/Ibese-DCT-Talent-Manager-Ibes/1368447257",
+  "sourceUrl": "https://careers.dangote.com/job/Ibese-DCT-Talent-Manager-Ibes/1368447257",
+  "id": 42,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "talent-manager-dangote-cement-plc"
+ },
+ {
+  "title": "Farm Manager",
+  "company": "Animal Care Services Konsult Nigeria Limited",
+  "location": "Ogere, Ogun, Nigeria",
+  "category": "Agriculture",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "Salary not stated",
+  "deadline": "2027-01-07",
+  "posted": "2026-12-17",
+  "licence": "",
+  "experience": "Relevant experience required; years not stated",
+  "education": "Relevant qualification; level and field not stated",
+  "summary": "Run day-to-day livestock farm production, staff, budgets, biosecurity and performance at Ogere.",
+  "description": "Animal Care Services Konsult is an agro-allied business in livestock farming, feed milling, technical laboratory services and animal health products. The Farm Manager runs the Ogere farm production operation, improving productivity, cost control and efficiency while enforcing biosecurity and safety standards.",
+  "responsibilities": [
+   "Improve farm productivity, cost control and operational efficiency",
+   "Oversee and coordinate day-to-day farm operations",
+   "Supervise farm staff, assign duties and monitor performance",
+   "Ensure facilities, machinery and equipment are maintained",
+   "Manage budgets, inventory, equipment and operational resources",
+   "Monitor production, livestock health and feeding programmes",
+   "Track performance indicators, report operations and recommend improvements",
+   "Enforce biosecurity, health, safety and environmental standards"
+  ],
+  "requirements": [
+   "Relevant qualification",
+   "Relevant farm management experience",
+   "Ability to supervise staff and manage budgets and inventory",
+   "Knowledge of livestock health, feeding and biosecurity practices"
+  ],
+  "qualifications": [
+   "Relevant qualification, level and field not stated in the advert",
+   "Relevant experience, years not stated"
+  ],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
+  "applyUrl": "mailto:oawolesi@animalcare-ng.com",
+  "sourceUrl": "https://www.jobzilla.ng/jobs/farm-manager-at-animal-care-services-konsult-nigeria-limited-367264",
+  "id": 43,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "farm-manager-animal-care-services-konsult-nigeria-limited"
+ },
+ {
+  "title": "Generator Operator",
+  "company": "Mikano International Limited",
+  "location": "Ogba, Lagos, Nigeria",
+  "category": "Energy Oil Gas",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "₦172,000 to ₦250,000 net per month",
+  "deadline": "2027-01-30",
+  "posted": "2026-12-22",
+  "licence": "Trade Test accepted as a qualification route",
+  "experience": "Minimum 2 years generator operations",
+  "education": "BSc, HND, OND or Trade Test in Mechanical or Electrical Engineering or related discipline",
+  "summary": "Operate and maintain diesel and gas generators for uninterrupted power supply in Ogba, Lagos.",
+  "description": "Mikano works in power generation, real estate and construction. The Generator Operator keeps diesel and gas generators supplying uninterrupted power, monitors load and fuel systems, troubleshoots faults, responds to outages and keeps accurate operating logs.",
+  "responsibilities": [
+   "Operate and monitor diesel or gas generators for uninterrupted power",
+   "Start, stop and regulate generator systems as operations require",
+   "Inspect generators, fuel, oil and cooling systems",
+   "Detect and troubleshoot faults or irregular performance",
+   "Respond promptly to outages and restore supply",
+   "Monitor load capacity and prevent overloading",
+   "Carry out basic maintenance including oil changes and filter replacement",
+   "Keep accurate logs of operations, fuel use and maintenance",
+   "Coordinate major repairs with maintenance teams or engineers"
+  ],
+  "requirements": [
+   "BSc, HND, OND or Trade Test in Mechanical or Electrical Engineering or related discipline",
+   "Minimum two years generator operations experience",
+   "Ability to troubleshoot generator faults and respond to outages",
+   "Safe fuel storage and refuelling practice"
+  ],
+  "qualifications": [
+   "BSc, HND, OND or Trade Test in Mechanical or Electrical Engineering or related discipline",
+   "Minimum two years generator operations"
+  ],
+  "benefits": [
+   "Leave allowance",
+   "HMO",
+   "Pension"
+  ],
+  "applyUrl": "mailto:careers@mikano.com",
+  "sourceUrl": "https://www.jobzilla.ng/jobs/generator-operator-at-mikano-international-limited-368500",
+  "id": 44,
+  "salary": 172000,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "generator-operator-mikano-international-limited"
+ },
+ {
+  "title": "Commercial Manager",
+  "company": "Hilton",
+  "location": "Abuja, Nigeria",
+  "category": "Hospitality Tourism",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "Salary not stated",
+  "deadline": "",
+  "posted": "2026-12-19",
+  "licence": "",
+  "experience": "Mid-senior level; years not stated",
+  "education": "Education not stated in the advert",
+  "summary": "Lead commercial strategy across rooms, events, food and beverage, leisure and spa revenue streams in Abuja.",
+  "description": "Hilton is hiring a Commercial Manager in Abuja to lead commercial strategy across Group, Conference and Events, Rooms, Food and Beverage, Leisure and Spa, partnering with General Managers and Finance on pricing, forecasting, demand and profit delivery.",
+  "responsibilities": [
+   "Own commercial strategy across Group, Conference and Events, Rooms, Food and Beverage, Leisure and Spa",
+   "Partner with General Managers and Finance on revenue, cost of sales, profit and margin targets",
+   "Lead revenue management, pricing, rate strategy, demand forecasting and business reviews",
+   "Align sales, marketing, eCommerce and public relations to drive demand",
+   "Monitor market trends and competitors and adjust strategy",
+   "Build relationships with owners, operators, Hilton teams and external partners",
+   "Develop a high-performing team through performance management and recognition"
+  ],
+  "requirements": [
+   "Passion for hospitality and memorable guest experiences",
+   "Integrity and accountable ownership",
+   "Leadership that inspires others",
+   "Teamwork, urgency and discipline",
+   "Commercial strategy, pricing and forecasting capability for a mid-senior hotel role"
+  ],
+  "qualifications": [
+   "Education not stated in the advert",
+   "Mid-senior commercial leadership experience; years not stated"
+  ],
+  "benefits": [
+   "The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer."
+  ],
+  "applyUrl": "https://www.linkedin.com/jobs/view/commercial-manager-at-hilton-4504348393",
+  "sourceUrl": "https://www.linkedin.com/jobs/view/commercial-manager-at-hilton-4504348393",
+  "id": 45,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "commercial-manager-hilton"
+ },
+ {
+  "title": "Process Lead (Non-Mgmt)",
+  "company": "British American Tobacco Nigeria",
+  "location": "Ibadan, Oyo, Nigeria",
+  "category": "Engineering Construction",
+  "type": "Full time",
+  "workMode": "On site",
+  "salaryDisplay": "Salary not stated",
+  "deadline": "",
+  "posted": "2026-12-17",
+  "licence": "",
+  "experience": "2 to 4 years production or manufacturing",
+  "education": "Bachelor degree in engineering, preferably Production, Process or Manufacturing",
+  "summary": "Own centreline, changeover and line-loss systems and coach operating teams in Ibadan.",
+  "description": "BAT Nigeria Ibadan needs a Process Lead to build operating teams technical understanding and process control mastery. The role owns Centreline, Changeover and Change Management daily systems, line event data integrity and analytics on line losses.",
+  "responsibilities": [
+   "Own the Centreline Management system, targets, limits and audit frequency",
+   "Establish changeover standards for all product SKUs",
+   "Analyse line data and prioritise loss elimination using loss trees",
+   "Use reliability engineering tools to drive centreline and loss elimination",
+   "Own integrity of the Line Event Data System",
+   "Lead root-cause problem solving on chronic line losses",
+   "Coach teams in structured problem-solving tools",
+   "Build team capability in process troubleshooting"
+  ],
+  "requirements": [
+   "Bachelor degree in engineering, preferably Production, Process or Manufacturing",
+   "Two to four years relevant production or manufacturing experience",
+   "Ability to assimilate technical data and support recommendations",
+   "Leadership of a small project team",
+   "Strong collaboration and communication skills",
+   "Intermediate Microsoft Excel and problem-solving skills"
+  ],
+  "qualifications": [
+   "Bachelor degree in engineering, preferably Production, Process or Manufacturing",
+   "Two to four years manufacturing experience"
+  ],
+  "benefits": [
+   "Annual performance bonus subject to eligibility",
+   "Health plans",
+   "Work-life balance initiatives and transportation support",
+   "Flexible holiday plan",
+   "Online learning and personalised growth programmes"
+  ],
+  "applyUrl": "https://careers.bat.com/en/job/ibadan/process-lead-non-mgmt/1045/47847942208",
+  "sourceUrl": "https://careers.bat.com/en/job/ibadan/process-lead-non-mgmt/1045/47847942208",
+  "id": 46,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "process-lead-non-mgmt-british-american-tobacco-nigeria"
+ },
+ {
+  "title": "Senior Software Engineer (Backend)",
+  "company": "Canonical",
+  "location": "Remote, Lagos, Nigeria",
+  "category": "Remote Worldwide",
+  "type": "Full time",
+  "workMode": "Remote",
+  "salaryDisplay": "Salary not stated; pay by geography, experience and performance",
+  "deadline": "",
+  "posted": "2026-12-24",
+  "licence": "",
+  "experience": "Senior, Staff or Lead level; years not stated",
+  "education": "Bachelor degree or equivalent in Computer Science, STEM or similar; no-degree route stated",
+  "summary": "Senior backend engineer for Canonical Launchpad, remote in EMEA including Nigeria, Python and large-scale web systems.",
+  "description": "Canonical, publisher of Ubuntu, is hiring a Senior, Staff or Lead Engineer for Launchpad, its platform for code hosting and review, bug tracking, package building and translations. The engineer architects and refines a mature Python system supporting Ubuntu and other open-source projects, expanding package-building capability and modernising developer workflows.",
+  "responsibilities": [
+   "Influence design, architecture and feature decisions across distributed teams",
+   "Write high-quality API-first Python code with unit tests",
+   "Diagnose complex technical challenges and improve performance and reliability",
+   "Mentor engineers and lead code reviews",
+   "Travel internationally two to four times a year for team and industry events"
+  ],
+  "requirements": [
+   "Proven technical excellence in Python and production-ready code",
+   "Experience maintaining large-scale web applications and databases, PostgreSQL an advantage",
+   "Understanding of integration, infrastructure and operations in distributed environments",
+   "Security-focused development mindset",
+   "Familiarity with Ubuntu and Debian or Ubuntu packaging",
+   "Leadership, collaboration, curiosity and adaptability"
+  ],
+  "qualifications": [
+   "Bachelor degree or equivalent in Computer Science, STEM or similar field",
+   "Canonical states it has hired people without a degree and allows a no-degree entry"
+  ],
+  "benefits": [
+   "Distributed remote work with twice-yearly in-person team sprints",
+   "USD 2,000 yearly personal learning and development budget",
+   "Annual compensation review and performance-driven bonus or commission",
+   "Annual holiday, maternity and paternity leave",
+   "Team Member Assistance Program and Wellness Platform",
+   "Priority Pass and travel upgrades for long-haul company events"
+  ],
+  "applyUrl": "https://job-boards.greenhouse.io/canonical/jobs/3142044",
+  "sourceUrl": "https://job-boards.greenhouse.io/canonical/jobs/3142044",
+  "id": 47,
+  "salary": 0,
+  "featured": false,
+  "verifiedEmployer": true,
+  "verifiedDate": "2026-12-26",
+  "slug": "senior-software-engineer-backend-canonical"
  }
 ];
