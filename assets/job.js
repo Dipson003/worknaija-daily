@@ -1,7 +1,7 @@
 const staticJobs = window.WORKNAIJA_JOBS || [];
 let jobs = staticJobs;
 const db = window.WorkNaijaSupabase || null;
-const main = document.querySelector('#jobMain');
+const main = document.querySelector('#jobMain, main.jobMain, #mainContent');
 const params = new URLSearchParams(location.search);
 const requestedId = params.get('id');
 const requestedSlug = params.get('slug');
@@ -393,7 +393,9 @@ function showJob(j) {
 const staticJob = findStatic();
 if (staticJob) showJob(staticJob);
 if (db && (requestedId || requestedSlug)) {
-  db.fetchPublishedJob(requestedId && db.isUuid(requestedId) ? requestedId : (requestedSlug || requestedId))
+  const lookup = requestedId && db.isUuid(requestedId) ? requestedId : (requestedSlug || null);
+  (lookup ? db.fetchPublishedJob(lookup)
+          : db.fetchPublishedJobs().then(list => list.find(j => String(j.legacyId) === String(requestedId) || String(j.id) === String(requestedId)) || null))
     .then(async dbJob => {
       if (dbJob) {
         try {
