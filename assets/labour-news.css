@@ -1,26 +1,26 @@
 /* Labour News: homepage carousel + blog + story. WorkNaija colours only. */
 .labourSection{background:#fff8f0}
-.labourHead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.labourHead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .labourHead h2{margin:0}
-.labourHead p{margin:6px 0 0;color:#5b6575}
+.labourHead p{margin:4px 0 0;color:#5b6575}
 .labourAll{font-weight:800;color:#0f7a4d;text-decoration:none;white-space:nowrap}
-.labourCarousel{position:relative;margin-top:18px;background:#fffdf8;border:1px solid #f0dfc8;border-radius:20px;overflow:hidden}
-.labourSlide{display:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:300px}
+.labourCarousel{position:relative;margin-top:12px;background:#fffdf8;border:1px solid #f0dfc8;border-radius:16px;overflow:hidden}
+.labourSlide{display:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:218px}
 .labourSlide.active{display:grid}
-.labourSlideGraph{background:#fff3df;padding:22px;display:flex;align-items:center}
-.labourSlideGraph svg,.labourSlideGraph img{width:100%;height:auto;max-height:320px;object-fit:cover;border-radius:14px}
-.labourSlideText{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}
-.labourSlideText h3{margin:0;font-size:clamp(24px,3.4vw,38px);line-height:1.12;color:#132238}
+.labourSlideGraph{background:#fff3df;padding:16px 18px;display:flex;align-items:center}
+.labourSlideGraph svg,.labourSlideGraph img{width:100%;height:auto;max-height:178px;object-fit:cover;border-radius:12px}
+.labourSlideText{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px}
+.labourSlideText h3{margin:0;font-size:clamp(21px,2.6vw,29px);line-height:1.16;color:#132238}
 .labourSlideText h3 a{color:inherit;text-decoration:none}
-.labourSlideText p{margin:0;color:#46536a;font-size:17px;line-height:1.55}
+.labourSlideText p{margin:0;color:#46536a;font-size:15px;line-height:1.5}
 .lnMeta{font-size:13px!important;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8a5a12!important}
 .lnMeta span{color:#0f7a4d}
-.lnRead{font-weight:900;color:#0f7a4d;text-decoration:none}
-.labourControls{display:flex;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid #f0dfc8;background:#fffdf8}
-.labourControls button{min-width:44px;min-height:44px;border:1px solid #e5d2b2;background:#fff;border-radius:999px;font:800 14px Inter,Arial,sans-serif;color:#132238;cursor:pointer;padding:8px 14px}
+.lnRead{font-weight:900;color:#0f7a4d;text-decoration:none;font-size:15px}
+.labourControls{display:flex;align-items:center;flex-wrap:nowrap;gap:7px;padding:9px 12px;border-top:1px solid #f0dfc8;background:#fffdf8}
+.labourControls button{min-width:40px;min-height:40px;border:1px solid #e5d2b2;background:#fff;border-radius:999px;font:800 13px Inter,Arial,sans-serif;color:#132238;cursor:pointer;padding:6px 12px;white-space:nowrap}
 .labourControls button:focus-visible,.lnCat:focus-visible,.lnRead:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
-.labourDots{display:flex;gap:8px;margin-left:auto}
-.labourDots button{min-width:14px;width:14px;height:14px;min-height:14px;padding:0;border-radius:50%;background:#e8dcc8}
+.labourDots{display:flex;gap:6px;margin-left:auto}
+.labourDots button{min-width:10px;width:10px;height:10px;min-height:10px;padding:0;border-radius:50%;background:#e8dcc8}
 .labourDots button.active{background:#0f7a4d;border-color:#0f7a4d}
 .labourPage{background:#fff8f0}
 .lnMain{max-width:1120px;margin:0 auto;padding:34px 20px 110px}
@@ -62,9 +62,23 @@
 .lnMore a{display:grid;gap:3px;background:#fff8f0;border:1px solid #f0dfc8;border-radius:14px;padding:14px 16px;color:#132238;text-decoration:none}
 .lnMore span{color:#8a5a12;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 @media(max-width:860px){
+  .labourSection .labourHead{flex-wrap:nowrap;align-items:center;gap:10px}
+  .labourSection .labourHead>div{min-width:0}
+  .labourSection .labourHead h2{font-size:24px!important;line-height:1.1!important}
+  .labourSection .labourHead p{font-size:13.5px!important;line-height:1.4!important;margin-top:3px}
+  .labourAll{font-size:13.5px}
+  .labourCarousel{margin-top:10px;border-radius:15px}
   .labourSlide{grid-template-columns:1fr;min-height:0}
-  .labourSlideGraph{padding:16px}
-  .labourSlideText{padding:20px}
+  .labourSlideGraph{padding:12px 16px 8px}
+  .labourSlideGraph svg,.labourSlideGraph img{max-height:104px}
+  .labourSlideText{padding:13px 16px 15px;gap:5px}
+  .labourSlideText .lnMeta{font-size:11.5px!important}
+  .labourSlideText h3{font-size:20.5px;line-height:1.18;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .labourSlideText p{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .labourSlideText .lnRead{font-size:14px;margin-top:2px}
+  .labourControls{padding:8px 10px;gap:6px}
+  .labourControls button{min-height:38px;padding:5px 10px;font-size:12.5px}
+  .labourDots button{min-width:9px;width:9px;height:9px;min-height:9px;padding:0}
   .lnGrid{grid-template-columns:1fr}
   .lnRelatedGrid{grid-template-columns:1fr}
   .lnMain{padding:24px 14px 110px}

@@ -27,13 +27,13 @@
     if (story.heroImage) return '<img src="' + esc(story.heroImage) + '" alt="" loading="lazy" decoding="async">';
     if (!data.length) return '';
     var max = Math.max.apply(null, data.map(function (d) { return Number(d.value) || 0; }).concat([1]));
-    var rowH = 52, h = 30 + data.length * rowH;
+    var rowH = 42, h = 18 + data.length * rowH;
     var rows = data.map(function (d, i) {
-      var y = 16 + i * rowH, bw = Math.max(8, Math.round(190 * (Number(d.value) || 0) / max));
+      var y = 9 + i * rowH, bw = Math.max(7, Math.round(172 * (Number(d.value) || 0) / max));
       var fill = i === data.length - 1 ? '#0f7a4d' : '#e8a33d';
-      return '<text x="0" y="' + (y + 21) + '" style="font:600 15px Inter,Arial,sans-serif;fill:#243044">' + esc(d.label) + '</text>' +
-        '<rect x="215" y="' + y + '" width="' + bw + '" height="28" rx="8" fill="' + fill + '"></rect>' +
-        '<text x="' + (215 + bw + 9) + '" y="' + (y + 21) + '" style="font:800 16px Inter,Arial,sans-serif;fill:#132238">' + esc(d.display) + '</text>';
+      return '<text x="0" y="' + (y + 17) + '" style="font:600 14px Inter,Arial,sans-serif;fill:#243044">' + esc(d.label) + '</text>' +
+        '<rect x="232" y="' + y + '" width="' + bw + '" height="24" rx="7" fill="' + fill + '"></rect>' +
+        '<text x="' + (232 + bw + 8) + '" y="' + (y + 17) + '" style="font:800 15px Inter,Arial,sans-serif;fill:#132238">' + esc(d.display) + '</text>';
     }).join('');
     return '<svg viewBox="0 0 520 ' + h + '" role="img" aria-label="' + esc(story.graphCaption || story.title) + '">' + rows + '</svg>';
   }

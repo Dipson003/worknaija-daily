@@ -54,6 +54,12 @@ assert.ok(vercel.rewrites.some(r => r.source === '/labour-news/:slug'), 'labour 
 assert.ok(read('api/sitemap.js').includes("'/labour-news'"), 'sitemap labour index');
 assert.ok(read('assets/labour-news.js').includes('prefers-reduced-motion'), 'carousel reduced motion');
 assert.ok(read('assets/labour-news.js').includes('/api/labour-news'), 'carousel API fetch');
+const labourCss = read('assets/labour-news.css');
+for (const needle of ['min-height:218px', 'max-height:104px', 'font-size:20.5px', '-webkit-line-clamp:3',
+  'flex-wrap:nowrap', 'white-space:nowrap', 'padding:13px 16px 15px']) {
+  assert.ok(labourCss.includes(needle), 'compact carousel css ' + needle);
+}
+assert.ok(read('assets/labour-news.js').includes('var rowH = 42'), 'compact carousel chart rows');
 const manifest = JSON.parse(read('assets/bundles/manifest.json'));
 assert.ok(manifest['index.html'].css.files.includes('assets/labour-news.css'), 'homepage css bundle includes labour');
 assert.ok(manifest['index.html'].js.files.includes('assets/labour-news.js'), 'homepage js bundle includes labour');
