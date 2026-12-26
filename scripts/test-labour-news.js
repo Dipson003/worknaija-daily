@@ -81,4 +81,6 @@ assert.ok(manifest['index.html'].js.files.includes('assets/labour-news.js'), 'ho
 assert.ok(story.includes('labour-news.css?v=') && story.includes('.lnCategories{display:flex!important'), 'story critical category row css, cache-busted');
 assert.ok(index.includes('labour-news.css?v=') && index.includes('flex-wrap:nowrap!important'), 'blog critical category row css, cache-busted');
 assert.ok(labourCss.includes('flex-direction:row!important'), 'categories never stack');
+assert.ok(story.includes('lnGlance') && story.includes('At a glance') && story.includes('lnProgress'), 'advanced editorial glance/progress');
+assert.ok(labourCss.includes('max-width:65ch') && labourCss.includes('text-wrap:balance'), 'editorial measure/hierarchy');
 console.log('Labour News tests passed: 3 seed stories, blog/story render, homepage carousel, Admin posting, SQL RLS, routes, sitemap');

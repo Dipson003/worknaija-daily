@@ -183,3 +183,28 @@ main#home>#labour-news{order:15!important}
   .lnCardText h2{font-size:20px}
   .lnSources,.lnRelated{padding:16px;border-radius:16px}
 }
+
+/* Advanced editorial standard: measure, hierarchy, scannability */
+.lnStoryHead h1{letter-spacing:-.02em;text-wrap:balance}
+.lnStandfirst{text-wrap:pretty}
+.lnArticle{max-width:65ch;font-size:clamp(17px,1rem + .35vw,18.5px);line-height:1.68}
+.lnArticle p{margin-bottom:1.15em}
+.lnArticle h2{letter-spacing:-.015em;text-wrap:balance}
+.lnArticle li::marker{color:#0f7a4d;font-weight:800}
+.lnGlance{max-width:760px;margin:0 auto 24px;background:#fffdf8;border:1px solid #f0dfc8;border-left:5px solid #e8a33d;border-radius:14px;padding:16px 18px;text-align:left}
+.lnGlance h2{margin:0 0 10px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#8a5a12}
+.lnGlance ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.lnGlance li{display:flex;justify-content:space-between;gap:16px;font-size:15px;color:#243044}
+.lnGlance b{color:#132238;white-space:nowrap}
+.lnProgress{position:fixed;top:0;left:0;height:3px;width:0;background:#0f7a4d;z-index:80}
+.lnCard{transition:transform .18s ease,box-shadow .18s ease}
+.lnCard:hover,.lnMoreCard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(19,34,56,.10)}
+.lnCard:focus-within,.lnMoreCard:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
+@media(min-width:1101px){.lnGrid .lnCard:first-child{grid-column:span 2}.lnGrid .lnCard:first-child .lnCardText h2{font-size:30px}}
+@media(max-width:860px){
+  .lnArticle{font-size:17px;line-height:1.66}
+  .lnGlance{margin-bottom:18px;padding:14px 16px}
+  .lnGlance li{font-size:14px}
+  .lnCard:hover,.lnMoreCard:hover{transform:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.lnCard,.lnMoreCard{transition:none}.lnCard:hover,.lnMoreCard:hover{transform:none}}
