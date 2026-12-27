@@ -136,7 +136,7 @@ function buildSheet(){
  <h3>All filters</h3><p style="color:#475569;margin:0">Salary is shown on each card as stated. Use filters to narrow by industry and nature of work.</p>
  ${sheetSelect('fsIndustry','Industry',INDUSTRIES)}
  ${sheetSelect('fsNature','Nature of work',['Full time','Contract','Internship','Remote','Hybrid','On site','Relocation'])}
- ${sheetSelect('fsExperience','Experience level',['Entry / Graduate','Mid level','Senior','Executive'])}
+ ${sheetSelect('fsExperience','Experience level',['Entry level','Mid level','Senior'])}
  ${sheetSelect('fsPosted','Posted within',['Last 3 days','Last 7 days','Last 14 days'])}
  ${sheetSelect('fsDeadline','Deadline',['Closing in 3 days','Closing in 7 days','Has deadline','Open until filled'])}
  <label for="fsSalary">Minimum salary (stated pay only)</label>

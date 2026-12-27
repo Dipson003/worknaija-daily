@@ -179,6 +179,7 @@
       posted: dateOnly(row.posted_at || row.posted || row.created_at),
       licence: row.licence_gate || row.licence || '',
       experience: row.experience || 'See requirements',
+      experienceLevel: row.experience_level || (window.WN_LEVEL ? window.WN_LEVEL.classify({title:row.title,experience:row.experience,requirements:requirements,qualifications:toList(row.qualifications)}) : 'mid'),
       education: row.education || '',
       summary: summary,
       description: description || summary,

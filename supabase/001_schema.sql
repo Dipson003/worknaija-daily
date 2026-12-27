@@ -191,6 +191,8 @@ create table if not exists public.jobs (
   how_to_apply       jsonb not null default '[]'::jsonb
                      check (jsonb_typeof(how_to_apply) = 'array'),
   experience         text check (experience is null or char_length(experience) <= 300),
+  experience_level   text check (experience_level is null
+                                 or experience_level in ('entry', 'mid', 'senior')),
   education          text check (education is null or char_length(education) <= 300),
   licence_gate       text check (licence_gate is null or char_length(licence_gate) <= 500),
   apply_url          text not null

@@ -1,0 +1,51 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const level = require('../api/_lib/experience-level');
+const { renderFindJobs, renderJob } = require('../api/_lib/seo');
+
+// Stored Admin classification always wins over the fallback.
+assert.strictEqual(level.classify({ title: 'HR Intern', experience_level: 'senior' }), 'senior');
+assert.strictEqual(level.classify({ title: 'Head of Finance', experienceLevel: 'entry' }), 'entry');
+// Definitions: Entry 0-2, Mid about 3-4, Senior 5+ / senior responsibility.
+assert.strictEqual(level.classify({ title: 'HR Intern', experience: 'Not stated' }), 'entry');
+assert.strictEqual(level.classify({ title: 'Teacher', requirements: ['Minimum three years teaching'] }), 'mid');
+assert.strictEqual(level.classify({ title: 'Programme Manager', experience: 'Project management' }), 'mid');
+assert.strictEqual(level.classify({ title: 'Manager', experience: 'Minimum 5 years' }), 'senior');
+assert.strictEqual(level.classify({ title: 'Senior Engineer', experience: 'Not stated' }), 'senior');
+assert.strictEqual(level.label('entry'), 'Entry level');
+
+// The 57 published on 27 Dec 2026: 47 in data.js plus the 10-job queue.
+global.window = {};
+eval(fs.readFileSync(path.join(root, 'assets/data.js'), 'utf8'));
+const queuePath = path.join(root, '..', 'worknaija-daily-preview', 'jobs-queue-2026-12-27.json');
+const queue = fs.existsSync(queuePath) ? JSON.parse(fs.readFileSync(queuePath, 'utf8')).jobs : [];
+const all = [...window.WORKNAIJA_JOBS, ...queue];
+if (queue.length === 10) {
+  assert.strictEqual(all.length, 57, '57 jobs classified');
+  const counts = { entry: 0, mid: 0, senior: 0 };
+  all.forEach(j => { counts[level.classify(j)] += 1; });
+  assert.deepStrictEqual(counts, { entry: 20, mid: 18, senior: 19 }, 'audited 57 split');
+}
+const sql = fs.readFileSync(path.join(root, 'supabase/010_experience_level.sql'), 'utf8');
+assert(sql.includes('experience_level') && sql.includes("('HR Intern', 'Arla Foods Nigeria', 'entry')"), 'SQL backfill');
+assert((sql.match(/\('[^']+', '[^']+', '(entry|mid|senior)'\)/g) || []).length >= 57, 'SQL audited rows');
+
+// /jobs filter, counts and card pill; detail Level fact; Admin required select.
+const jobs = [
+  { id: 1, slug: 'hr-intern', title: 'HR Intern', company: 'Arla', location: 'Lagos', category: 'HR Admin', type: 'Internship', workMode: 'On site', salaryDisplay: 'Salary not stated', deadline: '2027-01-31', verifiedDate: '2026-12-27', experience: 'Not stated', description: 'x'.repeat(140), responsibilities: ['a'], requirements: ['b'], qualifications: ['c'], benefits: ['d'], applyUrl: 'https://example.com/apply', sourceUrl: 'https://example.com' },
+  { id: 2, slug: 'senior-engineer', title: 'Senior Engineer', company: 'Example', location: 'Abuja', category: 'Tech Software Data AI', type: 'Full-time', workMode: 'Remote', salaryDisplay: 'Salary not stated', deadline: '2027-01-31', verifiedDate: '2026-12-27', experience: 'Minimum 6 years', description: 'x'.repeat(140), responsibilities: ['a'], requirements: ['b'], qualifications: ['c'], benefits: ['d'], applyUrl: 'https://example.com/apply', sourceUrl: 'https://example.com' }
+];
+const find = renderFindJobs(jobs, {});
+assert(find.includes('All levels (2)') && find.includes('Entry level (1)') && find.includes('Senior (1)'), 'SSR level counts');
+assert(find.includes('rmLevel rmLevel-entry') && find.includes('rmLevel rmLevel-senior'), 'SSR card pills');
+const detail = renderJob({ ...jobs[0], summary: 'Summary', education: '', licence: '', posted: '2026-12-27', salary: 0, salaryMax: 0 }, jobs);
+assert(detail.includes('<dt>Level</dt><dd>Entry level</dd>'), 'detail Level fact');
+const admin = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');
+const adminJs = fs.readFileSync(path.join(root, 'assets/admin.js'), 'utf8');
+assert(admin.includes('id="jf_experience_level" required'), 'Admin required level select');
+assert(adminJs.includes('experience_level: value("#jf_experience_level")'), 'Admin saves level');
+const roadmap = fs.readFileSync(path.join(root, 'assets/roadmap.js'), 'utf8');
+assert(roadmap.includes("['entry','mid','senior'].includes(x)"), 'exact level filter');
+console.log('Experience level tests passed: Entry/Mid/Senior, 57 audit, filter counts, pills, detail, Admin');

@@ -20,7 +20,7 @@ body.jobPage{background:#faf8f4}
 .jobSummary{color:#3d4759;font-size:15.5px!important;line-height:1.65;max-width:620px;margin:0}
 
 /* Facts: one ruled strip, label over value, shown once */
-.jobFacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+.jobFacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
  margin:22px 0 0;border-top:1px solid #e6e1d6;padding-top:16px}
 .jobFacts>div{padding:0 16px 0 0;min-width:0}
 .jobFacts dt{color:#5d6675;font-size:11.5px;font-weight:800;letter-spacing:.07em;

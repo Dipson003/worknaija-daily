@@ -111,6 +111,7 @@ function render(j) {
       <p class="jobSummary">${esc(j.summary)}</p>
       <dl class="jobFacts" aria-label="Job facts">
         <div><dt>Pay</dt><dd>${esc(salaryText(j))}</dd></div>
+        <div><dt>Level</dt><dd>${esc(window.WN_LEVEL?window.WN_LEVEL.label(j):'Mid level')}</dd></div>
         <div><dt>Deadline</dt><dd>${j.deadline ? esc(niceDate(j.deadline)) + ' · ' + esc(deadlineText) : 'Not stated'}</dd></div>
         <div><dt>Experience</dt><dd>${esc(j.experience || 'Not stated')}</dd></div>
         <div><dt>Source checked</dt><dd>${j.verifiedDate ? esc(niceDate(j.verifiedDate)) : 'Not recorded'}</dd></div>

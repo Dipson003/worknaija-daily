@@ -29,14 +29,7 @@ const industryOf=j=>({
  'Remote Worldwide':'Remote & Relocation','Relocation Sponsorship':'Remote & Relocation',
  'Hospitality Tourism':'Hospitality & Customer Service','Customer Service':'Hospitality & Customer Service'
 }[j.category]||'Business, Sales & Operations');
-const expLevel=j=>{
- const t=(j.title+' '+(j.experience||'')).toLowerCase();
- const yrs=parseInt((t.match(/(\d+)\s*(?:\+|to|-|years)/)||[])[1]||'0',10);
- if(/head|director|chief|executive|mlro/.test(t)&&yrs>=8)return 'Executive';
- if(yrs>=6||/senior|lead|manager|coordinator|superintendent/.test(t)&&yrs>=5)return 'Senior';
- if(yrs>=3)return 'Mid level';
- return 'Entry / Graduate';
-};
+const expLevel=j=>window.WN_LEVEL?window.WN_LEVEL.label(j):'Mid level';
 const refDate=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const daysUntil=v=>v?Math.round((new Date(String(v).slice(0,10)+'T00:00:00')-refDate())/864e5):null;
 const daysSince=v=>v?Math.round((refDate()-new Date(String(v).slice(0,10)+'T00:00:00'))/864e5):null;

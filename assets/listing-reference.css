@@ -29,7 +29,7 @@
 .rmCompany{margin:0 0 8px;color:#3d4759;font-size:14.5px;font-weight:600}
 .rmPlace{display:flex;align-items:center;gap:6px;margin:0 0 6px;color:#5b6577;font-size:14px}
 .rmPlace svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:#8a6a4a;stroke-width:1.8}
-.rmPay{margin:0 0 12px;color:#10233b;font-size:15.5px;font-weight:800}
+.rmLevel{display:inline-flex;align-self:flex-start;margin:0 0 10px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:800;line-height:1.35;background:#fff1df;color:#8a4b08}.rmLevel-mid{background:#eef4ff;color:#2456a6}.rmLevel-senior{background:#f3e8ff;color:#6d28d9}.rmPay{margin:0 0 12px;color:#10233b;font-size:15.5px;font-weight:800}
 .rmPay.muted{color:#7a8494;font-weight:600}
 .rmChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
 .rmChips span{border:1px solid #e3d9c8;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;color:#3d4759;background:#fffdf9}

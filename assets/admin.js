@@ -753,6 +753,7 @@
     set("#jf_salary_max", job?.salary_max);
     set("#jf_salary_text", job?.salary_display || job?.salary_text);
     set("#jf_experience", job?.experience);
+    set("#jf_experience_level", job?.experience_level || (window.WN_LEVEL && job ? window.WN_LEVEL.classify(job) : ""));
     set("#jf_education", job?.education);
     set("#jf_licence_gate", job?.licence_gate);
     set("#jf_posted_at", job?.posted_at ? String(job.posted_at).slice(0, 10) : new Date().toISOString().slice(0, 10));
@@ -807,6 +808,7 @@
       benefits: value("#jf_benefits").split(/\r?\n/).map((x) => x.trim()).filter(Boolean),
       licence_gate: value("#jf_licence_gate") || null,
       experience: value("#jf_experience") || null,
+      experience_level: value("#jf_experience_level") || null,
       education: value("#jf_education") || null,
       apply_url: value("#jf_apply_url"),
       source_url: value("#jf_source_url") || null,
@@ -819,6 +821,7 @@
       status: statusOverride || $("#jf_status").value
     };
     if (!payload.title || !payload.company || !payload.location || !payload.category_id) throw new Error("Title, company, location and category are required.");
+    if (!["entry", "mid", "senior"].includes(payload.experience_level)) throw new Error("Choose an experience level: Entry, Mid level or Senior.");
     if (!payload.description) throw new Error("Description is required. Paste the real role description from the official listing.");
     if (["pending_review", "approved", "published"].includes(payload.status)) {
       const missing = [];
@@ -898,6 +901,9 @@
         if (!transition?.allowed) throw new Error("Your role cannot perform that action on this listing.");
         if (["approve", "publish"].includes(action)) {
           const list = (v) => Array.isArray(v) ? v.filter(Boolean) : v ? [v] : [];
+          if (!["entry", "mid", "senior"].includes(job.experience_level)) {
+            throw new Error("Choose an experience level first. Edit this listing and set Entry, Mid level or Senior before approving or publishing.");
+          }
           if (!job.description || list(job.responsibilities).length < 3 || list(job.requirements).length < 3 || list(job.qualifications).length < 1 || list(job.benefits).length < 1) {
             throw new Error("This listing is incomplete. Edit it and add the full description, responsibilities, requirements, qualifications and benefits from the official advert before approving or publishing.");
           }
