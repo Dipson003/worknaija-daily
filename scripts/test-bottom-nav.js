@@ -27,11 +27,18 @@ for(const [page,v] of Object.entries(manifest)){
  assert.ok(v.js.files.includes('assets/bottom-nav.js'),page+' dock js');
 }
 for(const f of ['api/_lib/labour-news.js','api/_lib/seo.js'])
- assert.ok(fs.readFileSync(f,'utf8').includes('/assets/bottom-nav.js?v=20261226d'),f+' cache-bust');
+ assert.ok(fs.readFileSync(f,'utf8').includes('/assets/bottom-nav.js?v=20261227a'),f+' cache-bust');
 const labour=fs.readFileSync('assets/labour-news.css','utf8');
 const labourApi=fs.readFileSync('api/_lib/labour-news.js','utf8');
 assert.ok(!labourApi.includes('lnStoryCats'),'story page has no category top row');
 assert.ok(labourApi.includes("categoryRow('All Posts')"),'blog index keeps category row');
 assert.ok(labour.includes('.lnStoryHead{position:relative;clear:both}'),'story head in flow');
 assert.ok(!labourApi.includes('lnHashtags'),'story page has no hashtags line');
-console.log('bottom dock colours: canonical homepage dock on every page');
+// Saved badge must update live on unsave, never stay static until reload.
+assert.ok(js.includes("addEventListener('wn-saved-changed', updateSavedBadge)"),'dock listens for saved changes');
+assert.ok(js.includes('window.WN_UPDATE_SAVED_BADGE = updateSavedBadge'),'dock badge updater exposed');
+assert.ok(js.includes('badge.remove()'),'badge removed at zero saved');
+for(const f of ['assets/advanced-ui.js','assets/roadmap.js','assets/job.js','assets/tracker.js'])
+ assert.ok(fs.readFileSync(f,'utf8').includes("CustomEvent('wn-saved-changed'"),f+' dispatches saved change');
+assert.ok(fs.readFileSync('assets/naija-identity.js','utf8').includes('Removed from saved jobs.'),'unsave toast wording');
+console.log('bottom dock colours: canonical homepage dock on every page; saved badge updates live');

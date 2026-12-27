@@ -45,7 +45,7 @@ function syncLevelPill(){const el=$('#levelFilter');if(!el)return;el.value=windo
 function refreshLevelCounts(){const el=$('#levelFilter');if(!el||!window.WN_LEVEL)return;const jobs=(window.WN_JOBS?window.WN_JOBS():(window.WORKNAIJA_JOBS||[])).filter(j=>!(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date()));const counts={'Entry level':0,'Mid level':0,'Senior':0};jobs.forEach(j=>{counts[window.WN_LEVEL.label(j)]+=1;});[...el.options].forEach(o=>{o.textContent=o.value?o.value+' ('+counts[o.value]+')':'All levels ('+jobs.length+')';});syncLevelPill();}
 window.WN_REFRESH_LEVEL_COUNTS=refreshLevelCounts;
 window.WN_SAVED=new Set([...store.get('wn-saved',[]),...store.get('worknaijaSavedJobs',[])].map(String));store.set('wn-saved',[...window.WN_SAVED]);store.set('worknaijaSavedJobs',[...window.WN_SAVED]);
-window.WN_TOGGLE_SAVE=function(id){id=String(id);const s=window.WN_SAVED;s.has(id)?s.delete(id):s.add(id);store.set('wn-saved',[...s]);store.set('worknaijaSavedJobs',[...s]);buildChips();if(window.WN_RENDER)window.WN_RENDER();};
+window.WN_TOGGLE_SAVE=function(id){id=String(id);const s=window.WN_SAVED;s.has(id)?s.delete(id):s.add(id);store.set('wn-saved',[...s]);store.set('worknaijaSavedJobs',[...s]);buildChips();if(window.WN_RENDER)window.WN_RENDER();window.dispatchEvent(new CustomEvent('wn-saved-changed',{detail:{id:id,saved:s.has(id),count:s.size}}));};
 
 /* ---------- Filter chips + active chips ---------- */
 const jobsSection=$('#jobs'), filtersEl=$('.filters');

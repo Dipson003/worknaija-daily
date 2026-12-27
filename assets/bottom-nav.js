@@ -27,11 +27,13 @@
     { key: 'interview', label: 'Interview', href: '/prepare-interview', pages: ['prepare-interview.html', 'prepare-interview'] }
   ];
 
-  var savedCount = 0;
-  try {
-    var saved = [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]'),JSON.parse(localStorage.getItem('wn-saved') || '[]'));
-    savedCount = new Set(saved.map(String)).size;
-  } catch (e) { savedCount = 0; }
+  function readSavedCount() {
+    try {
+      var saved = [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]'),JSON.parse(localStorage.getItem('wn-saved') || '[]'));
+      return new Set(saved.map(String)).size;
+    } catch (e) { return 0; }
+  }
+  var savedCount = readSavedCount();
 
   nav.classList.add('wnDock');
   nav.setAttribute('aria-label', 'Main navigation');
@@ -70,6 +72,33 @@
   window.addEventListener('resize', place);
   window.addEventListener('orientationchange', function () { setTimeout(place, 60); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+
+  /* Saved badge is live: unsaving a heart updates the dock count at
+     once, without a page reload. Writers dispatch wn-saved-changed;
+     storage covers other tabs, pageshow covers back/forward cache. */
+  function updateSavedBadge() {
+    savedCount = readSavedCount();
+    var icon = nav.querySelector('a[data-wn-key="saved"] .wnDockIcon');
+    if (!icon) return;
+    var badge = icon.querySelector('.wnDockBadge');
+    if (savedCount > 0) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'wnDockBadge';
+        icon.appendChild(badge);
+      }
+      badge.textContent = savedCount > 9 ? '9+' : String(savedCount);
+      badge.setAttribute('aria-label', savedCount + ' saved jobs');
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+  window.WN_UPDATE_SAVED_BADGE = updateSavedBadge;
+  window.addEventListener('wn-saved-changed', updateSavedBadge);
+  window.addEventListener('storage', function (e) {
+    if (!e.key || e.key === 'worknaijaSavedJobs' || e.key === 'wn-saved') updateSavedBadge();
+  });
+  window.addEventListener('pageshow', updateSavedBadge);
 
   links.forEach(function (link) {
     link.addEventListener('click', function () {

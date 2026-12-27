@@ -62,6 +62,7 @@
       localStorage.setItem('worknaijaSavedJobs', JSON.stringify(ids));
       localStorage.setItem('wn-saved', JSON.stringify(ids));
     } catch (e) { /* storage full/blocked: tracker still works this visit */ }
+    try { window.dispatchEvent(new CustomEvent('wn-saved-changed')); } catch (e) { /* older browser: dock refreshes on next page */ }
   }
   function nice(v) {
     return v ? new Date(v + 'T00:00:00').toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) : '';

@@ -277,6 +277,7 @@ function render(j) {
     event.currentTarget.textContent = isSaved ? '♥ Saved' : '♡ Save job';
     event.currentTarget.setAttribute('aria-pressed', String(isSaved));
     msg.textContent = isSaved ? 'Job saved on this device.' : 'Job removed from saved jobs.';
+    window.dispatchEvent(new CustomEvent('wn-saved-changed',{detail:{id:String(j.id),saved:isSaved,count:savedJobs.size}}));
   });
 
   document.querySelector('#shareJob')?.addEventListener('click', async () => {
