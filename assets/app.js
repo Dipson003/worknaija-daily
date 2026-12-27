@@ -283,7 +283,7 @@ $('#searchForm').onsubmit = e => {
   e.preventDefault(); render(); document.querySelector('#jobs').scrollIntoView({behavior:'smooth',block:'start'});
   if (db) db.trackEvent('search', null, { query: $('#q').value.trim(), location: $('#location').value, results: filtered().length });
 };
-window.WN_RENDER=render; window.WN_FILTERED_COUNT=()=>filtered().length;
+window.WN_RENDER=render; window.WN_FILTERED_COUNT=()=>filtered().length; window.WN_JOBS=()=>jobs;
 renderCategories();
 render();
 
@@ -299,6 +299,7 @@ if (db) {
       if (note) note.textContent = 'Each card shows when the listing was checked, its source and the deadline where stated. Open a job for salary, requirements and the official application route.';
       renderCategories();
       render();
+      if(window.WN_REFRESH_LEVEL_COUNTS)window.WN_REFRESH_LEVEL_COUNTS();
     }
   }).catch(() => { /* keep static listings */ });
 }
@@ -325,7 +326,7 @@ document.querySelectorAll('[data-search]').forEach(el => {
     event.preventDefault();
     const term = el.dataset.search;
     $('#q').value = ''; $('#location').value = ''; $('#categoryFilter').value = '';
-    $('#typeFilter').value = ''; $('#salaryFilter').value = '0'; $('#licenceFilter').value = '';
+    $('#typeFilter').value = ''; $('#salaryFilter').value = '0'; $('#licenceFilter').value = ''; const lf=$('#levelFilter'); if(lf){lf.value='';lf.classList.remove('levelActive');}
     if (window.WN_FILTERS) Object.keys(window.WN_FILTERS).forEach(key => { window.WN_FILTERS[key] = typeof window.WN_FILTERS[key] === 'boolean' ? false : ''; });
     if (term === 'Lagos') $('#location').value = 'Lagos';
     else if (term === 'Remote') $('#typeFilter').value = 'Remote';

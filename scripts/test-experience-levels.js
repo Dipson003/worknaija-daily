@@ -48,4 +48,20 @@ assert(admin.includes('id="jf_experience_level" required'), 'Admin required leve
 assert(adminJs.includes('experience_level: value("#jf_experience_level")'), 'Admin saves level');
 const roadmap = fs.readFileSync(path.join(root, 'assets/roadmap.js'), 'utf8');
 assert(roadmap.includes("['entry','mid','senior'].includes(x)"), 'exact level filter');
+
+// Homepage All levels pill: third visible filter (salary pill is hidden),
+// live counts, green selection, synced both ways with the All filters sheet.
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const order = ['categoryFilter', 'typeFilter', 'levelFilter', 'salaryFilter', 'licenceFilter'].map(id => home.indexOf('id="' + id + '"'));
+assert(order.every((v, i) => v > -1 && (i === 0 || v > order[i - 1])), 'homepage level pill third, before licence');
+assert(home.includes('<option value="">All levels</option>') && home.includes('value="Entry level"') && home.includes('value="Mid level"') && home.includes('value="Senior"'), 'homepage level options');
+const adv = fs.readFileSync(path.join(root, 'assets/advanced-ui.js'), 'utf8');
+assert(adv.includes('WN_REFRESH_LEVEL_COUNTS') && adv.includes("window.WN_FILTERS.experience=levelEl.value"), 'pill counts and state wiring');
+assert(adv.includes('syncLevelPill();\n if(!chipRow)return;'), 'sheet and chip changes sync pill');
+const appJs = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
+assert(appJs.includes('window.WN_JOBS=()=>jobs') && appJs.includes('WN_REFRESH_LEVEL_COUNTS'), 'counts refresh from live jobs');
+const chipsCss = fs.readFileSync(path.join(root, 'assets/filter-chips-compact.css'), 'utf8');
+assert(chipsCss.includes('select.levelActive'), 'green selected pill');
+assert(!home.includes('rmLevel'), 'no level pill on homepage cards');
+
 console.log('Experience level tests passed: Entry/Mid/Senior, 57 audit, filter counts, pills, detail, Admin');

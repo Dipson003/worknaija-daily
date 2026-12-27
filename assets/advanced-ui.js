@@ -40,6 +40,10 @@ if(nav){const sw=document.createElement('div');sw.className='langSwitch';
 
 /* ---------- Extra filter state (read by app.js filtered()) ---------- */
 window.WN_FILTERS={industry:'',nature:'',experience:'',posted:'',deadline:'',savedOnly:false,closingSoon:false};
+/* Homepage All levels pill: third visible filter, synced with the sheet. */
+function syncLevelPill(){const el=$('#levelFilter');if(!el)return;el.value=window.WN_FILTERS.experience||'';el.classList.toggle('levelActive',Boolean(el.value));}
+function refreshLevelCounts(){const el=$('#levelFilter');if(!el||!window.WN_LEVEL)return;const jobs=(window.WN_JOBS?window.WN_JOBS():(window.WORKNAIJA_JOBS||[])).filter(j=>!(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date()));const counts={'Entry level':0,'Mid level':0,'Senior':0};jobs.forEach(j=>{counts[window.WN_LEVEL.label(j)]+=1;});[...el.options].forEach(o=>{o.textContent=o.value?o.value+' ('+counts[o.value]+')':'All levels ('+jobs.length+')';});syncLevelPill();}
+window.WN_REFRESH_LEVEL_COUNTS=refreshLevelCounts;
 window.WN_SAVED=new Set([...store.get('wn-saved',[]),...store.get('worknaijaSavedJobs',[])].map(String));store.set('wn-saved',[...window.WN_SAVED]);store.set('worknaijaSavedJobs',[...window.WN_SAVED]);
 window.WN_TOGGLE_SAVE=function(id){id=String(id);const s=window.WN_SAVED;s.has(id)?s.delete(id):s.add(id);store.set('wn-saved',[...s]);store.set('worknaijaSavedJobs',[...s]);buildChips();if(window.WN_RENDER)window.WN_RENDER();};
 
@@ -56,6 +60,7 @@ function chipDefs(){const t=T[lang];return[
  {id:'saved',label:t.saved+` <span class="savedCount">${window.WN_SAVED.size}</span>`,on:()=>window.WN_FILTERS.savedOnly}
 ].filter(Boolean);}
 function buildChips(){
+ syncLevelPill();
  if(!chipRow)return;
  chipRow.innerHTML=chipDefs().map(c=>`<button type="button" class="fchip ${c.cls||''} ${c.on&&c.on()?'active':''}" data-chip="${c.id}">${c.label}</button>`).join('');
  buildActive();
@@ -87,7 +92,7 @@ function buildActive(){
 }
 function clearKey(key){
  const F=window.WN_FILTERS;
- if(key==='__all'){['q','location','categoryFilter','typeFilter','licenceFilter'].forEach(id=>$('#'+id).value='');$('#salaryFilter').value='0';
+ if(key==='__all'){['q','location','categoryFilter','typeFilter','licenceFilter','levelFilter'].forEach(id=>$('#'+id).value='');$('#salaryFilter').value='0';
    Object.assign(F,{industry:'',nature:'',experience:'',posted:'',deadline:'',savedOnly:false,closingSoon:false,salaryStated:false});}
  else if(key==='q')$('#q').value='';
  else if(key==='location')$('#location').value='';
@@ -120,6 +125,9 @@ if(filtersEl){
  activeRow.addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(b)clearKey(b.dataset.clear);});
  ['q','location','categoryFilter','typeFilter','salaryFilter','licenceFilter'].forEach(id=>{
   const el=document.getElementById(id); if(el)el.addEventListener('input',()=>{buildChips();syncSheet();});});
+ const levelEl=document.getElementById('levelFilter');
+ if(levelEl)levelEl.addEventListener('input',()=>{window.WN_FILTERS.experience=levelEl.value;syncLevelPill();buildChips();syncSheet();if(window.WN_RENDER)window.WN_RENDER();});
+ refreshLevelCounts();
 }
 
 /* ---------- All-filters sheet ---------- */

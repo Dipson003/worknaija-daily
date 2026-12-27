@@ -23,3 +23,4 @@
   #jobs .filters select{flex-basis:116px!important;width:116px!important}
 }
 @media (prefers-reduced-motion:reduce){#jobs .fchip{transition:none!important}#jobs .fchip:active{transform:none}}
+#jobs .filters select.levelActive{background:#ecfdf5!important;border-color:#047857!important;color:#065f46!important}
