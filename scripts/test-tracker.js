@@ -37,3 +37,8 @@ const css = fs.readFileSync(path.join(root, 'assets/tracker.css'), 'utf8');
 assert.ok(css.includes('@media(max-width:900px)'));
 assert.ok(css.includes('@media(max-width:560px)'));
 console.log('Tracker tests passed: storage merge, stages, counts, external, responsive wiring');
+
+const trackerJs=fs.readFileSync(path.join(root,'assets/tracker.js'),'utf8');
+assert.ok(!trackerJs.includes('Backup and privacy'));
+assert.ok(!trackerJs.includes('Export backup'));
+assert.ok(!trackerJs.includes('Import backup'));

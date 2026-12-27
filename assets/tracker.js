@@ -130,13 +130,7 @@
       '<label>Stage<select name="stage">' + STAGES.map(function (s) {
         return '<option value="' + s + '"' + (s === 'applied' ? ' selected' : '') + '>' + LABELS[s] + '</option>'; }).join('') + '</select></label>' +
       '<button class="btn accent" type="submit">Add to tracker</button>' +
-      '<p class="trkSmall">WorkNaija has not checked vacancies you add yourself. Never pay an application fee.</p></form></details>' +
-      '<details class="trkFold trkBox"><summary>Backup and privacy</summary>' +
-      '<p class="trkSmall">No login. Your tracker stays in this browser on this device and is not sent to WorkNaija. ' +
-      'Clearing browser data or changing phone removes it, so export a backup now and then.</p>' +
-      '<div class="trkActions"><button type="button" class="trkLink" id="trkExport">Export backup</button>' +
-      '<label class="trkLink trkImport">Import backup<input type="file" id="trkImport" accept="application/json,.json" hidden></label></div>' +
-      '<p class="trkSmall" id="trkMsg" aria-live="polite"></p></details>';
+      '<p class="trkSmall">WorkNaija has not checked vacancies you add yourself. Never pay an application fee.</p></form></details>';
     bind();
   }
   function touch(id) { items[id].updatedAt = new Date().toISOString(); persist(); }
@@ -186,31 +180,6 @@
       items[id] = cleanItem({ stage: f.stage, deadline: f.deadline, addedAt: new Date().toISOString(),
         external: { title: f.title, company: f.company, location: f.location, url: f.url } });
       persist(); activeStage = items[id].stage; render();
-    });
-    var exp = document.getElementById('trkExport');
-    if (exp) exp.addEventListener('click', function () {
-      var blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), items: items }, null, 2)],
-        { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'worknaija-tracker-backup.json';
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    });
-    var imp = document.getElementById('trkImport');
-    if (imp) imp.addEventListener('change', function () {
-      var file = imp.files && imp.files[0]; if (!file) return;
-      file.text().then(function (text) {
-        var data = JSON.parse(text);
-        if (!data || typeof data.items !== 'object') throw new Error('bad file');
-        items = mergeSaved(Object.assign({}, items, data.items), savedIds());
-        persist(); render();
-        var msg = document.getElementById('trkMsg');
-        if (msg) msg.textContent = 'Backup imported.';
-      }).catch(function () {
-        var msg = document.getElementById('trkMsg');
-        if (msg) msg.textContent = 'That file is not a WorkNaija tracker backup.';
-      });
     });
   }
   persist();

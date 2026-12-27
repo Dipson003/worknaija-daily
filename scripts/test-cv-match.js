@@ -4,3 +4,5 @@ const ad=`Customer Service Officer, Lagos. Requirements: customer service, compl
 const r=analyze(sampleCv,ad);console.log(r);assert(r.score>=45&&r.score<=80);assert(r.missing.includes('CRM'));assert(r.missing.includes('NYSC'));assert(r.found.includes('Microsoft Excel'));assert(r.rewrite.after.includes('[add a true number'));
 const weak=analyze('John Doe\nWorked somewhere.','Nurse required. Nursing, pharmacy, first aid, bachelor degree, NYSC.');assert(weak.band==='Weak');assert(weak.missing.includes('nursing'));
 console.log('CV match tests passed');
+
+const fs=require('fs');const cvHtml=fs.readFileSync(__dirname+'/../cv-studio.html','utf8');const cvJs=fs.readFileSync(__dirname+'/../assets/cv-match.js','utf8');assert(!cvHtml.includes('Load sample'));assert(!cvHtml.includes('Paste your CV, including experience'));assert(!cvHtml.includes('Paste the duties, requirements, qualifications'));assert(!cvJs.includes('instantSample'));

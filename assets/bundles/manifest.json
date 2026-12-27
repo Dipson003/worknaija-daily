@@ -74,8 +74,8 @@
       "sourceBytes": 194587
     },
     "js": {
-      "name": "js-20b6a8821feaca91.js",
-      "hash": "20b6a8821feaca91",
+      "name": "js-626f177921e33eb8.js",
+      "hash": "626f177921e33eb8",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -89,8 +89,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 209555,
-      "sourceBytes": 209524
+      "bytes": 207693,
+      "sourceBytes": 207662
     }
   },
   "cv-studio.html": {
@@ -117,8 +117,8 @@
       "sourceBytes": 123042
     },
     "js": {
-      "name": "js-1520ef0230ec4e1e.js",
-      "hash": "1520ef0230ec4e1e",
+      "name": "js-cd6fb1dfbe963e43.js",
+      "hash": "cd6fb1dfbe963e43",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -133,8 +133,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 197557,
-      "sourceBytes": 197523
+      "bytes": 196603,
+      "sourceBytes": 196569
     }
   },
   "employers.html": {

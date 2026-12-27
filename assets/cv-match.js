@@ -108,12 +108,6 @@ $('#instantCheck').addEventListener('click',()=>{
  if(adEl.value.trim().length<80){msg.textContent='Paste the job duties and requirements, not only the title or link.';adEl.focus();return}
  msg.textContent='';render(analyze(cvEl.value,adEl.value));
 });
-const sample=$('#instantSample');
-if(sample)sample.addEventListener('click',()=>{
- cvEl.value=`Adaeze Okafor\nadaeze@example.com | 08031234567\nProfile\nCustomer service officer with banking experience.\nExperience\nHeritage Microfinance Bank, Customer Service Representative, 2023 to 2026\nResponsible for customer complaints and account enquiries.\nMaintained accurate records for 120 customers each week.\nUsed Microsoft Excel for daily service reports.\nEducation\nBachelor degree, University of Lagos, 2021\nSkills\nCustomer service, records management, communication, Yoruba`;
- adEl.value=`Customer Service Officer, Lagos. Requirements: customer service, complaint resolution, CRM, Microsoft Excel, records management, sales target delivery, bachelor degree and NYSC. Duties include resolving complaints, updating CRM records, supporting sales campaigns and preparing weekly reports.`;
- msg.textContent='Sample loaded. Select Check my match.';
-});
 try{
  const target=JSON.parse(localStorage.getItem('worknaijaCvTarget')||'null');
  if(target&&target.description){adEl.value=`${target.title} at ${target.company}\n\n${target.description}`;msg.textContent=`Advert prefilled for ${target.title}. Paste your CV to check the match.`}

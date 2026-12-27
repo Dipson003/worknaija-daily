@@ -11,5 +11,6 @@ const seo=require('../api/_lib/seo');
  for(const [page,v] of Object.entries(manifest))for(const kind of ['css','js']){const b=v[kind];if(!b)continue;const content=fs.readFileSync(path.join(__dirname,'../assets/bundles',b.name),'utf8');const expected=b.files.map(f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8')).join(kind==='css'?'\n':'\n;\n')+'\n';assert.strictEqual(content,expected,`${page} ${kind} cascade/order`);}
  for(const page of Object.keys(manifest)){const html=fs.readFileSync(path.join(__dirname,'..',page),'utf8');assert(!/href="[^"]*\.html/.test(html),`${page} has .html internal link`);assert(html.includes('/og.png'),`${page} missing PNG OG`);}
  const png=Buffer.from(require('../api/_lib/og-png'),'base64');assert.strictEqual(png.slice(1,4).toString(),'PNG');
+ assert(!fs.existsSync(path.join(__dirname,'../sitemap.xml')),'static sitemap.xml shadows dynamic /api/sitemap');
  console.log('SEO tests passed: 47 jobs, landing index rules, bundles exact order, clean links, PNG OG');
 })().catch(e=>{console.error(e);process.exit(1)});
