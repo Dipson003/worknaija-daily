@@ -29,6 +29,17 @@
 
   function readSavedCount() {
     try {
+      /* Tracker Saved stage is the source of truth once it exists, so
+         the badge matches the Tracker Saved tab exactly (including
+         jobs added from elsewhere). Legacy saved keys are only the
+         fallback before the tracker has ever run on this device. */
+      var tracker = JSON.parse(localStorage.getItem('worknaijaTrackerV1') || 'null');
+      if (tracker && tracker.items && typeof tracker.items === 'object') {
+        return Object.keys(tracker.items).filter(function (id) {
+          var item = tracker.items[id] || {};
+          return !item.stage || item.stage === 'saved';
+        }).length;
+      }
       var saved = [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs') || '[]'),JSON.parse(localStorage.getItem('wn-saved') || '[]'));
       return new Set(saved.map(String)).size;
     } catch (e) { return 0; }
@@ -96,7 +107,7 @@
   window.WN_UPDATE_SAVED_BADGE = updateSavedBadge;
   window.addEventListener('wn-saved-changed', updateSavedBadge);
   window.addEventListener('storage', function (e) {
-    if (!e.key || e.key === 'worknaijaSavedJobs' || e.key === 'wn-saved') updateSavedBadge();
+    if (!e.key || e.key === 'worknaijaSavedJobs' || e.key === 'wn-saved' || e.key === 'worknaijaTrackerV1') updateSavedBadge();
   });
   window.addEventListener('pageshow', updateSavedBadge);
 

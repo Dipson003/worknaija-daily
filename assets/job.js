@@ -102,7 +102,10 @@ function render(j) {
   setMeta(j);
   const left = j.deadline ? daysLeft(j.deadline) : null;
   const deadlineText = left === null ? 'Deadline not stated' : left < 0 ? 'Deadline passed' : left === 0 ? 'Closes today' : `${left} day${left === 1 ? '' : 's'} left`;
-  const saved = [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]'),JSON.parse(localStorage.getItem('wn-saved')||'[]')).map(String).includes(String(j.id));
+  const trackerItems = (() => { try { const t = JSON.parse(localStorage.getItem('worknaijaTrackerV1') || 'null'); return t && t.items && typeof t.items === 'object' ? t.items : null; } catch (e) { return null; } })();
+  const saved = trackerItems
+    ? Boolean(trackerItems[String(j.id)] && !trackerItems[String(j.id)].external && (!trackerItems[String(j.id)].stage || trackerItems[String(j.id)].stage === 'saved'))
+    : [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]'),JSON.parse(localStorage.getItem('wn-saved')||'[]')).map(String).includes(String(j.id));
   const applyButton = isExternalApply(j)
     ? `<a class="btn accent applyPrimary applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on employer site ↗</a>`
     : `<button class="btn accent applyPrimary" type="button" disabled>${left!==null&&left<0?'Deadline passed':'Apply link being verified'}</button>`;
@@ -278,8 +281,14 @@ function render(j) {
   document.querySelector('#interviewJobSide')?.addEventListener('click', interview);
 
   document.querySelector('#saveJob')?.addEventListener('click', event => {
-    const savedJobs = new Set([].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]'),JSON.parse(localStorage.getItem('wn-saved')||'[]')).map(String));
-    if (savedJobs.has(String(j.id))) savedJobs.delete(String(j.id)); else savedJobs.add(String(j.id));
+    let items = {};
+    try { const t = JSON.parse(localStorage.getItem('worknaijaTrackerV1') || 'null'); if (t && t.items && typeof t.items === 'object') items = t.items; } catch (e) {}
+    const savedJobs = new Set(Object.keys(items).filter(id => !items[id].external && (!items[id].stage || items[id].stage === 'saved')));
+    if (!Object.keys(items).length) [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]'),JSON.parse(localStorage.getItem('wn-saved')||'[]')).map(String).forEach(id => savedJobs.add(id));
+    const id = String(j.id);
+    if (savedJobs.has(id)) { savedJobs.delete(id); if (items[id] && (!items[id].stage || items[id].stage === 'saved')) delete items[id]; }
+    else { savedJobs.add(id); items[id] = Object.assign({}, items[id], { stage: 'saved', updatedAt: new Date().toISOString() }); }
+    try { localStorage.setItem('worknaijaTrackerV1', JSON.stringify({ version: 1, items })); } catch (e) {}
     localStorage.setItem('worknaijaSavedJobs', JSON.stringify([...savedJobs]));localStorage.setItem('wn-saved', JSON.stringify([...savedJobs]));
     const isSaved = savedJobs.has(String(j.id));
     event.currentTarget.textContent = isSaved ? '♥ Saved' : '♡ Save job';

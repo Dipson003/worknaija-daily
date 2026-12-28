@@ -27,7 +27,7 @@ for(const [page,v] of Object.entries(manifest)){
  assert.ok(v.js.files.includes('assets/bottom-nav.js'),page+' dock js');
 }
 for(const f of ['api/_lib/labour-news.js','api/_lib/seo.js'])
- assert.ok(fs.readFileSync(f,'utf8').includes('/assets/bottom-nav.js?v=20261227a'),f+' cache-bust');
+ assert.ok(fs.readFileSync(f,'utf8').includes('/assets/bottom-nav.js?v=20261228a'),f+' cache-bust');
 const labour=fs.readFileSync('assets/labour-news.css','utf8');
 const labourApi=fs.readFileSync('api/_lib/labour-news.js','utf8');
 assert.ok(!labourApi.includes('lnStoryCats'),'story page has no category top row');
@@ -42,3 +42,16 @@ for(const f of ['assets/advanced-ui.js','assets/roadmap.js','assets/job.js','ass
  assert.ok(fs.readFileSync(f,'utf8').includes("CustomEvent('wn-saved-changed'"),f+' dispatches saved change');
 assert.ok(fs.readFileSync('assets/naija-identity.js','utf8').includes('Removed from saved jobs.'),'unsave toast wording');
 console.log('bottom dock colours: canonical homepage dock on every page; saved badge updates live');
+// Regression 28 Dec 2026: Tracker Saved 4 but dock badge 5 after unsaving.
+// Saved stage is the single source of truth across dock, hearts and keys.
+assert.ok(js.includes("localStorage.getItem('worknaijaTrackerV1')"),'dock counts tracker Saved stage');
+assert.ok(js.includes("item.stage === 'saved'"),'dock counts saved stage only');
+assert.ok(js.includes("e.key === 'worknaijaTrackerV1'"),'dock refreshes on tracker storage change');
+const trackerSrc=fs.readFileSync('assets/tracker.js','utf8');
+assert.ok(trackerSrc.includes("items[id].stage === 'saved'"),'tracker saved keys mirror Saved stage only');
+for(const f of ['assets/advanced-ui.js','assets/roadmap.js','assets/job.js']){
+ const s=fs.readFileSync(f,'utf8');
+ assert.ok(s.includes('worknaijaTrackerV1'),f+' syncs tracker on heart toggle');
+ assert.ok(s.includes("delete items[id]"),f+' unsave removes tracker entry, no resurrection');
+}
+console.log('saved count regression: dock, hearts, keys and Tracker Saved tab share one count');

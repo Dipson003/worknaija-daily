@@ -73,7 +73,13 @@
   function persist() {
     try {
       localStorage.setItem(KEY, JSON.stringify({ version: 1, items: items }));
-      var ids = Object.keys(items).filter(function (id) { return !items[id].external; });
+      /* Saved keys mirror the Saved stage only, so hearts, the Saved
+         filter and the dock badge always match the Saved tab count.
+         Applied/interview/offer/rejected jobs stay in the tracker
+         without inflating the saved count. */
+      var ids = Object.keys(items).filter(function (id) {
+        return !items[id].external && items[id].stage === 'saved';
+      });
       localStorage.setItem('worknaijaSavedJobs', JSON.stringify(ids));
       localStorage.setItem('wn-saved', JSON.stringify(ids));
     } catch (e) { /* storage full/blocked: tracker still works this visit */ }
