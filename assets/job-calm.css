@@ -214,3 +214,19 @@ body.jobPage{background:var(--jc-paper)}
  .jobFold>summary::after{transition:none}
  .similarJobs .job,.sideCard{transition:none}
 }
+
+/* WhatsApp share + deadline rescue (28 Dec 2026): ink outline, green icon only */
+.jobActions a.waShare{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--jc-line);border-radius:999px;padding:10px 8px;color:var(--jc-ink);font-size:13.5px;font-weight:800;background:#fff;text-decoration:none;box-sizing:border-box}
+.jobActions a.waShare:hover{border-color:var(--jc-green);background:#f3f8f5}
+.jobActions a.waShare:focus-visible,.mobileApplyBar a.waShare:focus-visible{outline:3px solid #047857;outline-offset:2px}
+.waShare svg{width:18px;height:18px;flex:none;fill:#047857}
+.mobileApplyBar a.waShare{display:none}
+@media(max-width:980px){
+ .mobileApplyBar{gap:10px}
+ .mobileApplyBar>div{flex:1;min-width:0}
+ .mobileApplyBar a.waShare{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 14px;border:1.5px solid #10233b;border-radius:999px;background:#fff;color:#10233b;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+ .mobileApplyBar .btn{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(max-width:380px){.mobileApplyBar a.waShare{padding:10px}.mobileApplyBar a.waShare span{display:none}}
+@media(prefers-reduced-motion:reduce){.jobActions a.waShare,.mobileApplyBar a.waShare{transition:none}}
+.jobActions:has(>a.waShare:only-child){grid-template-columns:1fr}

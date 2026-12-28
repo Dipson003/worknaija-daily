@@ -34,7 +34,22 @@
     Object.keys(items || {}).forEach(function (id) { counts[cleanItem(items[id]).stage]++; });
     return counts;
   }
-  var api = { STAGES: STAGES, LABELS: LABELS, cleanItem: cleanItem, mergeSaved: mergeSaved, stageCounts: stageCounts };
+  function lagosToday(now) {
+    return (now || new Date()).toLocaleDateString('en-CA', { timeZone: 'Africa/Lagos' });
+  }
+  function deadlineDiffDays(deadline, now) {
+    if (!deadline) return null;
+    var a = Date.parse(String(deadline).slice(0, 10) + 'T00:00:00Z');
+    var b = Date.parse(lagosToday(now) + 'T00:00:00Z');
+    if (Number.isNaN(a) || Number.isNaN(b)) return null;
+    return Math.round((a - b) / 86400000);
+  }
+  function isClosing48(deadline, now) {
+    var d = deadlineDiffDays(deadline, now);
+    return d === 0 || d === 1;
+  }
+  var api = { STAGES: STAGES, LABELS: LABELS, cleanItem: cleanItem, mergeSaved: mergeSaved,
+    stageCounts: stageCounts, deadlineDiffDays: deadlineDiffDays, isClosing48: isClosing48 };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.WN_TRACKER = api;
   if (typeof document === 'undefined') return;
@@ -118,7 +133,25 @@
       : '<p class="rmNote">Nothing in ' + LABELS[activeStage] + ' yet. ' +
         (activeStage === 'saved' ? 'Tap the heart on any listing, or add an application below.' :
          'Move a job here when its stage changes.') + '</p>';
-    wrap.innerHTML =
+    var closing = Object.keys(items).filter(function (id) {
+      return items[id].stage === 'saved' && isClosing48(deadlineOf(id, items[id]));
+    }).sort(function (a, b) {
+      var da = deadlineOf(a, items[a]), db = deadlineOf(b, items[b]);
+      return da < db ? -1 : da > db ? 1 : 0;
+    });
+    var strip = closing.length
+      ? '<section class="trkClosing" aria-label="Saved jobs closing in 48 hours">' +
+        '<h3>Saved jobs closing in 48 hours</h3><ul>' + closing.map(function (id) {
+          var v = view(id, items[id]), dl = deadlineOf(id, items[id]);
+          var when = deadlineDiffDays(dl) === 0 ? 'Closes today' : 'Closes tomorrow';
+          return '<li><span><b>' + esc(v.title) + '</b>' +
+            (v.company ? ' · ' + esc(v.company) : '') +
+            '<small>' + when + ' · ' + esc(nice(dl)) + '</small></span>' +
+            (v.url ? '<a href="' + esc(v.url) + '"' + (items[id].external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>View job →</a>' : '') +
+            '</li>';
+        }).join('') + '</ul></section>'
+      : '';
+    wrap.innerHTML = strip +
       '<div class="trkTabs" role="group" aria-label="Application stages">' + tabs + '</div>' +
       '<div class="trkList">' + list + '</div>' +
       '<details class="trkFold trkBox"><summary>Add an application from elsewhere</summary>' +
@@ -185,4 +218,11 @@
   }
   persist();
   render();
+  if (root.WorkNaijaSupabase && root.WorkNaijaSupabase.fetchPublishedJobs) {
+    root.WorkNaijaSupabase.fetchPublishedJobs().then(function (dbJobs) {
+      if (!dbJobs || !dbJobs.length) return;
+      dbJobs.forEach(function (j) { byId[String(j.id)] = j; if (j.legacyId) byId[String(j.legacyId)] = j; });
+      render();
+    }).catch(function () {});
+  }
 })(typeof window !== 'undefined' ? window : this);

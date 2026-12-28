@@ -26,6 +26,12 @@ const list = items => `<ul class="detailList">${(items || []).map(item => `<li>$
 const detailUrl = j => j.slug ? `/jobs/${encodeURIComponent(j.slug)}` : `/job?id=${encodeURIComponent(j.id)}`;
 const isExpiredJob=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date());
 const isExternalApply = j => !isExpiredJob(j)&&/^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer !== false;
+const lagosToday = () => new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});
+const deadlineDiff = value => { if(!value) return null; const a=Date.parse(String(value).slice(0,10)+'T00:00:00Z'), b=Date.parse(lagosToday()+'T00:00:00Z'); return Number.isNaN(a)||Number.isNaN(b)?null:Math.round((a-b)/86400000); };
+const closing48 = j => { const d=deadlineDiff(j&&j.deadline); return d===0||d===1; };
+const statedSalary = j => { const t=String(j.salaryDisplay||'').trim(); if(t&&!/not stated/i.test(t)) return t; return Number(j.salary)>0?salaryText(j):''; };
+const whatsappShare = j => { const url=new URL(detailUrl(j),location.origin).href; const lines=[`${j.title} at ${j.company}`,`Location: ${j.location}`]; const pay=statedSalary(j); if(pay)lines.push(`Pay: ${pay}`); if(j.deadline)lines.push(`Deadline: ${niceDate(j.deadline)}`); if(j.verifiedDate)lines.push(`Checked on WorkNaija Daily: ${niceDate(j.verifiedDate)}`); lines.push(url); return 'https://wa.me/?text='+encodeURIComponent(lines.join('\n')); };
+const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>';
 
 function setMeta(j) {
   const title = `${j.title} at ${j.company} in ${j.location} | WorkNaija Daily`;
@@ -126,7 +132,7 @@ function render(j) {
       <button class="btn ghost tailorBtn" type="button" id="tailorCv">Check my CV against this job</button><button class="btn ghost tailorBtn" type="button" id="interviewJob">Practise interview for this job</button>
       <div class="jobActions">
         <button type="button" id="saveJob" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save job'}</button>
-        <button type="button" id="shareJob">Share</button>
+        <a class="waShare" href="${esc(whatsappShare(j))}" target="_blank" rel="noopener noreferrer" aria-label="Share ${esc(j.title)} on WhatsApp">${waIcon}<span>WhatsApp</span></a>
         <button type="button" id="reportJob">Report scam</button>
       </div>
       <p id="jobActionMsg" class="jobActionMsg" role="status"></p>
@@ -246,6 +252,7 @@ function render(j) {
 
   <div class="mobileApplyBar">
     <div><b>${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) : 'Deadline not stated'}</b><span>${esc(deadlineText)}</span></div>
+    <a class="waShare waShareBar" href="${esc(whatsappShare(j))}" target="_blank" rel="noopener noreferrer" aria-label="Share ${esc(j.title)} on WhatsApp">${waIcon}<span>Share</span></a>
     ${isExternalApply(j)
       ? `<a class="btn accent applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply now ↗</a>`
       : left!==null&&left<0?'<button class="btn accent" type="button" disabled>Expired</button>':'<button class="btn accent" type="button" id="mobileTailor">Check CV</button>'}
@@ -280,15 +287,6 @@ function render(j) {
     window.dispatchEvent(new CustomEvent('wn-saved-changed',{detail:{id:String(j.id),saved:isSaved,count:savedJobs.size}}));
   });
 
-  document.querySelector('#shareJob')?.addEventListener('click', async () => {
-    const shareData = {title:`${j.title} at ${j.company}`, text:`${j.title} in ${j.location}, ${salaryText(j)}. View full details on WorkNaija Daily.`, url:location.href};
-    try {
-      if (navigator.share) await navigator.share(shareData);
-      else { await navigator.clipboard.writeText(location.href); msg.textContent = 'Job link copied.'; }
-    } catch (error) {
-      if (error?.name !== 'AbortError') msg.textContent = 'Copy this page link from your browser to share the job.';
-    }
-  });
 
   const report = async () => {
     msg.textContent = 'Sending your report…';

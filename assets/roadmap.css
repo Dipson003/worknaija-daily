@@ -41,3 +41,12 @@
 .rmFilters select:focus-visible,.rmFilters input:focus-visible,.rmEdition:focus-visible,.rmChip:focus-visible{outline:3px solid #047857;outline-offset:2px}
 @media(max-width:700px){.rmShowJobs{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 12px}}
 @media(prefers-reduced-motion:reduce){.rmEdition,.rmChip{transition:none}}
+
+/* Deadline rescue: amber tint chip, no flashing (28 Dec 2026) */
+.rmEditions{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none}
+.rmEditions::-webkit-scrollbar{display:none}
+.rmEdition{flex:0 0 auto;min-height:44px}
+.rmEdition[data-rm-edition="48h"]{background:#fff3e2;border-color:#d99a3d;color:#10233b}
+.rmEdition[data-rm-edition="48h"].active{background:#047857;border-color:#047857;color:#fff}
+.rmChips .rmClosing48{background:#fff3e2!important;border:1px solid #e8b25c;color:#7a4a08!important;font-weight:800}
+@media(min-width:701px){.rmEditions{flex-wrap:wrap;overflow:visible}}
