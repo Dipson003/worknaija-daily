@@ -15,6 +15,12 @@ assert.strictEqual(level.classify({ title: 'Programme Manager', experience: 'Pro
 assert.strictEqual(level.classify({ title: 'Manager', experience: 'Minimum 5 years' }), 'senior');
 assert.strictEqual(level.classify({ title: 'Senior Engineer', experience: 'Not stated' }), 'senior');
 assert.strictEqual(level.label('entry'), 'Entry level');
+// Macarios regression (28 Dec 2026): Admin-selected Mid level must win over
+// the 1 to 3 years wording; the classifier is only the blank fallback.
+const macarios = { title: 'Logistics Manager', company: 'Macarios Group Limited', experience: '1 to 3 years', requirements: ['One to three years of logistics, courier, transport or supply chain experience'] };
+assert.strictEqual(level.classify({ ...macarios, experience_level: 'mid' }), 'mid', 'stored Mid wins for Macarios');
+assert.strictEqual(level.label({ ...macarios, experienceLevel: 'mid' }), 'Mid level', 'stored Mid label for Macarios');
+assert.strictEqual(level.classify(macarios), 'entry', 'blank level falls back to wording classifier');
 
 // The 57 published on 27 Dec 2026: 47 in data.js plus the 10-job queue.
 global.window = {};
@@ -46,6 +52,22 @@ const admin = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');
 const adminJs = fs.readFileSync(path.join(root, 'assets/admin.js'), 'utf8');
 assert(admin.includes('id="jf_experience_level" required'), 'Admin required level select');
 assert(adminJs.includes('experience_level: value("#jf_experience_level")'), 'Admin saves level');
+// Persistence guard: Admin must never silently strip a missing
+// experience_level column or claim success when the returned row differs.
+assert(adminJs.includes('REQUIRED_JOB_COLUMNS') && adminJs.includes('"experience_level"'), 'Admin protects required job columns');
+assert(adminJs.includes('010_experience_level.sql once in Supabase'), 'Admin names the pending migration');
+assert(adminJs.includes('saved.experience_level !== payload.experience_level'), 'Admin verifies returned level');
+const supabaseClient = fs.readFileSync(path.join(root, 'assets/supabase-client.js'), 'utf8');
+assert(supabaseClient.includes("experienceLevel: row.experience_level || ''"), 'public mapping keeps only stored level');
+const seoJs = fs.readFileSync(path.join(root, 'api/_lib/seo.js'), 'utf8');
+assert(seoJs.includes("experienceLevel:row.experience_level||row.experienceLevel||''"), 'SSR mapping keeps only stored level');
+const sql011 = fs.readFileSync(path.join(root, 'supabase/011_experience_level_persistence.sql'), 'utf8');
+assert(sql011.includes('logistics-manager-macarios-group-limited-x2j574') && sql011.includes("experience_level = 'mid'"), '011 records Macarios Mid level');
+assert(sql011.includes('missing_level'), '011 verifies no published job lacks a level');
+// SSR detail: stored Mid level and honest experience both display.
+const macariosDetail = renderJob({ ...jobs[0], slug: 'logistics-manager-macarios-group-limited-x2j574', title: 'Logistics Manager', company: 'Macarios Group Limited', experience: '1 to 3 years', experienceLevel: 'mid', requirements: macarios.requirements, summary: 'Summary', education: '', licence: '', posted: '2026-12-22', salary: 0, salaryMax: 0 }, jobs);
+assert(macariosDetail.includes('<dt>Level</dt><dd>Mid level</dd>'), 'Macarios detail shows Mid level');
+assert(macariosDetail.includes('<dt>Experience</dt><dd>1 to 3 years</dd>'), 'Macarios detail shows 1 to 3 years');
 const roadmap = fs.readFileSync(path.join(root, 'assets/roadmap.js'), 'utf8');
 assert(roadmap.includes("['entry','mid','senior'].includes(x)"), 'exact level filter');
 

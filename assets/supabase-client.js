@@ -179,7 +179,9 @@
       posted: dateOnly(row.posted_at || row.posted || row.created_at),
       licence: row.licence_gate || row.licence || '',
       experience: row.experience || 'See requirements',
-      experienceLevel: row.experience_level || (window.WN_LEVEL ? window.WN_LEVEL.classify({title:row.title,experience:row.experience,requirements:requirements,qualifications:toList(row.qualifications)}) : 'mid'),
+      // Keep only the stored Admin choice here. WN_LEVEL.classify/label apply
+      // the wording fallback solely when this is blank.
+      experienceLevel: row.experience_level || '',
       education: row.education || '',
       summary: summary,
       description: description || summary,

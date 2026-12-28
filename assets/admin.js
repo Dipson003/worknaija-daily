@@ -244,9 +244,16 @@
     return data;
   }
 
-  // The schema is still settling, so writes tolerate columns that do not exist
-  // yet: PostgREST names the unknown column and we retry without it. Required
-  // fields are validated in the form first, so stripping never hides a real gap.
+  // The schema is still settling, so writes tolerate optional columns that do
+  // not exist yet: PostgREST names the unknown column and we retry without it.
+  // Required job fields are never stripped silently. In particular, if
+  // jobs.experience_level is missing (010_experience_level.sql not run yet),
+  // saving must fail loudly instead of reporting success while the selected
+  // Entry/Mid/Senior level is discarded and the public classifier takes over.
+  const REQUIRED_JOB_COLUMNS = new Set([
+    "title", "company", "location", "category_id", "description",
+    "experience", "experience_level", "status"
+  ]);
   async function writeRow(table, httpMethod, query, payload) {
     const body = { ...payload };
     const listFields = ["responsibilities", "requirements", "qualifications", "benefits"];
@@ -258,7 +265,15 @@
       } catch (error) {
         const text = `${error.message} ${error.details || ""}`;
         const unknown = text.match(/'([a-zA-Z0-9_]+)' column/) || text.match(/column (?:[a-zA-Z0-9_]+\.)?([a-zA-Z0-9_]+) does not exist/);
-        if (unknown && unknown[1] in body) { delete body[unknown[1]]; continue; }
+        if (unknown && unknown[1] in body) {
+          if (table === "jobs" && REQUIRED_JOB_COLUMNS.has(unknown[1])) {
+            throw new Error(unknown[1] === "experience_level"
+              ? "Experience level was not saved: the jobs.experience_level column is missing. Run supabase/010_experience_level.sql once in Supabase, then save this job again. Nothing was reported as saved."
+              : `Required job field "${unknown[1]}" was not saved: that database column is missing. Run the pending Supabase migration, then save again.`);
+          }
+          delete body[unknown[1]];
+          continue;
+        }
         if (!convertedLists && /array|json/i.test(text) && listFields.some((field) => typeof body[field] === "string")) {
           listFields.forEach((field) => {
             if (typeof body[field] === "string") body[field] = body[field].split("\n").map((line) => line.trim()).filter(Boolean);
@@ -870,6 +885,12 @@
       saved = await writeRow("jobs", "POST", "", payload);
       await audit(payload.status === "pending_review" ? "job_submitted" : "job_created",
         "job", saved?.id || "", `${payload.title} at ${payload.company} (${payload.status})`);
+    }
+    // Never claim success unless the database returned the exact level the
+    // Admin selected. A missing column, trigger or policy must surface here
+    // rather than silently reverting to the public classifier fallback.
+    if (!saved || saved.experience_level !== payload.experience_level) {
+      throw new Error(`Experience level was not stored: Admin selected "${payload.experience_level}" but the database returned "${saved?.experience_level || "blank"}". Run supabase/010_experience_level.sql once in Supabase, refresh Admin, then save this job again.`);
     }
     $("#jobFormWrap").classList.add("hidden");
     await loadAll();

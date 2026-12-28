@@ -27,7 +27,7 @@ function normalize(row,cats={}){
     type:row.work_type||row.type||row.employment_type||'Not stated', workMode:row.work_mode||row.workMode||'Not stated',
     salary:Number(row.salary_min||row.salary||0), salaryMax:Number(row.salary_max||row.salary||0), salaryDisplay:salaryText(row),
     deadline:dateOnly(row.deadline), posted:dateOnly(row.posted_at||row.posted)||postedOverrides[slug]||'',
-    licence:row.licence_gate||row.licence||'', experience:row.experience||'See requirements', experienceLevel:level.classify({title:row.title,experience:row.experience,experience_level:row.experience_level,requirements:list(row.requirements),qualifications:list(row.qualifications)}), education:row.education||'',
+    licence:row.licence_gate||row.licence||'', experience:row.experience||'See requirements', experienceLevel:row.experience_level||row.experienceLevel||'', education:row.education||'',
     summary:row.summary||String(row.description||'').slice(0,220), description:row.description||row.summary||'',
     responsibilities:list(row.responsibilities), requirements:list(row.requirements), qualifications:list(row.qualifications).length?list(row.qualifications):[row.education,row.licence_gate||row.licence,...list(row.requirements)].filter(Boolean),
     benefits:list(row.benefits).length?list(row.benefits):['The employer did not state separate benefits in the advert checked by WorkNaija. Confirm pension, health cover, leave and allowances with the employer before accepting an offer.'], applyUrl:row.apply_url||row.applyUrl||'', sourceUrl:row.source_url||row.sourceUrl||row.apply_url||row.applyUrl||'',
