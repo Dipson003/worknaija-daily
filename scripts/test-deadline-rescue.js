@@ -19,17 +19,12 @@ const base={title:'Cleaner & Helper',company:'Toasties Limited',location:'Ikoyi,
 let href=seo.whatsappShare(base);
 assert.ok(href.startsWith('https://wa.me/?text='));
 let text=decodeURIComponent(href.split('?text=')[1]);
-assert.ok(text.includes('Cleaner & Helper at Toasties Limited'));
-assert.ok(text.includes('Location: Ikoyi, Lagos'));
-assert.ok(!/Pay:/.test(text),'no invented salary');
-assert.ok(text.includes('Deadline: 29 Dec 2026'));
-assert.ok(text.includes('Checked on WorkNaija Daily: 28 Dec 2026'));
-assert.ok(text.startsWith('https://worknaija-daily.vercel.app/jobs/cleaner-toasties?s='+seo.SHARE_VERSION+'\n'),'versioned link first for WhatsApp preview');
+// Link only: extra prefilled lines stop WhatsApp building the preview card.
+// Title, pay, location and deadline ride on the card itself.
+assert.strictEqual(text,'https://worknaija-daily.vercel.app/jobs/cleaner-toasties?s='+seo.SHARE_VERSION);
 assert.ok(!href.includes(' '),'share href encoded');
 const paid=seo.whatsappShare({...base,salaryDisplay:'₦80,000 per month',deadline:''});
-text=decodeURIComponent(paid.split('?text=')[1]);
-assert.ok(text.includes('Pay: ₦80,000 per month'));
-assert.ok(!/Deadline:/.test(text),'no invented deadline');
+assert.strictEqual(decodeURIComponent(paid.split('?text=')[1]),text,'share text identical regardless of pay/deadline wording');
 // Wiring on all three surfaces
 const job=fs.readFileSync(path.join(root,'assets/job.js'),'utf8');
 assert.ok(job.includes('wa.me/?text=')&&job.includes('mobileApplyBar')&&job.includes('waShareBar'));
@@ -55,4 +50,4 @@ assert.ok(jobCss.includes('bottom:calc(86px + env(safe-area-inset-bottom))'),'ab
 // Homepage untouched by this step
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.ok(!index.includes('waShare')&&!index.includes('trkClosing'));
-console.log('Deadline rescue tests passed: Lagos 48h logic, honest WhatsApp text, /jobs chip, tracker strip, homepage untouched');
+console.log('Deadline rescue tests passed: Lagos 48h logic, link-only WhatsApp share, /jobs chip, tracker strip, homepage untouched');

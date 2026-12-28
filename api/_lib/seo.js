@@ -35,7 +35,21 @@ function normalize(row,cats={}){
     updatedAt:row.updated_at||row.verified_at||row.created_at||'', featured:Boolean(row.featured), status:row.status||'published'
   };
 }
+let jobsCache=null,jobsCacheAt=0;
+async function fetchJobBySlug(slug){
+  const base=(process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/+$/,'');
+  const key=process.env.SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||'';
+  if(base&&key){
+    try{
+      const h={apikey:key,Authorization:'Bearer '+key,Accept:'application/json'};
+      const r=await fetch(base+'/rest/v1/jobs?select=*&status=eq.published&slug=eq.'+encodeURIComponent(slug)+'&limit=1',{headers:h});
+      if(r.ok){const rows=await r.json(); if(Array.isArray(rows)&&rows[0])return normalize(rows[0]);}
+    }catch(e){}
+  }
+  const jobs=await fetchJobs(); return jobs.find(j=>j.slug===slug)||null;
+}
 async function fetchJobs(){
+  if(jobsCache&&Date.now()-jobsCacheAt<60000)return jobsCache;
   const base=(process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/+$/,'');
   const key=process.env.SUPABASE_ANON_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY||'';
   if(base&&key){
@@ -45,36 +59,46 @@ async function fetchJobs(){
         fetch(base+'/rest/v1/jobs?select=*&status=eq.published&order=featured.desc,posted_at.desc.nullslast,created_at.desc&limit=500',{headers:h}),
         fetch(base+'/rest/v1/categories?select=id,name',{headers:h})
       ]);
-      if(jr.ok){ const rows=await jr.json(); const cats={}; if(cr.ok)(await cr.json()).forEach(c=>cats[c.id]=c.name); if(Array.isArray(rows)&&rows.length)return rows.map(r=>normalize(r,cats)); }
+      if(jr.ok){ const rows=await jr.json(); const cats={}; if(cr.ok)(await cr.json()).forEach(c=>cats[c.id]=c.name); if(Array.isArray(rows)&&rows.length){jobsCache=rows.map(r=>normalize(r,cats));jobsCacheAt=Date.now();return jobsCache;} }
     }catch(e){}
   }
   return fallback.jobs.map(j=>normalize(j));
 }
 const jobUrl=j=>`${SITE}/jobs/${encodeURIComponent(j.slug)}`;
-const OG_VERSION='20261228-job2';
-const SHARE_VERSION='wa2';
+const OG_VERSION='20261228-job3';
+const SHARE_VERSION='wa3';
 function jobOgUrl(j){
  const seed=[OG_VERSION,j.title,j.company,j.location,j.salaryDisplay,j.deadline,j.category,j.updatedAt].join('|');
  let h=5381; for(let i=0;i<seed.length;i++)h=((h<<5)+h+seed.charCodeAt(i))>>>0;
- return `${SITE}/og/job/${encodeURIComponent(j.slug)}.png?v=${h.toString(36)}`;
+ return `${SITE}/og/job/${h.toString(36)}/${encodeURIComponent(j.slug)}.jpg`;
 }
+const ascii=v=>String(v??'').replace(/₦/g,'NGN ').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-').replace(/[^\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim();
+const clip=(v,n)=>{v=ascii(v);return v.length<=n?v:v.slice(0,n-3).trim()+'...';};
 const lagosToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});
 const deadlineDiff=v=>{if(!v)return null;const a=Date.parse(dateOnly(v)+'T00:00:00Z'),b=Date.parse(lagosToday()+'T00:00:00Z');return Number.isNaN(a)||Number.isNaN(b)?null:Math.round((a-b)/864e5)};
 const closing48=j=>{const d=deadlineDiff(j&&j.deadline);return d===0||d===1};
 const waIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>';
-function whatsappShare(j){const lines=[`${jobUrl(j)}?s=${SHARE_VERSION}`,'',`${j.title} at ${j.company}`,`Location: ${j.location}`];const pay=String(j.salaryDisplay||'').trim();if(pay&&!/not stated/i.test(pay))lines.push(`Pay: ${pay}`);if(j.deadline)lines.push(`Deadline: ${nice(j.deadline)}`);if(j.verifiedDate)lines.push(`Checked on WorkNaija Daily: ${nice(j.verifiedDate)}`);return 'https://wa.me/?text='+encodeURIComponent(lines.join('\n'));}
-function head({title,description,canonical,ogUrl,robots='index,follow',schema,image,imageAlt,type='website'}){
+function whatsappShare(j){
+ // Link only. WhatsApp does not reliably build a preview card when a share
+ // intent carries extra prefilled lines around the URL; a bare link lets the
+ // card itself carry title, pay, location and deadline.
+ return 'https://wa.me/?text='+encodeURIComponent(`${jobUrl(j)}?s=${SHARE_VERSION}`);
+}
+function head({title,description,canonical,ogUrl,robots='index,follow',schema,image,imageAlt,type='website',ogTitle,ogDescription}){
  const ogImage=image||`${SITE}/og.png`;
- const ogAlt=imageAlt||'WorkNaija Daily: jobs in Nigeria checked on employer websites';
- return `<meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ const ogAlt=clip(imageAlt||'WorkNaija Daily: jobs in Nigeria checked on employer websites',200);
+ const oTitle=clip(ogTitle||title,110), oDesc=clip(ogDescription||description,200);
+ const imgType=/\.jpe?g($|\?)/i.test(ogImage)?'image/jpeg':'image/png';
+ return `<meta charset="utf-8">
+<meta property="og:type" content="${esc(type)}"><meta property="og:site_name" content="WorkNaija Daily"><meta property="og:locale" content="en_NG"><meta property="og:title" content="${esc(oTitle)}"><meta property="og:description" content="${esc(oDesc)}"><meta property="og:url" content="${esc(ogUrl||canonical)}"><meta property="og:image" content="${esc(ogImage)}"><meta property="og:image:secure_url" content="${esc(ogImage)}"><meta property="og:image:type" content="${imgType}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(ogAlt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(oTitle)}"><meta name="twitter:description" content="${esc(oDesc)}"><meta name="twitter:image" content="${esc(ogImage)}"><meta name="twitter:image:alt" content="${esc(ogAlt)}">
+<meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${esc(canonical)}">
-<meta property="og:site_name" content="WorkNaija Daily"><meta property="og:locale" content="en_NG"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${esc(type)}"><meta property="og:url" content="${esc(ogUrl||canonical)}"><meta property="og:image" content="${esc(ogImage)}"><meta property="og:image:url" content="${esc(ogImage)}"><meta property="og:image:secure_url" content="${esc(ogImage)}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(ogAlt)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(ogImage)}"><meta name="twitter:image:alt" content="${esc(ogAlt)}">
 <link rel="icon" href="/assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#fff8f0">${schema?`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}`;
 }
-function shell({title,description,canonical,ogUrl,robots,schema,css,body,bodyClass='',image,imageAlt,type}){
- return `<!doctype html><html lang="en"><head>${head({title,description,canonical,ogUrl,robots,schema,image,imageAlt,type})}<link rel="stylesheet" href="/assets/bundles/${css}">${preloader.HEAD}</head>
+function shell({title,description,canonical,ogUrl,robots,schema,css,body,bodyClass='',image,imageAlt,type,ogTitle,ogDescription}){
+ return `<!doctype html><html lang="en"><head>${head({title,description,canonical,ogUrl,robots,schema,image,imageAlt,type,ogTitle,ogDescription})}<link rel="stylesheet" href="/assets/bundles/${css}">${preloader.HEAD}</head>
 <body class="${esc(bodyClass)}" id="top">${preloader.BODY}<a class="skipLink" href="#mainContent">Skip to content</a>
 <header class="top"><a class="brand" href="/" aria-label="WorkNaija Daily home"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a><nav id="mainNav" aria-label="Main navigation"><a href="/jobs">Jobs</a><a href="/categories">Categories</a><a href="/government-tracker">Government</a><a href="/cv-studio">Muse CV</a><a href="/prepare-interview">Interview</a><a href="/tools">Tools</a><a href="/post-job">Post a Job</a></nav></header>
 ${body}
@@ -107,7 +131,7 @@ function renderJob(j,jobs,opts={}){
 <section><h2>About the role</h2><p>${esc(j.description)}</p></section><section><h2>Key responsibilities</h2>${ul(j.responsibilities,'The employer did not publish a separate responsibilities list. The role description above is the complete summary checked by WorkNaija.')}</section><section><h2>Requirements</h2>${ul(j.requirements,'The employer did not publish a separate requirements list. Check the education, experience and licence facts on this page before applying.')}</section><section><h2>Qualifications</h2>${ul(j.qualifications,'No separate qualification was stated by the employer.')}${j.licence?`<div class="licenceCallout"><b>Licence requirement</b><span>${esc(j.licence)}. Apply only if you meet this requirement or the employer confirms an accepted alternative.</span></div>`:''}</section><section><h2>Benefits</h2>${ul(j.benefits,'The employer did not state separate benefits in the advert checked by WorkNaija.')}</section><section class="howApply"><h2>How to apply</h2><p>Apply on the employer page${j.deadline?' before '+esc(nice(j.deadline)):''}. WorkNaija does not receive your application, and applying is free.</p>${apply}</section></article>
 <aside class="jobSide"><section class="sideCard employerCard"><h2>About ${esc(j.company)}</h2><p>Source and checked date are shown on this listing.</p><p class="sideMeta">${esc(j.category)} · ${esc(j.location)}</p></section><section class="sideCard museCard"><h2>CV help for this job</h2><p>Free Basic review marks missing keywords and weak bullets. Premium rewrite ₦3,000. Nothing is added that you cannot prove.</p><a class="btn accent" href="/cv-studio#instant-match">Check my CV against this job</a><a class="btn ghost" href="/prepare-interview?category=${encodeURIComponent(j.category)}&role=${encodeURIComponent(j.title)}&company=${encodeURIComponent(j.company)}&location=${encodeURIComponent(j.location)}&licence=${encodeURIComponent(j.licence||'')}&salary=${encodeURIComponent(j.salaryDisplay||'')}#practice">Practise interview questions</a></section></aside></div>
 <section class="similarJobs"><div class="head"><h2>Similar jobs</h2><a class="btn ghost" href="/jobs">View all jobs</a></div><div class="jobGrid">${similar.map(x=>`<article class="job"><h3><a href="/jobs/${encodeURIComponent(x.slug)}">${esc(x.title)}</a></h3><div class="meta"><span class="jobPlace">${esc(x.location)}</span></div><a class="btn" href="/jobs/${encodeURIComponent(x.slug)}">View job →</a></article>`).join('')}</div></section><div class="mobileApplyBar"><div class="mobileApplyMeta"><b>${j.deadline?'Closes '+esc(nice(j.deadline)):'Deadline not stated'}</b>${closing48(j)?'<span>Closing in 48 hours</span>':isExp?'<span>Deadline passed</span>':''}</div><a class="waShare waShareBar" href="${esc(whatsappShare(j))}" target="_blank" rel="noopener noreferrer" aria-label="Share ${esc(j.title)} on WhatsApp">${waIcon}<span>Share</span></a>${isExp?'<button class="btn accent mobileApplyBtn" type="button" disabled>Expired</button>':`<a class="btn accent applyLink mobileApplyBtn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Apply on employer site for ${esc(j.title)}">Apply ↗</a>`}</div></main>`;
- return shell({title,description,canonical:jobUrl(j),ogUrl:opts.ogUrl,robots:isExp?'noindex,follow':'index,follow',schema:jobSchema(j),css:bundles.jobCss,body,bodyClass:'jobPage',image:jobOgUrl(j),imageAlt:`${j.title} at ${j.company}. ${j.salaryDisplay}. ${j.location}. ${j.deadline?'Deadline '+nice(j.deadline)+'.':'Deadline not stated.'} WorkNaija Daily checked job.`,type:'article'});
+ return shell({title,description,canonical:jobUrl(j),ogUrl:opts.ogUrl,robots:isExp?'noindex,follow':'index,follow',schema:jobSchema(j),css:bundles.jobCss,body,bodyClass:'jobPage',ogTitle:`${j.title} at ${j.company}`,ogDescription:`${ascii(j.salaryDisplay)} | ${j.location} | ${j.deadline?'Deadline '+nice(j.deadline):'Deadline not stated'} | Checked job on WorkNaija Daily`,image:jobOgUrl(j),imageAlt:`${j.title} at ${j.company}. ${j.salaryDisplay}. ${j.location}. ${j.deadline?'Deadline '+nice(j.deadline)+'.':'Deadline not stated.'} WorkNaija Daily checked job.`,type:'article'});
 }
 function locationKey(j){
  const s=(j.location+' '+j.workMode).toLowerCase();
@@ -163,4 +187,4 @@ function renderFindJobs(jobs,query={}){
  return html;
 }
 
-module.exports={SITE,esc,slugify,expired,fetchJobs,jobUrl,jobOgUrl,nice,renderJob,renderLanding,renderFindJobs,groups,locationKey,closing48,deadlineDiff,whatsappShare,SHARE_VERSION};
+module.exports={SITE,esc,slugify,expired,fetchJobs,fetchJobBySlug,ascii,jobUrl,jobOgUrl,nice,renderJob,renderLanding,renderFindJobs,groups,locationKey,closing48,deadlineDiff,whatsappShare,SHARE_VERSION};

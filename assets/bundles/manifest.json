@@ -580,8 +580,8 @@
       "sourceBytes": 133119
     },
     "js": {
-      "name": "js-596e6b1d95f81fac.js",
-      "hash": "596e6b1d95f81fac",
+      "name": "js-a34d7f5eac4b1bf8.js",
+      "hash": "a34d7f5eac4b1bf8",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -595,8 +595,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 211866,
-      "sourceBytes": 211835
+      "bytes": 211567,
+      "sourceBytes": 211536
     }
   },
   "post-job.html": {
