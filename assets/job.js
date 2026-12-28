@@ -117,11 +117,11 @@ function render(j) {
       <p class="jobCompany">${esc(j.company)} <span>• ${esc(j.location)}</span></p>
       <p class="jobSummary">${esc(j.summary)}</p>
       <dl class="jobFacts" aria-label="Job facts">
-        <div><dt>Pay</dt><dd>${esc(salaryText(j))}</dd></div>
-        <div><dt>Level</dt><dd>${esc(window.WN_LEVEL?window.WN_LEVEL.label(j):'Mid level')}</dd></div>
-        <div><dt>Deadline</dt><dd>${j.deadline ? esc(niceDate(j.deadline)) + ' · ' + esc(deadlineText) : 'Not stated'}</dd></div>
-        <div><dt>Experience</dt><dd>${esc(j.experience || 'Not stated')}</dd></div>
-        <div><dt>Source checked</dt><dd>${j.verifiedDate ? esc(niceDate(j.verifiedDate)) : 'Not recorded'}</dd></div>
+        <div class="factPay"><dt>Pay</dt><dd>${esc(salaryText(j)).replace(/(₦[\d,]+)/g,'<span class="factMoney">$1</span>')}</dd></div>
+        <div class="factLevel"><dt>Level</dt><dd>${esc(window.WN_LEVEL?window.WN_LEVEL.label(j):'Mid level')}</dd></div>
+        <div class="factDeadline"><dt>Deadline</dt><dd class="factDate">${j.deadline ? esc(niceDate(j.deadline)) : 'Not stated'}</dd></div>
+        <div class="factExperience"><dt>Experience</dt><dd>${esc(String(j.experience || 'Not stated').replace(/\s*\/\s*/g,' / '))}</dd></div>
+        <div class="factSource"><dt>Source checked</dt><dd class="factDate">${j.verifiedDate ? esc(niceDate(j.verifiedDate)) : 'Not recorded'}</dd></div>
       </dl>
     </div>
     <aside class="applyCard" aria-label="Apply for this job">

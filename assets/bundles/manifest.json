@@ -559,8 +559,8 @@
   },
   "job.html": {
     "css": {
-      "name": "css-98d7252f05f0148a.css",
-      "hash": "98d7252f05f0148a",
+      "name": "css-830fcfb5748cc394.css",
+      "hash": "830fcfb5748cc394",
       "files": [
         "assets/styles.css",
         "assets/roadmap.css",
@@ -576,12 +576,12 @@
         "assets/job-editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 133132,
-      "sourceBytes": 133119
+      "bytes": 134411,
+      "sourceBytes": 134398
     },
     "js": {
-      "name": "js-a34d7f5eac4b1bf8.js",
-      "hash": "a34d7f5eac4b1bf8",
+      "name": "js-346bfe385c45b38b.js",
+      "hash": "346bfe385c45b38b",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -595,8 +595,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 211567,
-      "sourceBytes": 211536
+      "bytes": 211764,
+      "sourceBytes": 211733
     }
   },
   "post-job.html": {
