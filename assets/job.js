@@ -251,11 +251,11 @@ function render(j) {
   </section>
 
   <div class="mobileApplyBar">
-    <div><b>${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) : 'Deadline not stated'}</b><span>${esc(deadlineText)}</span></div>
+    <div class="mobileApplyMeta"><b>${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) : 'Deadline not stated'}</b>${left===null?'':`<span>${left<0?'Deadline passed':left<=1?'Closing in 48 hours':esc(deadlineText)}</span>`}</div>
     <a class="waShare waShareBar" href="${esc(whatsappShare(j))}" target="_blank" rel="noopener noreferrer" aria-label="Share ${esc(j.title)} on WhatsApp">${waIcon}<span>Share</span></a>
     ${isExternalApply(j)
-      ? `<a class="btn accent applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply now ↗</a>`
-      : left!==null&&left<0?'<button class="btn accent" type="button" disabled>Expired</button>':'<button class="btn accent" type="button" id="mobileTailor">Check CV</button>'}
+      ? `<a class="btn accent applyLink mobileApplyBtn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Apply on employer site for ${esc(j.title)}">Apply ↗</a>`
+      : left!==null&&left<0?'<button class="btn accent mobileApplyBtn" type="button" disabled>Expired</button>':'<button class="btn accent mobileApplyBtn" type="button" id="mobileTailor">Check CV</button>'}
   </div>`;
 
   const msg = document.querySelector('#jobActionMsg');

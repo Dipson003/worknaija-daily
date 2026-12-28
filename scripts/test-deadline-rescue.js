@@ -44,6 +44,14 @@ const trackerJs=fs.readFileSync(path.join(root,'assets/tracker.js'),'utf8');
 assert.ok(trackerJs.includes('trkClosing')&&trackerJs.includes('Saved jobs closing in 48 hours'));
 const seoJs=fs.readFileSync(path.join(root,'api/_lib/seo.js'),'utf8');
 assert.ok(seoJs.includes('Share on WhatsApp')&&seoJs.includes('mobileApplyBar'));
+// Sticky bar regression: short Apply label, grid row, no width:100% crush
+assert.ok(seoJs.includes('mobileApplyMeta')&&seoJs.includes('mobileApplyBtn')&&seoJs.includes('>Apply ↗</a>'),'SSR sticky bar short apply');
+assert.ok(job.includes('mobileApplyMeta')&&job.includes('mobileApplyBtn'),'client sticky bar classes');
+const jobCss=fs.readFileSync(path.join(root,'assets/job-editorial.css'),'utf8');
+assert.ok(jobCss.includes('grid-template-columns:minmax(0,1fr) auto auto'),'sticky grid');
+assert.ok(jobCss.includes('.mobileApplyBar .mobileApplyBtn')&&jobCss.includes('width:auto!important'),'apply not full width in bar');
+assert.ok(jobCss.includes('text-overflow:ellipsis')&&jobCss.includes('min-height:44px'),'ellipsis and 44px targets');
+assert.ok(jobCss.includes('bottom:calc(86px + env(safe-area-inset-bottom))'),'above dock');
 // Homepage untouched by this step
 const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.ok(!index.includes('waShare')&&!index.includes('trkClosing'));
