@@ -24,7 +24,7 @@ assert.ok(text.includes('Location: Ikoyi, Lagos'));
 assert.ok(!/Pay:/.test(text),'no invented salary');
 assert.ok(text.includes('Deadline: 29 Dec 2026'));
 assert.ok(text.includes('Checked on WorkNaija Daily: 28 Dec 2026'));
-assert.ok(text.trim().endsWith('/jobs/cleaner-toasties'));
+assert.ok(text.startsWith('https://worknaija-daily.vercel.app/jobs/cleaner-toasties?s='+seo.SHARE_VERSION+'\n'),'versioned link first for WhatsApp preview');
 assert.ok(!href.includes(' '),'share href encoded');
 const paid=seo.whatsappShare({...base,salaryDisplay:'₦80,000 per month',deadline:''});
 text=decodeURIComponent(paid.split('?text=')[1]);

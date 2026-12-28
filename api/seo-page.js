@@ -1,5 +1,5 @@
 'use strict';
-const {fetchJobs,renderJob,renderLanding,renderFindJobs,groups,slugify,expired}=require('./_lib/seo');
+const {fetchJobs,renderJob,renderLanding,renderFindJobs,groups,slugify,expired,jobUrl}=require('./_lib/seo');
 const {fetchLabourNews,renderIndex,renderStory}=require('./_lib/labour-news');
 module.exports=async(req,res)=>{
  res.setHeader('Content-Type','text/html; charset=utf-8');
@@ -14,7 +14,7 @@ module.exports=async(req,res)=>{
  } else {
  const jobs=await fetchJobs();
  if(kind==='findjobs'){html=renderFindJobs(jobs,req.query||{});}
- else if(kind==='jobs'){const job=jobs.find(j=>j.slug===slug); if(job)html=renderJob(job,jobs);}
+ else if(kind==='jobs'){const job=jobs.find(j=>j.slug===slug); if(job){const sv=String(req.query.s||'');const ogUrl=/^[a-z0-9-]{1,20}$/i.test(sv)?jobUrl(job)+'?s='+sv:undefined;html=renderJob(job,jobs,{ogUrl});}}
  else if(kind==='category'||kind==='location'){const g=groups(jobs);const group=(kind==='category'?g.cats:g.locs).get(slug); if(group)html=renderLanding(kind,group);}
  }
  if(!html)return res.status(404).send('<!doctype html><title>Not found | WorkNaija Daily</title><meta name="robots" content="noindex,follow"><h1>Page not found</h1><p><a href="/jobs">Browse current jobs</a></p>');

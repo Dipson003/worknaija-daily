@@ -19,6 +19,15 @@ const { renderJobOg, WIDTH, HEIGHT } = require('../api/_lib/job-og');
   assert(seo.jobOgUrl(refa) === og[1], 'jobOgUrl stable');
   assert(seo.jobOgUrl({ ...refa, salaryDisplay: '₦1 per month' }) !== og[1], 'version changes with pay');
 
+  // WhatsApp share: versioned link first so WhatsApp refetches a fresh card
+  // instead of serving its cached preview for the bare job URL.
+  const share = decodeURIComponent(seo.whatsappShare(refa).split('text=')[1]);
+  assert(share.startsWith(seo.jobUrl(refa) + '?s=' + seo.SHARE_VERSION + '\n'), 'share link first and versioned: ' + share.split('\n')[0]);
+  const shared = seo.renderJob(refa, jobs, { ogUrl: seo.jobUrl(refa) + '?s=' + seo.SHARE_VERSION });
+  assert(shared.includes('<meta property="og:url" content="' + seo.jobUrl(refa) + '?s=' + seo.SHARE_VERSION + '">'), 'og:url matches shared URL');
+  assert(shared.includes('<link rel="canonical" href="' + seo.jobUrl(refa) + '">'), 'canonical stays clean');
+  assert(html.includes('og:image:url'), 'og:image:url present');
+
   // Renderer emits a real 1200x630 PNG, distinct per job, safe with long text.
   const png = renderJobOg({ ...refa, deadlineText: seo.nice(refa.deadline) });
   assert.strictEqual(png.slice(1, 4).toString(), 'PNG');
