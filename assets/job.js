@@ -117,7 +117,7 @@ function render(j) {
     <div class="jobHeroText">
       <p class="jobCategory"><a href="/category/${encodeURIComponent(String(j.category).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))}">${esc(j.category)}</a></p>
       <h1>${esc(j.title)}</h1>
-      <p class="jobCompany">${esc(j.company)} <span>• ${esc(j.location)}</span></p>
+      <p class="jobCompany"><a class="companyLink" href="/employers/${encodeURIComponent(String(j.company||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""))}">${esc(j.company)}</a> <span>• ${esc(j.location)}</span></p>
       <p class="jobSummary">${esc(j.summary)}</p>
       <dl class="jobFacts" aria-label="Job facts">
         <div class="factPay"><dt>Pay</dt><dd>${esc(salaryText(j)).replace(/(₦[\d,]+)/g,'<span class="factMoney">$1</span>')}</dd></div>

@@ -1,0 +1,29 @@
+/* Employer credibility profiles. Warm cream/peach/ink, green selection only. */
+.companyLink{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#d97706}
+.empPage{max-width:1060px;margin:0 auto;padding:20px 16px 72px}
+.empHero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:.15em 0;color:#10233b}
+.empSub{color:#334155;max-width:72ch}
+.empOfficial{font-size:15px}
+.empNote{color:#64748b;font-size:14px}
+.empFacts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.empFact{background:#f7efe0;border:1px solid #e6e1d6;border-radius:12px;padding:14px}
+.empFact small{display:block;color:#64748b;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.empFact b{display:block;font-size:20px;color:#10233b;margin-top:4px}
+.empFact span{color:#64748b;font-size:13px}
+.empReceipt{border:1px solid #e6e1d6;border-left:4px solid #047857;border-radius:12px;background:#fff;padding:16px 18px;margin:14px 0}
+.empWarn{border:1px solid #f3d2d2;border-left:4px solid #b91c1c;border-radius:12px;background:#fff7f7;padding:16px 18px;margin:14px 0}
+.empReceipt h2,.empWarn h2,.empSection h2{font-family:Fraunces,Georgia,serif;font-size:22px;color:#10233b;margin:0 0 8px}
+.empSection{margin:26px 0}
+.empReceipt li,.empWarn li{margin:5px 0;color:#334155}
+.empTableWrap{overflow-x:auto;background:#fff;border:1px solid #e6e1d6;border-radius:12px}
+.empTable{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.empTable th,.empTable td{text-align:left;padding:10px;border-bottom:1px solid #e6e1d6;vertical-align:top}
+.empTable th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#64748b}
+.empTable tr:last-child td{border-bottom:0}
+.empGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.empCard{background:#fff;border:1px solid #e6e1d6;border-radius:12px;padding:16px}
+.empCard h3{font-family:Fraunces,Georgia,serif;margin:0 0 6px;color:#10233b}
+.empCard p{margin:4px 0;color:#52635c;font-size:14px}
+@media(max-width:900px){.empGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.empFacts{grid-template-columns:1fr 1fr}.empPage{padding:16px 14px 88px}}
+@media(max-width:640px){.empGrid{grid-template-columns:1fr}.empTable{min-width:0}.empTable th:nth-child(2),.empTable td:nth-child(2){display:none}}

@@ -109,6 +109,7 @@
     <div class="dashTabs" role="tablist" aria-label="Dashboard sections">
       <button class="dashTab active" type="button" data-tab="overview" role="tab" aria-selected="true">Overview</button>
       <button class="dashTab" type="button" data-tab="jobs" role="tab" aria-selected="false">Jobs</button>
+      <button class="dashTab" type="button" data-tab="employers" role="tab" aria-selected="false">Employers</button>
       <button class="dashTab" type="button" data-tab="labour" role="tab" aria-selected="false">Labour News</button>
       <button class="dashTab" type="button" data-tab="cv" role="tab" aria-selected="false">CV</button>
       <button class="dashTab" type="button" data-tab="payments" role="tab" aria-selected="false">Payments</button>
@@ -174,7 +175,7 @@
             <label>Company *<input id="jf_company" required maxlength="180" placeholder="Employer name exactly as published"></label>
             <label>Location *<input id="jf_location" required maxlength="180" placeholder="e.g. Ikeja, Lagos or Remote, Nigeria"></label>
             <label>Category<select id="jf_category"><option value="">No category selected</option></select></label>
-            <label>Employer record<select id="jf_employer"><option value="">Not linked</option></select></label>
+            <label>Employer record *<select id="jf_employer"><option value="">Not linked</option></select></label>
             <label>Job type
               <select id="jf_type">
                 <option value="">Not stated</option><option>Full-time</option><option>Part-time</option>
@@ -205,6 +206,7 @@
             <label class="wide">Benefits (one per line)<textarea id="jf_benefits" rows="4"></textarea></label>
             <label>Official apply URL *<input id="jf_apply_url" type="url" required placeholder="https://employer.example/careers/apply"></label>
             <label>Source URL<input id="jf_source_url" type="url" placeholder="Page where the vacancy was verified"></label>
+            <label class="wide">Verification note<textarea id="jf_verification_note" rows="2" maxlength="1000" placeholder="What was actually checked: official careers page, apply domain, fee/BVN/OTP position"></textarea></label>
             <label>Status
               <select id="jf_status">
                 <option value="draft">Draft</option>
@@ -227,6 +229,46 @@
             <button id="submitJobBtn" class="btn accent" type="button">Save and submit for review</button>
           </div>
           <p id="jobFormMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" data-panel="employers" aria-label="Employers">
+      <div class="panel">
+        <div class="panelHead">
+          <div><p class="eyebrow">Credibility profiles</p><h3>Employers</h3></div>
+          <span><a class="btn ghost small" href="/employers" target="_blank" rel="noopener">View public page</a> <button id="newEmployerBtn" class="btn accent small" type="button">New employer</button></span>
+        </div>
+        <p class="muted">One record per employer. The public profile at <code>/employers/&lt;slug&gt;</code> counts open jobs, pay stated and deadline behaviour from job records. No ratings. A job cannot be approved or published without an employer record, official source URL, checked date and verification note.</p>
+        <div class="filters"><input id="employerSearch" type="search" placeholder="Search employer name or slug" aria-label="Search employers"></div>
+        <p id="employersMessage" class="loginMessage" role="status" aria-live="polite"></p>
+        <div id="employersList"></div>
+      </div>
+      <div id="employerFormWrap" class="panel hidden">
+        <div class="panelHead"><div><p class="eyebrow">Employer editor</p><h3 id="employerFormTitle">New employer</h3></div>
+        <button id="cancelEmployerEdit" class="btn ghost small" type="button">Close form</button></div>
+        <form id="employerForm" novalidate>
+          <input id="ef_id" type="hidden">
+          <div class="formGrid">
+            <label>Employer name *<input id="ef_name" required maxlength="180" placeholder="Exact name as on official site"></label>
+            <label>Slug<input id="ef_slug" maxlength="160" placeholder="auto-from-name"></label>
+            <label>Sector<input id="ef_sector" maxlength="160" placeholder="e.g. Power generation and heavy equipment"></label>
+            <label>HQ location<input id="ef_location" maxlength="180" placeholder="Only if stated on official site"></label>
+            <label>Official website<input id="ef_website" type="url" placeholder="https://employer.example"></label>
+            <label>Careers URL<input id="ef_careers_url" type="url" placeholder="https://employer.example/careers"></label>
+            <label>Profile status
+              <select id="ef_profile_status"><option value="active">Active</option><option value="recheck">Under recheck, pause listings</option><option value="scam_warning">Scam warning</option></select>
+            </label>
+            <label>Verification status
+              <select id="ef_verification_status"><option value="pending">Pending</option><option value="verified">Verified</option><option value="rejected">Rejected</option></select>
+            </label>
+            <label class="wide">Verification note<textarea id="ef_verification_note" rows="2" maxlength="1000" placeholder="What was checked on the official site, with date"></textarea></label>
+            <label class="wide">Warning note<textarea id="ef_warning_note" rows="2" maxlength="1000" placeholder="Shown publicly when status is recheck or scam warning"></textarea></label>
+            <label class="wide">Description<textarea id="ef_description" rows="3" maxlength="2000" placeholder="Plain facts from the official site only"></textarea></label>
+          </div>
+          <p class="muted">Sector, HQ and website come from the official website only. Leave blank if not stated there. Recheck pauses open listings on the profile.</p>
+          <div class="formActions"><button class="btn accent" type="submit">Save employer</button></div>
+          <p id="employerFormMessage" class="loginMessage" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -397,7 +439,7 @@
   <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
-<script src="/assets/bundles/js-16f99b5ed594a8f6.js"></script>
+<script src="/assets/bundles/js-1c554db09f739c45.js"></script>
 
 </body>
 </html>

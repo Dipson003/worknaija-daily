@@ -252,7 +252,11 @@
   // Entry/Mid/Senior level is discarded and the public classifier takes over.
   const REQUIRED_JOB_COLUMNS = new Set([
     "title", "company", "location", "category_id", "description",
-    "experience", "experience_level", "status"
+    "experience", "experience_level", "status", "employer_id", "verification_note"
+  ]);
+  const REQUIRED_EMPLOYER_COLUMNS = new Set([
+    "name", "slug", "sector", "careers_url", "profile_status",
+    "warning_note", "verification_note"
   ]);
   async function writeRow(table, httpMethod, query, payload) {
     const body = { ...payload };
@@ -266,6 +270,9 @@
         const text = `${error.message} ${error.details || ""}`;
         const unknown = text.match(/'([a-zA-Z0-9_]+)' column/) || text.match(/column (?:[a-zA-Z0-9_]+\.)?([a-zA-Z0-9_]+) does not exist/);
         if (unknown && unknown[1] in body) {
+          if (table === "employers" && REQUIRED_EMPLOYER_COLUMNS.has(unknown[1])) {
+            throw new Error(`Employer field "${unknown[1]}" was not saved: that database column is missing. Run supabase/012_employer_profiles.sql once in Supabase, refresh Admin, then save again. Nothing was reported as saved.`);
+          }
           if (table === "jobs" && REQUIRED_JOB_COLUMNS.has(unknown[1])) {
             throw new Error(unknown[1] === "experience_level"
               ? "Experience level was not saved: the jobs.experience_level column is missing. Run supabase/010_experience_level.sql once in Supabase, then save this job again. Nothing was reported as saved."
@@ -387,6 +394,7 @@
     const visible = {
       overview: true,
       jobs: true,
+      employers: true,
       labour: true,
       cv: info.canCv,
       payments: info.canPayments,
@@ -489,6 +497,7 @@
     renderCategoryOptions();
     renderOverview();
     renderJobs();
+    renderEmployers();
     renderLabour();
     renderCv();
     renderPayments();
@@ -782,6 +791,7 @@
     set("#jf_benefits", linesToText(job?.benefits));
     set("#jf_apply_url", job?.apply_url);
     set("#jf_source_url", job?.source_url);
+    set("#jf_verification_note", job?.verification_note);
     $("#jf_featured").checked = Boolean(job?.featured);
     $("#jf_urgent").checked = Boolean(job?.urgent);
     $("#jf_verified_employer").checked = Boolean(job?.verified_employer);
@@ -827,6 +837,7 @@
       education: value("#jf_education") || null,
       apply_url: value("#jf_apply_url"),
       source_url: value("#jf_source_url") || null,
+      verification_note: value("#jf_verification_note") || null,
       posted_at: value("#jf_posted_at") || null,
       deadline: value("#jf_deadline") || null,
       verified_at: value("#jf_verified_date") || null,
@@ -840,6 +851,15 @@
     if (!payload.description) throw new Error("Description is required. Paste the real role description from the official listing.");
     if (["pending_review", "approved", "published"].includes(payload.status)) {
       const missing = [];
+      if (["approved", "published"].includes(payload.status)) {
+        if (!payload.employer_id) missing.push("an employer record (create it in the Employers tab, then link it here)");
+        if (!payload.verified_at) missing.push("the source checked date");
+        if (!payload.verification_note) missing.push("a verification note saying what was actually checked");
+        const linkedEmployer = state.employers.find((row) => row.id === payload.employer_id);
+        if (linkedEmployer && ["recheck", "scam_warning"].includes(linkedEmployer.profile_status)) {
+          throw new Error("This employer is under recheck or scam warning. Resolve that in the Employers tab before approving or publishing its jobs.");
+        }
+      }
       if (payload.description.length < 120) missing.push("a full role description");
       if (payload.responsibilities.length < 3) missing.push("at least 3 key responsibilities");
       if (payload.requirements.length < 3) missing.push("at least 3 requirements");
@@ -925,6 +945,13 @@
           if (!["entry", "mid", "senior"].includes(job.experience_level)) {
             throw new Error("Choose an experience level first. Edit this listing and set Entry, Mid level or Senior before approving or publishing.");
           }
+          if (!job.employer_id || !job.source_url || !job.verified_at || !job.verification_note) {
+            throw new Error("Publish gate: link an employer record and add the official source URL, checked date and verification note before approving or publishing. Edit this listing first.");
+          }
+          const linkedEmployer = state.employers.find((row) => row.id === job.employer_id);
+          if (linkedEmployer && ["recheck", "scam_warning"].includes(linkedEmployer.profile_status)) {
+            throw new Error("This employer is under recheck or scam warning. Resolve that in the Employers tab first.");
+          }
           if (!job.description || list(job.responsibilities).length < 3 || list(job.requirements).length < 3 || list(job.qualifications).length < 1 || list(job.benefits).length < 1) {
             throw new Error("This listing is incomplete. Edit it and add the full description, responsibilities, requirements, qualifications and benefits from the official advert before approving or publishing.");
           }
@@ -939,6 +966,116 @@
     } catch (error) {
       setMessage("#jobsMessage", error.message, "error");
     }
+  }
+
+
+  /* ---------- employers ---------- */
+
+  const employerSlugify = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 160);
+  const EMPLOYER_STATUS_LABELS = { active: "Active", recheck: "Under recheck", scam_warning: "Scam warning" };
+
+  function renderEmployers() {
+    const list = $("#employersList");
+    if (!list) return;
+    if (state.errors.employers) {
+      list.innerHTML = `<p class="emptyState">Employers could not be loaded: ${esc(state.errors.employers)}</p>`;
+      return;
+    }
+    const query = ($("#employerSearch")?.value || "").trim().toLowerCase();
+    const visible = state.employers.filter((row) => !query || `${row.name} ${row.slug}`.toLowerCase().includes(query));
+    if (!visible.length) {
+      list.innerHTML = `<p class="emptyState">${state.employers.length ? "No employers match this search." : "No employer records yet. Use New employer, then link each job to its record before publishing."}</p>`;
+      return;
+    }
+    list.innerHTML = visible.map((row) => {
+      const linked = state.jobs.filter((job) => job.employer_id === row.id);
+      const open = linked.filter((job) => job.status === "published" && !deadlinePassed(job)).length;
+      const status = row.profile_status || "active";
+      return `
+      <article class="recordCard">
+        <h4>${esc(row.name)} <span class="badge ${status === "active" ? "published" : "expired"}">${esc(EMPLOYER_STATUS_LABELS[status] || status)}</span>
+          ${row.verification_status === "verified" ? `<span class="badge published">Verified</span>` : ""}</h4>
+        <div class="recordMeta">
+          <span>/employers/${esc(row.slug)}${row.sector ? ` • ${esc(row.sector)}` : ""}${row.location ? ` • ${esc(row.location)}` : ""}</span>
+          <span>${open} open job${open === 1 ? "" : "s"} • ${linked.length} linked listing${linked.length === 1 ? "" : "s"}${row.website ? ` • ${esc(row.website)}` : ""}</span>
+        </div>
+        ${row.warning_note && status !== "active" ? `<p>${esc(row.warning_note)}</p>` : ""}
+        <div class="recordActions">
+          ${isOwnerAdmin() ? `<button class="btn tiny ghost" type="button" data-employer-action="edit" data-id="${esc(row.id)}">Edit</button>` : ""}
+          <a class="btn tiny ghost" href="/employers/${encodeURIComponent(row.slug)}" target="_blank" rel="noopener">View profile</a>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function openEmployerForm(row = null) {
+    $("#employerFormWrap").classList.remove("hidden");
+    $("#employerFormTitle").textContent = row ? `Edit: ${row.name}` : "New employer";
+    setMessage("#employerFormMessage", "");
+    const set = (id, value) => { $(id).value = value ?? ""; };
+    set("#ef_id", row?.id || "");
+    set("#ef_name", row?.name);
+    set("#ef_slug", row?.slug);
+    set("#ef_sector", row?.sector);
+    set("#ef_location", row?.location);
+    set("#ef_website", row?.website);
+    set("#ef_careers_url", row?.careers_url);
+    set("#ef_profile_status", row?.profile_status || "active");
+    set("#ef_verification_status", row?.verification_status || "pending");
+    set("#ef_verification_note", row?.verification_note);
+    set("#ef_warning_note", row?.warning_note);
+    set("#ef_description", row?.description);
+    $("#employerFormWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#ef_name").focus();
+  }
+
+  async function saveEmployer() {
+    if (!isOwnerAdmin()) throw new Error("Only Owner or Admin can create or edit employer records.");
+    const value = (id) => $(id).value.trim();
+    const name = value("#ef_name");
+    const slug = employerSlugify(value("#ef_slug") || name);
+    if (name.length < 2) throw new Error("Employer name is required, exactly as on the official site.");
+    if (!slug) throw new Error("Slug could not be made from the name. Add a slug manually.");
+    const website = value("#ef_website") || null;
+    const careersUrl = value("#ef_careers_url") || null;
+    if (website && !safeUrl(website).startsWith("https://")) throw new Error("Official website must start with https://");
+    if (careersUrl && !safeUrl(careersUrl).startsWith("https://")) throw new Error("Careers URL must start with https://");
+    const profileStatus = value("#ef_profile_status") || "active";
+    if (profileStatus !== "active" && !value("#ef_warning_note")) {
+      throw new Error("Add a warning note. It is shown publicly while the employer is under recheck or scam warning.");
+    }
+    const payload = {
+      name, slug,
+      sector: value("#ef_sector") || null,
+      location: value("#ef_location") || null,
+      website, careers_url: careersUrl,
+      profile_status: profileStatus,
+      verification_status: value("#ef_verification_status") || "pending",
+      verification_note: value("#ef_verification_note") || null,
+      warning_note: value("#ef_warning_note") || null,
+      description: value("#ef_description") || null
+    };
+    if (payload.verification_status === "verified") {
+      payload.verified_at = new Date().toISOString();
+      payload.verified_by = profile.id;
+    }
+    const id = value("#ef_id");
+    let saved;
+    try {
+      saved = id
+        ? await writeRow("employers", "PATCH", `?id=eq.${encodeURIComponent(id)}`, payload)
+        : await writeRow("employers", "POST", "", payload);
+    } catch (error) {
+      if (/sector|careers_url|profile_status|warning_note|verification_note/.test(error.message || "")) {
+        throw new Error("Employer profile columns are missing. Run supabase/012_employer_profiles.sql once in Supabase, refresh Admin, then save again. Nothing was reported as saved.");
+      }
+      throw error;
+    }
+    await audit(id ? "employer_updated" : "employer_created", "employer", saved?.id || id || slug, `${name} (${profileStatus})`, { slug });
+    $("#employerFormWrap").classList.add("hidden");
+    await loadAll();
+    switchTab("employers");
+    setMessage("#employersMessage", `Saved employer "${name}". Public profile: /employers/${slug}`, "success");
   }
 
   /* ---------- Labour News ---------- */
@@ -1651,6 +1788,20 @@
       if (job && canEditJob(job)) openJobForm(job);
     });
 
+    $("#newEmployerBtn")?.addEventListener("click", () => openEmployerForm(null));
+    $("#cancelEmployerEdit")?.addEventListener("click", () => $("#employerFormWrap").classList.add("hidden"));
+    $("#employerForm")?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      try { await saveEmployer(); } catch (error) { setMessage("#employerFormMessage", error.message, "error"); }
+    });
+    $("#employerSearch")?.addEventListener("input", renderEmployers);
+    $("#employersList")?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-employer-action]");
+      if (button?.dataset.employerAction === "edit") {
+        const row = state.employers.find((item) => item.id === button.dataset.id);
+        if (row) openEmployerForm(row);
+      }
+    });
     $("#newLabourBtn").addEventListener("click", () => openLabourForm(null));
     $("#cancelLabourEdit").addEventListener("click", () => $("#labourFormWrap").classList.add("hidden"));
     $("#labourForm").addEventListener("submit", async (event) => {

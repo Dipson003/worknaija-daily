@@ -13,8 +13,8 @@ var esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){re
 document.getElementById('empGrid').innerHTML=names.map(function(n){var list=by[n];
 var cats=[...new Set(list.map(function(j){return j.category;}))].join(' · ');
 var locs=[...new Set(list.map(function(j){return j.location;}))].join(' · ');
-return '<article class="empCard"><h3>'+esc(n)+'</h3><p>'+list.length+' current listing'+(list.length===1?'y':'ies')+'</p><p>'+esc(cats)+'</p><p>'+esc(locs)+'</p><ul>'+
-list.map(function(j){return '<li><a href="/job?id='+encodeURIComponent(j.id)+'">'+esc(j.title)+'</a></li>';}).join('')+'</ul></article>';}).join('');
+var slug=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return '<article class="empCard"><h3><a href="/employers/'+encodeURIComponent(slug)+'">'+esc(n)+'</a></h3><p>'+list.length+' current listing'+(list.length===1?'y':'ies')+'</p><p>'+esc(cats)+'</p><p>'+esc(locs)+'</p><ul>'+
+list.map(function(j){return '<li><a href="/jobs/'+encodeURIComponent(j.slug||j.id)+'">'+esc(j.title)+'</a></li>';}).join('')+'</ul><p><a href="/employers/'+encodeURIComponent(slug)+'">Employer profile →</a></p></article>';}).join('');
 })();
 </script><footer class="siteFooter" id="footer">
   <div class="footerGrid">
