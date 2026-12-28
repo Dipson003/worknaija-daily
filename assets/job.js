@@ -41,6 +41,7 @@ function setMeta(j) {
   set('meta[name="description"]', 'content', description);
   set('meta[property="og:title"]', 'content', title);
   set('meta[property="og:description"]', 'content', description); set('meta[property="og:url"]','content',new URL(detailUrl(j),location.href).href); set('meta[name="twitter:card"]','content','summary_large_image'); set('meta[name="twitter:title"]','content',title); set('meta[name="twitter:description"]','content',description);
+  if (j.slug) { const ogImage = new URL('/og/job/' + encodeURIComponent(j.slug) + '.png', location.href).href; set('meta[property="og:image"]','content',ogImage); set('meta[name="twitter:image"]','content',ogImage); }
   let robots = document.querySelector('meta[name="robots"]');
   if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
   robots.content = isExpiredJob(j) ? 'noindex,follow' : 'index,follow';
