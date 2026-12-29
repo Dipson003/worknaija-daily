@@ -220,9 +220,21 @@ function applyRoute(job, employer) {
   };
 }
 
+/* Short source status for job cards (variant A): one compact line under
+   location. Same truth as the receipt, never a blanket verified claim. */
+function cardStatus(job, employer) {
+  const r = buildReceipt(job, employer);
+  if (r.pausedReason === 'scam_warning') return { label: 'Scam warning: do not apply', tone: 'warn' };
+  if (r.paused) return { label: 'Do not apply yet', tone: 'warn' };
+  const t = r.route.trustLabel;
+  if (/^Third-party/.test(t)) return { label: 'Third-party listing checked', tone: 'third' };
+  if (/^Official/.test(t)) return { label: 'Official portal checked', tone: 'ok' };
+  return { label: 'Employer website checked', tone: 'ok' };
+}
+
 module.exports = {
   SOURCE_TYPES, FEE_POSITIONS, hostOf, rootDomain, sameDomain,
   domainState, inferSourceType, feePosition, payStated, buildReceipt,
   JOB_BOARDS, ATS_HOSTS, BOARD_NAMES, boardName, isBoard, isAts, isGov,
-  extractEmails, extractSubject, applyRoute
+  extractEmails, extractSubject, applyRoute, cardStatus
 };

@@ -50,3 +50,8 @@
 .rmEdition[data-rm-edition="48h"].active{background:#047857;border-color:#047857;color:#fff}
 .rmChips .rmClosing48{background:#fff3e2!important;border:1px solid #e8b25c;color:#7a4a08!important;font-weight:800}
 @media(min-width:701px){.rmEditions{flex-wrap:wrap;overflow:visible}}
+
+.cardStatus{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:12px;font-weight:650;color:#5d6675;line-height:1.35}
+.cardStatusDot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#047857}
+.cardStatus-third .cardStatusDot{background:#b45309}
+.cardStatus-warn{color:#9f1239}.cardStatus-warn .cardStatusDot{background:#be123c}

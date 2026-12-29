@@ -58,7 +58,7 @@ body.jobPage{background:#faf8f4}
 .jobArticle{background:#fff;border:1px solid #e6e1d6;border-radius:18px;
  box-shadow:none;padding:28px 32px}
 .jobArticle section+section{border-top:1px solid #e6e1d6;margin-top:24px;padding-top:22px}
-.jobArticle h2{color:#16233c;font-size:21px!important;margin:0 0 10px}
+.jobArticle h2{color:#16233c;font-size:17px!important;line-height:1.35;margin:0 0 8px}
 .jobArticle p{color:#333f52;font-size:15.5px!important;line-height:1.7;margin:.4em 0;max-width:68ch}
 .detailList{color:#333f52;font-size:15.5px;line-height:1.65;padding-left:20px;max-width:68ch}
 .detailList li{margin:7px 0}
@@ -104,7 +104,7 @@ body.jobPage{background:#faf8f4}
 .sideCard{border:1px solid #e6e1d6!important;border-top:1px solid #e6e1d6!important;
  border-radius:16px!important;box-shadow:none!important;padding:20px!important;background:#fff}
 .sideCard:hover{transform:none;box-shadow:none!important}
-.sideCard h2{color:#16233c;font-size:19px;margin:0 0 8px}
+.sideCard h2{color:#16233c;font-size:17px;margin:0 0 8px}
 .sideCard p{color:#3d4759;font-size:14.5px;line-height:1.6}
 .sideMeta{color:#5d6675!important;font-size:13.5px;font-weight:700}
 .museCard{background:#fff!important;color:#16233c!important}
@@ -121,7 +121,7 @@ body.jobPage{background:#faf8f4}
 /* Similar: title, location, View job. Natural card height, no blank stretch. */
 .similarJobs{margin-top:24px}
 .similarJobs .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.similarJobs h2{color:#16233c;font-size:23px;margin:0}
+.similarJobs h2{color:#16233c;font-size:19px;margin:0}
 .similarJobs .jobGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .similarJobs .job{border:1px solid #e6e1d6!important;border-top:1px solid #e6e1d6!important;
  border-radius:14px;box-shadow:none!important;padding:14px!important;gap:4px!important;background:#fff;
@@ -169,7 +169,7 @@ body.jobPage{background:#faf8f4}
  .jobLayout{margin-top:16px;gap:14px}
  .jobArticle{padding:20px 18px;border-radius:16px}
  .jobArticle section+section{margin-top:20px;padding-top:18px}
- .jobArticle h2{font-size:19.5px!important}
+ .jobArticle h2{font-size:17px!important}
  .jobFold{margin-top:20px}
  .jobFold>summary{font-size:16px;padding:13px 15px;min-height:52px}
  .jobFoldBody{padding:2px 15px 15px}
@@ -179,7 +179,7 @@ body.jobPage{background:#faf8f4}
  .jobSide{grid-template-columns:1fr}
  .similarJobs{margin-top:20px}
  .similarJobs .head{margin-bottom:9px}
- .similarJobs h2{font-size:21px}
+ .similarJobs h2{font-size:18px}
  .similarJobs .jobGrid{grid-template-columns:1fr;gap:10px}
  .similarJobs .job{padding:13px!important}
  .similarJobs .job h3{font-size:15.5px}
@@ -287,4 +287,16 @@ body.jobPage{background:#faf8f4}
 @media(max-width:640px){.verificationReceipt{padding:13px 14px 11px;border-radius:15px}.receiptSummary{font-size:14px}.receiptRows>div{grid-template-columns:68px minmax(0,1fr);gap:10px}}
 @media(max-width:360px){.verificationReceipt{padding:12px}.receiptTop{gap:6px}.receiptStamp{font-size:10px;letter-spacing:.08em}.receiptChecked{font-size:12px}.receiptRows>div{grid-template-columns:62px minmax(0,1fr);gap:8px}.receiptRows dd{font-size:13.5px}.receiptLinks{gap:6px 12px}}
 @media(prefers-reduced-motion:reduce){.receiptChevron{transition:none}}
-.applySubject,.applyFound{margin:8px 0 0;font-size:13.5px;color:#5d6675;overflow-wrap:anywhere}.applyFound a{font-weight:700}.contentBasis{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8a4b08;margin:0 0 6px}.qualRows li{overflow-wrap:anywhere}
+.applySubject,.applyFound{margin:8px 0 0;font-size:13.5px;color:#5d6675;overflow-wrap:anywhere}.applyFound a{font-weight:700}.contentBasis{font-size:12px;font-weight:650;letter-spacing:0;text-transform:none;color:#8a94a6;margin:0 0 6px}.qualRows li{overflow-wrap:anywhere}
+
+.cardStatus{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:12px;font-weight:650;color:#5d6675;line-height:1.35}
+.cardStatusDot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#047857}
+.cardStatus-third .cardStatusDot{background:#b45309}
+.cardStatus-warn{color:#9f1239}.cardStatus-warn .cardStatusDot{background:#be123c}
+
+.receiptSafety{display:flex;gap:8px;align-items:flex-start;color:#5f3b08;line-height:1.45;font-size:13px;margin:8px 0 2px}
+.jobDisclaimer{margin-top:28px;border-top:1px solid #e6e1d6;padding:16px 2px 4px;color:#5d6675}
+.jobDisclaimer h2{font-size:15px;color:#16233c;margin:0 0 6px}
+.jobDisclaimer p{font-size:13px;line-height:1.65;margin:0;max-width:78ch}
+.jobDisclaimer a{color:#16233c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.jobDisclaimer{margin-top:22px;padding-bottom:76px}}

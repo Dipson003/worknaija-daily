@@ -28,8 +28,8 @@
   },
   "alerts.html": {
     "css": {
-      "name": "css-b3c1d0ffc6280b62.css",
-      "hash": "b3c1d0ffc6280b62",
+      "name": "css-1922a75131d96740.css",
+      "hash": "1922a75131d96740",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -71,12 +71,12 @@
         "assets/tracker.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 196643,
-      "sourceBytes": 196604
+      "bytes": 196998,
+      "sourceBytes": 196959
     },
     "js": {
-      "name": "js-1a025bc7ce2c79ed.js",
-      "hash": "1a025bc7ce2c79ed",
+      "name": "js-cdbe85da91dcfda3.js",
+      "hash": "cdbe85da91dcfda3",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -91,8 +91,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 222690,
-      "sourceBytes": 222656
+      "bytes": 224047,
+      "sourceBytes": 224013
     }
   },
   "cv-studio.html": {
@@ -141,8 +141,8 @@
   },
   "find-jobs.html": {
     "css": {
-      "name": "css-ec04f3c7073f085d.css",
-      "hash": "ec04f3c7073f085d",
+      "name": "css-5bfc408ef74874dd.css",
+      "hash": "5bfc408ef74874dd",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -183,12 +183,12 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 191160,
-      "sourceBytes": 191122
+      "bytes": 191515,
+      "sourceBytes": 191477
     },
     "js": {
-      "name": "js-3d0d646495de64e0.js",
-      "hash": "3d0d646495de64e0",
+      "name": "js-a67154dc59c76799.js",
+      "hash": "a67154dc59c76799",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -202,14 +202,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 208919,
-      "sourceBytes": 208888
+      "bytes": 210276,
+      "sourceBytes": 210245
     }
   },
   "government-tracker.html": {
     "css": {
-      "name": "css-86d14aab5a9be5da.css",
-      "hash": "86d14aab5a9be5da",
+      "name": "css-24a665bd2d9e43f4.css",
+      "hash": "24a665bd2d9e43f4",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -252,12 +252,12 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 202588,
-      "sourceBytes": 202548
+      "bytes": 202943,
+      "sourceBytes": 202903
     },
     "js": {
-      "name": "js-2d113ffd81e26a18.js",
-      "hash": "2d113ffd81e26a18",
+      "name": "js-e4991221a6b09be7.js",
+      "hash": "e4991221a6b09be7",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -272,14 +272,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 215484,
-      "sourceBytes": 215450
+      "bytes": 216841,
+      "sourceBytes": 216807
     }
   },
   "graduate-nysc.html": {
     "css": {
-      "name": "css-ec04f3c7073f085d.css",
-      "hash": "ec04f3c7073f085d",
+      "name": "css-5bfc408ef74874dd.css",
+      "hash": "5bfc408ef74874dd",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -320,12 +320,12 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 191160,
-      "sourceBytes": 191122
+      "bytes": 191515,
+      "sourceBytes": 191477
     },
     "js": {
-      "name": "js-3d0d646495de64e0.js",
-      "hash": "3d0d646495de64e0",
+      "name": "js-a67154dc59c76799.js",
+      "hash": "a67154dc59c76799",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -339,14 +339,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 208919,
-      "sourceBytes": 208888
+      "bytes": 210276,
+      "sourceBytes": 210245
     }
   },
   "index.html": {
     "css": {
-      "name": "css-24e0f85f7b583f64.css",
-      "hash": "24e0f85f7b583f64",
+      "name": "css-c7034c2890074cfe.css",
+      "hash": "c7034c2890074cfe",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -397,12 +397,12 @@
         "assets/job-card-variant-a.css",
         "assets/labour-news.css"
       ],
-      "bytes": 227982,
-      "sourceBytes": 227934
+      "bytes": 228692,
+      "sourceBytes": 228644
     },
     "js": {
-      "name": "js-87d25b9e08cb5d98.js",
-      "hash": "87d25b9e08cb5d98",
+      "name": "js-952b38d4f5e39479.js",
+      "hash": "952b38d4f5e39479",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -421,14 +421,14 @@
         "assets/tools-carousel.js",
         "assets/labour-news.js"
       ],
-      "bytes": 244616,
-      "sourceBytes": 244570
+      "bytes": 246326,
+      "sourceBytes": 246280
     }
   },
   "job-match.html": {
     "css": {
-      "name": "css-7d06a3df7e3f6ce9.css",
-      "hash": "7d06a3df7e3f6ce9",
+      "name": "css-32e4d1447cda2e39.css",
+      "hash": "32e4d1447cda2e39",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -468,12 +468,12 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 186357,
-      "sourceBytes": 186320
+      "bytes": 186712,
+      "sourceBytes": 186675
     },
     "js": {
-      "name": "js-d0c610b8d5ac5bd6.js",
-      "hash": "d0c610b8d5ac5bd6",
+      "name": "js-a99685bf59cd24b2.js",
+      "hash": "a99685bf59cd24b2",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -488,14 +488,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 211167,
-      "sourceBytes": 211133
+      "bytes": 212524,
+      "sourceBytes": 212490
     }
   },
   "job.html": {
     "css": {
-      "name": "css-c4ca969c390e5d91.css",
-      "hash": "c4ca969c390e5d91",
+      "name": "css-cbbd596035ef1d68.css",
+      "hash": "cbbd596035ef1d68",
       "files": [
         "assets/styles.css",
         "assets/roadmap.css",
@@ -511,12 +511,12 @@
         "assets/job-editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 138762,
-      "sourceBytes": 138749
+      "bytes": 140025,
+      "sourceBytes": 140012
     },
     "js": {
-      "name": "js-e6f1cd98f02f2b1b.js",
-      "hash": "e6f1cd98f02f2b1b",
+      "name": "js-80c22c4c0b84ff6d.js",
+      "hash": "80c22c4c0b84ff6d",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -530,8 +530,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 232019,
-      "sourceBytes": 231988
+      "bytes": 233098,
+      "sourceBytes": 233067
     }
   },
   "post-job.html": {
@@ -617,8 +617,8 @@
   },
   "privacy.html": {
     "css": {
-      "name": "css-7d06a3df7e3f6ce9.css",
-      "hash": "7d06a3df7e3f6ce9",
+      "name": "css-32e4d1447cda2e39.css",
+      "hash": "32e4d1447cda2e39",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -658,8 +658,8 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 186357,
-      "sourceBytes": 186320
+      "bytes": 186712,
+      "sourceBytes": 186675
     },
     "js": {
       "name": "js-7cdc16ba268111ad.js",
@@ -681,8 +681,8 @@
   },
   "salary-intelligence.html": {
     "css": {
-      "name": "css-ab769775dbe9d001.css",
-      "hash": "ab769775dbe9d001",
+      "name": "css-463fd5ae521bc47a.css",
+      "hash": "463fd5ae521bc47a",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -723,12 +723,12 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 189018,
-      "sourceBytes": 188980
+      "bytes": 189373,
+      "sourceBytes": 189335
     },
     "js": {
-      "name": "js-ffafd08f5af0f0b0.js",
-      "hash": "ffafd08f5af0f0b0",
+      "name": "js-46594aff5be13108.js",
+      "hash": "46594aff5be13108",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -743,14 +743,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 216454,
-      "sourceBytes": 216420
+      "bytes": 217811,
+      "sourceBytes": 217777
     }
   },
   "scam-checker.html": {
     "css": {
-      "name": "css-ab769775dbe9d001.css",
-      "hash": "ab769775dbe9d001",
+      "name": "css-463fd5ae521bc47a.css",
+      "hash": "463fd5ae521bc47a",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -791,12 +791,12 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 189018,
-      "sourceBytes": 188980
+      "bytes": 189373,
+      "sourceBytes": 189335
     },
     "js": {
-      "name": "js-39c5bacc3349eb73.js",
-      "hash": "39c5bacc3349eb73",
+      "name": "js-015277d3b81d6879.js",
+      "hash": "015277d3b81d6879",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -812,14 +812,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 219563,
-      "sourceBytes": 219526
+      "bytes": 220920,
+      "sourceBytes": 220883
     }
   },
   "verification.html": {
     "css": {
-      "name": "css-7d06a3df7e3f6ce9.css",
-      "hash": "7d06a3df7e3f6ce9",
+      "name": "css-32e4d1447cda2e39.css",
+      "hash": "32e4d1447cda2e39",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -859,12 +859,12 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 186357,
-      "sourceBytes": 186320
+      "bytes": 186712,
+      "sourceBytes": 186675
     },
     "js": {
-      "name": "js-3d0d646495de64e0.js",
-      "hash": "3d0d646495de64e0",
+      "name": "js-a67154dc59c76799.js",
+      "hash": "a67154dc59c76799",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -878,8 +878,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 208919,
-      "sourceBytes": 208888
+      "bytes": 210276,
+      "sourceBytes": 210245
     }
   },
   "pay.html": {
@@ -940,8 +940,8 @@
   },
   "categories.html": {
     "css": {
-      "name": "css-ec04f3c7073f085d.css",
-      "hash": "ec04f3c7073f085d",
+      "name": "css-5bfc408ef74874dd.css",
+      "hash": "5bfc408ef74874dd",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -982,12 +982,12 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 191160,
-      "sourceBytes": 191122
+      "bytes": 191515,
+      "sourceBytes": 191477
     },
     "js": {
-      "name": "js-89ea6b7e5f3c713e.js",
-      "hash": "89ea6b7e5f3c713e",
+      "name": "js-afcec785a770f6f6.js",
+      "hash": "afcec785a770f6f6",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -1002,14 +1002,14 @@
         "assets/editorial.js",
         "assets/categories-page.js"
       ],
-      "bytes": 210568,
-      "sourceBytes": 210534
+      "bytes": 211925,
+      "sourceBytes": 211891
     }
   },
   "tools.html": {
     "css": {
-      "name": "css-ec04f3c7073f085d.css",
-      "hash": "ec04f3c7073f085d",
+      "name": "css-5bfc408ef74874dd.css",
+      "hash": "5bfc408ef74874dd",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -1050,12 +1050,12 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 191160,
-      "sourceBytes": 191122
+      "bytes": 191515,
+      "sourceBytes": 191477
     },
     "js": {
-      "name": "js-3d0d646495de64e0.js",
-      "hash": "3d0d646495de64e0",
+      "name": "js-a67154dc59c76799.js",
+      "hash": "a67154dc59c76799",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -1069,8 +1069,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 208919,
-      "sourceBytes": 208888
+      "bytes": 210276,
+      "sourceBytes": 210245
     }
   }
 }

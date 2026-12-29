@@ -23,3 +23,8 @@
  #jobGrid .job .btn{font-size:13.5px!important;padding-top:8px!important}
 }
 @media(max-width:380px){#jobGrid .job{padding:12px!important}#jobGrid .job h3{font-size:14.5px!important}}
+
+.cardStatus{display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:12px;font-weight:650;color:#5d6675;line-height:1.35}
+.cardStatusDot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#047857}
+.cardStatus-third .cardStatusDot{background:#b45309}
+.cardStatus-warn{color:#9f1239}.cardStatus-warn .cardStatusDot{background:#be123c}

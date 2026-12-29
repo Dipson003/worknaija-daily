@@ -28,8 +28,8 @@ let html = seo.renderJob(base, [base], { employer });
 for (const needle of [
   'Verification receipt', 'SOURCE CHECKED', 'Employer careers page',
   'Matches official website', 'Checked 29 Dec 2026', 'Pay</dt><dd>₦400,000 monthly', 'Read check details', 'receiptSummary', 'receiptDetails',
-  '15 Jan 2099', 'What we checked', 'Do not pay to apply',
-  'No fee, BVN, OTP or bank detail was requested',
+  '15 Jan 2099', 'What we checked', 'Fee position: no fee',
+  'no fee, BVN, OTP or bank detail was requested',
   '/employers/example-employer-limited',
   '/scam-checker?job=operations-manager-example#report',
   'Apply on employer site'
@@ -83,7 +83,7 @@ console.log('Verification receipt checks passed');
 
 const waiter = { ...base, slug:'waiter-waitress-winnys-meal-limited-5g0k2u', title:'Waiter / Waitress', company:'Winnys Meal Limited', salaryDisplay:'₦80,000 to ₦100,000 per month plus other benefits', deadline:'2027-01-08', posted:'2026-12-28', sourceUrl:'https://www.myjobmag.com/job/waiter-waitress-winnys-meal-limited-1', applyUrl:'https://www.myjobmag.com/job/waiter-waitress-winnys-meal-limited-1', sourceType:'job_board', feePosition:'none_requested', verificationNote:'Checked 29 Dec 2026 on MyJobMag (posted 28 Dec 2026, expires 8 Jan 2027). Application via winnys.recruit@gmail.com. No fee, BVN or OTP requested.' };
 html = seo.renderJob(waiter, [waiter], { employer:{...employer,slug:'winnys-meal-limited',website:'',careersUrl:''} });
-for (const needle of ['Found on <b>MyJobMag</b>, posted 28 Dec', 'Pay and deadline are stated in the advert', 'No fee, BVN or OTP was requested', 'Source</dt>', 'Pay</dt>', 'Deadline</dt>', 'Apply email is a Gmail address', '<details class="receiptDetails">', 'winnys.recruit@gmail.com']) assert(html.includes(needle), 'compact waiter receipt missing: '+needle);
+for (const needle of ['Found on <b>MyJobMag</b>, posted 28 Dec', 'Pay and deadline are stated in the advert', 'Gmail apply address: confirm the employer and venue', 'Source</dt>', 'Pay</dt>', 'Deadline</dt>', 'receiptSafety', '<details class="receiptDetails">', 'winnys.recruit@gmail.com']) assert(html.includes(needle), 'compact waiter receipt missing: '+needle);
 assert(!html.includes('<details class="receiptDetails" open'), 'full note collapsed by default');
 assert(html.indexOf('receiptSummary') < html.indexOf('receiptRows'), 'summary before short rows');
 assert(html.indexOf('receiptRows') < html.indexOf('Read check details'), 'full note after short rows');

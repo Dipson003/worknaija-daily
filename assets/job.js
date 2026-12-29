@@ -23,6 +23,9 @@ const daysLeft = value => {
   return Math.ceil((deadline - today) / 86400000);
 };
 const list = items => `<ul class="detailList">${(items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+const splitBenefits=items=>[...new Set((items||[]).flatMap(x=>String(x).split(/(?<=[a-z])(?=[A-Z])|•/).map(y=>y.trim()).filter(Boolean)))];
+const cleanAbout=text=>{const seen=new Set();const kept=String(text||'').split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>{if(!x)return false;const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return !/\bapply\s+(by|via|through|to|online)\b|\bsend\s+(your\s+)?(cv|application|resume)\b|\bemail\s+your\b|how to apply/i.test(x);});return kept.length?kept.join(' '):String(text||'');};
+const cardStatusLine=j=>{const r=receiptData(j,false);const t=applyRoute(j).trustLabel;const c=r.pausedReason==='scam_warning'?['Scam warning: do not apply','warn']:r.paused?['Do not apply yet','warn']:/^Third-party/.test(t)?['Third-party listing checked','third']:/^Official/.test(t)?['Official portal checked','ok']:['Employer website checked','ok'];const d=j.verifiedDate?' · '+niceDate(j.verifiedDate).replace(/ \d{4}$/,''):'';return `<p class="cardStatus cardStatus-${c[1]}"><span class="cardStatusDot" aria-hidden="true"></span>${esc(c[0])}${esc(d)}</p>`;};
 const detailUrl = j => j.slug ? `/jobs/${encodeURIComponent(j.slug)}` : `/job?id=${encodeURIComponent(j.id)}`;
 const isExpiredJob=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date());
 const isExternalApply = j => !isExpiredJob(j)&&!receiptData(j,false).paused&&applyRoute(j).type!=='none_found'&&Boolean(applyRoute(j).href) && j.verifiedEmployer !== false;
@@ -101,29 +104,26 @@ function renderReceipt(j, expired) {
   const found=r.sourceType==='job_board'?`Found on <b>${esc(sourceName)}</b>`:r.sourceType?`Found on the <b>${esc(sourceName)}</b>`:'Source recorded in Admin';
   const posted=j.posted?`, posted ${esc(niceDate(j.posted).replace(/ \d{4}$/,''))}`:'';
   const payDeadline=salary&&j.deadline?'Pay and deadline are stated in the advert.':salary?'Pay is stated. Deadline is not stated.':j.deadline?'Pay is not stated by the employer. Deadline is stated.':'Pay and deadline are not stated by the employer.';
-  const feeSummary=r.fee==='none_requested'?'No fee, BVN or OTP was requested.':r.fee==='requested_held'?'A fee, BVN, OTP or bank detail request was recorded.':'Fee, BVN and OTP position is not fully recorded.';
   const domainSummary=r.domainState==='match'?' The source domain matches the employer record.':r.domainState==='mismatch'?' The source differs from the official website recorded.':'';
-  const route=applyRoute(j); const summary=`<b>${esc(route.trustLabel)}.</b> ${found}${posted}. ${payDeadline} ${feeSummary}${domainSummary}${route.identityConfirmed?' Employer identity independently confirmed.':''}`;
+  const route=applyRoute(j); const summary=`<b>${esc(route.trustLabel)}.</b> ${found}${posted}. ${payDeadline}${domainSummary}${route.identityConfirmed?' Employer identity independently confirmed.':''}`;
   const gmail=/gmail/i.test(`${j.verificationNote||''} ${j.description||''}`);
   const warning=r.paused?'':gmail
-    ? 'Apply email is a Gmail address. Confirm the employer and interview venue before sending ID documents. Never pay a fee.'
+    ? 'Gmail apply address: confirm the employer and venue before sending ID. Applying is free; never send BVN or OTP.'
     : r.domainState==='mismatch'
-      ? 'Compare this source with the official employer website before applying. Never pay a fee or share BVN or OTP.'
+      ? 'This source differs from the official website recorded. Compare both before applying.'
       : r.domainState==='no_official'
-        ? 'No official employer website is recorded yet. Compare the apply route with this source before applying. Never pay a fee.'
-        : r.fee==='none_requested'
-          ? 'Never pay a fee, and never share BVN or OTP to apply. Report anyone asking in this employer name.'
-          : 'Never pay a fee, and never share BVN, OTP or bank details to apply.';
+        ? 'No official employer website is recorded yet. Compare the apply route with the source before applying.'
+        : 'Applying is free; never send BVN or OTP.';
   const domainDetail=r.domainState==='match'
     ? `Matches official website. Source and employer record use ${r.officialHost}.`
     : r.domainState==='mismatch'
       ? `Different from official website. ${j.domainMismatchReason||`Source is ${r.sourceHost||'not recorded'}; official website recorded is ${r.officialHost}. Reason not recorded on this older listing.`}`
       : 'No official employer website recorded yet. Compare the apply route with the source shown here before applying.';
   const feeDetail=r.fee==='none_requested'
-    ? 'Do not pay to apply. No fee, BVN, OTP or bank detail was requested on the source checked.'
+    ? 'Fee position: no fee, BVN, OTP or bank detail was requested on the source checked.'
     : r.fee==='requested_held'
-      ? 'Do not pay to apply. A fee, BVN, OTP or bank detail request was recorded for this route.'
-      : 'Do not pay to apply. The fee, BVN and OTP position was not fully recorded on this listing.';
+      ? 'Fee position: a fee, BVN, OTP or bank detail request was recorded for this route.'
+      : 'Fee position: not fully recorded on this listing.';
   const pause=r.pausedReason==='scam_warning'
     ? `<div class="receiptPause" role="alert"><b>Scam warning: do not apply.</b><span>${esc(r.warningNote||'WorkNaija paused this listing after a scam report.')}</span></div>`
     : r.pausedReason==='recheck'
@@ -139,7 +139,7 @@ function renderReceipt(j, expired) {
       <div><dt>Pay</dt><dd>${salary?esc(salary):'Not stated'}</dd></div>
       <div><dt>Deadline</dt><dd>${j.deadline?esc(niceDate(j.deadline)):'Not stated'}</dd></div>
     </dl>
-    ${warning?`<div class="receiptWarning"><span class="receiptWarnDot" aria-hidden="true"></span><span>${esc(warning)}</span></div>`:''}
+    ${warning?`<p class="receiptSafety"><span class="receiptWarnDot" aria-hidden="true"></span><span>${esc(warning)}</span></p>`:''}
     <details class="receiptDetails"><summary>Read check details <span class="receiptChevron" aria-hidden="true">▾</span></summary><div class="receiptFull"><span class="receiptFullLabel">What we checked</span><p class="receiptNote">${esc(j.verificationNote||'Verification note not recorded on this older listing.')}</p><p>${esc(domainDetail)}</p><p>${esc(feeDetail)}</p></div></details>
     <div class="receiptLinks"><a href="/employers/${encodeURIComponent(r.slug)}">Employer profile</a><a href="/scam-checker?job=${encodeURIComponent(j.slug||'') }#report">Report this listing</a></div>
   </section>`;
@@ -253,7 +253,6 @@ function render(j) {
         <button type="button" id="reportJob">Report scam</button>
       </div>
       <p id="jobActionMsg" class="jobActionMsg" role="status"></p>
-      <p class="safetyMini">Never pay an application fee. Never send BVN, OTP or bank details.</p>
     </aside>${renderReceipt(j,left!==null&&left<0)}</div>
   </section>
 
@@ -298,11 +297,11 @@ function render(j) {
       <section>
         <h2>About the role</h2>
         <p class="contentBasis">${j.contentBasis==='employer_wording'?'From the employer advert':j.contentBasis==='worknaija_summary'?'WorkNaija summary':'From the employer advert, summarised by WorkNaija where the advert was thin'}</p>
-        <p>${esc(j.description)}</p>
+        <p>${esc(cleanAbout(j.description))}</p>
       </section>
 
       <section>
-        <h2>Key responsibilities</h2>
+        <h2>Responsibilities</h2>
         ${list(j.responsibilities)}
       </section>
 
@@ -319,12 +318,12 @@ function render(j) {
 
       <section>
         <h2>Benefits</h2>
-        ${list(j.benefits)}
+        ${list(splitBenefits(j.benefits))}
       </section>
 
       <section class="howApply">
         <h2>How to apply</h2>
-        <p>${receiptData(j,false).paused?'Do not apply through this listing yet. WorkNaija paused the apply route while the source is rechecked.':route.type==='employer_email'?'Apply by email to '+esc(route.email)+(route.subject?' with the subject '+esc(route.subject):'')+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'. WorkNaija does not receive your application, and applying is free.':route.type==='third_party_listing'?'No direct employer route was recorded for this listing, so the button opens the original vacancy on '+esc(route.foundName||route.foundHost)+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'. Applying is free; never pay a fee.':(route.type==='official_portal'?'Apply on the official portal':'Apply on the employer site')+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'. WorkNaija does not receive your application, and applying is free.'}</p>
+        <p>${receiptData(j,false).paused?'Do not apply through this listing yet. WorkNaija paused the apply route while the source is rechecked.':route.type==='employer_email'?'Apply by email to '+esc(route.email)+(route.subject?' with the subject '+esc(route.subject):'')+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'. WorkNaija does not receive your application.':route.type==='third_party_listing'?'No direct employer route was recorded for this listing, so the button opens the original vacancy on '+esc(route.foundName||route.foundHost)+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'.':(route.type==='official_portal'?'Apply on the official portal':'Apply on the employer site')+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'. WorkNaija does not receive your application.'}</p>
         ${applyButton}
       </section>
     </article>
@@ -332,7 +331,7 @@ function render(j) {
     <aside class="jobSide">
       <section class="sideCard employerCard">
         <h2>About ${esc(j.company)}</h2>
-        <p>${esc(j.verificationNote||'Source and checked date are shown in the verification receipt.')}</p><p><a class="btn ghost" href="/employers/${encodeURIComponent(receiptData(j,false).slug)}">Employer profile</a></p>
+        <p>Source and checked date are shown on this listing. The employer profile shows pay stated and deadline behaviour across listings WorkNaija has checked.</p><p><a class="btn ghost" href="/employers/${encodeURIComponent(receiptData(j,false).slug)}">Employer profile</a></p>
         <p class="sideMeta">${esc(j.category)} · ${esc(j.location)}</p>
       </section>
 
@@ -351,10 +350,13 @@ function render(j) {
         <article class="job">
           <h3><a href="${detailUrl(x)}">${esc(x.title)}</a></h3>
           <div class="meta"><span class="jobPlace">${esc(x.location)}</span></div>
+          ${cardStatusLine(x)}
           <a class="btn" href="${detailUrl(x)}">View job →</a>
         </article>`).join('')}
     </div>
   </section>
+
+  <section class="jobDisclaimer" aria-label="Before you apply"><h2>Before you apply</h2><p>WorkNaija checked the source and date shown on this page. An employer can still change or close a vacancy, so confirm the route before sending personal documents. Applying is free. Never pay an application, training or recruitment fee, and never send BVN, OTP, bank details or ID copies before a proper written offer you have verified. <a href="/scam-checker?job=${encodeURIComponent(j.slug||'')}#report">Report this listing</a> if anyone asks.</p></section>
 
   <div class="mobileApplyBar">
     <div class="mobileApplyMeta"><b>${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) : 'Deadline not stated'}</b>${left===null?'':`<span>${left<0?'Deadline passed':left<=1?'Closing in 48 hours':esc(deadlineText)}</span>`}</div>
