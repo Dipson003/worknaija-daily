@@ -46,14 +46,15 @@ assert(html.includes('<li>Performance bonus</li>'), 'benefit 1');
 assert(html.includes('<li>Approved transport and errand expenses</li>'), 'benefit 2');
 assert(html.includes('<li>Opportunities to learn and grow</li>'), 'benefit 3');
 
-// Disclaimer: one compact receipt safety line, full note once after Similar jobs.
-assert.strictEqual((html.match(/class="receiptSafety"/g) || []).length, 1, 'one safety line');
+// Disclaimer: no receipt safety line on normal listings, full note once after Similar jobs.
+assert.strictEqual((html.match(/class="receiptSafety"/g) || []).length, 0, 'no receipt safety line');
+assert(!html.includes('Applying is free; never send BVN or OTP.'), 'no mid-page safety sentence');
 assert(!html.includes('safetyMini') && !html.includes('receiptWarning'), 'scattered warnings removed');
 assert.strictEqual((html.match(/class="jobDisclaimer"/g) || []).length, 1, 'one bottom disclaimer');
 assert(html.indexOf('jobDisclaimer') > html.indexOf('similarJobs'), 'disclaimer after similar jobs');
 assert(!/WorkNaija does not receive your application, and applying is free/.test(html), 'no free repetition in how to apply');
-// BVN warning appears only in receipt safety line + bottom disclaimer (+ fee fact in details).
-assert((html.match(/BVN/g) || []).length <= 3, 'BVN mentions decluttered: ' + (html.match(/BVN/g) || []).length);
+// BVN warning appears only in bottom disclaimer (+ fee fact in check details).
+assert((html.match(/BVN/g) || []).length <= 2, 'BVN mentions decluttered: ' + (html.match(/BVN/g) || []).length);
 
 // Similar card carries source status under location.
 assert(html.includes('cardStatus cardStatus-third'), 'similar card status');
@@ -76,7 +77,7 @@ assert(emp.includes('href="https://example.com/careers"'), 'careers href');
 
 // Client mirrors + smaller headings.
 const jobJs = fs.readFileSync(path.join(root, 'assets/job.js'), 'utf8');
-assert(!jobJs.includes('safetyMini') && jobJs.includes('jobDisclaimer') && jobJs.includes('cardStatusLine'));
+assert(!jobJs.includes('safetyMini') && !jobJs.includes('receiptSafety') && jobJs.includes('jobDisclaimer') && jobJs.includes('cardStatusLine'));
 assert(!jobJs.includes('What you will do') && !jobJs.includes('What you need'));
 const appJs = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
 assert(appJs.includes('cardStatusLine(j)'), 'homepage card status');

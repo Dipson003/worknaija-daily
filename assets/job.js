@@ -107,8 +107,7 @@ function renderReceipt(j, expired) {
   const domainSummary=r.domainState==='match'?' The source domain matches the employer record.':r.domainState==='mismatch'?' The source differs from the official website recorded.':'';
   const route=applyRoute(j); const summary=`<b>${esc(route.trustLabel)}.</b> ${found}${posted}. ${payDeadline}${domainSummary}${route.identityConfirmed?' Employer identity independently confirmed.':''}`;
   const gmail=/gmail/i.test(`${j.verificationNote||''} ${j.description||''}`);
-  const warning=r.paused?'':'Applying is free; never send BVN or OTP.';
-  const domainDetail=r.domainState==='match'
+   const domainDetail=r.domainState==='match'
     ? `Matches official website. Source and employer record use ${r.officialHost}.`
     : r.domainState==='mismatch'
       ? `Different from official website. ${j.domainMismatchReason||`Source is ${r.sourceHost||'not recorded'}; official website recorded is ${r.officialHost}. Reason not recorded on this older listing.`}`
@@ -133,8 +132,7 @@ function renderReceipt(j, expired) {
       <div><dt>Pay</dt><dd>${salary?esc(salary):'Not stated'}</dd></div>
       <div><dt>Deadline</dt><dd>${j.deadline?esc(niceDate(j.deadline)):'Not stated'}</dd></div>
     </dl>
-    ${warning?`<p class="receiptSafety"><span class="receiptWarnDot" aria-hidden="true"></span><span>${esc(warning)}</span></p>`:''}
-    <details class="receiptDetails"><summary>Read check details <span class="receiptChevron" aria-hidden="true">▾</span></summary><div class="receiptFull"><span class="receiptFullLabel">What we checked</span><p class="receiptNote">${esc(j.verificationNote||'Verification note not recorded on this older listing.')}</p><p>${esc(domainDetail)}</p>${gmail?'<p>Gmail apply address recorded. Confirm the employer and venue before sending ID.</p>':''}<p>${esc(feeDetail)}</p></div></details>
+       <details class="receiptDetails"><summary>Read check details <span class="receiptChevron" aria-hidden="true">▾</span></summary><div class="receiptFull"><span class="receiptFullLabel">What we checked</span><p class="receiptNote">${esc(j.verificationNote||'Verification note not recorded on this older listing.')}</p><p>${esc(domainDetail)}</p>${gmail?'<p>Gmail apply address recorded. Confirm the employer and venue before sending ID.</p>':''}<p>${esc(feeDetail)}</p></div></details>
     <div class="receiptLinks"><a href="/employers/${encodeURIComponent(r.slug)}">Employer profile</a><a href="/scam-checker?job=${encodeURIComponent(j.slug||'') }#report">Report this listing</a></div>
   </section>`;
 }
