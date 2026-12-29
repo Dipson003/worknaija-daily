@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/bundles/css-58739cd1d99aa9b3.css">
-<meta name="theme-color" content="#fff8f0"><meta property="og:image" content="https://worknaija-daily.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WorkNaija Daily: jobs in Nigeria checked on employer websites"><meta name="twitter:image" content="https://worknaija-daily.vercel.app/og.png"></head>
+<meta name="theme-color" content="#fff8f0"><meta property="og:image" content="https://worknaija-daily.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="WorkNaija Daily: jobs checked against their source. Pay and deadline shown."><meta name="twitter:image" content="https://worknaija-daily.vercel.app/og.png"></head>
 <body><a class="skipLink" href="#mainContent">Skip to content</a>
 <header class="top">
   <a class="brand" href="/"><span class="logo">W</span><span>WorkNaija <b>Daily</b></span></a>
@@ -192,7 +192,7 @@
             <label>Salary maximum (₦ / month)<input id="jf_salary_max" type="number" min="0" step="1" inputmode="numeric" placeholder="Leave blank if not stated"></label>
             <label>Salary text<input id="jf_salary_text" maxlength="180" placeholder="Exactly as stated, e.g. ₦250,000 to ₦350,000 monthly"></label>
             <label>Experience<input id="jf_experience" maxlength="220" placeholder="e.g. Minimum 3 years"></label>
-            <label>Experience level *<select id="jf_experience_level" required><option value="">Choose level</option><option value="entry">Entry level (0 to 2 years)</option><option value="mid">Mid level (about 3 to 4 years)</option><option value="senior">Senior (5 years or more)</option></select></label>
+            <label>Experience level *<select id="jf_experience_level" required><option value="">Choose level</option><option value="entry">Entry level (0 to 1 year)</option><option value="experienced-junior">Experienced junior (2 years)</option><option value="mid">Mid level (3 to 4 years)</option><option value="senior">Senior (5 years or more)</option></select></label>
             <label>Education<input id="jf_education" maxlength="220" placeholder="e.g. B.Sc Nursing"></label>
             <label>Licence gate<input id="jf_licence_gate" maxlength="220" placeholder="e.g. Valid NMCN licence required"></label>
             <label>Posted date<input id="jf_posted_at" type="date"></label>
@@ -204,8 +204,15 @@
             <label class="wide">Requirements (one per line)<textarea id="jf_requirements" rows="5"></textarea></label>
             <label class="wide">Qualifications (one per line)<textarea id="jf_qualifications" rows="4"></textarea></label>
             <label class="wide">Benefits (one per line)<textarea id="jf_benefits" rows="4"></textarea></label>
-            <label>Official apply URL *<input id="jf_apply_url" type="url" required placeholder="https://employer.example/careers/apply"></label>
+            <label>Apply route type *<select id="jf_apply_route_type"><option value="">Choose route type</option><option value="employer_email">Employer email (direct)</option><option value="employer_site">Employer site (direct)</option><option value="official_portal">Official recruitment portal</option><option value="third_party_listing">Third-party listing only</option><option value="none_found">No direct route found</option></select></label>
+            <label>Apply email<input id="jf_apply_email" type="email" placeholder="Direct employer email, if route is email"></label>
+            <label>Apply email subject<input id="jf_apply_subject" maxlength="180" placeholder="Exact subject the advert asks for"></label>
+            <label>Official apply URL<input id="jf_apply_url" type="url" placeholder="https://employer.example/careers/apply"></label>
+            <label>Found on URL<input id="jf_found_on_url" type="url" placeholder="Board or page where we found it, e.g. MyJobMag"></label>
             <label>Source URL<input id="jf_source_url" type="url" placeholder="Page where the vacancy was verified"></label>
+            <label>Content basis<select id="jf_content_basis"><option value="">Mixed / not recorded</option><option value="employer_wording">From the employer advert</option><option value="worknaija_summary">WorkNaija summary</option><option value="mixed">Mixed</option></select></label>
+            <label>Experience minimum years<input id="jf_experience_min_years" type="number" min="0" max="60" step="1" placeholder="Only if advert states it"></label>
+            <label>Experience maximum years<input id="jf_experience_max_years" type="number" min="0" max="60" step="1" placeholder="Only if advert states it"></label>
             <label>Source type *<select id="jf_source_type"><option value="">Choose source type</option><option value="employer_careers">Employer careers page</option><option value="employer_website">Employer website</option><option value="government_portal">Government portal</option><option value="job_board">Job board</option><option value="direct_employer_message">Direct employer message</option></select></label>
             <label>Fee, BVN and OTP position *<select id="jf_fee_position"><option value="">Choose position</option><option value="none_requested">None requested on source checked</option><option value="not_checked">Not checked</option><option value="requested_held">Requested, listing held</option></select></label>
             <label class="wide">Domain match<input id="jf_domain_match" readonly placeholder="Calculated from source URL and employer record"></label>
@@ -225,6 +232,8 @@
               <label class="checkline"><input id="jf_featured" type="checkbox"> Featured</label>
               <label class="checkline"><input id="jf_urgent" type="checkbox"> Urgent</label>
               <label class="checkline"><input id="jf_verified_employer" type="checkbox"> Verified employer</label>
+              <label class="checkline"><input id="jf_employer_website_confirmed" type="checkbox"> Employer website confirmed</label>
+              <label class="checkline"><input id="jf_identity_confirmed" type="checkbox"> Employer identity independently confirmed</label>
             </div>
           </div>
           <p class="muted">Salary, deadline and licence must match the official listing. If the employer did not state them, leave them blank and say so in the salary text. Never invent pay.</p>
@@ -443,7 +452,7 @@
   <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
-<script src="/assets/bundles/js-accb745bc1fa0456.js"></script>
+<script src="/assets/bundles/js-58c350dc0aef09e6.js"></script>
 
 </body>
 </html>
