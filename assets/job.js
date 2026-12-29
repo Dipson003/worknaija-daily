@@ -407,7 +407,7 @@ main.addEventListener('click', event => {
 
 function showJob(j) {
   render(j);
-  const key = j ? String(j.dbId || j.id) : '';
+  const key = j ? String(j.slug || j.dbId || j.id) : '';
   if (j && db && key !== viewedJobKey) {
     viewedJobKey = key;
     db.trackEvent('job_view', j, {});

@@ -1498,7 +1498,7 @@
         </div>
         <h4>Visitors per day (last 14 days, Africa/Lagos)</h4>
         <div class="visitorBars" role="img" aria-label="Daily visitors bar chart">${last14.map((d) => `<span title="${esc(d.day)}: ${esc(d.visitors)} visitors"><i style="height:${Math.max(4, Math.round((Number(d.visitors)||0)/maxV*100))}%"></i><small>${esc(String(d.day).slice(8))}</small></span>`).join("")}</div>
-        <p class="muted">Unique visits per day. Counting starts from the day page views switched on; earlier days are not backfilled.</p>
+        <p class="muted">Unique visits per day. Job views count once per job page load, apply clicks count each Apply tap with double taps merged, and server job pages are included from 29 Dec 2026. Earlier server job page activity was not recorded and is not backfilled.</p>
         <details><summary>Top pages, jobs and referrers (30 days)</summary>
         <h4>Top pages</h4>${barRows((sum.top_pages||[]).map((x) => [x.path, x.views]))}
         <h4>Top jobs</h4>${barRows((sum.top_jobs||[]).map((x) => [`${x.title} — ${x.company}`, x.views]))}

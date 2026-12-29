@@ -85,11 +85,12 @@
     });
   }
 
-  function restInsert(config, table, payload) {
+  function restInsert(config, table, payload, options) {
     return fetch(config.url + '/rest/v1/' + table, {
       method: 'POST',
       headers: headers(config, { 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      keepalive: Boolean(options && options.keepalive)
     }).then(function (res) {
       return parseBody(res).then(function (body) {
         if (!res.ok) throw restError(res.status, body);
@@ -248,7 +249,43 @@
 
   /* ---------- Analytics events (fire and forget) ---------- */
 
+  var analyticsSeen = {};
+  var analyticsLastApply = {};
+  var fallbackSessionId = null;
+
+  function analyticsOptedOut() {
+    try { return localStorage.getItem('worknaijaAnalyticsOptOut') === '1'; }
+    catch (e) { return false; }
+  }
+
+  function analyticsSessionId() {
+    try {
+      var sessionId = sessionStorage.getItem('worknaijaSessionId');
+      if (!sessionId) { sessionId = uuid(); sessionStorage.setItem('worknaijaSessionId', sessionId); }
+      return sessionId;
+    } catch (e) {
+      if (!fallbackSessionId) fallbackSessionId = uuid();
+      return fallbackSessionId;
+    }
+  }
+
   function trackEvent(eventType, job, metadata) {
+    if (analyticsOptedOut() || /^\/admin/.test(location.pathname)) return Promise.resolve(false);
+    var allowed = {page_view:1,job_view:1,apply_click:1,search:1,category_view:1,share_click:1,save_job:1,cv_request_started:1,cv_request_submitted:1,employer_lead:1,post_job_started:1,post_job_submitted:1,report_submitted:1};
+    var typeMap = {cv_request:'cv_request_submitted', employer_submission:'post_job_submitted', scam_report:'report_submitted'};
+    var type = allowed[eventType] ? eventType : typeMap[eventType];
+    if (!type) return Promise.resolve(false);
+    var jobKey = job ? String(job.slug || job.dbId || job.id || job.title || '') : '';
+    if (type === 'page_view' || type === 'job_view') {
+      var seenKey = type + ':' + (type === 'page_view' ? location.pathname : jobKey);
+      if (analyticsSeen[seenKey]) return Promise.resolve(false);
+      analyticsSeen[seenKey] = 1;
+    }
+    if (type === 'apply_click') {
+      var now = Date.now();
+      if (analyticsLastApply[jobKey] && now - analyticsLastApply[jobKey] < 1500) return Promise.resolve(false);
+      analyticsLastApply[jobKey] = now;
+    }
     return getConfig().then(function (config) {
       if (!config.configured) return false;
       var meta = Object.assign({
@@ -259,23 +296,34 @@
         slug: job ? job.slug : undefined
       }, metadata || {});
       Object.keys(meta).forEach(function (k) { if (meta[k] === undefined) delete meta[k]; });
-      var allowed = {page_view:1,job_view:1,apply_click:1,search:1,category_view:1,share_click:1,save_job:1,cv_request_started:1,cv_request_submitted:1,employer_lead:1,post_job_started:1,post_job_submitted:1,report_submitted:1};
-      var typeMap = {cv_request:'cv_request_submitted', employer_submission:'post_job_submitted', scam_report:'report_submitted'};
-      var type = allowed[eventType] ? eventType : typeMap[eventType];
-      if (!type) return false;
-      var sessionId = sessionStorage.getItem('worknaijaSessionId');
-      if (!sessionId) { sessionId = uuid(); sessionStorage.setItem('worknaijaSessionId', sessionId); }
-      var payload = { event_type: type, job_id: job && job.dbId ? job.dbId : null, session_id: sessionId, path: location.pathname.slice(0,512), referrer: document.referrer ? document.referrer.slice(0,512) : null, metadata: meta };
-      return restInsert(config, 'events', payload)
+      var payload = { event_type: type, job_id: job && job.dbId ? job.dbId : null, session_id: analyticsSessionId(), path: location.pathname.slice(0,512), referrer: document.referrer ? document.referrer.slice(0,512) : null, metadata: meta };
+      return restInsert(config, 'events', payload, { keepalive: true })
         .then(function () { return true; })
         .catch(function () { return false; });
     }).catch(function () { return false; });
   }
 
-  // One page_view per public page load (skip Admin, honour owner opt-out).
+  // One page_view per public page load. Server-rendered job pages carry
+  // data-analytics-job attributes so job_view and apply_click are counted
+  // on the shared /jobs/<slug> route as well as the older /job page.
   try {
-    if (!/^\/admin/.test(location.pathname) && localStorage.getItem('worknaijaAnalyticsOptOut') !== '1') {
-      trackEvent('page_view', null, {});
+    trackEvent('page_view', null, {});
+    var analyticsJobEl = document.querySelector('[data-analytics-job]');
+    if (analyticsJobEl) {
+      var analyticsJob = {
+        dbId: analyticsJobEl.getAttribute('data-job-id') || null,
+        id: analyticsJobEl.getAttribute('data-job-id') || null,
+        slug: analyticsJobEl.getAttribute('data-job-slug') || '',
+        title: analyticsJobEl.getAttribute('data-job-title') || '',
+        company: analyticsJobEl.getAttribute('data-job-company') || '',
+        applyUrl: analyticsJobEl.getAttribute('data-apply-url') || ''
+      };
+      if (!isUuid(analyticsJob.dbId)) analyticsJob.dbId = null;
+      trackEvent('job_view', analyticsJob, {});
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('.applyLink') : null;
+        if (link) trackEvent('apply_click', analyticsJob, { apply_url: link.href || analyticsJob.applyUrl });
+      });
     }
   } catch (e) { /* analytics never blocks the page */ }
 
