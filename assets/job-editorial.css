@@ -249,27 +249,41 @@ body.jobPage{background:#faf8f4}
  .jobFacts .factPay dd{font-size:18px}
 }
 
-/* Verification receipt, approved 29 Dec 2026. Job detail only. */
+/* Verification receipt, compact display approved 29 Dec 2026. Job detail only. */
 .jobRail{display:grid;gap:16px;align-content:start;min-width:0}
 .jobRail .applyCard{position:static}
-.verificationReceipt{border:1.5px dashed #d9b77c;background:#fffaf0;color:#10233b;border-radius:18px;padding:18px;min-width:0}
-.receiptHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px dashed #d9b77c;padding-bottom:13px}
-.receiptEyebrow{margin:0;color:#9a5b13;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
-.receiptHead h2{font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.1;margin:4px 0 0;color:#10233b}
-.receiptStamp{border:1.5px solid #9a5b13;color:#7c4a12;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+.verificationReceipt{box-sizing:border-box;width:100%;max-width:100%;border:1px dashed #d9b77c;background:#fffdf8;color:#10233b;border-radius:16px;padding:14px 16px 12px;min-width:0;overflow:hidden}
+.receiptTop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;padding-bottom:10px;border-bottom:1px solid #f0e3cb}
+.receiptStamp{border:1.5px solid #d9b77c;color:#9a5b13;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:900;letter-spacing:.12em;line-height:1.35;white-space:nowrap}
 .receiptStampOk{border-color:#047857;color:#047857}
 .receiptStampWarn{border-color:#be123c;color:#9f1239;background:#fff1f2}
-.receiptRows{margin:4px 0}
-.receiptRows>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0e3cb}
-.receiptRows dt{color:#667085;font-size:13px;font-weight:700}
-.receiptRows dd{margin:0;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
-.receiptRows dd small{display:block;color:#667085;font-size:13px;font-weight:500;margin-top:2px}
+.receiptChecked{color:#526174;font-size:12.5px;font-weight:650;white-space:nowrap}
+.receiptSummary{font-size:14.5px;line-height:1.5;margin:11px 0 4px;overflow-wrap:break-word}
+.receiptSummary b{font-weight:800}
+.receiptRows{margin:6px 0 2px}
+.receiptRows>div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid #f7efe0}
+.receiptRows>div:last-child{border-bottom:0}
+.receiptRows dt{color:#667085;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.receiptRows dd{margin:0;text-align:right;font-size:14px;font-weight:700;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.receiptRows dd small{display:block;color:#526174;font-size:12.5px;font-weight:500;margin-top:1px;overflow-wrap:anywhere}
 .receiptRows a{color:#10233b;text-decoration:underline;text-underline-offset:3px}
-.receiptOk{color:#047857}.receiptWarnText{color:#9f1239}
-.receiptNote{font-weight:550!important}
-.receiptWarning,.receiptPause{background:#fff1f2;border:1px solid #fecdd3;color:#881337;border-radius:14px;padding:12px 13px;line-height:1.5;font-size:14px;margin-top:13px}
-.receiptPause{display:grid;gap:3px}
-.receiptLinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
-.receiptLinks a{color:#10233b;font-weight:850;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:900px){.jobRail{width:100%}.verificationReceipt{padding:16px}}
-@media(max-width:480px){.receiptRows>div{grid-template-columns:104px minmax(0,1fr)}.receiptHead h2{font-size:23px}.receiptStamp{font-size:10px;padding:4px 7px}}
+.receiptWarning{display:flex;gap:8px;align-items:flex-start;background:#fff3df;border-radius:10px;color:#5f3b08;padding:9px 11px;line-height:1.45;font-size:13px;margin:10px 0 4px}
+.receiptWarnDot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#9a5b13;margin-top:6px}
+.receiptPause{display:grid;gap:3px;background:#fff1f2;border:1px solid #fecdd3;color:#881337;border-radius:10px;padding:10px 11px;line-height:1.45;font-size:13.5px;margin-top:10px;overflow-wrap:anywhere}
+.receiptDetails{margin-top:4px}
+.receiptDetails summary{cursor:pointer;list-style:none;min-height:44px;font-size:13.5px;font-weight:800;color:#10233b;padding:9px 0 7px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.receiptDetails summary::-webkit-details-marker{display:none}
+.receiptDetails summary:focus-visible,.receiptLinks a:focus-visible,.receiptRows a:focus-visible{outline:3px solid #f2b84b;outline-offset:3px;border-radius:4px}
+.receiptChevron{color:#9a5b13;font-size:15px;transition:transform .15s}
+.receiptDetails[open] .receiptChevron{transform:rotate(180deg)}
+.receiptFull{font-size:13.5px;line-height:1.6;color:#344054;padding:2px 0 8px;border-top:1px solid #f0e3cb;overflow-wrap:anywhere}
+.receiptFullLabel{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#667085;margin:10px 0 4px}
+.receiptFull p{margin:0 0 8px}
+.receiptFull p:last-child{margin-bottom:0}
+.receiptNote{overflow-wrap:anywhere;word-break:break-word}
+.receiptLinks{display:flex;flex-wrap:wrap;gap:8px 16px;padding-top:9px;border-top:1px solid #f0e3cb;font-size:13.5px}
+.receiptLinks a{color:#10233b;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+@media(max-width:1023px){.jobRail{width:100%}.verificationReceipt{max-width:720px}}
+@media(max-width:640px){.verificationReceipt{padding:13px 14px 11px;border-radius:15px}.receiptSummary{font-size:14px}.receiptRows>div{grid-template-columns:68px minmax(0,1fr);gap:10px}}
+@media(max-width:360px){.verificationReceipt{padding:12px}.receiptTop{gap:6px}.receiptStamp{font-size:10px;letter-spacing:.08em}.receiptChecked{font-size:12px}.receiptRows>div{grid-template-columns:62px minmax(0,1fr);gap:8px}.receiptRows dd{font-size:13.5px}.receiptLinks{gap:6px 12px}}
+@media(prefers-reduced-motion:reduce){.receiptChevron{transition:none}}

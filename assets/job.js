@@ -58,41 +58,55 @@ function receiptData(j, expired) {
   const officialSource=['employer_careers','employer_website','government_portal'].includes(sourceType);
   const stamp=pausedReason==='scam_warning'?'SCAM WARNING':pausedReason?'DO NOT APPLY YET':expired?'DEADLINE PASSED':domainState==='match'&&officialSource&&fee==='none_requested'?'SOURCE CHECKED':'SOURCE RECORDED';
   const slug=employer.slug||String(j.company||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-  return {sourceUrl,sourceHost,sourceLabel:labels[sourceType]||'Source recorded in Admin',domainState,officialHost:match||official[0]||'',fee,paused:Boolean(pausedReason),pausedReason,stamp,slug,warningNote:employer.warningNote||''};
+  return {sourceUrl,sourceHost,sourceType,sourceLabel:labels[sourceType]||'Source recorded in Admin',domainState,officialHost:match||official[0]||'',fee,paused:Boolean(pausedReason),pausedReason,stamp,slug,warningNote:employer.warningNote||''};
 }
 function renderReceipt(j, expired) {
   const r=receiptData(j,expired);
-  const domain=r.domainState==='match'
-    ? `<span class="receiptOk">Matches official website</span><small>Source and employer record use ${esc(r.officialHost)}</small>`
+  const salary=statedSalary(j);
+  const sourceName=r.sourceHost==='myjobmag.com'?'MyJobMag':r.sourceHost==='hotnigerianjobs.com'?'HotNigerianJobs':r.sourceHost==='jobzilla.ng'?'Jobzilla':r.sourceLabel.replace(/ listing$/,'').toLowerCase();
+  const found=r.sourceType==='job_board'?`Found on <b>${esc(sourceName)}</b>`:r.sourceType?`Found on the <b>${esc(sourceName)}</b>`:'Source recorded in Admin';
+  const posted=j.posted?`, posted ${esc(niceDate(j.posted).replace(/ \d{4}$/,''))}`:'';
+  const payDeadline=salary&&j.deadline?'Pay and deadline are stated in the advert.':salary?'Pay is stated. Deadline is not stated.':j.deadline?'Pay is not stated by the employer. Deadline is stated.':'Pay and deadline are not stated by the employer.';
+  const feeSummary=r.fee==='none_requested'?'No fee, BVN or OTP was requested.':r.fee==='requested_held'?'A fee, BVN, OTP or bank detail request was recorded.':'Fee, BVN and OTP position is not fully recorded.';
+  const domainSummary=r.domainState==='match'?' The source domain matches the employer record.':r.domainState==='mismatch'?' The source differs from the official website recorded.':'';
+  const summary=`${found}${posted}. ${payDeadline} ${feeSummary}${domainSummary}`;
+  const gmail=/gmail/i.test(`${j.verificationNote||''} ${j.description||''}`);
+  const warning=r.paused?'':gmail
+    ? 'Apply email is a Gmail address. Confirm the employer and interview venue before sending ID documents. Never pay a fee.'
     : r.domainState==='mismatch'
-      ? `<span class="receiptWarnText">Different from official website</span><small>${esc(j.domainMismatchReason||`Source is ${r.sourceHost||'not recorded'}; official website recorded is ${r.officialHost}. Reason not recorded on this older listing. Compare both before applying.`)}</small>`
-      : '<span>No official employer website recorded yet</span><small>Compare the apply route with the source shown here before applying.</small>';
-  const feeText=r.fee==='none_requested'
-    ? 'No fee, BVN, OTP or bank detail was requested on the source checked. If anyone asks in this employer name, stop and report the listing.'
+      ? 'Compare this source with the official employer website before applying. Never pay a fee or share BVN or OTP.'
+      : r.domainState==='no_official'
+        ? 'No official employer website is recorded yet. Compare the apply route with this source before applying. Never pay a fee.'
+        : r.fee==='none_requested'
+          ? 'Never pay a fee, and never share BVN or OTP to apply. Report anyone asking in this employer name.'
+          : 'Never pay a fee, and never share BVN, OTP or bank details to apply.';
+  const domainDetail=r.domainState==='match'
+    ? `Matches official website. Source and employer record use ${r.officialHost}.`
+    : r.domainState==='mismatch'
+      ? `Different from official website. ${j.domainMismatchReason||`Source is ${r.sourceHost||'not recorded'}; official website recorded is ${r.officialHost}. Reason not recorded on this older listing.`}`
+      : 'No official employer website recorded yet. Compare the apply route with the source shown here before applying.';
+  const feeDetail=r.fee==='none_requested'
+    ? 'Do not pay to apply. No fee, BVN, OTP or bank detail was requested on the source checked.'
     : r.fee==='requested_held'
-      ? 'A fee, BVN, OTP or bank detail request was recorded for this route. Do not apply or send anything. Report anyone using this employer name to ask for it.'
-      : r.fee==='not_checked'
-        ? 'WorkNaija has not recorded a fee, BVN and OTP check for this source yet. Never pay to apply or send BVN, OTP or bank details.'
-        : 'The fee, BVN and OTP position was not recorded on this older listing. Never pay to apply or send BVN, OTP or bank details.';
+      ? 'Do not pay to apply. A fee, BVN, OTP or bank detail request was recorded for this route.'
+      : 'Do not pay to apply. The fee, BVN and OTP position was not fully recorded on this listing.';
   const pause=r.pausedReason==='scam_warning'
     ? `<div class="receiptPause" role="alert"><b>Scam warning: do not apply.</b><span>${esc(r.warningNote||'WorkNaija paused this listing after a scam report.')}</span></div>`
     : r.pausedReason==='recheck'
       ? `<div class="receiptPause" role="alert"><b>Under recheck: do not apply yet.</b><span>${esc(r.warningNote||'WorkNaija is rechecking the official route for this employer.')}</span></div>`
       : r.pausedReason==='fee_requested'
         ? '<div class="receiptPause" role="alert"><b>Listing held: do not apply.</b><span>A fee, BVN, OTP or bank detail request was recorded.</span></div>' : '';
-  const salary=statedSalary(j);
   return `<section class="verificationReceipt" aria-label="Verification receipt">
-    <div class="receiptHead"><div><p class="receiptEyebrow">WorkNaija checked</p><h2>Verification receipt</h2></div><span class="receiptStamp${r.stamp==='SOURCE CHECKED'?' receiptStampOk':r.paused?' receiptStampWarn':''}">${esc(r.stamp)}</span></div>
+    <div class="receiptTop"><span class="receiptStamp${r.stamp==='SOURCE CHECKED'?' receiptStampOk':r.paused?' receiptStampWarn':''}">${esc(r.stamp)}</span><span class="receiptChecked">${j.verifiedDate?'Checked '+esc(niceDate(j.verifiedDate)):'Checked date not recorded'}</span></div>
     ${pause}
+    <p class="receiptSummary">${summary}</p>
     <dl class="receiptRows">
-      <div><dt>Source found</dt><dd>${esc(r.sourceLabel)}<small>${r.sourceUrl?`<a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.sourceHost||'Open source')} ↗</a>`:'Source not recorded'}</small></dd></div>
-      <div><dt>Domain match</dt><dd>${domain}</dd></div>
-      <div><dt>Checked</dt><dd>${j.verifiedDate?esc(niceDate(j.verifiedDate)):'Not recorded'}</dd></div>
-      <div><dt>Salary</dt><dd>${salary?`Stated by employer<small>${esc(salary)}</small>`:'Not stated by employer'}</dd></div>
+      <div><dt>Source</dt><dd>${esc(r.sourceLabel)}<small>${r.sourceUrl?`<a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.sourceHost||'Open source')} ↗</a>`:'Source not recorded'}</small></dd></div>
+      <div><dt>Pay</dt><dd>${salary?esc(salary):'Not stated'}</dd></div>
       <div><dt>Deadline</dt><dd>${j.deadline?esc(niceDate(j.deadline)):'Not stated'}</dd></div>
-      <div><dt>What we checked</dt><dd class="receiptNote">${esc(j.verificationNote||'Verification note not recorded on this older listing.')}</dd></div>
     </dl>
-    <div class="receiptWarning"><b>Do not pay to apply.</b> ${esc(feeText)}</div>
+    ${warning?`<div class="receiptWarning"><span class="receiptWarnDot" aria-hidden="true"></span><span>${esc(warning)}</span></div>`:''}
+    <details class="receiptDetails"><summary>Read check details <span class="receiptChevron" aria-hidden="true">▾</span></summary><div class="receiptFull"><span class="receiptFullLabel">What we checked</span><p class="receiptNote">${esc(j.verificationNote||'Verification note not recorded on this older listing.')}</p><p>${esc(domainDetail)}</p><p>${esc(feeDetail)}</p></div></details>
     <div class="receiptLinks"><a href="/employers/${encodeURIComponent(r.slug)}">Employer profile</a><a href="/scam-checker?job=${encodeURIComponent(j.slug||'') }#report">Report this listing</a></div>
   </section>`;
 }

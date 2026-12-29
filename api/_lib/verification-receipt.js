@@ -115,6 +115,7 @@ function buildReceipt(job, employer, options = {}) {
     officialHost: domain.officialHost,
     mismatchReason: job.domainMismatchReason || job.domain_mismatch_reason || '',
     checkedDate: job.verifiedDate || job.verified_at || '',
+    postedDate: job.posted || job.posted_at || '',
     salaryStated: payStated(job),
     salaryDisplay: job.salaryDisplay || job.salary_display || job.salary_text || 'Salary not stated',
     deadline: job.deadline || '',
