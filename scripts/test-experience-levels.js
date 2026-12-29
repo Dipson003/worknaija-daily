@@ -8,7 +8,9 @@ const { renderFindJobs, renderJob } = require('../api/_lib/seo');
 // Stored Admin classification always wins over the fallback.
 assert.strictEqual(level.classify({ title: 'HR Intern', experience_level: 'senior' }), 'senior');
 assert.strictEqual(level.classify({ title: 'Head of Finance', experienceLevel: 'entry' }), 'entry');
-// Definitions: Entry 0-2, Mid about 3-4, Senior 5+ / senior responsibility.
+// Definitions: Entry 0-1, Experienced junior 2, Mid 3-4, Senior 5+.
+assert.strictEqual(level.classify({ title: 'Cleaner', experience: '2 to 3 years cleaner experience', experienceLevel: 'entry' }), 'experienced-junior', 'stored Entry raised by stated 2-year minimum');
+assert.strictEqual(level.label('experienced-junior'), 'Experienced junior');
 assert.strictEqual(level.classify({ title: 'HR Intern', experience: 'Not stated' }), 'entry');
 assert.strictEqual(level.classify({ title: 'Teacher', requirements: ['Minimum three years teaching'] }), 'mid');
 assert.strictEqual(level.classify({ title: 'Programme Manager', experience: 'Project management' }), 'mid');
@@ -30,9 +32,9 @@ const queue = fs.existsSync(queuePath) ? JSON.parse(fs.readFileSync(queuePath, '
 const all = [...window.WORKNAIJA_JOBS, ...queue];
 if (queue.length === 10) {
   assert.strictEqual(all.length, 57, '57 jobs classified');
-  const counts = { entry: 0, mid: 0, senior: 0 };
+  const counts = { entry: 0, 'experienced-junior': 0, mid: 0, senior: 0 };
   all.forEach(j => { counts[level.classify(j)] += 1; });
-  assert.deepStrictEqual(counts, { entry: 20, mid: 18, senior: 19 }, 'audited 57 split');
+  assert.deepStrictEqual(counts, { entry: 13, 'experienced-junior': 7, mid: 18, senior: 19 }, 'audited 57 split with Experienced junior');
 }
 const sql = fs.readFileSync(path.join(root, 'supabase/010_experience_level.sql'), 'utf8');
 assert(sql.includes('experience_level') && sql.includes("('HR Intern', 'Arla Foods Nigeria', 'entry')"), 'SQL backfill');
@@ -69,14 +71,14 @@ const macariosDetail = renderJob({ ...jobs[0], slug: 'logistics-manager-macarios
 assert(macariosDetail.includes('<dt>Level</dt><dd>Mid level</dd>'), 'Macarios detail shows Mid level');
 assert(macariosDetail.includes('<dt>Experience</dt><dd>1 to 3 years</dd>'), 'Macarios detail shows 1 to 3 years');
 const roadmap = fs.readFileSync(path.join(root, 'assets/roadmap.js'), 'utf8');
-assert(roadmap.includes("['entry','mid','senior'].includes(x)"), 'exact level filter');
+assert(roadmap.includes("['entry','experienced-junior','mid','senior'].includes(x)"), 'exact level filter');
 
 // Homepage All levels pill: third visible filter (salary pill is hidden),
 // live counts, green selection, synced both ways with the All filters sheet.
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const order = ['categoryFilter', 'typeFilter', 'levelFilter', 'salaryFilter', 'licenceFilter'].map(id => home.indexOf('id="' + id + '"'));
 assert(order.every((v, i) => v > -1 && (i === 0 || v > order[i - 1])), 'homepage level pill third, before licence');
-assert(home.includes('<option value="">All levels</option>') && home.includes('value="Entry level"') && home.includes('value="Mid level"') && home.includes('value="Senior"'), 'homepage level options');
+assert(home.includes('<option value="">All levels</option>') && home.includes('value="Entry level"') && home.includes('value="Experienced junior"') && home.includes('value="Mid level"') && home.includes('value="Senior"'), 'homepage level options');
 const adv = fs.readFileSync(path.join(root, 'assets/advanced-ui.js'), 'utf8');
 assert(adv.includes('WN_REFRESH_LEVEL_COUNTS') && adv.includes("window.WN_FILTERS.experience=levelEl.value"), 'pill counts and state wiring');
 assert(adv.includes('syncLevelPill();\n if(!chipRow)return;'), 'sheet and chip changes sync pill');
@@ -86,4 +88,4 @@ const chipsCss = fs.readFileSync(path.join(root, 'assets/filter-chips-compact.cs
 assert(chipsCss.includes('select.levelActive'), 'green selected pill');
 assert(!home.includes('rmLevel'), 'no level pill on homepage cards');
 
-console.log('Experience level tests passed: Entry/Mid/Senior, 57 audit, filter counts, pills, detail, Admin');
+console.log('Experience level tests passed: Entry/Experienced junior/Mid/Senior, 57 audit, filter counts, pills, detail, Admin');

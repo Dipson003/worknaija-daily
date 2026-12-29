@@ -784,9 +784,9 @@
     const host = receiptHost(sourceUrl);
     if (!host) return "";
     if (/(^|\.)gov(\.ng)?$|(^|\.)mil\.ng$/.test(host)) return "government_portal";
-    const boards = ["myjobmag.com", "hotnigerianjobs.com", "jobzilla.ng", "linkedin.com", "indeed.com", "glassdoor.com", "jobberman.com", "careers24.com", "ngcareers.com", "findajobinafrica.com", "reliefweb.int", "unjobs.org", "devex.com", "idealist.org"];
+    const boards = ["myjobmag.com", "hotnigerianjobs.com", "jobzilla.ng", "linkedin.com", "indeed.com", "glassdoor.com", "jobberman.com", "careers24.com", "ngcareers.com", "findajobinafrica.com", "reliefweb.int", "unjobs.org", "devex.com", "idealist.org", "hembarecruiter.com", "myngojobs.com", "entrylevel.ng"];
     if (boards.some((item) => receiptSameDomain(host, item))) return "job_board";
-    const ats = ["workable.com", "greenhouse.io", "lever.co", "ashbyhq.com", "smartrecruiters.com", "bamboohr.com", "zohorecruit.com", "recruitee.com", "breezy.hr", "workdayjobs.com"];
+    const ats = ["workable.com", "greenhouse.io", "lever.co", "ashbyhq.com", "smartrecruiters.com", "bamboohr.com", "zohorecruit.com", "recruitee.com", "breezy.hr", "workdayjobs.com", "avature.net", "flair.hr", "applytojob.com", "simplicant.com", "pageuppeople.com", "icims.com", "jobvite.com", "teamtailor.com"];
     if (ats.some((item) => receiptSameDomain(host, item))) return "employer_careers";
     if (receiptDomainState(sourceUrl, employer).state === "match") {
       let path = ""; try { path = new URL(sourceUrl).pathname.toLowerCase(); } catch (e) {}
@@ -843,7 +843,14 @@
     set("#jf_requirements", linesToText(job?.requirements));
     set("#jf_qualifications", linesToText(job?.qualifications));
     set("#jf_benefits", linesToText(job?.benefits));
+    set("#jf_apply_route_type", job?.apply_route_type);
+    set("#jf_apply_email", job?.apply_email);
+    set("#jf_apply_subject", job?.apply_subject);
     set("#jf_apply_url", job?.apply_url);
+    set("#jf_found_on_url", job?.found_on_url);
+    set("#jf_content_basis", job?.content_basis);
+    set("#jf_experience_min_years", job?.experience_min_years);
+    set("#jf_experience_max_years", job?.experience_max_years);
     set("#jf_source_url", job?.source_url);
     const linkedEmployer = state.employers.find((row) => row.id === job?.employer_id);
     set("#jf_source_type", job?.source_type || inferReceiptSourceType(job?.source_url || job?.apply_url, linkedEmployer));
@@ -854,6 +861,8 @@
     $("#jf_featured").checked = Boolean(job?.featured);
     $("#jf_urgent").checked = Boolean(job?.urgent);
     $("#jf_verified_employer").checked = Boolean(job?.verified_employer);
+    $("#jf_employer_website_confirmed").checked = Boolean(job?.employer_website_confirmed);
+    $("#jf_identity_confirmed").checked = Boolean(job?.identity_confirmed);
     const statusSelect = $("#jf_status");
     const allowed = allowedJobStatuses(job);
     [...statusSelect.options].forEach((option) => { option.disabled = !allowed.includes(option.value); });
@@ -894,7 +903,16 @@
       experience: value("#jf_experience") || null,
       experience_level: value("#jf_experience_level") || null,
       education: value("#jf_education") || null,
-      apply_url: value("#jf_apply_url"),
+      apply_route_type: value("#jf_apply_route_type") || null,
+      apply_email: value("#jf_apply_email") || null,
+      apply_subject: value("#jf_apply_subject") || null,
+      apply_url: value("#jf_apply_url") || (value("#jf_apply_email") ? "mailto:" + value("#jf_apply_email") : ""),
+      found_on_url: value("#jf_found_on_url") || null,
+      content_basis: value("#jf_content_basis") || null,
+      experience_min_years: numberOrNull("#jf_experience_min_years"),
+      experience_max_years: numberOrNull("#jf_experience_max_years"),
+      employer_website_confirmed: $("#jf_employer_website_confirmed").checked,
+      identity_confirmed: $("#jf_identity_confirmed").checked,
       source_url: value("#jf_source_url") || null,
       source_type: value("#jf_source_type") || null,
       domain_mismatch_reason: value("#jf_domain_mismatch_reason") || null,
@@ -909,7 +927,7 @@
       status: statusOverride || $("#jf_status").value
     };
     if (!payload.title || !payload.company || !payload.location || !payload.category_id) throw new Error("Title, company, location and category are required.");
-    if (!["entry", "mid", "senior"].includes(payload.experience_level)) throw new Error("Choose an experience level: Entry, Mid level or Senior.");
+    if (!["entry", "experienced-junior", "mid", "senior"].includes(payload.experience_level)) throw new Error("Choose an experience level: Entry, Experienced junior, Mid level or Senior.");
     if (!payload.description) throw new Error("Description is required. Paste the real role description from the official listing.");
     if (["pending_review", "approved", "published"].includes(payload.status)) {
       const missing = [];
@@ -919,6 +937,15 @@
         if (!payload.verification_note) missing.push("a verification note saying what was actually checked");
         if (!payload.source_type) missing.push("the source type for the verification receipt");
         if (!payload.fee_position) missing.push("the fee, BVN and OTP position");
+        if (!payload.apply_route_type) missing.push("the apply route type (employer email, employer site, official portal or third-party listing)");
+        if (payload.apply_route_type === "employer_email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.apply_email || "")) missing.push("a valid direct employer apply email");
+        if (payload.apply_route_type === "third_party_listing") {
+          const buriedEmail = (payload.description.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || []).find((e) => !/worknaija|adeyemildpp|example\./i.test(e));
+          if (buriedEmail) throw new Error(`Direct employer email ${buriedEmail} is in the description. Promote it: set Apply route type to Employer email and put it in Apply email, keeping the board link as Found on URL. Do not send applicants to a third-party board when the employer route is known.`);
+        }
+        if (payload.apply_route_type === "employer_site" && /myjobmag\.com|hotnigerianjobs\.com|jobzilla\.ng|linkedin\.com|hembarecruiter\.com|myngojobs\.com|entrylevel\.ng/i.test(payload.apply_url || "")) {
+          throw new Error("Apply URL is a third-party board, so it cannot be labelled Employer site. Use Employer email if a direct email exists, otherwise Third-party listing.");
+        }
         if (payload.fee_position === "requested_held") {
           throw new Error("This listing is held because a fee, BVN, OTP or bank detail request was recorded. It cannot be approved or published as normal.");
         }
@@ -944,7 +971,7 @@
         throw new Error("Remove placeholder text and enter the actual responsibilities, requirements, qualifications and benefits from the official advert.");
       }
     }
-    if (!safeUrl(payload.apply_url)) throw new Error("Official apply URL must be a valid http or https link.");
+    if (!/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(payload.apply_url) && !safeUrl(payload.apply_url)) throw new Error("Apply URL must be a valid http or https link, or use the Apply email field.");
     if (payload.source_url && !safeUrl(payload.source_url)) throw new Error("Source URL must be a valid http or https link.");
     if (payload.salary_min != null && payload.salary_max != null && payload.salary_max < payload.salary_min) {
       throw new Error("Salary maximum cannot be lower than salary minimum.");
@@ -965,8 +992,12 @@
     const payload = readJobForm(statusOverride);
     if (isOwnerAdmin() && ["approved", "published"].includes(payload.status)) payload.approved_by = profile.id;
     let saved;
+    const writeJob = async (body) => id
+      ? writeRow("jobs", "PATCH", `?id=eq.${encodeURIComponent(id)}`, body)
+      : writeRow("jobs", "POST", "", body);
+    try {
     if (id) {
-      saved = await writeRow("jobs", "PATCH", `?id=eq.${encodeURIComponent(id)}`, payload);
+      saved = await writeJob(payload);
       await audit(payload.status === "pending_review" && existing?.status === "draft" ? "job_submitted" : "job_updated",
         "job", id, `${payload.title} at ${payload.company} (${payload.status})`);
     } else {
@@ -976,6 +1007,15 @@
       saved = await writeRow("jobs", "POST", "", payload);
       await audit(payload.status === "pending_review" ? "job_submitted" : "job_created",
         "job", saved?.id || "", `${payload.title} at ${payload.company} (${payload.status})`);
+    }
+    } catch (error) {
+      if (!/apply_route_type|apply_email|apply_subject|found_on_url|content_basis|experience_min_years|experience_max_years|employer_website_confirmed|identity_confirmed|experience_level|column|constraint/i.test(error.message || "")) throw error;
+      const legacy = { ...payload };
+      ["apply_route_type","apply_email","apply_subject","found_on_url","content_basis","experience_min_years","experience_max_years","employer_website_confirmed","identity_confirmed"].forEach((k) => delete legacy[k]);
+      if (legacy.experience_level === "experienced-junior") legacy.experience_level = "entry";
+      saved = await writeJob(legacy);
+      payload.experience_level = legacy.experience_level;
+      setMessage("#jobsMessage", "Saved with legacy fields. Run supabase/014_trust_apply_route.sql once in Supabase so route fields and Experienced junior store directly.", "error");
     }
     // Never claim success unless the database returned the exact level the
     // Admin selected. A missing column, trigger or policy must surface here
@@ -1013,8 +1053,8 @@
         if (!transition?.allowed) throw new Error("Your role cannot perform that action on this listing.");
         if (["approve", "publish"].includes(action)) {
           const list = (v) => Array.isArray(v) ? v.filter(Boolean) : v ? [v] : [];
-          if (!["entry", "mid", "senior"].includes(job.experience_level)) {
-            throw new Error("Choose an experience level first. Edit this listing and set Entry, Mid level or Senior before approving or publishing.");
+          if (!["entry", "experienced-junior", "mid", "senior"].includes(job.experience_level)) {
+            throw new Error("Choose an experience level first. Edit this listing and set Entry, Experienced junior, Mid level or Senior before approving or publishing.");
           }
           if (!job.employer_id || !job.source_url || !job.verified_at || !job.verification_note || !job.source_type || !job.fee_position) {
             throw new Error("Publish gate: link an employer record and add source type, official source URL, checked date, verification note and fee position before approving or publishing. Edit this listing first.");

@@ -42,7 +42,7 @@ if(nav){const sw=document.createElement('div');sw.className='langSwitch';
 window.WN_FILTERS={industry:'',nature:'',experience:'',posted:'',deadline:'',savedOnly:false,closingSoon:false};
 /* Homepage All levels pill: third visible filter, synced with the sheet. */
 function syncLevelPill(){const el=$('#levelFilter');if(!el)return;el.value=window.WN_FILTERS.experience||'';el.classList.toggle('levelActive',Boolean(el.value));}
-function refreshLevelCounts(){const el=$('#levelFilter');if(!el||!window.WN_LEVEL)return;const jobs=(window.WN_JOBS?window.WN_JOBS():(window.WORKNAIJA_JOBS||[])).filter(j=>!(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date()));const counts={'Entry level':0,'Mid level':0,'Senior':0};jobs.forEach(j=>{counts[window.WN_LEVEL.label(j)]+=1;});[...el.options].forEach(o=>{o.textContent=o.value?o.value+' ('+counts[o.value]+')':'All levels ('+jobs.length+')';});syncLevelPill();}
+function refreshLevelCounts(){const el=$('#levelFilter');if(!el||!window.WN_LEVEL)return;const jobs=(window.WN_JOBS?window.WN_JOBS():(window.WORKNAIJA_JOBS||[])).filter(j=>!(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date()));const counts={'Entry level':0,'Experienced junior':0,'Mid level':0,'Senior':0};jobs.forEach(j=>{counts[window.WN_LEVEL.label(j)]+=1;});[...el.options].forEach(o=>{o.textContent=o.value?o.value+' ('+counts[o.value]+')':'All levels ('+jobs.length+')';});syncLevelPill();}
 window.WN_REFRESH_LEVEL_COUNTS=refreshLevelCounts;
 /* Saved stage in the tracker is the source of truth; the two legacy
    keys mirror it for hearts and the dock badge. Unsaving a heart must
@@ -150,7 +150,7 @@ function buildSheet(){
  <h3>All filters</h3><p style="color:#475569;margin:0">Salary is shown on each card as stated. Use filters to narrow by industry and nature of work.</p>
  ${sheetSelect('fsIndustry','Industry',INDUSTRIES)}
  ${sheetSelect('fsNature','Nature of work',['Full time','Contract','Internship','Remote','Hybrid','On site','Relocation'])}
- ${sheetSelect('fsExperience','Experience level',['Entry level','Mid level','Senior'])}
+ ${sheetSelect('fsExperience','Experience level',['Entry level','Experienced junior','Mid level','Senior'])}
  ${sheetSelect('fsPosted','Posted within',['Last 3 days','Last 7 days','Last 14 days'])}
  ${sheetSelect('fsDeadline','Deadline',['Closing in 3 days','Closing in 7 days','Has deadline','Open until filled'])}
  <label for="fsSalary">Minimum salary (stated pay only)</label>

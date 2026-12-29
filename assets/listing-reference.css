@@ -56,3 +56,4 @@
  .rmJob{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.rmJob,.rmView,.rmSave{transition:none}}
+.rmLevel-experienced-junior{background:#e6f4ea;color:#146c2e}

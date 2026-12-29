@@ -7,7 +7,7 @@ const preloader = require(path.join(root, 'api/_lib/preloader.js'));
 
 // Snippet rules: session-once, reduced-motion, Data Saver, hard cap, no-JS safe.
 for (const needle of ['wnPreSeen', 'sessionStorage', 'prefers-reduced-motion', 'saveData',
-  'Loading WorkNaija Daily', 'Jobs checked on employer websites', '<noscript>',
+  'Loading WorkNaija Daily', 'Jobs checked against their source. Pay and deadline shown.', '<noscript>',
   'setTimeout(kill,1250)', 'wnPreKill']) {
   assert((preloader.HEAD + preloader.BODY).includes(needle), 'preloader missing ' + needle);
 }

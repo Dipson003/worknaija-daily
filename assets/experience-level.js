@@ -1,12 +1,14 @@
-/* WorkNaija experience levels: Entry (0-2 years), Mid level (about 3-4),
-   Senior (5+ or senior/lead/head responsibility). A stored Admin level
-   always wins. The fallback classifies older listings from the employer's
-   stated experience, title and requirements without inventing years. */
+/* WorkNaija experience levels: Entry (0-1 year), Experienced junior
+   (2 years), Mid level (3-4), Senior (5+ or senior/lead/head scope).
+   A stored Admin level wins, except a stored Entry is raised to
+   Experienced junior when the advert itself states a 2-year minimum,
+   so education is never confused with experience. */
 (function (root) {
   'use strict';
-  var LABELS = { entry: 'Entry level', mid: 'Mid level', senior: 'Senior' };
+  var LABELS = { entry: 'Entry level', 'experienced-junior': 'Experienced junior', mid: 'Mid level', senior: 'Senior' };
   function stored(job) {
     var v = String((job && (job.experienceLevel || job.experience_level || job.level)) || '').toLowerCase().trim();
+    if (v === 'experienced-junior' || v === 'experienced junior') return 'experienced-junior';
     if (v === 'entry' || v === 'entry level' || v === 'junior') return 'entry';
     if (v === 'mid' || v === 'mid level' || v === 'mid-level' || v === 'middle') return 'mid';
     if (v === 'senior' || v === 'executive') return 'senior';
@@ -26,9 +28,17 @@
     return nums.length ? Math.min.apply(null, nums) : null;
   }
   function classify(job) {
-    var fixed = stored(job);
-    if (fixed) return fixed;
     job = job || {};
+    var fixed = stored(job);
+    if (fixed) {
+      if (fixed === 'entry') {
+        var stated = minimumYears(String(job.experience || ''));
+        if (stated !== null && stated >= 2 && stated < 3) return 'experienced-junior';
+        if (stated !== null && stated >= 3 && stated < 5) return 'mid';
+        if (stated !== null && stated >= 5) return 'senior';
+      }
+      return fixed;
+    }
     var title = String(job.title || '').toLowerCase();
     var experience = String(job.experience || '');
     var detail = [experience, listText(job.requirements), listText(job.qualifications)].join(' ');
@@ -40,6 +50,7 @@
     if (years !== null) {
       if (years >= 5) return 'senior';
       if (years >= 3) return 'mid';
+      if (years >= 2) return 'experienced-junior';
       return 'entry';
     }
     if (/intern|trainee|junior|assistant|cleaner|steward|security guard|generator operator|officer ii|field sales|pos field|bedroom steward/.test(title)) return 'entry';
@@ -50,7 +61,7 @@
     var level = typeof jobOrLevel === 'string' ? stored({ level: jobOrLevel }) : classify(jobOrLevel);
     return LABELS[level] || LABELS.mid;
   }
-  var api = { classify: classify, label: label, labels: LABELS, values: ['entry', 'mid', 'senior'] };
+  var api = { classify: classify, label: label, labels: LABELS, values: ['entry', 'experienced-junior', 'mid', 'senior'] };
   root.WN_LEVEL = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

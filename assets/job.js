@@ -25,7 +25,7 @@ const daysLeft = value => {
 const list = items => `<ul class="detailList">${(items || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
 const detailUrl = j => j.slug ? `/jobs/${encodeURIComponent(j.slug)}` : `/job?id=${encodeURIComponent(j.id)}`;
 const isExpiredJob=j=>Boolean(j.deadline&&new Date(String(j.deadline).slice(0,10)+'T23:59:59+01:00')<new Date());
-const isExternalApply = j => !isExpiredJob(j)&&!receiptData(j,false).paused&&/^https?:\/\//i.test(j.applyUrl || '') && j.verifiedEmployer !== false;
+const isExternalApply = j => !isExpiredJob(j)&&!receiptData(j,false).paused&&applyRoute(j).type!=='none_found'&&Boolean(applyRoute(j).href) && j.verifiedEmployer !== false;
 const lagosToday = () => new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});
 const deadlineDiff = value => { if(!value) return null; const a=Date.parse(String(value).slice(0,10)+'T00:00:00Z'), b=Date.parse(lagosToday()+'T00:00:00Z'); return Number.isNaN(a)||Number.isNaN(b)?null:Math.round((a-b)/86400000); };
 const closing48 = j => { const d=deadlineDiff(j&&j.deadline); return d===0||d===1; };
@@ -47,8 +47,8 @@ function receiptData(j, expired) {
   let sourceType=labels[j.sourceType]?j.sourceType:'';
   if(!sourceType){
     if(/(^|\.)gov(\.ng)?$|(^|\.)mil\.ng$/.test(sourceHost))sourceType='government_portal';
-    else if(['myjobmag.com','hotnigerianjobs.com','jobzilla.ng','linkedin.com','indeed.com','glassdoor.com','jobberman.com','careers24.com','ngcareers.com','findajobinafrica.com','reliefweb.int','unjobs.org','devex.com','idealist.org'].some(h=>receiptSame(sourceHost,h)))sourceType='job_board';
-    else if(['workable.com','greenhouse.io','lever.co','ashbyhq.com','smartrecruiters.com','bamboohr.com','zohorecruit.com','recruitee.com','breezy.hr','workdayjobs.com'].some(h=>receiptSame(sourceHost,h)))sourceType='employer_careers';
+    else if(BOARD_HOSTS.some(h=>receiptSame(sourceHost,h)))sourceType='job_board';
+    else if(ATS_HOSTS.some(h=>receiptSame(sourceHost,h)))sourceType='employer_careers';
     else if(domainState==='match')sourceType=/career|vacanc|recruit|jobs?(\/|$)/i.test(sourceUrl)?'employer_careers':'employer_website';
   }
   let fee=['none_requested','not_checked','requested_held'].includes(j.feePosition)?j.feePosition:'';
@@ -60,6 +60,40 @@ function receiptData(j, expired) {
   const slug=employer.slug||String(j.company||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   return {sourceUrl,sourceHost,sourceType,sourceLabel:labels[sourceType]||'Source recorded in Admin',domainState,officialHost:match||official[0]||'',fee,paused:Boolean(pausedReason),pausedReason,stamp,slug,warningNote:employer.warningNote||''};
 }
+const BOARD_NAMES={'myjobmag.com':'MyJobMag','hotnigerianjobs.com':'Hot Nigerian Jobs','jobzilla.ng':'Jobzilla','linkedin.com':'LinkedIn','hembarecruiter.com':'HembaRecruiter','myngojobs.com':'MyNGOJobs','entrylevel.ng':'EntryLevel','jobberman.com':'Jobberman','indeed.com':'Indeed'};
+const BOARD_HOSTS=['myjobmag.com','hotnigerianjobs.com','jobzilla.ng','linkedin.com','indeed.com','glassdoor.com','jobberman.com','careers24.com','ngcareers.com','findajobinafrica.com','reliefweb.int','unjobs.org','devex.com','idealist.org','hembarecruiter.com','myngojobs.com','entrylevel.ng'];
+const ATS_HOSTS=['workable.com','greenhouse.io','lever.co','ashbyhq.com','smartrecruiters.com','bamboohr.com','zohorecruit.com','recruitee.com','breezy.hr','workdayjobs.com','successfactors.com','taleo.net','avature.net','flair.hr','applytojob.com','simplicant.com','pageuppeople.com','icims.com','jobvite.com','teamtailor.com','personio.com','jazzhr.com','applicantpro.com'];
+function applyRoute(j){
+  const applyUrl=j.applyUrl||'', sourceUrl=j.sourceUrl||'';
+  const text=[j.description,j.howToApply,j.summary].filter(Boolean).join(' ');
+  const buried=[...new Set((text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)||[]).map(e=>e.replace(/[.,;:]+$/,'')))].filter(e=>!/worknaija|adeyemildpp|example\./i.test(e));
+  const subject=j.applySubject||(()=>{const pats=[/subject(?:\s+line)?\s*(?:is|:|of)?\s*["“]([^"”]{3,90})["”]/i,/using\s+["“]?([^"”.,;]{3,90}?)["”]?\s+as\s+(?:the\s+)?subject/i,/with\s+(?:the\s+)?subject\s+["“]?([^"”.,;]{3,90})/i,/subject\s*:\s*([^\n.,;]{3,90})/i];for(const re of pats){const m=text.match(re);if(m&&m[1]&&!/@/.test(m[1]))return m[1].trim();}return '';})();
+  const applyHost=receiptHost(applyUrl), sourceHost=receiptHost(sourceUrl);
+  const isBoard=h=>BOARD_HOSTS.some(x=>receiptSame(h,x));
+  const foundOnUrl=j.foundOnUrl||(isBoard(sourceHost)?sourceUrl:isBoard(applyHost)?applyUrl:'');
+  const foundHost=receiptHost(foundOnUrl);
+  const mailto=/^mailto:/i.test(applyUrl)?applyUrl.slice(7).split('?')[0]:'';
+  const email=j.applyEmail||mailto||(isBoard(applyHost)||!applyUrl?buried[0]||'':'');
+  let type=['employer_email','employer_site','official_portal','third_party_listing','none_found'].includes(j.applyRouteType)?j.applyRouteType:'';
+  if(!type)type=email?'employer_email':!applyUrl?'none_found':isBoard(applyHost)?'third_party_listing':(ATS_HOSTS.some(x=>receiptSame(applyHost,x))||/(^|\.)gov(\.ng)?$|(^|\.)mil\.ng$|(^|\.)nhs\.uk$/.test(applyHost))?'official_portal':'employer_site';
+  if(type==='employer_email'&&!email)type=applyUrl?'third_party_listing':'none_found';
+  const foundName=BOARD_NAMES[receiptRoot(foundHost)]||foundHost;
+  const label=type==='employer_email'?'Apply by email':type==='employer_site'?'Apply on employer site':type==='official_portal'?'Apply on official portal':type==='third_party_listing'?'View original vacancy on '+(BOARD_NAMES[receiptRoot(applyHost||foundHost)]||applyHost||foundHost):'Apply route not recorded';
+  const trustLabel=(type==='third_party_listing'||(foundHost&&isBoard(foundHost)))?'Third-party listing checked — employer website not independently confirmed':type==='official_portal'?'Official recruitment portal checked':'Employer website checked';
+  return {type,label,email:type==='employer_email'?email:'',subject:type==='employer_email'?subject:'',href:type==='employer_email'?'mailto:'+email+(subject?'?subject='+encodeURIComponent(subject):''):applyUrl,foundOnUrl,foundHost,foundName,applyHost,trustLabel,identityConfirmed:Boolean(j.identityConfirmed)};
+}
+function qualificationRows(j){
+  const rows=[];
+  if(j.education)rows.push(['Education',j.education]);
+  const expText=j.experience&&!/see requirements|not stated/i.test(j.experience)?j.experience:'';
+  if(expText)rows.push(['Experience',expText]);
+  if(j.licence)rows.push(['Licence',j.licence]);
+  const seen=new Set(rows.map(r=>String(r[1]).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()));
+  (j.qualifications||[]).filter(q=>{const key=String(q).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seen.has(key))return false;if(j.education&&expText&&key.includes(String(j.education).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim())&&/\d+\s*(to|-)\s*\d+\s*years/.test(key))return false;return true;}).forEach(q=>rows.push(['Other',q]));
+  if(!rows.length)return list(['No separate qualification was stated by the employer.']);
+  return `<ul class="detailList qualRows">${rows.map(r=>`<li><b>${esc(r[0])}:</b> ${esc(r[1])}</li>`).join('')}</ul>`;
+}
+
 function renderReceipt(j, expired) {
   const r=receiptData(j,expired);
   const salary=statedSalary(j);
@@ -69,7 +103,7 @@ function renderReceipt(j, expired) {
   const payDeadline=salary&&j.deadline?'Pay and deadline are stated in the advert.':salary?'Pay is stated. Deadline is not stated.':j.deadline?'Pay is not stated by the employer. Deadline is stated.':'Pay and deadline are not stated by the employer.';
   const feeSummary=r.fee==='none_requested'?'No fee, BVN or OTP was requested.':r.fee==='requested_held'?'A fee, BVN, OTP or bank detail request was recorded.':'Fee, BVN and OTP position is not fully recorded.';
   const domainSummary=r.domainState==='match'?' The source domain matches the employer record.':r.domainState==='mismatch'?' The source differs from the official website recorded.':'';
-  const summary=`${found}${posted}. ${payDeadline} ${feeSummary}${domainSummary}`;
+  const route=applyRoute(j); const summary=`<b>${esc(route.trustLabel)}.</b> ${found}${posted}. ${payDeadline} ${feeSummary}${domainSummary}${route.identityConfirmed?' Employer identity independently confirmed.':''}`;
   const gmail=/gmail/i.test(`${j.verificationNote||''} ${j.description||''}`);
   const warning=r.paused?'':gmail
     ? 'Apply email is a Gmail address. Confirm the employer and interview venue before sending ID documents. Never pay a fee.'
@@ -113,7 +147,7 @@ function renderReceipt(j, expired) {
 
 function setMeta(j) {
   const title = `${j.title} at ${j.company} in ${j.location} | WorkNaija Daily`;
-  const description = `${j.title} job in ${j.location}. ${salaryText(j)}, ${j.type}, ${j.deadline ? 'deadline ' + niceDate(j.deadline) : 'deadline not stated'}. View responsibilities, requirements${j.licence ? ', licence gate' : ''} and the official application route.`;
+  const description = `${j.title} job in ${j.location}. ${salaryText(j)}, ${j.type}, ${j.deadline ? 'deadline ' + niceDate(j.deadline) : 'deadline not stated'}. View responsibilities, requirements${j.licence ? ', licence gate' : ''} and how to apply.`;
   document.title = title;
   const set = (selector, attr, value) => { const el = document.querySelector(selector); if (el) el.setAttribute(attr, value); };
   set('meta[name="description"]', 'content', description);
@@ -150,7 +184,7 @@ function setMeta(j) {
     occupationalCategory:j.category || undefined,
     hiringOrganization:{'@type':'Organization', name:j.company},
     jobLocation:{'@type':'Place', address:{'@type':'PostalAddress', addressLocality:j.location, addressCountry:/Nigeria/i.test(j.location)?'NG':/United Kingdom/i.test(j.location)?'GB':undefined}},
-    qualifications:[j.education, j.licence, ...(j.qualifications || [])].filter(Boolean).join('; ') || undefined,
+    qualifications:[j.education?'Education: '+j.education:'', j.experience?'Experience: '+j.experience:'', j.licence?'Licence: '+j.licence:'', ...(j.qualifications || []).filter(q=>!(j.education&&String(q).toLowerCase().includes(String(j.education).toLowerCase())&&/\d+\s*(to|-)\s*\d+\s*years/i.test(q)))].filter(Boolean).join('; ') || undefined,
     responsibilities:(j.responsibilities || []).join('; ') || undefined,
     jobBenefits:(j.benefits || []).join('; ') || undefined,
     url:canonical.href
@@ -184,8 +218,9 @@ function render(j) {
   const saved = trackerItems
     ? Boolean(trackerItems[String(j.id)] && !trackerItems[String(j.id)].external && (!trackerItems[String(j.id)].stage || trackerItems[String(j.id)].stage === 'saved'))
     : [].concat(JSON.parse(localStorage.getItem('worknaijaSavedJobs')||'[]'),JSON.parse(localStorage.getItem('wn-saved')||'[]')).map(String).includes(String(j.id));
+  const route = applyRoute(j);
   const applyButton = isExternalApply(j)
-    ? `<a class="btn accent applyPrimary applyLink" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">Apply on employer site ↗</a>`
+    ? `<a class="btn accent applyPrimary applyLink" href="${esc(route.href)}"${route.type==='employer_email'?'':' target="_blank" rel="noopener noreferrer"'}>${esc(route.label)} ↗</a>${route.type==='employer_email'&&route.subject?`<p class="applySubject">Email subject: <b>${esc(route.subject)}</b></p>`:''}${route.foundOnUrl&&route.type==='employer_email'?`<p class="applyFound">Found on ${esc(route.foundName)} · <a href="${esc(route.foundOnUrl)}" target="_blank" rel="noopener noreferrer">view original vacancy</a></p>`:''}`
     : `<button class="btn accent applyPrimary" type="button" disabled>${left!==null&&left<0?'Deadline passed':receiptData(j,false).paused?(receiptData(j,false).pausedReason==='scam_warning'?'Scam warning: do not apply':'Do not apply yet'):'Apply link being verified'}</button>`;
 
   main.innerHTML = `
@@ -210,7 +245,7 @@ function render(j) {
       <p class="applyDeadline">${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) + ' · ' + esc(deadlineText) : 'Deadline not stated by employer'}</p>
       ${j.licence ? `<p class="applyLicence"><b>Licence:</b> ${esc(j.licence)}</p>` : ''}
       ${applyButton}
-      <p class="applyNote">${left!==null&&left<0?'This listing is expired. Do not apply through old links.':'Opens the employer application page in a new tab.'} Source: ${esc((()=>{try{return new URL(j.sourceUrl||j.applyUrl).hostname.replace(/^www\./,'')}catch(e){return 'not confirmed'}})())}.</p>
+      <p class="applyNote">${left!==null&&left<0?'This listing is expired. Do not apply through old links.':route.type==='employer_email'?'Opens your email app addressed to '+esc(route.email)+'. WorkNaija does not receive your application.':route.type==='third_party_listing'?'This opens the original vacancy on '+esc(route.foundName||route.foundHost)+'. No direct employer route was recorded for this listing.':'Opens the '+(route.type==='official_portal'?'official application portal':'employer application page')+' in a new tab.'} Source: ${esc(route.foundHost||route.applyHost||'not confirmed')}.</p>
       <button class="btn ghost tailorBtn" type="button" id="tailorCv">Check my CV against this job</button><button class="btn ghost tailorBtn" type="button" id="interviewJob">Practise interview for this job</button>
       <div class="jobActions">
         <button type="button" id="saveJob" aria-pressed="${saved}">${saved ? '♥ Saved' : '♡ Save job'}</button>
@@ -262,6 +297,7 @@ function render(j) {
       </section>
       <section>
         <h2>About the role</h2>
+        <p class="contentBasis">${j.contentBasis==='employer_wording'?'From the employer advert':j.contentBasis==='worknaija_summary'?'WorkNaija summary':'From the employer advert, summarised by WorkNaija where the advert was thin'}</p>
         <p>${esc(j.description)}</p>
       </section>
 
@@ -277,7 +313,7 @@ function render(j) {
 
       <section>
         <h2>Qualifications</h2>
-        ${list(j.qualifications)}
+        ${qualificationRows(j)}
         ${j.licence ? `<div class="licenceCallout"><b>Licence requirement</b><span>${esc(j.licence)}. Apply only if you meet this requirement or the employer confirms an accepted alternative.</span></div>` : ''}
       </section>
 
@@ -288,7 +324,7 @@ function render(j) {
 
       <section class="howApply">
         <h2>How to apply</h2>
-        <p>${receiptData(j,false).paused?'Do not apply through this listing yet. WorkNaija paused the apply route while the source is rechecked.':'Apply on the employer page'+(j.deadline ? ' before ' + esc(niceDate(j.deadline)) : '')+'. WorkNaija does not receive your application, and applying is free.'}</p>
+        <p>${receiptData(j,false).paused?'Do not apply through this listing yet. WorkNaija paused the apply route while the source is rechecked.':route.type==='employer_email'?'Apply by email to '+esc(route.email)+(route.subject?' with the subject '+esc(route.subject):'')+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'. WorkNaija does not receive your application, and applying is free.':route.type==='third_party_listing'?'No direct employer route was recorded for this listing, so the button opens the original vacancy on '+esc(route.foundName||route.foundHost)+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'. Applying is free; never pay a fee.':(route.type==='official_portal'?'Apply on the official portal':'Apply on the employer site')+(j.deadline?' before '+esc(niceDate(j.deadline)):'')+'. WorkNaija does not receive your application, and applying is free.'}</p>
         ${applyButton}
       </section>
     </article>
@@ -324,7 +360,7 @@ function render(j) {
     <div class="mobileApplyMeta"><b>${j.deadline ? 'Closes ' + esc(niceDate(j.deadline)) : 'Deadline not stated'}</b>${left===null?'':`<span>${left<0?'Deadline passed':left<=1?'Closing in 48 hours':esc(deadlineText)}</span>`}</div>
     <a class="waShare waShareBar" href="${esc(whatsappShare(j))}" target="_blank" rel="noopener noreferrer" aria-label="Share ${esc(j.title)} on WhatsApp">${waIcon}<span>Share</span></a>
     ${isExternalApply(j)
-      ? `<a class="btn accent applyLink mobileApplyBtn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Apply on employer site for ${esc(j.title)}">Apply ↗</a>`
+      ? `<a class="btn accent applyLink mobileApplyBtn" href="${esc(route.href)}"${route.type==='employer_email'?'':' target="_blank" rel="noopener noreferrer"'} aria-label="${esc(route.label)} for ${esc(j.title)}">Apply ↗</a>`
       : left!==null&&left<0?'<button class="btn accent mobileApplyBtn" type="button" disabled>Expired</button>':receiptData(j,false).paused?'<button class="btn accent mobileApplyBtn" type="button" disabled>Do not apply yet</button>':'<button class="btn accent mobileApplyBtn" type="button" id="mobileTailor">Check CV</button>'}
   </div>`;
 
@@ -467,7 +503,7 @@ function render(j) {
    employer application page opening in a new tab. */
 main.addEventListener('click', event => {
   if (event.target.closest('.applyLink') && currentJob && db) {
-    db.trackEvent('apply_click', currentJob, { apply_url: currentJob.applyUrl });
+    db.trackEvent('apply_click', currentJob, { apply_url: applyRoute(currentJob).href });
   }
 });
 

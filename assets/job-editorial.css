@@ -287,3 +287,4 @@ body.jobPage{background:#faf8f4}
 @media(max-width:640px){.verificationReceipt{padding:13px 14px 11px;border-radius:15px}.receiptSummary{font-size:14px}.receiptRows>div{grid-template-columns:68px minmax(0,1fr);gap:10px}}
 @media(max-width:360px){.verificationReceipt{padding:12px}.receiptTop{gap:6px}.receiptStamp{font-size:10px;letter-spacing:.08em}.receiptChecked{font-size:12px}.receiptRows>div{grid-template-columns:62px minmax(0,1fr);gap:8px}.receiptRows dd{font-size:13.5px}.receiptLinks{gap:6px 12px}}
 @media(prefers-reduced-motion:reduce){.receiptChevron{transition:none}}
+.applySubject,.applyFound{margin:8px 0 0;font-size:13.5px;color:#5d6675;overflow-wrap:anywhere}.applyFound a{font-weight:700}.contentBasis{font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8a4b08;margin:0 0 6px}.qualRows li{overflow-wrap:anywhere}
