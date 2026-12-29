@@ -40,10 +40,13 @@ assert(!html.includes('Verification report'), 'old verification fold replaced');
 
 const board = { ...base, slug: 'board-job', sourceUrl: 'https://www.myjobmag.com/job/example', applyUrl: 'https://www.myjobmag.com/job/example', sourceType: '', feePosition: '', salaryDisplay: 'Salary not stated', deadline: '', verificationNote: '' };
 html = seo.renderJob(board, [board], { employer: { ...employer, website: '', careersUrl: '' } });
-for (const needle of ['SOURCE RECORDED', 'Job board listing', 'No official employer website is recorded yet', 'Pay</dt><dd>Not stated', 'Deadline</dt><dd>Not stated', 'not recorded on this older listing', 'Read check details']) {
+for (const needle of ['SOURCE RECORDED', 'Job board listing', 'No official employer website recorded yet', 'Pay</dt><dd>Not stated', 'Deadline</dt><dd>Not stated', 'not recorded on this older listing', 'Read check details']) {
   assert(html.includes(needle), 'honest board receipt missing: ' + needle);
 }
 assert(!html.includes('SOURCE CHECKED'), 'job board must not claim official checked stamp');
+assert(html.includes('receiptSafety') && html.includes('Applying is free; never send BVN or OTP.'), 'short safety line only');
+assert(!html.split('receiptSafety')[1].split('receiptDetails')[0].includes('No official employer website'), 'no-official caution kept out of main receipt safety line');
+assert(html.split('receiptDetails')[1].includes('No official employer website recorded yet'), 'no-official fact kept in Read check details');
 
 const mismatch = receipt.buildReceipt(
   { ...base, sourceUrl: 'https://www.myjobmag.com/job/example', domainMismatchReason: 'Employer confirmed the board advert by email.' },
@@ -83,7 +86,7 @@ console.log('Verification receipt checks passed');
 
 const waiter = { ...base, slug:'waiter-waitress-winnys-meal-limited-5g0k2u', title:'Waiter / Waitress', company:'Winnys Meal Limited', salaryDisplay:'₦80,000 to ₦100,000 per month plus other benefits', deadline:'2027-01-08', posted:'2026-12-28', sourceUrl:'https://www.myjobmag.com/job/waiter-waitress-winnys-meal-limited-1', applyUrl:'https://www.myjobmag.com/job/waiter-waitress-winnys-meal-limited-1', sourceType:'job_board', feePosition:'none_requested', verificationNote:'Checked 29 Dec 2026 on MyJobMag (posted 28 Dec 2026, expires 8 Jan 2027). Application via winnys.recruit@gmail.com. No fee, BVN or OTP requested.' };
 html = seo.renderJob(waiter, [waiter], { employer:{...employer,slug:'winnys-meal-limited',website:'',careersUrl:''} });
-for (const needle of ['Found on <b>MyJobMag</b>, posted 28 Dec', 'Pay and deadline are stated in the advert', 'Gmail apply address: confirm the employer and venue', 'Source</dt>', 'Pay</dt>', 'Deadline</dt>', 'receiptSafety', '<details class="receiptDetails">', 'winnys.recruit@gmail.com']) assert(html.includes(needle), 'compact waiter receipt missing: '+needle);
+for (const needle of ['Found on <b>MyJobMag</b>, posted 28 Dec', 'Pay and deadline are stated in the advert', 'Gmail apply address recorded. Confirm the employer and venue', 'Applying is free; never send BVN or OTP.', 'Source</dt>', 'Pay</dt>', 'Deadline</dt>', 'receiptSafety', '<details class="receiptDetails">', 'winnys.recruit@gmail.com']) assert(html.includes(needle), 'compact waiter receipt missing: '+needle);
 assert(!html.includes('<details class="receiptDetails" open'), 'full note collapsed by default');
 assert(html.indexOf('receiptSummary') < html.indexOf('receiptRows'), 'summary before short rows');
 assert(html.indexOf('receiptRows') < html.indexOf('Read check details'), 'full note after short rows');
