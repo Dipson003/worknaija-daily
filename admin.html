@@ -206,6 +206,10 @@
             <label class="wide">Benefits (one per line)<textarea id="jf_benefits" rows="4"></textarea></label>
             <label>Official apply URL *<input id="jf_apply_url" type="url" required placeholder="https://employer.example/careers/apply"></label>
             <label>Source URL<input id="jf_source_url" type="url" placeholder="Page where the vacancy was verified"></label>
+            <label>Source type *<select id="jf_source_type"><option value="">Choose source type</option><option value="employer_careers">Employer careers page</option><option value="employer_website">Employer website</option><option value="government_portal">Government portal</option><option value="job_board">Job board</option><option value="direct_employer_message">Direct employer message</option></select></label>
+            <label>Fee, BVN and OTP position *<select id="jf_fee_position"><option value="">Choose position</option><option value="none_requested">None requested on source checked</option><option value="not_checked">Not checked</option><option value="requested_held">Requested, listing held</option></select></label>
+            <label class="wide">Domain match<input id="jf_domain_match" readonly placeholder="Calculated from source URL and employer record"></label>
+            <label class="wide">Domain mismatch reason<textarea id="jf_domain_mismatch_reason" rows="2" maxlength="1000" placeholder="Required before publish when source domain differs from employer official website or careers URL"></textarea></label>
             <label class="wide">Verification note<textarea id="jf_verification_note" rows="2" maxlength="1000" placeholder="What was actually checked: official careers page, apply domain, fee/BVN/OTP position"></textarea></label>
             <label>Status
               <select id="jf_status">
@@ -239,7 +243,7 @@
           <div><p class="eyebrow">Credibility profiles</p><h3>Employers</h3></div>
           <span><a class="btn ghost small" href="/employers" target="_blank" rel="noopener">View public page</a> <button id="newEmployerBtn" class="btn accent small" type="button">New employer</button></span>
         </div>
-        <p class="muted">One record per employer. The public profile at <code>/employers/&lt;slug&gt;</code> counts open jobs, pay stated and deadline behaviour from job records. No ratings. A job cannot be approved or published without an employer record, official source URL, checked date and verification note.</p>
+        <p class="muted">One record per employer. The public profile at <code>/employers/&lt;slug&gt;</code> counts open jobs, pay stated and deadline behaviour from job records. No ratings. A job cannot be approved or published without an employer record, source type, official source URL, checked date, verification note and fee position. Domain mismatch needs a written reason.</p>
         <div class="filters"><input id="employerSearch" type="search" placeholder="Search employer name or slug" aria-label="Search employers"></div>
         <p id="employersMessage" class="loginMessage" role="status" aria-live="polite"></p>
         <div id="employersList"></div>
@@ -439,7 +443,7 @@
   <small>Admin area is noindex. Staff access requires a verified Supabase profile role.</small>
 </footer>
 
-<script src="/assets/bundles/js-0c2081e026694f90.js"></script>
+<script src="/assets/bundles/js-accb745bc1fa0456.js"></script>
 
 </body>
 </html>

@@ -45,10 +45,20 @@
  const reportForm=document.getElementById('listingReportForm');
  if(reportForm){
   const select=document.getElementById('reportJobSelect'),msg=document.getElementById('reportFormMsg');
-  if(select){select.innerHTML='<option value="">Choose the listing</option>'+jobs.map(j=>'<option value="'+esc(j.id)+'">'+esc(j.title)+' at '+esc(j.company)+' ('+esc(j.location)+')</option>').join('');}
+  let reportJobs=jobs;
+  const wantedSlug=new URLSearchParams(location.search).get('job')||'';
+  const fillReportJobs=list=>{
+    reportJobs=list;
+    if(select){select.innerHTML='<option value="">Choose the listing</option>'+list.map(j=>'<option value="'+esc(j.slug||j.id)+'">'+esc(j.title)+' at '+esc(j.company)+' ('+esc(j.location)+')</option>').join('');
+      if(wantedSlug&&list.some(j=>j.slug===wantedSlug))select.value=wantedSlug;}
+  };
+  fillReportJobs(jobs);
+  if(window.WorkNaijaSupabase&&window.WorkNaijaSupabase.fetchPublishedJobs){
+    window.WorkNaijaSupabase.fetchPublishedJobs().then(list=>{if(list&&list.length)fillReportJobs(list);}).catch(()=>{});
+  }
   reportForm.addEventListener('submit',async e=>{
    e.preventDefault();
-   const job=jobs.find(j=>String(j.id)===String(select.value));
+   const job=reportJobs.find(j=>String(j.slug||j.id)===String(select.value));
    const reason=document.getElementById('reportReason').value;
    const details=document.getElementById('reportDetails').value.trim();
    const email=document.getElementById('reportEmail').value.trim();

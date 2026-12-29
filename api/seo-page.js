@@ -1,6 +1,6 @@
 'use strict';
 const {fetchJobs,renderJob,renderLanding,renderFindJobs,groups,slugify,expired,jobUrl,employerProfiles,renderEmployer,renderEmployersIndex}=require('./_lib/seo');
-const {fetchEmployers}=require('./_lib/employers');
+const {fetchEmployers,fetchEmployerForJob}=require('./_lib/employers');
 const {fetchLabourNews,renderIndex,renderStory}=require('./_lib/labour-news');
 module.exports=async(req,res)=>{
  res.setHeader('Content-Type','text/html; charset=utf-8');
@@ -15,7 +15,7 @@ module.exports=async(req,res)=>{
  } else {
  const jobs=await fetchJobs();
  if(kind==='findjobs'){html=renderFindJobs(jobs,req.query||{});}
- else if(kind==='jobs'){const job=jobs.find(j=>j.slug===slug); if(job){const sv=String(req.query.s||'');const ogUrl=/^[a-z0-9-]{1,20}$/i.test(sv)?jobUrl(job)+'?s='+sv:undefined;html=renderJob(job,jobs,{ogUrl});}}
+ else if(kind==='jobs'){const job=jobs.find(j=>j.slug===slug); if(job){const sv=String(req.query.s||'');const ogUrl=/^[a-z0-9-]{1,20}$/i.test(sv)?jobUrl(job)+'?s='+sv:undefined;const employer=await fetchEmployerForJob(job);html=renderJob(job,jobs,{ogUrl,employer});}}
  else if(kind==='employers-index'||kind==='employer'){const {employers,history}=await fetchEmployers();const profiles=employerProfiles(jobs,employers,history);if(kind==='employers-index')html=renderEmployersIndex(profiles);else{const profile=profiles.find(x=>x.slug===slug);if(profile)html=renderEmployer(profile);}}
  else if(kind==='category'||kind==='location'){const g=groups(jobs);const group=(kind==='category'?g.cats:g.locs).get(slug); if(group)html=renderLanding(kind,group);}
  }

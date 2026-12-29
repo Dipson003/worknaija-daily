@@ -50,6 +50,23 @@ async function fetchEmployers() {
   return { employers: employers.map(normalizeEmployer).filter(e => e && e.slug), history };
 }
 
+async function fetchEmployerForJob(job) {
+  const base = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/+$/, '');
+  const key = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+  if (!base || !key || !job) return null;
+  const filter = job.employerId
+    ? 'id=eq.' + encodeURIComponent(job.employerId)
+    : 'slug=eq.' + encodeURIComponent(slugify(job.company));
+  try {
+    const r = await fetch(base + '/rest/v1/employers?select=*&' + filter + '&limit=1', {
+      headers: { apikey: key, Authorization: 'Bearer ' + key, Accept: 'application/json' }
+    });
+    if (!r.ok) return null;
+    const rows = await r.json();
+    return Array.isArray(rows) && rows[0] ? normalizeEmployer(rows[0]) : null;
+  } catch (e) { return null; }
+}
+
 // Group jobs (and history rows) into one profile per employer. A job links
 // to an employer record by employer_id when set, otherwise by company slug,
 // so current listings are backfilled on the page even before SQL 012 links
@@ -108,4 +125,4 @@ function buildProfiles(jobs, employers, history, isExpired) {
 
 const employerUrl = (site, p) => `${site}/employers/${encodeURIComponent(p.slug)}`;
 
-module.exports = { slugify, hostOf, payStated, normalizeEmployer, fetchEmployers, buildProfiles, employerUrl };
+module.exports = { slugify, hostOf, payStated, normalizeEmployer, fetchEmployers, fetchEmployerForJob, buildProfiles, employerUrl };

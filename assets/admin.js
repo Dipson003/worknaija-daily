@@ -252,7 +252,8 @@
   // Entry/Mid/Senior level is discarded and the public classifier takes over.
   const REQUIRED_JOB_COLUMNS = new Set([
     "title", "company", "location", "category_id", "description",
-    "experience", "experience_level", "status", "employer_id", "verification_note"
+    "experience", "experience_level", "status", "employer_id", "verification_note",
+    "source_type", "domain_mismatch_reason", "fee_position"
   ]);
   const REQUIRED_EMPLOYER_COLUMNS = new Set([
     "name", "slug", "sector", "careers_url", "profile_status",
@@ -276,7 +277,9 @@
           if (table === "jobs" && REQUIRED_JOB_COLUMNS.has(unknown[1])) {
             throw new Error(unknown[1] === "experience_level"
               ? "Experience level was not saved: the jobs.experience_level column is missing. Run supabase/010_experience_level.sql once in Supabase, then save this job again. Nothing was reported as saved."
-              : `Required job field "${unknown[1]}" was not saved: that database column is missing. Run the pending Supabase migration, then save again.`);
+              : ["source_type", "domain_mismatch_reason", "fee_position"].includes(unknown[1])
+                ? `Verification receipt field "${unknown[1]}" was not saved: that database column is missing. Run supabase/013_verification_receipt.sql once in Supabase, refresh Admin, then save again. Nothing was reported as saved.`
+                : `Required job field "${unknown[1]}" was not saved: that database column is missing. Run the pending Supabase migration, then save again.`);
           }
           delete body[unknown[1]];
           continue;
@@ -760,6 +763,57 @@
     return base;
   }
 
+
+  const receiptHost = (value) => { try { return new URL(String(value || "")).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) { return ""; } };
+  const receiptRoot = (host) => {
+    const parts = String(host || "").split(".").filter(Boolean);
+    if (parts.length <= 2) return parts.join(".");
+    return parts[parts.length - 1].length === 2 && ["co", "com", "org", "net", "gov", "ac", "edu"].includes(parts[parts.length - 2])
+      ? parts.slice(-3).join(".") : parts.slice(-2).join(".");
+  };
+  const receiptSameDomain = (a, b) => Boolean(a && b && receiptRoot(a) === receiptRoot(b));
+  function receiptDomainState(sourceUrl, employer) {
+    const sourceHost = receiptHost(sourceUrl);
+    const official = [...new Set([employer?.website, employer?.careers_url].map(receiptHost).filter(Boolean))];
+    if (!official.length) return { state: "no_official", sourceHost, officialHost: "" };
+    const match = official.find((host) => receiptSameDomain(sourceHost, host));
+    return match ? { state: "match", sourceHost, officialHost: match }
+      : { state: "mismatch", sourceHost, officialHost: official[0] };
+  }
+  function inferReceiptSourceType(sourceUrl, employer) {
+    const host = receiptHost(sourceUrl);
+    if (!host) return "";
+    if (/(^|\.)gov(\.ng)?$|(^|\.)mil\.ng$/.test(host)) return "government_portal";
+    const boards = ["myjobmag.com", "hotnigerianjobs.com", "jobzilla.ng", "linkedin.com", "indeed.com", "glassdoor.com", "jobberman.com", "careers24.com", "ngcareers.com", "findajobinafrica.com", "reliefweb.int", "unjobs.org", "devex.com", "idealist.org"];
+    if (boards.some((item) => receiptSameDomain(host, item))) return "job_board";
+    const ats = ["workable.com", "greenhouse.io", "lever.co", "ashbyhq.com", "smartrecruiters.com", "bamboohr.com", "zohorecruit.com", "recruitee.com", "breezy.hr", "workdayjobs.com"];
+    if (ats.some((item) => receiptSameDomain(host, item))) return "employer_careers";
+    if (receiptDomainState(sourceUrl, employer).state === "match") {
+      let path = ""; try { path = new URL(sourceUrl).pathname.toLowerCase(); } catch (e) {}
+      return /career|vacanc|recruit|jobs?(\/|$)/.test(path) ? "employer_careers" : "employer_website";
+    }
+    return "";
+  }
+  function inferReceiptFeePosition(job) {
+    if (["none_requested", "not_checked", "requested_held"].includes(job?.fee_position)) return job.fee_position;
+    const note = String(job?.verification_note || "").toLowerCase();
+    return /no fee[^.]{0,80}(bvn|otp)|(fee|bvn|otp)[^.]{0,80}none requested|never pay/.test(note) ? "none_requested" : "not_checked";
+  }
+  function updateReceiptDomainMatch() {
+    const employer = state.employers.find((row) => row.id === $("#jf_employer")?.value);
+    const sourceUrl = $("#jf_source_url")?.value || $("#jf_apply_url")?.value || "";
+    const domain = receiptDomainState(sourceUrl, employer);
+    const input = $("#jf_domain_match");
+    if (input) input.value = domain.state === "match"
+      ? `Matches official website (${domain.officialHost})`
+      : domain.state === "mismatch"
+        ? `Mismatch: source ${domain.sourceHost || "not recorded"}, official ${domain.officialHost}. Reason required.`
+        : "No official employer website recorded yet";
+    const sourceType = $("#jf_source_type");
+    if (sourceType && !sourceType.value) sourceType.value = inferReceiptSourceType(sourceUrl, employer);
+    return domain;
+  }
+
   function openJobForm(job = null) {
     $("#jobFormWrap").classList.remove("hidden");
     $("#jobFormTitle").textContent = job ? `Edit: ${job.title}` : "New job";
@@ -791,7 +845,12 @@
     set("#jf_benefits", linesToText(job?.benefits));
     set("#jf_apply_url", job?.apply_url);
     set("#jf_source_url", job?.source_url);
+    const linkedEmployer = state.employers.find((row) => row.id === job?.employer_id);
+    set("#jf_source_type", job?.source_type || inferReceiptSourceType(job?.source_url || job?.apply_url, linkedEmployer));
+    set("#jf_fee_position", inferReceiptFeePosition(job || {}));
+    set("#jf_domain_mismatch_reason", job?.domain_mismatch_reason);
     set("#jf_verification_note", job?.verification_note);
+    updateReceiptDomainMatch();
     $("#jf_featured").checked = Boolean(job?.featured);
     $("#jf_urgent").checked = Boolean(job?.urgent);
     $("#jf_verified_employer").checked = Boolean(job?.verified_employer);
@@ -837,6 +896,9 @@
       education: value("#jf_education") || null,
       apply_url: value("#jf_apply_url"),
       source_url: value("#jf_source_url") || null,
+      source_type: value("#jf_source_type") || null,
+      domain_mismatch_reason: value("#jf_domain_mismatch_reason") || null,
+      fee_position: value("#jf_fee_position") || null,
       verification_note: value("#jf_verification_note") || null,
       posted_at: value("#jf_posted_at") || null,
       deadline: value("#jf_deadline") || null,
@@ -855,7 +917,16 @@
         if (!payload.employer_id) missing.push("an employer record (create it in the Employers tab, then link it here)");
         if (!payload.verified_at) missing.push("the source checked date");
         if (!payload.verification_note) missing.push("a verification note saying what was actually checked");
+        if (!payload.source_type) missing.push("the source type for the verification receipt");
+        if (!payload.fee_position) missing.push("the fee, BVN and OTP position");
+        if (payload.fee_position === "requested_held") {
+          throw new Error("This listing is held because a fee, BVN, OTP or bank detail request was recorded. It cannot be approved or published as normal.");
+        }
         const linkedEmployer = state.employers.find((row) => row.id === payload.employer_id);
+        const domain = receiptDomainState(payload.source_url || payload.apply_url, linkedEmployer);
+        if (domain.state === "mismatch" && !payload.domain_mismatch_reason) {
+          missing.push("a written reason for the source domain mismatch");
+        }
         if (linkedEmployer && ["recheck", "scam_warning"].includes(linkedEmployer.profile_status)) {
           throw new Error("This employer is under recheck or scam warning. Resolve that in the Employers tab before approving or publishing its jobs.");
         }
@@ -945,10 +1016,17 @@
           if (!["entry", "mid", "senior"].includes(job.experience_level)) {
             throw new Error("Choose an experience level first. Edit this listing and set Entry, Mid level or Senior before approving or publishing.");
           }
-          if (!job.employer_id || !job.source_url || !job.verified_at || !job.verification_note) {
-            throw new Error("Publish gate: link an employer record and add the official source URL, checked date and verification note before approving or publishing. Edit this listing first.");
+          if (!job.employer_id || !job.source_url || !job.verified_at || !job.verification_note || !job.source_type || !job.fee_position) {
+            throw new Error("Publish gate: link an employer record and add source type, official source URL, checked date, verification note and fee position before approving or publishing. Edit this listing first.");
+          }
+          if (job.fee_position === "requested_held") {
+            throw new Error("This listing is held because a fee, BVN, OTP or bank detail request was recorded. It cannot be approved or published as normal.");
           }
           const linkedEmployer = state.employers.find((row) => row.id === job.employer_id);
+          const domain = receiptDomainState(job.source_url || job.apply_url, linkedEmployer);
+          if (domain.state === "mismatch" && !job.domain_mismatch_reason) {
+            throw new Error("Publish gate: add a written reason for the source domain mismatch before approving or publishing. Edit this listing first.");
+          }
           if (linkedEmployer && ["recheck", "scam_warning"].includes(linkedEmployer.profile_status)) {
             throw new Error("This employer is under recheck or scam warning. Resolve that in the Employers tab first.");
           }
@@ -1759,6 +1837,10 @@
     $$(".dashTab").forEach((tab) => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
 
     $("#newJobBtn").addEventListener("click", () => openJobForm(null));
+    ["#jf_employer", "#jf_source_url", "#jf_apply_url"].forEach((id) => {
+      $(id)?.addEventListener("input", updateReceiptDomainMatch);
+      $(id)?.addEventListener("change", updateReceiptDomainMatch);
+    });
     $("#archiveExpiredBtn")?.addEventListener("click", async () => { await archiveExpiredJobs(false); renderAll(); });
     $("#cancelJobEdit").addEventListener("click", () => $("#jobFormWrap").classList.add("hidden"));
     $("#jobForm").addEventListener("submit", async (event) => {

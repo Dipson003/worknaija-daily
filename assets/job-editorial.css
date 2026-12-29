@@ -248,3 +248,28 @@ body.jobPage{background:#faf8f4}
  .jobFacts dd{font-size:15px}
  .jobFacts .factPay dd{font-size:18px}
 }
+
+/* Verification receipt, approved 29 Dec 2026. Job detail only. */
+.jobRail{display:grid;gap:16px;align-content:start;min-width:0}
+.jobRail .applyCard{position:static}
+.verificationReceipt{border:1.5px dashed #d9b77c;background:#fffaf0;color:#10233b;border-radius:18px;padding:18px;min-width:0}
+.receiptHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px dashed #d9b77c;padding-bottom:13px}
+.receiptEyebrow{margin:0;color:#9a5b13;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.receiptHead h2{font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.1;margin:4px 0 0;color:#10233b}
+.receiptStamp{border:1.5px solid #9a5b13;color:#7c4a12;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+.receiptStampOk{border-color:#047857;color:#047857}
+.receiptStampWarn{border-color:#be123c;color:#9f1239;background:#fff1f2}
+.receiptRows{margin:4px 0}
+.receiptRows>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0e3cb}
+.receiptRows dt{color:#667085;font-size:13px;font-weight:700}
+.receiptRows dd{margin:0;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+.receiptRows dd small{display:block;color:#667085;font-size:13px;font-weight:500;margin-top:2px}
+.receiptRows a{color:#10233b;text-decoration:underline;text-underline-offset:3px}
+.receiptOk{color:#047857}.receiptWarnText{color:#9f1239}
+.receiptNote{font-weight:550!important}
+.receiptWarning,.receiptPause{background:#fff1f2;border:1px solid #fecdd3;color:#881337;border-radius:14px;padding:12px 13px;line-height:1.5;font-size:14px;margin-top:13px}
+.receiptPause{display:grid;gap:3px}
+.receiptLinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+.receiptLinks a{color:#10233b;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.jobRail{width:100%}.verificationReceipt{padding:16px}}
+@media(max-width:480px){.receiptRows>div{grid-template-columns:104px minmax(0,1fr)}.receiptHead h2{font-size:23px}.receiptStamp{font-size:10px;padding:4px 7px}}

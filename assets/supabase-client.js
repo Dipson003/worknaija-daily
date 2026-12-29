@@ -200,7 +200,12 @@
       verifiedDate: dateOnly(row.verified_at || row.verified_date || row.updated_at || row.created_at || row.posted_at),
       legacyId: row.legacy_id || null,
       employmentType: row.employment_type || type,
-      verificationNote: row.verification_note || 'Source and checked date are shown on this listing.',
+      verificationNote: row.verification_note || '',
+      sourceType: row.source_type || row.sourceType || '',
+      domainMismatchReason: row.domain_mismatch_reason || row.domainMismatchReason || '',
+      feePosition: row.fee_position || row.feePosition || '',
+      employerId: row.employer_id || row.employerId || null,
+      employer: row.employer || null,
       status: row.status || 'published'
     };
   }
@@ -235,7 +240,18 @@
         restGet(config, 'jobs?select=*&status=eq.published&' + filter + '&limit=1'),
         fetchCategoryNames(config)
       ]).then(function (parts) {
-        return parts[0] && parts[0][0] ? mapJob(parts[0][0], parts[1]) : null;
+        var row = parts[0] && parts[0][0];
+        if (!row) return null;
+        var employerFilter = row.employer_id
+          ? 'id=eq.' + encodeURIComponent(row.employer_id)
+          : 'slug=eq.' + encodeURIComponent(String(row.company || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''));
+        return restGet(config, 'employers?select=id,name,slug,website,careers_url,profile_status,warning_note&' + employerFilter + '&limit=1')
+          .then(function (employers) {
+            var e = employers && employers[0];
+            if (e) row.employer = { id: e.id, name: e.name, slug: e.slug, website: e.website || '', careersUrl: e.careers_url || '', profileStatus: e.profile_status || 'active', warningNote: e.warning_note || '' };
+            return mapJob(row, parts[1]);
+          })
+          .catch(function () { return mapJob(row, parts[1]); });
       }).catch(function (err) {
         if (isMissingColumnError(err)) {
           return fetchPublishedJobs().then(function (jobs) {
@@ -480,9 +496,12 @@
     options = options || {};
     return requireConfig().then(function (config) {
       var resolveJobId = job && job.dbId ? Promise.resolve(job.dbId) :
+        (job && job.slug && !Number.isInteger(Number(job.id)) ?
+          restGet(config, 'jobs?select=id&slug=eq.' + encodeURIComponent(job.slug) + '&limit=1')
+            .then(function (rows) { return rows && rows[0] ? rows[0].id : null; }) :
         (job && (job.legacyId || Number.isInteger(Number(job.id))) ?
           restGet(config, 'jobs?select=id&legacy_id=eq.' + encodeURIComponent(job.legacyId || job.id) + '&limit=1')
-            .then(function (rows) { return rows && rows[0] ? rows[0].id : null; }) : Promise.resolve(null));
+            .then(function (rows) { return rows && rows[0] ? rows[0].id : null; }) : Promise.resolve(null)));
       return resolveJobId.then(function (jobId) {
         if (!jobId) throw new Error('This listing is not in the live database yet, so the report could not be sent.');
         var text = details || ('Scam report for "' + (job ? job.title : 'job') + '" at ' + (job ? job.company : 'employer') + '.');
