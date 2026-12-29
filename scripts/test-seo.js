@@ -12,5 +12,13 @@ const seo=require('../api/_lib/seo');
  for(const page of Object.keys(manifest)){const html=fs.readFileSync(path.join(__dirname,'..',page),'utf8');assert(!/href="[^"]*\.html/.test(html),`${page} has .html internal link`);assert(html.includes('/og.png'),`${page} missing PNG OG`);}
  const png=Buffer.from(require('../api/_lib/og-png'),'base64');assert.strictEqual(png.slice(1,4).toString(),'PNG');
  assert(!fs.existsSync(path.join(__dirname,'../sitemap.xml')),'static sitemap.xml shadows dynamic /api/sitemap');
+ const cat=[...g.cats.values()].find(x=>x.jobs.length>=3); const ch=seo.renderLanding('category',cat);
+ assert(ch.includes(cat.name+' jobs in Nigeria'),'category heading carries jobs in Nigeria');
+ assert(ch.includes('BreadcrumbList')&&ch.includes('/employers/'),'landing breadcrumb + employer links');
+ const jh=seo.renderJob(jobs.find(j=>!seo.expired(j)),jobs);
+ assert(jh.includes('BreadcrumbList')&&jh.includes('/labour-news'),'job breadcrumb + footer labour link');
+ assert(!jh.includes('"value":"undefined"'),'schema identifier never undefined');
+ const sm=fs.readFileSync(path.join(__dirname,'../api/sitemap.js'),'utf8');
+ assert(!sm.includes('lastmod:today'),'sitemap lastmod is real change date, not today');
  console.log('SEO tests passed: 47 jobs, landing index rules, bundles exact order, clean links, PNG OG');
 })().catch(e=>{console.error(e);process.exit(1)});
