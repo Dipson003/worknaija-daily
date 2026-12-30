@@ -62,7 +62,7 @@ for (const needle of ['min-height:218px', 'max-height:104px', 'font-size:20.5px'
   'flex-wrap:nowrap', 'white-space:nowrap', 'padding:13px 16px 15px']) {
   assert.ok(labourCss.includes(needle), 'compact carousel css ' + needle);
 }
-assert.ok(read('assets/labour-news.js').includes('var rowH = 52'), 'compact carousel chart rows');
+assert.ok(read('assets/labour-news.js').includes('lines.length * 22'), 'compact carousel chart rows');
 assert.ok(labourCss.includes('main#home>#labour-news{order:15!important}'), 'labour order below faq at every width, never above hero');
 assert.ok(read('assets/homepage-order.css').includes('main#home>#labour-news{order:20}'), 'homepage order includes labour last');
 assert.ok(labourCss.includes('@media(min-width:861px) and (max-width:1100px)'), 'tablet labour sizing');
@@ -73,7 +73,7 @@ assert.ok(!/\.labourSlideGraph svg[^}]*max-height/.test(labourCss), 'carousel sv
 const graphOut = labour.graphSvg(stories[0], false) + labour.graphSvg(stories[1], true);
 assert.ok(labourCss.includes('flex-wrap:nowrap') && labourCss.includes('overflow-x:auto'), 'categories one swipeable row, never stacked');
 assert.ok(story.includes('lnGraphDesk') && story.includes('lnGraphMob'), 'story graph sized per interface');
-assert.ok(graphOut.includes('text-anchor="end"') && graphOut.includes('2019 floor') && graphOut.includes('Informal employment Q2 2024'), 'label and value above full-width bar');
+assert.ok(graphOut.includes('<tspan') && graphOut.includes('2019 floor') && graphOut.includes('Informal employment Q2 2024'), 'label and value above full-width bar');
 const manifest = JSON.parse(read('assets/bundles/manifest.json'));
 assert.ok(manifest['index.html'].css.files.includes('assets/labour-news.css'), 'homepage css bundle includes labour');
 assert.ok(manifest['index.html'].js.files.includes('assets/labour-news.js'), 'homepage js bundle includes labour');

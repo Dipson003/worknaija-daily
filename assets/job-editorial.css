@@ -225,20 +225,21 @@ body.jobPage{background:#faf8f4}
 
 /* Job facts readability fix, owner approved 28 Dec 2026.
    Pay and Experience get real width; money and dates never split. */
-.jobFacts{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;border-top:0;padding-top:0}
+.jobFacts{grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;border-top:0;padding-top:0}
 .jobFacts>div{background:#f4f2ec;border:1px solid #e6e1d6;border-radius:14px;
  padding:14px 16px!important;min-width:0}
-.jobFacts .factPay{grid-column:span 3}
-.jobFacts .factLevel{grid-column:span 1}
-.jobFacts .factDeadline{grid-column:span 2}
-.jobFacts .factExperience{grid-column:span 4}
-.jobFacts .factSource{grid-column:span 2}
-.jobFacts dd{font-size:16px;line-height:1.4;overflow-wrap:anywhere;word-break:normal;hyphens:none;min-width:0}
+.jobFacts .factPay{grid-column:span 5}
+.jobFacts .factLevel{grid-column:span 4;min-width:150px}
+.jobFacts .factDeadline{grid-column:span 3;min-width:130px}
+.jobFacts .factExperience{grid-column:span 8}
+.jobFacts .factSource{grid-column:span 4}
+.jobFacts dd{font-size:16px;line-height:1.4;overflow-wrap:normal;word-break:normal;hyphens:none;min-width:0}
 .jobFacts .factPay dd{font-size:19px}
 .jobFacts .factExperience dd{font-weight:700}
-.jobFacts .factLevel dd,.jobFacts .factDate,.jobFacts .factMoney{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.jobFacts .factLevel dd,.jobFacts .factDate,.jobFacts .factMoney{white-space:normal;overflow-wrap:normal;word-break:normal;min-width:0}
 @media(max-width:1023px){
- .jobFacts{grid-template-columns:1fr 1fr;gap:10px}
+ .jobFacts{grid-template-columns:minmax(150px,1.15fr) minmax(130px,.85fr);gap:10px}
+ .jobFacts .factLevel,.jobFacts .factDeadline{min-width:0}
  .jobFacts .factPay,.jobFacts .factExperience,.jobFacts .factSource{grid-column:span 2}
  .jobFacts .factLevel,.jobFacts .factDeadline{grid-column:span 1}
 }

@@ -401,8 +401,8 @@
       "sourceBytes": 233496
     },
     "js": {
-      "name": "js-952b38d4f5e39479.js",
-      "hash": "952b38d4f5e39479",
+      "name": "js-8e15802957485251.js",
+      "hash": "8e15802957485251",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -421,8 +421,8 @@
         "assets/tools-carousel.js",
         "assets/labour-news.js"
       ],
-      "bytes": 246326,
-      "sourceBytes": 246280
+      "bytes": 246755,
+      "sourceBytes": 246709
     }
   },
   "job-match.html": {
@@ -494,8 +494,8 @@
   },
   "job.html": {
     "css": {
-      "name": "css-3aa15e658ba262a1.css",
-      "hash": "3aa15e658ba262a1",
+      "name": "css-fd8732e12b137f23.css",
+      "hash": "fd8732e12b137f23",
       "files": [
         "assets/styles.css",
         "assets/roadmap.css",
@@ -511,8 +511,8 @@
         "assets/job-editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 142980,
-      "sourceBytes": 142967
+      "bytes": 143119,
+      "sourceBytes": 143106
     },
     "js": {
       "name": "js-392abba77af788c1.js",

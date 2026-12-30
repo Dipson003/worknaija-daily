@@ -27,14 +27,17 @@
     if (story.heroImage) return '<img src="' + esc(story.heroImage) + '" alt="" loading="lazy" decoding="async">';
     if (!data.length) return '';
     var max = Math.max.apply(null, data.map(function (d) { return Number(d.value) || 0; }).concat([1]));
-    var rowH = 52, h = 10 + data.length * rowH;
-    var rows = data.map(function (d, i) {
-      var y = 4 + i * rowH, bw = Math.max(10, Math.round(520 * (Number(d.value) || 0) / max));
+    var y = 4, rows = data.map(function (d, i) {
+      var words = String(d.label || '').split(/\s+/), lines = [''];
+      words.forEach(function (word) { var last = lines.length - 1; if ((lines[last] + ' ' + word).trim().length > 34 && lines[last]) lines.push(word); else lines[last] = (lines[last] + ' ' + word).trim(); });
+      var bw = Math.max(10, Math.round(520 * (Number(d.value) || 0) / max));
       var fill = i === data.length - 1 ? '#0f7a4d' : '#e8a33d';
-      return '<text x="0" y="' + (y + 17) + '" style="font:600 18px Inter,Arial,sans-serif;fill:#243044">' + esc(d.label) + '</text>' +
-        '<text x="520" y="' + (y + 17) + '" text-anchor="end" style="font:800 19px Inter,Arial,sans-serif;fill:#132238">' + esc(d.display) + '</text>' +
-        '<rect x="0" y="' + (y + 26) + '" width="' + bw + '" height="16" rx="8" fill="' + fill + '"></rect>';
-    }).join('');
+      var label = lines.map(function (line, j) { return '<tspan x="0" dy="' + (j ? 22 : 0) + '">' + esc(line) + '</tspan>'; }).join('');
+      var out = '<text x="0" y="' + (y + 17) + '" style="font:600 18px Inter,Arial,sans-serif;fill:#243044">' + label + '</text>' +
+        '<text x="0" y="' + (y + 17 + lines.length * 22) + '" style="font:800 19px Inter,Arial,sans-serif;fill:#132238">' + esc(d.display) + '</text>' +
+        '<rect x="0" y="' + (y + 26 + lines.length * 22) + '" width="' + bw + '" height="16" rx="8" fill="' + fill + '"></rect>';
+      y += 52 + lines.length * 22; return out;
+    }).join(''), h = y + 6;
     return '<svg viewBox="0 0 520 ' + h + '" role="img" aria-label="' + esc(story.graphCaption || story.title) + '">' + rows + '</svg>';
   }
   function render() {
