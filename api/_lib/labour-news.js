@@ -153,12 +153,18 @@ function graphSvg(story, large, cls) {
   const data = story.chart.slice(0, 5);
   if (!data.length) return '';
   const max = Math.max(...data.map(d => d.value), 1);
-  const w = large ? 920 : 520, rowH = large ? 66 : 52, h = 12 + data.length * rowH;
+  const w = large ? 920 : 520, limit = large ? 62 : 34, lh = large ? 28 : 22;
+  let y = 6;
   const rows = data.map((d, i) => {
-    const y = 6 + i * rowH, bw = Math.max(10, Math.round(w * d.value / max));
+    const lines = [''];
+    for (const word of String(d.label || '').split(/\s+/)) { const last = lines.length - 1; if ((lines[last] + ' ' + word).trim().length > limit && lines[last]) lines.push(word); else lines[last] = (lines[last] + ' ' + word).trim(); }
+    const bw = Math.max(10, Math.round(w * d.value / max));
     const fill = i === data.length - 1 ? '#0f7a4d' : '#e8a33d';
-    return `<text x="0" y="${y + (large ? 22 : 18)}" class="lnGraphLabel">${esc(d.label)}</text><text x="${w}" y="${y + (large ? 22 : 18)}" text-anchor="end" class="lnGraphValue">${esc(d.display)}</text><rect x="0" y="${y + (large ? 34 : 26)}" width="${bw}" height="${large ? 20 : 16}" rx="${large ? 10 : 8}" fill="${fill}"></rect>`;
+    const label = lines.map((line, j) => `<tspan x="0" dy="${j ? lh : 0}">${esc(line)}</tspan>`).join('');
+    const out = `<text x="0" y="${y + (large ? 22 : 18)}" class="lnGraphLabel">${label}</text><text x="0" y="${y + (large ? 22 : 18) + lines.length * lh}" class="lnGraphValue">${esc(d.display)}</text><rect x="0" y="${y + (large ? 34 : 26) + lines.length * lh}" width="${bw}" height="${large ? 20 : 16}" rx="${large ? 10 : 8}" fill="${fill}"></rect>`;
+    y += (large ? 66 : 52) + lines.length * lh; return out;
   }).join('');
+  const h = y + 6;
   return `<svg class="lnGraph${cls ? ' ' + cls : ''}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(story.graphCaption || story.title)}" preserveAspectRatio="xMidYMid meet"><style>.lnGraphLabel{font:600 ${large ? 22 : 18}px Inter,Arial,sans-serif;fill:#243044}.lnGraphValue{font:800 ${large ? 24 : 19}px Inter,Arial,sans-serif;fill:#132238}</style>${rows}</svg>`;
 }
 
