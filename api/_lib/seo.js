@@ -130,24 +130,6 @@ const ul=(items,empty)=>`<ul class="detailList">${(items.length?items:[empty]).m
 
 function renderReceipt(j, employer, isExp){
  const r=receiptLib.buildReceipt(j,employer,{expired:isExp,employerSlug:employerSlug(j)});
- const sourceName=r.sourceHost==='myjobmag.com'?'MyJobMag':r.sourceHost==='hotnigerianjobs.com'?'HotNigerianJobs':r.sourceHost==='jobzilla.ng'?'Jobzilla':r.sourceLabel.replace(/ listing$/,'').toLowerCase();
- const found=r.sourceType==='job_board'?`Found on <b>${esc(sourceName)}</b>`:r.sourceType?`Found on the <b>${esc(sourceName)}</b>`:'Source recorded in Admin';
- const posted=r.postedDate?`, posted ${esc(nice(r.postedDate).replace(/ \d{4}$/,''))}`:'';
- const payDeadline=r.salaryStated&&r.deadline?'Pay and deadline are stated in the advert.':r.salaryStated?'Pay is stated. Deadline is not stated.':r.deadline?'Pay is not stated by the employer. Deadline is stated.':'Pay and deadline are not stated by the employer.';
- const domainSummary=r.domainState==='match'?' The source domain matches the employer record.':r.domainState==='mismatch'?' The source differs from the official website recorded.':'';
- const trustLine=r.route?r.route.trustLabel:'';
- const summary=`${trustLine?`<b>${esc(trustLine)}.</b> `:''}${found}${posted}. ${payDeadline}${domainSummary}${r.route&&r.route.identityConfirmed?' Employer identity independently confirmed.':''}`;
- const gmail=/gmail/i.test(`${r.note} ${j.description||''}`);
- const domainDetail=r.domainState==='match'
-  ? `Matches official website. Source and employer record use ${r.officialHost}.`
-  : r.domainState==='mismatch'
-    ? `Different from official website. ${r.mismatchReason || `Source is ${r.sourceHost || 'not recorded'}; official website recorded is ${r.officialHost}. Reason not recorded on this older listing.`}`
-    : 'No official employer website recorded yet.';
- const feeDetail=r.feePosition==='none_requested'
-  ? 'Fee position: no fee, BVN, OTP or bank detail was requested on the source checked.'
-  : r.feePosition==='requested_held'
-    ? 'Fee position: a fee, BVN, OTP or bank detail request was recorded for this route.'
-    : 'Fee position: not fully recorded on this listing.';
  const pauseText=r.pausedReason==='scam_warning'
   ? `<div class="receiptPause" role="alert"><b>Scam warning: do not apply.</b><span>${esc(r.warningNote || 'WorkNaija paused this listing after a scam report.')}</span></div>`
   : r.pausedReason==='recheck'
@@ -157,14 +139,11 @@ function renderReceipt(j, employer, isExp){
  return `<section class="verificationReceipt" aria-label="Verification receipt">
  <div class="receiptTop"><span class="receiptStamp${r.stamp==='SOURCE CHECKED'?' receiptStampOk':r.paused?' receiptStampWarn':''}">${esc(r.stamp)}</span><span class="receiptChecked">${r.checkedDate?'Checked '+esc(nice(r.checkedDate)):'Checked date not recorded'}</span></div>
  ${pauseText}
- <p class="receiptSummary">${summary}</p>
  <dl class="receiptRows">
  <div><dt>Source</dt><dd>${esc(r.sourceLabel)}<small>${r.sourceUrl?`<a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.sourceHost || 'Open source')} ↗</a>`:'Source not recorded'}</small></dd></div>
  <div><dt>Pay</dt><dd>${r.salaryStated?esc(r.salaryDisplay):'Not stated'}</dd></div>
  <div><dt>Deadline</dt><dd>${r.deadline?esc(nice(r.deadline)):'Not stated'}</dd></div>
  </dl>
- <details class="receiptDetails"><summary>Read check details <span class="receiptChevron" aria-hidden="true">▾</span></summary><div class="receiptFull"><span class="receiptFullLabel">What we checked</span><p class="receiptNote">${esc(r.note || 'Verification note not recorded on this older listing.')}</p><p>${esc(domainDetail)}</p>${gmail?'<p>Gmail apply address recorded.</p>':''}<p>${esc(feeDetail)}</p></div></details>
- <div class="receiptLinks"><a href="/employers/${encodeURIComponent(r.employerSlug)}">Employer profile</a><a href="${esc(r.reportUrl)}">Report this listing</a></div>
  </section>`;
 }
 function qualificationRows(j){

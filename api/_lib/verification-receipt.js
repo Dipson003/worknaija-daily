@@ -204,7 +204,7 @@ function applyRoute(job, employer) {
     : type === 'third_party_listing' ? 'View original vacancy on ' + boardName(applyHost || foundHost)
     : 'Apply route not recorded';
   const trustLabel = type === 'third_party_listing' || (foundHost && isBoard(foundHost))
-    ? 'Third-party listing checked — employer website not independently confirmed'
+    ? 'Third-party listing checked'
     : type === 'official_portal'
       ? 'Official recruitment portal checked'
       : 'Employer website checked';
