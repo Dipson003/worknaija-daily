@@ -33,3 +33,10 @@ assert.strictEqual((html.match(/supabase-client\.js/g) || []).length, 1, 'tracki
 assert.match(read('api/_lib/labour-news.js'), /supabase-client\.js\?v=20261229-analytics/, 'Labour News page views count');
 assert.match(read('assets/job.js'), /String\(j\.slug \|\| j\.dbId \|\| j\.id\)/, 'static then database render shares one job view key');
 console.log('Analytics tracking checks passed');
+assert.match(client, /worknaijaSource/, 'first touch source persists for the visit');
+assert.match(client, /ref.*utm_source|utm_source/, 'ref and utm source captured');
+assert.match(client, /whatsapp-share/, 'WhatsApp share source named');
+assert.match(client, /share_click.*whatsapp/, 'share clicks tracked');
+assert.match(read('assets/admin.js'), /Where job interest comes from/, 'Admin referral panel');
+assert.match(read('assets/admin.js'), /Closing in 7 days, no Apply click/, 'closing no apply panel');
+assert.match(read('api/_lib/seo.js'), /ref=whatsapp-share/, 'server share link carries ref');

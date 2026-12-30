@@ -84,7 +84,7 @@ function whatsappShare(j){
  // Link only. WhatsApp does not reliably build a preview card when a share
  // intent carries extra prefilled lines around the URL; a bare link lets the
  // card itself carry title, pay, location and deadline.
- return 'https://wa.me/?text='+encodeURIComponent(`${jobUrl(j)}?s=${SHARE_VERSION}`);
+ return 'https://wa.me/?text='+encodeURIComponent(`${jobUrl(j)}?s=${SHARE_VERSION}&ref=whatsapp-share`);
 }
 function head({title,description,canonical,ogUrl,robots='index,follow',schema,image,imageAlt,type='website',ogTitle,ogDescription}){
  const ogImage=image||`${SITE}/og.png`;

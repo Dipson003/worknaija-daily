@@ -22,7 +22,7 @@ const { renderJobOg, renderJobOgJpeg, WIDTH, HEIGHT } = require('../api/_lib/job
   // WhatsApp share: versioned link first so WhatsApp refetches a fresh card
   // instead of serving its cached preview for the bare job URL.
   const share = decodeURIComponent(seo.whatsappShare(refa).split('text=')[1]);
-assert.strictEqual(share, seo.jobUrl(refa) + '?s=' + seo.SHARE_VERSION, 'share text is the bare versioned link only');
+assert.strictEqual(share, seo.jobUrl(refa) + '?s=' + seo.SHARE_VERSION + '&ref=whatsapp-share', 'share text is the bare versioned link only');
   const shared = seo.renderJob(refa, jobs, { ogUrl: seo.jobUrl(refa) + '?s=' + seo.SHARE_VERSION });
   assert(shared.includes('<meta property="og:url" content="' + seo.jobUrl(refa) + '?s=' + seo.SHARE_VERSION + '">'), 'og:url matches shared URL');
   assert(shared.includes('<link rel="canonical" href="' + seo.jobUrl(refa) + '">'), 'canonical stays clean');

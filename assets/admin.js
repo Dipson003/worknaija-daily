@@ -1622,9 +1622,22 @@
         <h4>Top jobs</h4>${barRows((sum.top_jobs||[]).map((x) => [`${x.title} — ${x.company}`, x.views]))}
         <h4>Referrers</h4>${barRows((sum.top_referrers||[]).map((x) => [x.host, x.views]))}
         </details>`;
+    const sourceOf = (row) => (row.metadata && row.metadata.source) || "direct or older event";
+    const sourceRows = [...new Set(state.events.map(sourceOf))].map((source) => {
+      const rows = state.events.filter((row) => sourceOf(row) === source);
+      const n = (type) => rows.filter((row) => eventType(row) === type).length;
+      return [source, n("job_view") + n("apply_click") + n("share_click"), n("job_view"), n("apply_click"), n("share_click")];
+    }).sort((a,b)=>b[1]-a[1]).slice(0,12);
+    const applyByJob = countBy(state.events.filter((row)=>eventType(row)==="apply_click"), (row)=> (row.metadata && row.metadata.job_title) || row.path || "Job").slice(0,10);
+    const appliedIds = new Set(state.events.filter((row)=>eventType(row)==="apply_click").map((row)=>String(row.job_id || (row.metadata && row.metadata.slug) || "")));
+    const closingNoApply = state.jobs.filter((job)=>job.status==="published" && job.deadline && new Date(job.deadline) >= new Date(new Date().toDateString()) && new Date(job.deadline) <= new Date(Date.now()+7*864e5) && !appliedIds.has(String(job.id)) && !appliedIds.has(String(job.slug||""))).slice(0,10);
+    const referralHtml = state.errors.events ? "" : `<div class="panel"><div class="panelHead"><div><p class="eyebrow">Referral analytics</p><h3>Where job interest comes from</h3></div><span class="pill">Latest 1,000 events</span></div>
+      <p class="muted">Source is captured from ref or utm_source first, then the referring site. It stays with the visit, so a job view and Apply click keep the same source. Apply click means the Apply button was tapped, not that an application was submitted.</p>
+      ${sourceRows.length ? `<div class="tableWrap"><table><thead><tr><th>Source</th><th>Job views</th><th>Apply clicks</th><th>Share clicks</th></tr></thead><tbody>${sourceRows.map((r)=>`<tr><td>${esc(r[0])}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table></div>` : `<p class="emptyState">No source events yet. Share a job with ?ref=x, ?ref=linkedin, ?ref=whatsapp-channel or ?ref=whatsapp-status.</p>`}
+      <div class="two"><div><h4>Top jobs by Apply clicks</h4>${barRows(applyByJob)}</div><div><h4>Closing in 7 days, no Apply click recorded</h4>${closingNoApply.length ? closingNoApply.map((job)=>`<p><b>${esc(job.title)}</b><br><span class="muted">${esc(job.company || "")} · closes ${esc(job.deadline)}</span></p>`).join("") : `<p class="emptyState">None in the loaded events.</p>`}</div></div></div>`;
     const gscHtml = `<div class="gscStrip"><b>Google Search Console</b><span>56 pages discovered · 0 indexed (processing) · impressions, clicks, position and queries not yet available · checked 26 Dec 2026</span></div>`;
     content.innerHTML = `
-      ${visitorsHtml}${gscHtml}
+      ${visitorsHtml}${referralHtml}${gscHtml}
       <div class="metrics">${cards.join("")}</div>
       ${state.errors.events ? `<div class="errorBox">Events could not be loaded: ${esc(state.errors.events)}</div>` : ""}
       <div class="two">

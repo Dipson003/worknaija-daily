@@ -33,7 +33,7 @@ const lagosToday = () => new Date().toLocaleDateString('en-CA',{timeZone:'Africa
 const deadlineDiff = value => { if(!value) return null; const a=Date.parse(String(value).slice(0,10)+'T00:00:00Z'), b=Date.parse(lagosToday()+'T00:00:00Z'); return Number.isNaN(a)||Number.isNaN(b)?null:Math.round((a-b)/86400000); };
 const closing48 = j => { const d=deadlineDiff(j&&j.deadline); return d===0||d===1; };
 const statedSalary = j => { const t=String(j.salaryDisplay||'').trim(); if(t&&!/not stated/i.test(t)) return t; return Number(j.salary)>0?salaryText(j):''; };
-const whatsappShare = j => { const u=new URL(detailUrl(j),location.origin); u.searchParams.set('s','wa3'); return 'https://wa.me/?text='+encodeURIComponent(u.href); };
+const whatsappShare = j => { const u=new URL(detailUrl(j),location.origin); u.searchParams.set('s','wa3'); u.searchParams.set('ref','whatsapp-share'); return 'https://wa.me/?text='+encodeURIComponent(u.href); };
 const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>';
 
 

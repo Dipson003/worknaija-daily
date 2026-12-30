@@ -21,7 +21,7 @@ assert.ok(href.startsWith('https://wa.me/?text='));
 let text=decodeURIComponent(href.split('?text=')[1]);
 // Link only: extra prefilled lines stop WhatsApp building the preview card.
 // Title, pay, location and deadline ride on the card itself.
-assert.strictEqual(text,'https://worknaija-daily.vercel.app/jobs/cleaner-toasties?s='+seo.SHARE_VERSION);
+assert.strictEqual(text,'https://worknaija-daily.vercel.app/jobs/cleaner-toasties?s='+seo.SHARE_VERSION+'&ref=whatsapp-share');
 assert.ok(!href.includes(' '),'share href encoded');
 const paid=seo.whatsappShare({...base,salaryDisplay:'₦80,000 per month',deadline:''});
 assert.strictEqual(decodeURIComponent(paid.split('?text=')[1]),text,'share text identical regardless of pay/deadline wording');

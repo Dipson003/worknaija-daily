@@ -293,6 +293,33 @@
     }
   }
 
+  function analyticsSource() {
+    try {
+      var saved = sessionStorage.getItem('worknaijaSource');
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    var q = new URLSearchParams(location.search);
+    var clean = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60); };
+    var ref = clean(q.get('ref'));
+    var utm = clean(q.get('utm_source'));
+    var host = '';
+    try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    var source = ref || utm || '';
+    if (!source && q.get('s')) source = 'whatsapp-share';
+    if (!source) {
+      if (/^(x\.com|twitter\.com|t\.co)$/.test(host)) source = 'x';
+      else if (/linkedin\.com$/.test(host)) source = 'linkedin';
+      else if (/whatsapp\.com$/.test(host)) source = 'whatsapp';
+      else if (/google\./.test(host)) source = 'google-search';
+      else if (/bing\.com$/.test(host)) source = 'bing-search';
+      else if (host && host !== location.hostname) source = host.slice(0, 60);
+      else source = host ? 'internal' : 'direct';
+    }
+    var out = { source: source, source_medium: clean(q.get('utm_medium')) || (ref ? 'referral' : ''), campaign: clean(q.get('utm_campaign')), landing_path: location.pathname, referrer_host: host };
+    try { sessionStorage.setItem('worknaijaSource', JSON.stringify(out)); } catch (e) {}
+    return out;
+  }
+
   function trackEvent(eventType, job, metadata) {
     if (analyticsOptedOut() || /^\/admin/.test(location.pathname)) return Promise.resolve(false);
     var allowed = {page_view:1,job_view:1,apply_click:1,search:1,category_view:1,share_click:1,save_job:1,cv_request_started:1,cv_request_submitted:1,employer_lead:1,post_job_started:1,post_job_submitted:1,report_submitted:1};
@@ -312,7 +339,7 @@
     }
     return getConfig().then(function (config) {
       if (!config.configured) return false;
-      var meta = Object.assign({
+      var meta = Object.assign({}, analyticsSource(), {
         page: location.pathname,
         job_title: job ? job.title : undefined,
         company: job ? job.company : undefined,
@@ -347,6 +374,8 @@
       document.addEventListener('click', function (event) {
         var link = event.target && event.target.closest ? event.target.closest('.applyLink') : null;
         if (link) trackEvent('apply_click', analyticsJob, { apply_url: link.href || analyticsJob.applyUrl });
+        var share = event.target && event.target.closest ? event.target.closest('.waShare') : null;
+        if (share) trackEvent('share_click', analyticsJob, { share_channel: 'whatsapp' });
       });
     }
   } catch (e) { /* analytics never blocks the page */ }
