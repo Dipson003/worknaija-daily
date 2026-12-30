@@ -177,7 +177,7 @@
       salaryMax: Number(row.salary_max || row.salary_min || row.salary || 0),
       salaryDisplay: salaryDisplay(row),
       deadline: dateOnly(row.deadline),
-      posted: dateOnly(row.posted_at || row.posted || row.created_at),
+      posted: dateOnly(row.posted_at || row.posted),
       licence: row.licence_gate || row.licence || '',
       experience: row.experience || 'See requirements',
       // Keep only the stored Admin choice here. WN_LEVEL.classify/label apply

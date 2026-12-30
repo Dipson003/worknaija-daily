@@ -48,7 +48,7 @@ const job = {
 const html = seo.renderJob(job, [job], {});
 assert(html.includes('View original vacancy on Hot Nigerian Jobs'), 'board label');
 assert(!html.includes('Apply on employer site'), 'no false employer-site label');
-assert(html.includes('Third-party listing checked — employer website not independently confirmed'), 'trust line');
+assert(!html.includes('employer website not independently confirmed') && html.includes('Job board listing'), 'compact source only');
 assert(html.includes('<b>Education:</b> Minimum SSCE'), 'education row');
 assert(html.includes('<b>Experience:</b> 2 to 3 years cleaner or janitor experience'), 'experience row');
 assert(!html.includes('Minimum SSCE2 to 3 years'), 'merged qualification removed');

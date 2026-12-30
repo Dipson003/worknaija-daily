@@ -75,8 +75,8 @@
       "sourceBytes": 199871
     },
     "js": {
-      "name": "js-cdbe85da91dcfda3.js",
-      "hash": "cdbe85da91dcfda3",
+      "name": "js-0e5ed27453f6619f.js",
+      "hash": "0e5ed27453f6619f",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -91,8 +91,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 224047,
-      "sourceBytes": 224013
+      "bytes": 224029,
+      "sourceBytes": 223995
     }
   },
   "cv-studio.html": {
@@ -119,8 +119,8 @@
       "sourceBytes": 125954
     },
     "js": {
-      "name": "js-79afe0bcd3df44b0.js",
-      "hash": "79afe0bcd3df44b0",
+      "name": "js-6ead70262970f8f5.js",
+      "hash": "6ead70262970f8f5",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -135,8 +135,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 202651,
-      "sourceBytes": 202617
+      "bytes": 202633,
+      "sourceBytes": 202599
     }
   },
   "find-jobs.html": {
@@ -187,8 +187,8 @@
       "sourceBytes": 194389
     },
     "js": {
-      "name": "js-a67154dc59c76799.js",
-      "hash": "a67154dc59c76799",
+      "name": "js-24fdf23f0169b81f.js",
+      "hash": "24fdf23f0169b81f",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -202,8 +202,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 210276,
-      "sourceBytes": 210245
+      "bytes": 210258,
+      "sourceBytes": 210227
     }
   },
   "government-tracker.html": {
@@ -256,8 +256,8 @@
       "sourceBytes": 205815
     },
     "js": {
-      "name": "js-e4991221a6b09be7.js",
-      "hash": "e4991221a6b09be7",
+      "name": "js-28469350f3172bfa.js",
+      "hash": "28469350f3172bfa",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -272,8 +272,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 216841,
-      "sourceBytes": 216807
+      "bytes": 216823,
+      "sourceBytes": 216789
     }
   },
   "graduate-nysc.html": {
@@ -324,8 +324,8 @@
       "sourceBytes": 194389
     },
     "js": {
-      "name": "js-a67154dc59c76799.js",
-      "hash": "a67154dc59c76799",
+      "name": "js-24fdf23f0169b81f.js",
+      "hash": "24fdf23f0169b81f",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -339,8 +339,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 210276,
-      "sourceBytes": 210245
+      "bytes": 210258,
+      "sourceBytes": 210227
     }
   },
   "index.html": {
@@ -401,8 +401,8 @@
       "sourceBytes": 233496
     },
     "js": {
-      "name": "js-8e15802957485251.js",
-      "hash": "8e15802957485251",
+      "name": "js-b082e8a412e5ffc7.js",
+      "hash": "b082e8a412e5ffc7",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -421,8 +421,8 @@
         "assets/tools-carousel.js",
         "assets/labour-news.js"
       ],
-      "bytes": 246755,
-      "sourceBytes": 246709
+      "bytes": 246737,
+      "sourceBytes": 246691
     }
   },
   "job-match.html": {
@@ -472,8 +472,8 @@
       "sourceBytes": 189587
     },
     "js": {
-      "name": "js-a99685bf59cd24b2.js",
-      "hash": "a99685bf59cd24b2",
+      "name": "js-3d8c58f1f0d3d77c.js",
+      "hash": "3d8c58f1f0d3d77c",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -488,8 +488,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 212524,
-      "sourceBytes": 212490
+      "bytes": 212506,
+      "sourceBytes": 212472
     }
   },
   "job.html": {
@@ -515,8 +515,8 @@
       "sourceBytes": 143106
     },
     "js": {
-      "name": "js-392abba77af788c1.js",
-      "hash": "392abba77af788c1",
+      "name": "js-f614aa5ab269e9f8.js",
+      "hash": "f614aa5ab269e9f8",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -530,8 +530,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 232461,
-      "sourceBytes": 232430
+      "bytes": 229790,
+      "sourceBytes": 229759
     }
   },
   "post-job.html": {
@@ -554,8 +554,8 @@
       "sourceBytes": 105390
     },
     "js": {
-      "name": "js-3233a78c77f4fabe.js",
-      "hash": "3233a78c77f4fabe",
+      "name": "js-83f70bd982de331c.js",
+      "hash": "83f70bd982de331c",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -567,8 +567,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 185220,
-      "sourceBytes": 185195
+      "bytes": 185202,
+      "sourceBytes": 185177
     }
   },
   "prepare-interview.html": {
@@ -597,8 +597,8 @@
       "sourceBytes": 141452
     },
     "js": {
-      "name": "js-e4a5609f610b4565.js",
-      "hash": "e4a5609f610b4565",
+      "name": "js-06b9af2905cc8c72.js",
+      "hash": "06b9af2905cc8c72",
       "files": [
         "assets/supabase-client.js",
         "assets/interview.js",
@@ -611,8 +611,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 141671,
-      "sourceBytes": 141643
+      "bytes": 141653,
+      "sourceBytes": 141625
     }
   },
   "privacy.html": {
@@ -662,8 +662,8 @@
       "sourceBytes": 189587
     },
     "js": {
-      "name": "js-7cdc16ba268111ad.js",
-      "hash": "7cdc16ba268111ad",
+      "name": "js-7cf8423096d8e023.js",
+      "hash": "7cf8423096d8e023",
       "files": [
         "assets/data.js",
         "assets/supabase-client.js",
@@ -675,8 +675,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 182642,
-      "sourceBytes": 182617
+      "bytes": 182624,
+      "sourceBytes": 182599
     }
   },
   "salary-intelligence.html": {
@@ -727,8 +727,8 @@
       "sourceBytes": 192247
     },
     "js": {
-      "name": "js-46594aff5be13108.js",
-      "hash": "46594aff5be13108",
+      "name": "js-36fc69c1121306e3.js",
+      "hash": "36fc69c1121306e3",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -743,8 +743,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 217811,
-      "sourceBytes": 217777
+      "bytes": 217793,
+      "sourceBytes": 217759
     }
   },
   "scam-checker.html": {
@@ -795,8 +795,8 @@
       "sourceBytes": 192247
     },
     "js": {
-      "name": "js-015277d3b81d6879.js",
-      "hash": "015277d3b81d6879",
+      "name": "js-9bd4a6a8b9eaf1ba.js",
+      "hash": "9bd4a6a8b9eaf1ba",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -812,8 +812,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 220920,
-      "sourceBytes": 220883
+      "bytes": 220902,
+      "sourceBytes": 220865
     }
   },
   "verification.html": {
@@ -863,8 +863,8 @@
       "sourceBytes": 189587
     },
     "js": {
-      "name": "js-a67154dc59c76799.js",
-      "hash": "a67154dc59c76799",
+      "name": "js-24fdf23f0169b81f.js",
+      "hash": "24fdf23f0169b81f",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -878,8 +878,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 210276,
-      "sourceBytes": 210245
+      "bytes": 210258,
+      "sourceBytes": 210227
     }
   },
   "pay.html": {
@@ -898,16 +898,16 @@
       "sourceBytes": 88052
     },
     "js": {
-      "name": "js-2ec2eed56baa2b2e.js",
-      "hash": "2ec2eed56baa2b2e",
+      "name": "js-125d6c70548d8835.js",
+      "hash": "125d6c70548d8835",
       "files": [
         "assets/supabase-client.js",
         "assets/paystack-checkout.js",
         "assets/payment.js",
         "assets/bottom-nav.js"
       ],
-      "bytes": 39189,
-      "sourceBytes": 39179
+      "bytes": 39171,
+      "sourceBytes": 39161
     }
   },
   "payment-return.html": {
@@ -926,16 +926,16 @@
       "sourceBytes": 88052
     },
     "js": {
-      "name": "js-2ec2eed56baa2b2e.js",
-      "hash": "2ec2eed56baa2b2e",
+      "name": "js-125d6c70548d8835.js",
+      "hash": "125d6c70548d8835",
       "files": [
         "assets/supabase-client.js",
         "assets/paystack-checkout.js",
         "assets/payment.js",
         "assets/bottom-nav.js"
       ],
-      "bytes": 39189,
-      "sourceBytes": 39179
+      "bytes": 39171,
+      "sourceBytes": 39161
     }
   },
   "categories.html": {
@@ -986,8 +986,8 @@
       "sourceBytes": 194389
     },
     "js": {
-      "name": "js-afcec785a770f6f6.js",
-      "hash": "afcec785a770f6f6",
+      "name": "js-797a4ea9b33cacc9.js",
+      "hash": "797a4ea9b33cacc9",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -1002,8 +1002,8 @@
         "assets/editorial.js",
         "assets/categories-page.js"
       ],
-      "bytes": 211925,
-      "sourceBytes": 211891
+      "bytes": 211907,
+      "sourceBytes": 211873
     }
   },
   "tools.html": {
@@ -1054,8 +1054,8 @@
       "sourceBytes": 194389
     },
     "js": {
-      "name": "js-a67154dc59c76799.js",
-      "hash": "a67154dc59c76799",
+      "name": "js-24fdf23f0169b81f.js",
+      "hash": "24fdf23f0169b81f",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -1069,8 +1069,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 210276,
-      "sourceBytes": 210245
+      "bytes": 210258,
+      "sourceBytes": 210227
     }
   }
 }

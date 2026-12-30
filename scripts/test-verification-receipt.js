@@ -27,11 +27,7 @@ const employer = {
 let html = seo.renderJob(base, [base], { employer });
 for (const needle of [
   'Verification receipt', 'SOURCE CHECKED', 'Employer careers page',
-  'Matches official website', 'Checked 29 Dec 2026', 'Pay</dt><dd>₦400,000 monthly', 'Read check details', 'receiptSummary', 'receiptDetails',
-  '15 Jan 2099', 'What we checked', 'Fee position: no fee',
-  'no fee, BVN, OTP or bank detail was requested',
-  '/employers/example-employer-limited',
-  '/scam-checker?job=operations-manager-example#report',
+  'Checked 29 Dec 2026', 'Pay</dt><dd>₦400,000 monthly', '15 Jan 2099',
   'Apply on employer site'
 ]) assert(html.includes(needle), 'official receipt missing: ' + needle);
 assert(html.indexOf('applyCard') < html.indexOf('verificationReceipt'), 'receipt under Apply card');
@@ -40,12 +36,12 @@ assert(!html.includes('Verification report'), 'old verification fold replaced');
 
 const board = { ...base, slug: 'board-job', sourceUrl: 'https://www.myjobmag.com/job/example', applyUrl: 'https://www.myjobmag.com/job/example', sourceType: '', feePosition: '', salaryDisplay: 'Salary not stated', deadline: '', verificationNote: '' };
 html = seo.renderJob(board, [board], { employer: { ...employer, website: '', careersUrl: '' } });
-for (const needle of ['SOURCE RECORDED', 'Job board listing', 'No official employer website recorded yet', 'Pay</dt><dd>Not stated', 'Deadline</dt><dd>Not stated', 'not recorded on this older listing', 'Read check details']) {
+for (const needle of ['SOURCE RECORDED', 'Job board listing', 'Checked 29 Dec 2026', 'Pay</dt><dd>Not stated', 'Deadline</dt><dd>Not stated']) {
   assert(html.includes(needle), 'honest board receipt missing: ' + needle);
 }
 assert(!html.includes('SOURCE CHECKED'), 'job board must not claim official checked stamp');
 assert(!html.includes('receiptSafety') && !html.includes('Applying is free; never send BVN or OTP.'), 'no receipt safety line on normal listings');
-assert(html.split('receiptDetails')[1].includes('No official employer website recorded yet'), 'no-official fact kept in Read check details');
+assert(!html.includes('receiptSummary') && !html.includes('Read check details') && !html.includes('employer website not independently confirmed'), 'compact receipt only');
 
 const mismatch = receipt.buildReceipt(
   { ...base, sourceUrl: 'https://www.myjobmag.com/job/example', domainMismatchReason: 'Employer confirmed the board advert by email.' },
@@ -85,13 +81,12 @@ console.log('Verification receipt checks passed');
 
 const waiter = { ...base, slug:'waiter-waitress-winnys-meal-limited-5g0k2u', title:'Waiter / Waitress', company:'Winnys Meal Limited', salaryDisplay:'₦80,000 to ₦100,000 per month plus other benefits', deadline:'2027-01-08', posted:'2026-12-28', sourceUrl:'https://www.myjobmag.com/job/waiter-waitress-winnys-meal-limited-1', applyUrl:'https://www.myjobmag.com/job/waiter-waitress-winnys-meal-limited-1', sourceType:'job_board', feePosition:'none_requested', verificationNote:'Checked 29 Dec 2026 on MyJobMag (posted 28 Dec 2026, expires 8 Jan 2027). Application via winnys.recruit@gmail.com. No fee, BVN or OTP requested.' };
 html = seo.renderJob(waiter, [waiter], { employer:{...employer,slug:'winnys-meal-limited',website:'',careersUrl:''} });
-for (const needle of ['Found on <b>MyJobMag</b>, posted 28 Dec', 'Pay and deadline are stated in the advert', 'Gmail apply address recorded.', 'Source</dt>', 'Pay</dt>', 'Deadline</dt>', '<details class="receiptDetails">', 'winnys.recruit@gmail.com']) assert(html.includes(needle), 'compact waiter receipt missing: '+needle);
-assert(!html.includes('<details class="receiptDetails" open'), 'full note collapsed by default');
-assert(html.indexOf('receiptSummary') < html.indexOf('receiptRows'), 'summary before short rows');
-assert(html.indexOf('receiptRows') < html.indexOf('Read check details'), 'full note after short rows');
+for (const needle of ['Checked 29 Dec 2026','Source</dt>','myjobmag.com','Pay</dt>','Deadline</dt>','8 Jan 2027']) assert(html.includes(needle), 'compact waiter receipt missing: '+needle);
+assert(!html.includes('posted 28 Dec') && !html.includes('receiptSummary') && !html.includes('Read check details'), 'no receipt story or posted date');
 const receiptCss = fs.readFileSync(path.join(root,'assets/job-editorial.css'),'utf8');
-for (const needle of ['.receiptTop','.receiptSummary','.receiptDetails summary','@media(max-width:1023px)','@media(max-width:640px)','@media(max-width:360px)','overflow-wrap:anywhere']) assert(receiptCss.includes(needle), 'responsive receipt css missing: '+needle);
-assert(jobJs.includes('Read check details') && jobJs.includes('receiptSummary'), 'legacy compact receipt');
+for (const needle of ['.receiptTop','.receiptRows','@media(max-width:1023px)','@media(max-width:640px)','@media(max-width:360px)','overflow-wrap:anywhere']) assert(receiptCss.includes(needle), 'responsive receipt css missing: '+needle);
+assert(!jobJs.includes('Read check details') && !jobJs.includes('receiptSummary'), 'legacy compact receipt');
+const supaJs=fs.readFileSync(path.join(root,'assets/supabase-client.js'),'utf8'); assert(supaJs.includes('posted: dateOnly(row.posted_at || row.posted),') && !supaJs.includes('posted_at || row.posted || row.created_at'), 'posted never falls back to created date');
 
 assert(!html.includes('receiptSafety'), 'waiter receipt has no safety line');
 assert.strictEqual((html.match(/class="jobDisclaimer"/g)||[]).length,1,'one bottom disclaimer');
