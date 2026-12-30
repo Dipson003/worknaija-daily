@@ -27,3 +27,6 @@
 @media(max-width:900px){.empGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.empFacts{grid-template-columns:1fr 1fr}.empPage{padding:16px 14px 88px}}
 @media(max-width:640px){.empGrid{grid-template-columns:1fr}.empTable{min-width:0}.empTable th:nth-child(2),.empTable td:nth-child(2){display:none}}
+
+/* Overflow fix all pages, owner approved 30 Dec 2026. */
+*{min-width:0} img,video{max-width:100%}

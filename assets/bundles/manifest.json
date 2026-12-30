@@ -1,16 +1,16 @@
 {
   "admin.html": {
     "css": {
-      "name": "css-58739cd1d99aa9b3.css",
-      "hash": "58739cd1d99aa9b3",
+      "name": "css-8898c912db6e213e.css",
+      "hash": "8898c912db6e213e",
       "files": [
         "assets/admin.css",
         "assets/service-pages.css",
         "assets/all-compact.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 38953,
-      "sourceBytes": 38949
+      "bytes": 40894,
+      "sourceBytes": 40890
     },
     "js": {
       "name": "js-58c350dc0aef09e6.js",
@@ -28,8 +28,8 @@
   },
   "alerts.html": {
     "css": {
-      "name": "css-1922a75131d96740.css",
-      "hash": "1922a75131d96740",
+      "name": "css-755fd09fc7856704.css",
+      "hash": "755fd09fc7856704",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -71,8 +71,8 @@
         "assets/tracker.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 196998,
-      "sourceBytes": 196959
+      "bytes": 199910,
+      "sourceBytes": 199871
     },
     "js": {
       "name": "js-cdbe85da91dcfda3.js",
@@ -97,8 +97,8 @@
   },
   "cv-studio.html": {
     "css": {
-      "name": "css-4df6412b00fc74c5.css",
-      "hash": "4df6412b00fc74c5",
+      "name": "css-188eee57c247d54b.css",
+      "hash": "188eee57c247d54b",
       "files": [
         "assets/styles.css",
         "assets/cv-studio.css",
@@ -115,8 +115,8 @@
         "assets/cv-match.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 123056,
-      "sourceBytes": 123042
+      "bytes": 125968,
+      "sourceBytes": 125954
     },
     "js": {
       "name": "js-79afe0bcd3df44b0.js",
@@ -141,8 +141,8 @@
   },
   "find-jobs.html": {
     "css": {
-      "name": "css-5bfc408ef74874dd.css",
-      "hash": "5bfc408ef74874dd",
+      "name": "css-89252f172208fd36.css",
+      "hash": "89252f172208fd36",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -183,8 +183,8 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 191515,
-      "sourceBytes": 191477
+      "bytes": 194427,
+      "sourceBytes": 194389
     },
     "js": {
       "name": "js-a67154dc59c76799.js",
@@ -208,8 +208,8 @@
   },
   "government-tracker.html": {
     "css": {
-      "name": "css-24a665bd2d9e43f4.css",
-      "hash": "24a665bd2d9e43f4",
+      "name": "css-3f70b5f12d3482c0.css",
+      "hash": "3f70b5f12d3482c0",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -252,8 +252,8 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 202943,
-      "sourceBytes": 202903
+      "bytes": 205855,
+      "sourceBytes": 205815
     },
     "js": {
       "name": "js-e4991221a6b09be7.js",
@@ -278,8 +278,8 @@
   },
   "graduate-nysc.html": {
     "css": {
-      "name": "css-5bfc408ef74874dd.css",
-      "hash": "5bfc408ef74874dd",
+      "name": "css-89252f172208fd36.css",
+      "hash": "89252f172208fd36",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -320,8 +320,8 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 191515,
-      "sourceBytes": 191477
+      "bytes": 194427,
+      "sourceBytes": 194389
     },
     "js": {
       "name": "js-a67154dc59c76799.js",
@@ -345,8 +345,8 @@
   },
   "index.html": {
     "css": {
-      "name": "css-c7034c2890074cfe.css",
-      "hash": "c7034c2890074cfe",
+      "name": "css-7e689be6ec3a0760.css",
+      "hash": "7e689be6ec3a0760",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -397,8 +397,8 @@
         "assets/job-card-variant-a.css",
         "assets/labour-news.css"
       ],
-      "bytes": 228692,
-      "sourceBytes": 228644
+      "bytes": 233544,
+      "sourceBytes": 233496
     },
     "js": {
       "name": "js-952b38d4f5e39479.js",
@@ -427,8 +427,8 @@
   },
   "job-match.html": {
     "css": {
-      "name": "css-32e4d1447cda2e39.css",
-      "hash": "32e4d1447cda2e39",
+      "name": "css-f8d1616548864fec.css",
+      "hash": "f8d1616548864fec",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -468,8 +468,8 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 186712,
-      "sourceBytes": 186675
+      "bytes": 189624,
+      "sourceBytes": 189587
     },
     "js": {
       "name": "js-a99685bf59cd24b2.js",
@@ -494,8 +494,8 @@
   },
   "job.html": {
     "css": {
-      "name": "css-cbbd596035ef1d68.css",
-      "hash": "cbbd596035ef1d68",
+      "name": "css-3aa15e658ba262a1.css",
+      "hash": "3aa15e658ba262a1",
       "files": [
         "assets/styles.css",
         "assets/roadmap.css",
@@ -511,8 +511,8 @@
         "assets/job-editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 140025,
-      "sourceBytes": 140012
+      "bytes": 142980,
+      "sourceBytes": 142967
     },
     "js": {
       "name": "js-392abba77af788c1.js",
@@ -536,8 +536,8 @@
   },
   "post-job.html": {
     "css": {
-      "name": "css-8e9d6586e51a2e7d.css",
-      "hash": "8e9d6586e51a2e7d",
+      "name": "css-6bb73263a74fc8f6.css",
+      "hash": "6bb73263a74fc8f6",
       "files": [
         "assets/styles.css",
         "assets/report-link.css",
@@ -550,8 +550,8 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 102488,
-      "sourceBytes": 102478
+      "bytes": 105400,
+      "sourceBytes": 105390
     },
     "js": {
       "name": "js-3233a78c77f4fabe.js",
@@ -573,8 +573,8 @@
   },
   "prepare-interview.html": {
     "css": {
-      "name": "css-4ca8f82c9af280d7.css",
-      "hash": "4ca8f82c9af280d7",
+      "name": "css-4396bd69f2d1e808.css",
+      "hash": "4396bd69f2d1e808",
       "files": [
         "assets/styles.css",
         "assets/interview.css",
@@ -593,8 +593,8 @@
         "assets/interview-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 138556,
-      "sourceBytes": 138540
+      "bytes": 141468,
+      "sourceBytes": 141452
     },
     "js": {
       "name": "js-e4a5609f610b4565.js",
@@ -617,8 +617,8 @@
   },
   "privacy.html": {
     "css": {
-      "name": "css-32e4d1447cda2e39.css",
-      "hash": "32e4d1447cda2e39",
+      "name": "css-f8d1616548864fec.css",
+      "hash": "f8d1616548864fec",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -658,8 +658,8 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 186712,
-      "sourceBytes": 186675
+      "bytes": 189624,
+      "sourceBytes": 189587
     },
     "js": {
       "name": "js-7cdc16ba268111ad.js",
@@ -681,8 +681,8 @@
   },
   "salary-intelligence.html": {
     "css": {
-      "name": "css-463fd5ae521bc47a.css",
-      "hash": "463fd5ae521bc47a",
+      "name": "css-948cb70b26afe515.css",
+      "hash": "948cb70b26afe515",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -723,8 +723,8 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 189373,
-      "sourceBytes": 189335
+      "bytes": 192285,
+      "sourceBytes": 192247
     },
     "js": {
       "name": "js-46594aff5be13108.js",
@@ -749,8 +749,8 @@
   },
   "scam-checker.html": {
     "css": {
-      "name": "css-463fd5ae521bc47a.css",
-      "hash": "463fd5ae521bc47a",
+      "name": "css-948cb70b26afe515.css",
+      "hash": "948cb70b26afe515",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -791,8 +791,8 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 189373,
-      "sourceBytes": 189335
+      "bytes": 192285,
+      "sourceBytes": 192247
     },
     "js": {
       "name": "js-015277d3b81d6879.js",
@@ -818,8 +818,8 @@
   },
   "verification.html": {
     "css": {
-      "name": "css-32e4d1447cda2e39.css",
-      "hash": "32e4d1447cda2e39",
+      "name": "css-f8d1616548864fec.css",
+      "hash": "f8d1616548864fec",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -859,8 +859,8 @@
         "assets/editorial.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 186712,
-      "sourceBytes": 186675
+      "bytes": 189624,
+      "sourceBytes": 189587
     },
     "js": {
       "name": "js-a67154dc59c76799.js",
@@ -884,8 +884,8 @@
   },
   "pay.html": {
     "css": {
-      "name": "css-93bed5a8a4fd00a2.css",
-      "hash": "93bed5a8a4fd00a2",
+      "name": "css-4696a7334e8d0fb8.css",
+      "hash": "4696a7334e8d0fb8",
       "files": [
         "assets/styles.css",
         "assets/service-pages.css",
@@ -894,8 +894,8 @@
         "assets/payment.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 86117,
-      "sourceBytes": 86111
+      "bytes": 88058,
+      "sourceBytes": 88052
     },
     "js": {
       "name": "js-2ec2eed56baa2b2e.js",
@@ -912,8 +912,8 @@
   },
   "payment-return.html": {
     "css": {
-      "name": "css-93bed5a8a4fd00a2.css",
-      "hash": "93bed5a8a4fd00a2",
+      "name": "css-4696a7334e8d0fb8.css",
+      "hash": "4696a7334e8d0fb8",
       "files": [
         "assets/styles.css",
         "assets/service-pages.css",
@@ -922,8 +922,8 @@
         "assets/payment.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 86117,
-      "sourceBytes": 86111
+      "bytes": 88058,
+      "sourceBytes": 88052
     },
     "js": {
       "name": "js-2ec2eed56baa2b2e.js",
@@ -940,8 +940,8 @@
   },
   "categories.html": {
     "css": {
-      "name": "css-5bfc408ef74874dd.css",
-      "hash": "5bfc408ef74874dd",
+      "name": "css-89252f172208fd36.css",
+      "hash": "89252f172208fd36",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -982,8 +982,8 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 191515,
-      "sourceBytes": 191477
+      "bytes": 194427,
+      "sourceBytes": 194389
     },
     "js": {
       "name": "js-afcec785a770f6f6.js",
@@ -1008,8 +1008,8 @@
   },
   "tools.html": {
     "css": {
-      "name": "css-5bfc408ef74874dd.css",
-      "hash": "5bfc408ef74874dd",
+      "name": "css-89252f172208fd36.css",
+      "hash": "89252f172208fd36",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -1050,8 +1050,8 @@
         "assets/listing-reference.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 191515,
-      "sourceBytes": 191477
+      "bytes": 194427,
+      "sourceBytes": 194389
     },
     "js": {
       "name": "js-a67154dc59c76799.js",

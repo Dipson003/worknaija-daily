@@ -233,17 +233,17 @@ body.jobPage{background:#faf8f4}
 .jobFacts .factDeadline{grid-column:span 2}
 .jobFacts .factExperience{grid-column:span 4}
 .jobFacts .factSource{grid-column:span 2}
-.jobFacts dd{font-size:16px;line-height:1.4;overflow-wrap:normal;word-break:normal;hyphens:none}
+.jobFacts dd{font-size:16px;line-height:1.4;overflow-wrap:anywhere;word-break:normal;hyphens:none;min-width:0}
 .jobFacts .factPay dd{font-size:19px}
 .jobFacts .factExperience dd{font-weight:700}
-.jobFacts .factLevel dd,.jobFacts .factDate,.jobFacts .factMoney{white-space:nowrap}
+.jobFacts .factLevel dd,.jobFacts .factDate,.jobFacts .factMoney{white-space:normal;overflow-wrap:anywhere;min-width:0}
 @media(max-width:1023px){
- .jobFacts{grid-template-columns:.8fr 1.2fr;gap:10px}
+ .jobFacts{grid-template-columns:1fr 1fr;gap:10px}
  .jobFacts .factPay,.jobFacts .factExperience,.jobFacts .factSource{grid-column:span 2}
  .jobFacts .factLevel,.jobFacts .factDeadline{grid-column:span 1}
 }
 @media(max-width:640px){
- .jobFacts{grid-template-columns:.8fr 1.2fr;gap:8px;margin-top:18px;padding-top:0}
+ .jobFacts{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;padding-top:0}
  .jobFacts>div{padding:12px 14px!important}
  .jobFacts dd{font-size:15px}
  .jobFacts .factPay dd{font-size:18px}
