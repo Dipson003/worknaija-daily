@@ -57,7 +57,7 @@
   const AUDIT_PAGE_SIZE = 10;
   const state = {
     categories: [], employers: [], jobs: [], labourNews: [], cvRequests: [], payments: [],
-    events: [], analyticsSummary: null, analyticsDays: 30, reports: [], auditLogs: [], profiles: [], auditPage: 1,
+    events: [], alertSubscribers: [], analyticsSummary: null, analyticsDays: 30, reports: [], auditLogs: [], profiles: [], auditPage: 1,
     errors: {} // section -> message, so failures are shown honestly instead of as zeros
   };
 
@@ -458,6 +458,7 @@
     ];
     if (info.canCv) tasks.push(loadSection("cvRequests", "cv_requests?select=*&order=created_at.desc&limit=500"));
     if (info.canPayments || info.canRevenue) tasks.push(loadSection("payments", "payments?select=*&order=created_at.desc&limit=500"));
+    if (info.canAnalytics) tasks.push(loadSection("alertSubscribers", "email_subscribers?select=status,preferences&limit=1000"));
     if (info.canAnalytics) tasks.push((async () => { try { state.analyticsSummary = await restRequest("rpc/admin_analytics_summary", { method: "POST", body: { p_days: 30 } }); delete state.errors.analytics; } catch (e) { state.analyticsSummary = null; state.errors.analytics = e.message; } })());
     if (isOwnerAdmin()) tasks.push(loadSection("reports", "reports?select=*&order=created_at.desc&limit=200"));
     if (info.canAudit) tasks.push(loadSection("auditLogs", "audit_logs?select=*&order=created_at.desc&limit=200"));
@@ -1635,9 +1636,11 @@
       <p class="muted">Source is captured from ref or utm_source first, then the referring site. It stays with the visit, so a job view and Apply click keep the same source. Apply click means the Apply button was tapped, not that an application was submitted.</p>
       ${sourceRows.length ? `<div class="tableWrap"><table><thead><tr><th>Source</th><th>Job views</th><th>Apply clicks</th><th>Share clicks</th></tr></thead><tbody>${sourceRows.map((r)=>`<tr><td>${esc(r[0])}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table></div>` : `<p class="emptyState">No source events yet. Share a job with ?ref=x, ?ref=linkedin, ?ref=whatsapp-channel or ?ref=whatsapp-status.</p>`}
       <div class="two"><div><h4>Top jobs by Apply clicks</h4>${barRows(applyByJob)}</div><div><h4>Closing in 7 days, no Apply click recorded</h4>${closingNoApply.length ? closingNoApply.map((job)=>`<p><b>${esc(job.title)}</b><br><span class="muted">${esc(job.company || "")} · closes ${esc(job.deadline)}</span></p>`).join("") : `<p class="emptyState">None in the loaded events.</p>`}</div></div></div>`;
+    const subs=state.alertSubscribers||[];const topPref=(k)=>countBy(subs.filter(x=>x.status==="active"),x=>(x.preferences&&x.preferences[k])||"All").slice(0,5);
+    const alertsHtml=state.errors.alertSubscribers?`<div class="panel"><p class="eyebrow">Job alerts</p><h3>Emails</h3><p class="muted">Run supabase/016_job_alerts.sql once in Supabase.</p></div>`:`<div class="panel"><div class="panelHead"><div><p class="eyebrow">Job alerts</p><h3>Emails</h3></div></div><div class="metrics">${metricCard(subs.filter(x=>x.status==="active").length,"Confirmed")}${metricCard(subs.filter(x=>x.status==="pending").length,"Waiting confirm")}${metricCard(subs.filter(x=>x.status==="unsubscribed").length,"Unsubscribed")}</div><div class="two"><div><h4>Top locations</h4>${barRows(topPref("location"))}</div><div><h4>Top job types</h4>${barRows(topPref("category"))}</div></div></div>`;
     const gscHtml = `<div class="gscStrip"><b>Google Search Console</b><span>56 pages discovered · 0 indexed (processing) · impressions, clicks, position and queries not yet available · checked 26 Dec 2026</span></div>`;
     content.innerHTML = `
-      ${visitorsHtml}${referralHtml}${gscHtml}
+      ${visitorsHtml}${alertsHtml}${referralHtml}${gscHtml}
       <div class="metrics">${cards.join("")}</div>
       ${state.errors.events ? `<div class="errorBox">Events could not be loaded: ${esc(state.errors.events)}</div>` : ""}
       <div class="two">
