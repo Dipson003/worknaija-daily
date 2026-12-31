@@ -31,7 +31,7 @@
       var words = String(d.label || '').split(/\s+/), lines = [''];
       words.forEach(function (word) { var last = lines.length - 1; if ((lines[last] + ' ' + word).trim().length > 34 && lines[last]) lines.push(word); else lines[last] = (lines[last] + ' ' + word).trim(); });
       var bw = Math.max(10, Math.round(520 * (Number(d.value) || 0) / max));
-      var fill = i === data.length - 1 ? '#0f7a4d' : '#e8a33d';
+      var fill = i === data.length - 1 ? '#1d4a36' : '#c07f1d';
       var label = lines.map(function (line, j) { return '<tspan x="0" dy="' + (j ? 22 : 0) + '">' + esc(line) + '</tspan>'; }).join('');
       var out = '<text x="0" y="' + (y + 17) + '" style="font:600 18px Inter,Arial,sans-serif;fill:#243044">' + label + '</text>' +
         '<text x="0" y="' + (y + 17 + lines.length * 22) + '" style="font:800 19px Inter,Arial,sans-serif;fill:#132238">' + esc(d.display) + '</text>' +
@@ -94,7 +94,7 @@
   fetch('/api/labour-news', { headers: { Accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
-      stories = ((data && data.stories) || []).slice(0, 4);
+      stories = ((data && data.stories) || []).slice(0, window.matchMedia && window.matchMedia('(max-width:680px)').matches ? 1 : 4);
       index = 0; render(); start();
     })
     .catch(function () { /* static fallback slide in the page stays visible */ });

@@ -184,7 +184,7 @@ function renderCategories() {
     .map(c => ({ ...c, liveJobs: categoryCount(c.name) }))
     .filter(c => c.liveJobs > 0)
     .sort((a, b) => b.liveJobs - a.liveJobs || priority(a.name) - priority(b.name))
-    .slice(0, 6)
+    .slice(0, 8)
     .sort((a, b) => priority(a.name) - priority(b.name));
   $('#categoryGrid').innerHTML = shownCats.map(c => {
     const n = categoryCount(c.name);
@@ -242,8 +242,8 @@ function filtered() {
    visitor taps Load more / View all jobs. Any active search, category or
    filter shows its full result set straight away, so picking a category or
    searching never hides matching jobs behind the cap. */
-const HOME_JOB_LIMIT = 6;
-let visibleJobCount = HOME_JOB_LIMIT;
+const homeJobLimit = () => window.matchMedia('(max-width:680px)').matches ? 6 : 8;
+let visibleJobCount = homeJobLimit();
 let showAllJobs = false;
 const filtersActive = () => { const F = window.WN_FILTERS || {}; return Boolean(
   $('#q').value.trim() || $('#location').value || $('#categoryFilter').value ||
@@ -263,23 +263,29 @@ function render() {
   const moreWrap = $('#jobsMore');
   if (moreWrap) {
     const remaining = out.length - shown.length;
-    moreWrap.hidden = active || out.length <= HOME_JOB_LIMIT;
+    moreWrap.hidden = active || out.length <= homeJobLimit();
     const loadBtn = $('#loadMoreJobs');
     if (loadBtn) { loadBtn.hidden = remaining <= 0; loadBtn.textContent = 'Load more jobs'; }
   }
   const t = window.WN_T ? window.WN_T() : null;
-  $('#jobGrid').innerHTML = shown.map((j,i) => { const saved = window.WN_SAVED && window.WN_SAVED.has(String(j.id)); return `<article class="job tint${i%6}" style="animation-delay:${Math.min(i,11)*45}ms">
-    <div class="jobTop"><button type="button" class="saveBtn${saved?' saved':''}" data-save="${esc(j.id)}" aria-pressed="${String(Boolean(saved))}" aria-label="${saved?'Remove saved job':'Save job'}: ${esc(j.title)}">${saved?'♥':'♡'}</button></div>
+  const initials = name => { const w = String(name || 'Employer').replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean); return ((w[0]?.[0] || 'W') + (w[1]?.[0] || w[0]?.[1] || 'N')).toUpperCase(); };
+  const ruleClass = j => ['rule-clay','rule-adire','rule-ochre',''][[...String(j.company || j.category || '')].reduce((a,c) => a + c.charCodeAt(0), 0) % 4];
+  $('#jobGrid').innerHTML = shown.map(j => { const saved = window.WN_SAVED && window.WN_SAVED.has(String(j.id));
+    const pay = /salary not stated/i.test(j.salaryDisplay || '') ? 'Pay not stated' : (j.salaryDisplay || 'Pay not stated');
+    const meta = [j.workMode, j.type].filter((v,i,a) => v && !/not stated/i.test(v) && a.findIndex(x => String(x).toLowerCase() === String(v).toLowerCase()) === i).join(' · ');
+    return `<article class="job rmJob ${ruleClass(j)}">
+    <div class="rmJobTop"><span class="rmDeadline">${j.deadline ? 'Closes ' + esc(niceDate(j.deadline).replace(/ \d{4}$/, '')) : 'No closing date'}</span><button type="button" class="rmSave${saved ? ' saved' : ''}" data-save="${esc(j.id)}" aria-pressed="${String(Boolean(saved))}" aria-label="${saved ? 'Remove saved job' : 'Save job'}: ${esc(j.title)}">${saved ? '♥' : '♡'}</button></div>
+    <div class="rmBrand"><span class="rmMark" aria-hidden="true">${esc(initials(j.company))}</span><p class="rmCompany">${esc(j.company)}</p></div>
     <h3><a href="${jobHref(j)}">${esc(j.title)}</a></h3>
-    <div class="meta"><span class="jobPlace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>${esc(j.location)}</span></div>
+    <p class="rmMeta"><b>${esc(expLevel(j))}</b>${meta ? ' · ' + esc(meta) : ''}</p>
     ${cardStatusLine(j)}
-    <a class="btn" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)}">${t?t.view:'View job →'}</a>
+    <div class="rmJobFoot"><div><p class="rmPay${pay === 'Pay not stated' ? ' muted' : ''}">${esc(pay)}</p><p class="rmPlace">${esc(j.location)}</p></div><a class="btn rmView" href="${jobHref(j)}" aria-label="View job: ${esc(j.title)}">View job</a></div>
   </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save this search'}</button></div>`;
   $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=String(b.dataset.save);window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
 }
 ['q','location','categoryFilter','typeFilter','salaryFilter','licenceFilter','sort'].forEach(id => $('#' + id).addEventListener('input', render));
 const loadMoreBtn = $('#loadMoreJobs');
-if (loadMoreBtn) loadMoreBtn.onclick = () => { visibleJobCount += HOME_JOB_LIMIT; render(); };
+if (loadMoreBtn) loadMoreBtn.onclick = () => { visibleJobCount += homeJobLimit(); render(); };
 document.querySelectorAll('[data-salary="0"]').forEach(b => b.addEventListener('click', () => { showAllJobs = true; }));
 $('#searchForm').onsubmit = e => {
   e.preventDefault(); render(); document.querySelector('#jobs').scrollIntoView({behavior:'smooth',block:'start'});
@@ -337,7 +343,7 @@ document.querySelectorAll('[data-search]').forEach(el => {
     else if (term === 'AI') $('#categoryFilter').value = 'Tech Software Data AI';
     else if (term === 'Relocation') $('#categoryFilter').value = 'Relocation Sponsorship';
     else $('#q').value = term;
-    showAllJobs = false; visibleJobCount = HOME_JOB_LIMIT;
+    showAllJobs = false; visibleJobCount = homeJobLimit();
     renderCategories(); render();
     document.querySelector('#jobs').scrollIntoView({ behavior:'smooth', block:'start' });
   });

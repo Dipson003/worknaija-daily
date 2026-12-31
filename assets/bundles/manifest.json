@@ -346,8 +346,8 @@
   },
   "index.html": {
     "css": {
-      "name": "css-014d1db7c27c8ad0.css",
-      "hash": "014d1db7c27c8ad0",
+      "name": "css-9f6644781a2c8bad.css",
+      "hash": "9f6644781a2c8bad",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -396,14 +396,16 @@
         "assets/logo-constant.css",
         "assets/hero-rotate.css",
         "assets/job-card-variant-a.css",
-        "assets/labour-news.css"
+        "assets/labour-news.css",
+        "assets/jobs-unslop.css",
+        "assets/homepage-unslop.css"
       ],
-      "bytes": 234614,
-      "sourceBytes": 234566
+      "bytes": 290288,
+      "sourceBytes": 290238
     },
     "js": {
-      "name": "js-8d554f64dcfc15d2.js",
-      "hash": "8d554f64dcfc15d2",
+      "name": "js-d0d8d0be2857870d.js",
+      "hash": "d0d8d0be2857870d",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -422,8 +424,8 @@
         "assets/tools-carousel.js",
         "assets/labour-news.js"
       ],
-      "bytes": 248371,
-      "sourceBytes": 248325
+      "bytes": 249431,
+      "sourceBytes": 249385
     }
   },
   "job-match.html": {

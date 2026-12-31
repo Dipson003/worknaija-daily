@@ -1,0 +1,386 @@
+/* WorkNaija homepage in the live jobs design, approved preview 31 Dec 2026.
+   Palm ink, clay, adire indigo, ochre, newsprint, sheet. Loaded last on the
+   homepage only; data, routes, Admin, analytics and alerts untouched. */
+body.homePage{--paper:#f2ecdd;--sheet:#fffcf3;--ink:#18231c;--palm:#123528;--palm2:#1d4a36;--clay:#b2492c;--ochre:#c07f1d;--gold:#e3a93c;--adire:#274268;--muted:#687064;--line:#d9cfb8;--line2:#c8b995;background:var(--paper)!important;color:var(--ink)}
+body.homePage main#home{max-width:1260px;margin:0 auto;background:var(--paper)}
+/* Section order: hero, jobs, how, categories, before-apply, popular, labour */
+body.homePage main#home>.hero{order:1!important}
+body.homePage main#home>#jobs{order:2!important}
+body.homePage main#home>.acFold:has(>#how),body.homePage main#home>#how{order:3!important}
+body.homePage main#home>#categories{order:4!important}
+body.homePage main#home>#paths{order:5!important}
+body.homePage main#home>.popularSection{order:6!important}
+body.homePage main#home>#labour-news{order:7!important}
+body.homePage .wnJourney{display:none!important}
+/* How-we-check fold from all-compact stays open in this design */
+body.homePage .acFold:has(>#how){border:0!important;background:none!important;box-shadow:none!important;margin:0!important;overflow:visible!important}
+body.homePage .acFold:has(>#how)>summary{display:none!important}
+body.homePage .acFold:has(>#how)>.acFoldBody{display:block!important}
+
+/* ---------- Masthead, same as live jobs page ---------- */
+body.homePage header.top{background:var(--palm)!important;border-bottom:4px solid var(--ochre)!important;box-shadow:none!important;backdrop-filter:none!important;padding:18px 28px 0!important;position:static!important}
+body.homePage .dateline{max-width:1204px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;font:600 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#cdbf9d;padding-bottom:13px;border-bottom:1px solid rgba(244,238,220,.25)}
+body.homePage .mastRow{max-width:1204px;margin:0 auto;display:flex;align-items:flex-end;gap:24px;padding:15px 0 17px}
+body.homePage header.top .brand{color:#f4eedc!important;display:flex;align-items:center;gap:12px;text-decoration:none}
+body.homePage header.top .logo{background:#f4eedc!important;color:var(--palm)!important;border-radius:6px!important;box-shadow:inset 0 -3px 0 var(--ochre)!important}
+body.homePage .brandWord{font-family:Fraunces,Georgia,serif;font-size:31px;font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+body.homePage .brandWord b{color:var(--gold)}
+body.homePage .brandWord small{display:block;font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.17em;text-transform:uppercase;color:#cdbf9d;margin-top:6px}
+body.homePage header.top nav{margin-left:auto;display:flex;gap:20px;padding-bottom:4px;white-space:nowrap}
+body.homePage header.top nav a{color:#f4eedc!important;font-size:14px;font-weight:600;text-decoration:none;padding-bottom:3px}
+body.homePage header.top nav a:hover,body.homePage header.top nav a[aria-current]{color:var(--gold)!important}
+body.homePage header.top nav a[aria-current]{border-bottom:3px solid var(--gold)}
+body.homePage .langSwitch{padding-bottom:2px}
+body.homePage .langToggle{background:none!important;border:1px solid rgba(244,238,220,.55)!important;color:#f4eedc!important;border-radius:6px!important;min-height:36px;padding:6px 10px;font-weight:650}
+body.homePage #menu{display:none;color:#f4eedc!important;background:none;border:1px solid rgba(244,238,220,.55);border-radius:6px;width:44px;height:40px;font-size:19px;margin-left:auto}
+
+/* ---------- Hero first, nothing before it ---------- */
+body.homePage .hero{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:34px;padding:34px 28px 30px!important;margin:0!important;background:var(--paper)!important;border-bottom:2px solid var(--ink);border-radius:0!important;box-shadow:none!important}
+body.homePage .heroText{min-width:0}
+body.homePage .hero h1{font:700 11px ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin:0}
+body.homePage .heroSub{font-family:Fraunces,Georgia,serif;font-size:46px;line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin-top:10px;font-weight:700}
+body.homePage .heroSub em{font-style:normal;color:var(--palm2);border-bottom:4px solid var(--gold)}
+body.homePage .heroLede{font-size:16.5px;line-height:1.6;color:#39443c;margin-top:14px;max-width:34em}
+body.homePage .search{display:flex!important;gap:10px;margin-top:22px;flex-wrap:wrap;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.homePage .search #q{flex:1 1 220px;min-width:0;height:50px;background:var(--sheet)!important;border:1px solid var(--line2)!important;border-radius:6px!important;padding:0 14px;font-size:15px;color:var(--ink)}
+body.homePage .search #location{flex:0 1 190px;height:50px;background:var(--sheet)!important;border:1px solid var(--line2)!important;border-radius:6px!important;padding:0 12px;font-size:15px;color:var(--ink)}
+body.homePage .search .btn{background:var(--palm)!important;color:#f4eedc!important;border:0;border-bottom:3px solid var(--ochre)!important;border-radius:6px!important;height:50px;padding:0 26px;font-weight:800;box-shadow:none!important}
+body.homePage .popularSearches{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted)}
+body.homePage .popularSearches span{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--clay)}
+body.homePage .popularSearches button{border:1px solid var(--line2)!important;background:var(--sheet)!important;border-radius:999px!important;padding:6px 13px;font-weight:650;color:#39443c!important;box-shadow:none!important}
+body.homePage .heroVisual{border:1px solid var(--line);border-top:3px solid var(--ochre);background:var(--sheet);padding:16px;align-self:start;border-radius:0!important;box-shadow:none!important}
+body.homePage .heroIllustration{border-radius:0!important;overflow:hidden;position:relative}
+body.homePage .heroIllustration img{width:100%;height:auto;display:block}
+body.homePage .todayPanel{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+body.homePage .todayPanel h2{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0}
+body.homePage .todayPanel p{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.35;margin:6px 0 0;color:var(--ink)}
+body.homePage .todayNote{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ---------- Sections ---------- */
+body.homePage main#home>.section,body.homePage main#home>.acFold:has(>#how)>.acFoldBody>.section{padding:28px!important;margin:0!important;background:var(--paper)!important;border-radius:0!important;box-shadow:none!important;max-width:none}
+body.homePage .head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;flex-wrap:wrap;margin:0}
+body.homePage .head h2{font-family:Fraunces,Georgia,serif;font-size:31px;letter-spacing:-.02em;color:var(--ink);margin:0}
+body.homePage .head p{color:var(--muted);font-size:14.5px;margin:0}
+body.homePage #resultCount{color:var(--muted);font-size:13.5px}
+body.homePage .sortWrap{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+body.homePage #sort{background:var(--sheet);border:1px solid var(--line2);border-radius:6px;height:38px;padding:0 10px;font-weight:650;color:var(--ink)}
+
+/* Filters: chips row + selects, same controls as before */
+body.homePage .filterBar{margin-top:16px}
+body.homePage .filterChips{display:flex;gap:10px;flex-wrap:wrap}
+body.homePage .fchip{border:1px solid var(--line2)!important;background:var(--sheet)!important;border-radius:999px!important;padding:0 15px;height:42px;font-weight:650;color:#39443c!important;box-shadow:none!important}
+body.homePage .fchip.active{background:var(--palm)!important;border-color:var(--palm)!important;color:#f4eedc!important}
+body.homePage .activeChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+body.homePage .activeChips:empty{margin-top:0}
+body.homePage .filters{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.homePage .filters select{background:var(--sheet)!important;border:1px solid var(--line2)!important;border-radius:6px!important;height:42px;padding:0 12px;font-weight:650;color:#39443c;max-width:100%}
+body.homePage .filters select.levelActive{background:var(--palm)!important;color:#f4eedc!important;border-color:var(--palm)!important}
+
+/* Job cards: .rmJob from jobs-unslop.css, grid 4 / 2 / 2 */
+body.homePage .jobGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;margin-top:18px}
+body.homePage .jobGrid .rmJob{margin:0}
+body.homePage .jobsMore{display:flex;justify-content:center;margin:24px 0 6px}
+body.homePage .jobsMore[hidden]{display:none}
+body.homePage #loadMoreJobs{background:var(--sheet)!important;color:var(--ink)!important;border:1px solid var(--ink)!important;border-bottom:3px solid var(--ochre)!important;border-radius:6px!important;padding:13px 30px;font-weight:800;box-shadow:none!important}
+body.homePage .emptyState{grid-column:1/-1;background:var(--sheet);border:1px solid var(--line);padding:24px;border-radius:10px}
+
+/* How we check */
+body.homePage .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px;border:1px solid var(--line);background:var(--sheet)}
+body.homePage .steps article{padding:20px;border-left:1px solid var(--line);background:none!important;border-radius:0!important;box-shadow:none!important}
+body.homePage .steps article:first-child{border-left:0}
+body.homePage .steps i{font-family:Fraunces,Georgia,serif;font-style:normal;font-size:30px;color:var(--clay);line-height:1;background:none!important;width:auto;height:auto}
+body.homePage .steps h3{font-family:Fraunces,Georgia,serif;font-size:18px;margin:10px 0 0;line-height:1.3;color:var(--ink)}
+body.homePage .steps p{font-size:13.5px;color:#4c554d;line-height:1.6;margin:8px 0 0}
+
+/* Categories */
+body.homePage .categoryHead .categoryIntro{max-width:44em;line-height:1.6}
+body.homePage #openCategoryDrawer{margin-left:auto;background:var(--sheet)!important;color:var(--ink)!important;border:1px solid var(--ink)!important;border-bottom:3px solid var(--ochre)!important;border-radius:6px!important;padding:9px 16px;font-weight:800;box-shadow:none!important}
+body.homePage .catGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin-top:20px}
+body.homePage .catGrid .cat{background:var(--sheet)!important;border:1px solid var(--line)!important;border-left:3px solid var(--adire)!important;border-radius:8px!important;padding:16px!important;box-shadow:none!important;display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0}
+body.homePage .catGrid .cat:nth-child(3n){border-left-color:var(--clay)!important}
+body.homePage .catGrid .cat:nth-child(3n+1){border-left-color:var(--ochre)!important}
+body.homePage .catGrid .cat.active{outline:2px solid var(--palm2);outline-offset:-2px}
+body.homePage .catIcon{color:var(--palm2);flex:none}
+body.homePage .catIcon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.homePage .catText b{display:block;font-weight:700;color:var(--ink)}
+body.homePage .catCount{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+
+/* Before you apply */
+body.homePage .pathTrio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+body.homePage .pathCard{background:var(--palm)!important;color:#f4eedc;border-radius:10px!important;padding:22px!important;border:0;border-bottom:4px solid var(--ochre)!important;box-shadow:none!important}
+body.homePage .pathCard small{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9d}
+body.homePage .pathCard h3{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.3;margin:10px 0 16px;color:#f4eedc}
+body.homePage .pathCard a{font-weight:800;color:#f4eedc!important;border-bottom:2px solid var(--gold);padding-bottom:2px;text-decoration:none}
+body.homePage .pathIcon{display:none!important}
+
+/* Popular searches */
+body.homePage .seoLinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+body.homePage .seoLinks a{background:var(--sheet)!important;border:1px solid var(--line2)!important;border-radius:999px!important;padding:10px 18px;font-weight:700;color:var(--ink)!important;text-decoration:none;box-shadow:none!important}
+
+/* Labour News below Popular searches, above footer */
+body.homePage .labourHead .labourAll{margin-left:auto;font-weight:800;color:var(--clay)!important;text-decoration:none;border-bottom:2px solid var(--clay);padding-bottom:2px}
+body.homePage .labourCarousel{margin-top:20px;background:var(--sheet)!important;border:1px solid var(--line)!important;border-top:3px solid var(--clay)!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+body.homePage .labourSlide{display:none}
+body.homePage .labourSlide.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:26px;padding:24px;align-items:start}
+body.homePage .labourSlideGraph{display:block;border:1px solid var(--line);background:var(--paper);padding:16px;text-decoration:none}
+body.homePage .labourSlideGraph svg{width:100%;height:auto;display:block}
+body.homePage .labourSlideGraph img{width:100%;height:auto;display:block}
+body.homePage .lnMeta{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0}
+body.homePage .labourSlideText h3{font-family:Fraunces,Georgia,serif;font-size:27px;line-height:1.22;margin:10px 0 0}
+body.homePage .labourSlideText h3 a{color:var(--ink);text-decoration:none}
+body.homePage .labourSlideText p{color:#4c554d;line-height:1.65;margin:10px 0 0;font-size:15px}
+body.homePage .lnRead{display:inline-block;margin-top:16px;font-weight:800;color:var(--clay)!important;border-bottom:2px solid var(--clay);padding-bottom:2px;text-decoration:none}
+body.homePage .labourControls{display:flex;align-items:center;gap:8px;padding:10px 24px 16px;border-top:1px solid var(--line);background:var(--sheet)}
+body.homePage .labourControls button{min-height:38px;border:1px solid var(--line2);background:var(--sheet);border-radius:6px;padding:6px 14px;font-weight:700;color:var(--ink);cursor:pointer}
+body.homePage .labourControls button[hidden]{display:none}
+body.homePage .labourDots{display:flex;gap:6px;margin-left:auto}
+body.homePage .labourDots button{width:10px;height:10px;min-height:10px;padding:0;border-radius:50%;background:var(--line);border:0}
+body.homePage .labourDots button.active{background:var(--clay)}
+
+/* Footer */
+body.homePage footer.siteFooter{background:var(--palm)!important;color:#d8cdaa;border-top:4px solid var(--ochre);margin-top:20px;padding:34px 28px 30px!important}
+body.homePage .footerGrid{max-width:1204px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:28px}
+body.homePage .footerLogo{color:#f4eedc!important;font-family:Fraunces,Georgia,serif;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:10px}
+body.homePage .footerLogo .logo{background:#f4eedc!important;color:var(--palm)!important;border-radius:6px!important;box-shadow:inset 0 -3px 0 var(--ochre)!important}
+body.homePage .footerLogo b{color:var(--gold)}
+body.homePage .footerTag{margin-top:12px;font-size:14px;line-height:1.6;color:#d8cdaa}
+body.homePage .footerReportDirect{display:inline-block;margin-top:12px;color:#f4eedc!important;font-weight:700}
+body.homePage .footerCol h3{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9d;margin:0 0 12px}
+body.homePage .footerCol a{display:block;padding:4px 0;font-size:14px;color:#f4eedc!important;text-decoration:none}
+body.homePage .footerAccordion{display:contents}
+body.homePage .footerAccordionButton{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0;cursor:pointer;display:flex;gap:6px;align-items:center}
+body.homePage .footerAccordionChevron{display:none}
+body.homePage .footerBottom{max-width:1204px;margin:26px auto 0;border-top:1px solid rgba(244,238,220,.25);padding-top:16px;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#d8cdaa}
+body.homePage .footerBottom a{color:#f4eedc!important}
+
+/* Bottom dock, palm like live jobs */
+body.homePage .mobileBottomNav{background:var(--palm)!important;border-top:3px solid var(--ochre)!important;box-shadow:none!important}
+body.homePage .mobileBottomNav a{color:#d8cdaa!important}
+body.homePage .mobileBottomNav a[aria-current],body.homePage .mobileBottomNav a.wnCurrent{color:#fff!important}
+
+/* ---------- Tablet ---------- */
+@media(max-width:1100px){
+ body.homePage header.top nav{display:none}
+ body.homePage header.top nav.open{display:flex;flex-direction:column;position:absolute;top:0;left:0;right:0;background:var(--palm);padding:18px 28px 22px;gap:14px;z-index:60;border-bottom:4px solid var(--ochre)}
+ body.homePage header.top nav.open a{font-size:16px}
+ body.homePage #menu{display:block}
+ body.homePage .langSwitch{display:none}
+ body.homePage .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+ body.homePage .heroSub{font-size:38px}
+ body.homePage .jobGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.homePage .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.homePage .steps article{border-top:1px solid var(--line)}
+ body.homePage .steps article:nth-child(-n+2){border-top:0}
+ body.homePage .steps article:nth-child(odd){border-left:0}
+ body.homePage .catGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.homePage .footerGrid{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- Phone: fewer stories, jobs sooner ---------- */
+@media(max-width:680px){
+ body.homePage header.top{padding:14px 16px 0!important}
+ body.homePage .dateline{padding-bottom:10px}
+ body.homePage .datelinePlaces{display:none}
+ body.homePage .mastRow{padding:12px 0 14px}
+ body.homePage .brandWord{font-size:25px}
+ body.homePage .brandWord small{font-size:9px}
+ body.homePage .hero{grid-template-columns:minmax(0,1fr);padding:20px 16px!important;gap:0}
+ body.homePage .heroVisual{display:none!important}
+ body.homePage .heroSub{font-size:31px;margin-top:8px}
+ body.homePage .heroLede{font-size:14.5px;line-height:1.5;margin-top:10px}
+ body.homePage .search{flex-direction:column;gap:8px;margin-top:16px}
+ body.homePage .search #q,body.homePage .search #location,body.homePage .search .btn{flex:none;width:100%;height:46px}
+ body.homePage .popularSearches{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-top:12px;scrollbar-width:none}
+ body.homePage .popularSearches::-webkit-scrollbar{display:none}
+ body.homePage .popularSearches>*{flex:0 0 auto;white-space:nowrap}
+ body.homePage main#home>.section,body.homePage main#home>.acFold:has(>#how)>.acFoldBody>.section{padding:20px 14px!important}
+ body.homePage main#home{padding-bottom:84px}
+ .head{padding-bottom:8px}
+ body.homePage .head h2{font-size:24px}
+ body.homePage #resultCount,body.homePage .sortWrap{display:none}
+ body.homePage .filterBar,body.homePage .filters{display:none!important}/* phone: cards only */
+ body.homePage .jobGrid{gap:10px!important;margin-top:14px}
+ body.homePage .jobGrid .rmJob{padding:12px;min-height:205px;border-radius:9px}
+ body.homePage .rmDeadline{font-size:9.5px}
+ body.homePage .rmSave{width:25px;height:25px}
+ body.homePage .rmBrand{gap:7px;margin-top:10px}
+ body.homePage .rmMark{width:30px;height:30px;font-size:10.5px}
+ body.homePage .rmCompany{font-size:10.5px}
+ body.homePage .rmJob h3{font-size:16px;margin-top:7px}
+ body.homePage .rmMeta{font-size:11.5px}
+ body.homePage .rmJobFoot{flex-direction:column;align-items:flex-start;gap:9px}
+ body.homePage .rmPay{font-size:13.5px}
+ body.homePage .rmPlace{font-size:11.5px}
+ body.homePage .rmView{padding:8px 12px;font-size:12px}
+ body.homePage .jobsMore{margin:18px 0 0}
+ body.homePage #loadMoreJobs{padding:11px 24px}
+ /* How we check: titles only, 2x2 */
+ body.homePage #how .head p,body.homePage .categoryIntro{display:none}
+ body.homePage .steps{margin-top:14px}
+ body.homePage .steps article{padding:14px}
+ body.homePage .steps i{font-size:22px}
+ body.homePage .steps h3{font-size:15px;margin-top:6px}
+ body.homePage .steps p{display:none}
+ /* Categories: first 4, names only */
+ body.homePage #openCategoryDrawer{padding:7px 12px;font-size:13px}
+ body.homePage .catGrid{gap:9px!important;margin-top:14px}
+ body.homePage .catGrid .cat{padding:13px 14px!important}
+ body.homePage .catGrid .cat:nth-child(n+5){display:none}
+ body.homePage .catIcon,body.homePage .catCount{display:none!important}
+ /* Before you apply: CV + interview only */
+ body.homePage .pathTrio{grid-template-columns:1fr;gap:9px;margin-top:14px}
+ body.homePage .pathCard{padding:15px 16px!important;border-bottom-width:3px!important}
+ body.homePage .pathCard:nth-child(3){display:none}
+ body.homePage .pathCard h3{font-size:18px;margin:6px 0 10px}
+ /* Popular: one swipe row */
+ body.homePage .seoLinks{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-top:14px;scrollbar-width:none}
+ body.homePage .seoLinks::-webkit-scrollbar{display:none}
+ body.homePage .seoLinks a{white-space:nowrap;padding:8px 14px}
+ /* Labour: one story, no figures */
+ body.homePage .labourCarousel{margin-top:14px}
+ body.homePage .labourSlide.active{grid-template-columns:1fr;padding:17px;gap:0}
+ body.homePage .labourSlideGraph{display:none!important}
+ body.homePage .labourSlideText h3{font-size:22px;margin-top:8px}
+ body.homePage .labourSlideText p{font-size:14px;line-height:1.55;margin-top:8px}
+ body.homePage .lnRead{margin-top:12px}
+ body.homePage .labourControls{display:none!important}
+ /* Footer: brand + Trust & legal only */
+ body.homePage footer.siteFooter{padding:24px 16px 92px!important;margin-top:0}
+ body.homePage .footerGrid{grid-template-columns:1fr;gap:18px}
+ body.homePage .footerAccordion{display:block}
+ body.homePage .footerAccordionItem{display:none}
+ body.homePage .footerAccordionItem:last-child{display:block}
+ body.homePage .footerAccordionChevron{display:inline}
+ body.homePage .footerBottom{margin-top:18px}
+}
+
+/* Overrides against older homepage layers (same page, later sheet) */
+body.homePage header.top{display:block!important}
+body.homePage .brandWord b{color:var(--gold)!important}
+body.homePage .heroText{display:block!important;min-width:0}
+body.homePage .hero h1{color:var(--clay)!important}
+body.homePage .heroSub{font-size:46px!important;color:var(--ink)!important}
+body.homePage .heroLede{color:#39443c!important;font-size:16.5px!important}
+body.homePage .search{display:flex!important}
+body.homePage .todayPanel h2{font:700 11px ui-monospace,Menlo,Consolas,monospace!important;color:var(--clay)!important}
+body.homePage .head h2{color:var(--ink)!important;font-size:31px!important;display:block!important}
+body.homePage main#home #paths .pathTrio .pathCard{background:var(--palm)!important;color:#f4eedc!important}
+body.homePage #jobs .filterBar{position:static!important;background:none!important;backdrop-filter:none!important;padding:0!important}
+body.homePage #jobs .filters{position:static!important}
+body.homePage .catGrid .cat{opacity:1!important;transform:none!important}
+body.homePage .catGrid .cat::before,body.homePage .catGrid .cat::after{display:none!important}
+body.homePage main#home{background-image:none!important}
+body.homePage .hero{background-image:none!important}
+body.homePage .steps article i{background:none!important;color:var(--clay)!important}
+@media(max-width:1100px){body.homePage .heroSub{font-size:38px!important}}
+@media(max-width:680px){
+ body.homePage .heroSub{font-size:31px!important}
+ body.homePage .head h2{font-size:24px!important}
+ body.homePage #jobs .filterBar,body.homePage #jobs .filters{display:none!important}
+ body.homePage #categories .catGrid .cat:nth-child(n+5){display:none!important}
+ body.homePage #paths .pathCard:nth-child(3){display:none!important}
+ body.homePage .footerAccordionItem{display:none!important}
+ body.homePage .footerAccordionItem:last-child{display:block!important}
+}
+
+/* Round 2: hero type, pattern, card title, filter widths */
+body.homePage .hero:before{display:none!important}
+body.homePage main#home>.hero h1{font:700 11px ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--clay)!important;max-width:none!important;margin:0!important;line-height:1.4!important}
+body.homePage main#home>.hero .heroSub{font-family:Fraunces,Georgia,serif!important;font-size:46px!important;line-height:1.08!important;letter-spacing:-.02em;color:var(--ink)!important;font-weight:700!important;margin:10px 0 0!important;max-width:none!important}
+body.homePage .heroIllustration{aspect-ratio:3/2;background:var(--paper)}
+body.homePage .heroIllustration img.heroSlide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body.homePage .heroClosing{position:absolute;left:12px;bottom:12px;z-index:3}
+body.homePage .closingJob{background:var(--sheet)!important;color:var(--ink)!important;border:1px solid var(--line2);border-left:3px solid var(--clay);border-radius:6px;padding:8px 12px;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;gap:7px;align-items:center;max-width:100%}
+body.homePage .closingLabel{font:700 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--clay)}
+body.homePage #jobs #resultCount{color:var(--muted)!important;font-size:13.5px!important;font-weight:600!important;margin:0!important}
+body.homePage .sortWrap{white-space:nowrap}
+body.homePage #jobs .filters select{flex:0 1 auto!important;width:auto!important;min-width:150px}
+body.homePage #jobGrid .job h3{display:block!important;-webkit-line-clamp:none!important;overflow:visible!important;font-size:18px!important;line-height:1.22!important;margin:9px 0 0!important}
+body.homePage .job:after{display:none!important}
+body.homePage .catGrid>*:after{display:none!important}
+@media(max-width:1100px){
+ body.homePage main#home>.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}
+ body.homePage main#home>.hero .heroSub{font-size:38px!important}
+ body.homePage .search{flex-direction:row!important}
+ body.homePage .search #q{flex:1 1 160px}
+ body.homePage .search #location{flex:0 1 150px}
+}
+@media(max-width:680px){
+ body.homePage main#home>.hero{grid-template-columns:minmax(0,1fr)!important}
+ body.homePage main#home>.hero .heroSub{font-size:31px!important}
+ body.homePage header.top .logo{display:none!important}
+ body.homePage .brandWord{font-size:24px}
+ body.homePage .search{flex-direction:column!important}
+ body.homePage .search #q{order:1}body.homePage .search #location{order:2}body.homePage .search .btn{order:3}
+ body.homePage #jobGrid .job h3{font-size:16px!important}
+}
+
+/* Round 3: reveal opacity, footer columns, card status/view, masthead height */
+body.homePage main#home>.section,body.homePage .hero{opacity:1!important;transform:none!important}
+body.homePage header.top{height:auto!important;min-height:0!important;overflow:visible!important}
+body.homePage .pathCard h3{color:#f4eedc!important}
+body.homePage .rmJob .cardStatus{display:block!important}
+body.homePage #jobGrid .rmView{background:var(--ink)!important;color:#f7f1de!important;border-radius:6px!important;padding:9px 13px!important;font-weight:700;font-size:12.5px;white-space:nowrap;text-decoration:none;display:inline-block!important;width:auto!important;margin:0!important;box-shadow:none!important}
+body.homePage .footerLogo b{color:var(--gold)!important}
+body.homePage .steps article{text-align:left!important}
+body.homePage .catIcon{background:none!important}
+@media(min-width:681px){
+ body.homePage .siteFooter .footerAccordionPanel{grid-template-rows:1fr!important;visibility:visible!important}
+ body.homePage .siteFooter .footerAccordionPanelInner{padding:0!important;overflow:visible!important}
+ body.homePage .footerAccordionButton{cursor:default}
+}
+@media(max-width:680px){
+ body.homePage #jobGrid .rmView{padding:8px 12px!important;font-size:12px}
+ body.homePage .pathTrio{grid-template-columns:1fr!important}
+}
+
+/* Round 4: tablet two-column hero, clean hero art frame */
+body.homePage .heroIllustration{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:0!important}
+body.homePage .heroIllustration:before,body.homePage .heroIllustration:after{display:none!important}
+body.homePage main#home>.hero .heroIllustration img{height:100%!important}
+body.homePage .heroClosing{top:auto!important;bottom:12px!important;left:12px!important}
+@media(min-width:681px) and (max-width:1100px){
+ body.homePage main#home>.hero{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;gap:26px!important;padding:28px!important}
+ body.homePage main#home>.hero>.heroText{display:block!important}
+ body.homePage .search{flex-wrap:wrap}
+ body.homePage .search #q{flex:1 1 100%}
+ body.homePage .search #location{flex:1 1 140px}
+}
+
+/* Footer: brand + honest newsletter, Jobs / Popular / Tools / Trust columns */
+body.homePage .footerGrid{grid-template-columns:1.5fr 1fr 1.1fr 1fr 1fr}
+body.homePage .footerNews{margin-top:20px;border-top:1px solid rgba(244,238,220,.25);padding-top:16px}
+body.homePage .footerNews h3{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9d;margin:0 0 8px}
+body.homePage .footerNews p{font-size:13.5px;line-height:1.55;color:#d8cdaa;margin:0}
+body.homePage .footerNewsRow{display:flex;gap:8px;margin-top:12px}
+body.homePage .footerNewsRow input{flex:1;min-width:0;height:42px;background:rgba(244,238,220,.12);border:1px solid rgba(244,238,220,.4);border-radius:6px;padding:0 12px;color:#d8cdaa;font-size:14px}
+body.homePage .footerNewsRow input::placeholder{color:#b9ac87}
+body.homePage .footerNewsRow button{height:42px;background:var(--ochre);color:#fff7e8;border:0;border-radius:6px;padding:0 16px;font-weight:800;opacity:.65;cursor:not-allowed;white-space:nowrap}
+body.homePage .footerWhats{display:inline-block;margin-top:14px;font-weight:800;color:#f4eedc!important;border-bottom:2px solid var(--gold);padding-bottom:2px;text-decoration:none}
+@media(max-width:1100px){body.homePage .footerGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){
+ body.homePage .footerGrid{grid-template-columns:1fr;gap:16px}
+ body.homePage .footerAccordion{display:block}
+ body.homePage .footerAccordionItem{display:block!important;border-top:1px solid rgba(244,238,220,.25);padding:10px 0}
+ body.homePage .footerCol h3{margin:0}
+ body.homePage .footerAccordionButton{width:100%;justify-content:space-between;padding:4px 0}
+ body.homePage .footerAccordionChevron{display:inline}
+ body.homePage .footerNewsRow input{height:40px}
+ body.homePage .footerNewsRow button{height:40px;padding:0 12px}
+}
+
+/* Round 5: footer columns across, path card text, closing pill */
+@media(min-width:681px){body.homePage .footerAccordion{display:contents!important}}
+body.homePage #paths .pathCard h3{color:#f4eedc!important}
+body.homePage #paths .pathCard small{color:#cdbf9d!important}
+body.homePage #paths .pathCard a{background:none!important;color:#f4eedc!important;border:0;border-bottom:2px solid var(--gold)!important;border-radius:0!important;padding:0 0 2px!important;box-shadow:none!important;display:inline-block;width:auto!important}
+body.homePage #paths .pathCard a i{display:none!important}
+body.homePage #heroClosing .closingJob{background:var(--sheet)!important;color:var(--ink)!important;border:1px solid var(--line2)!important;border-left:3px solid var(--clay)!important;border-radius:6px!important;box-shadow:none!important}
+body.homePage #heroClosing .closingDot{background:var(--clay)!important}
+@media(min-width:681px){
+ body.homePage .siteFooter .footerGrid>.footerAccordion{display:contents!important}
+ body.homePage .siteFooter.footerAccordionReady .footerGrid{grid-template-columns:1.5fr 1fr 1.1fr 1fr 1fr!important;gap:28px!important}
+}
+@media(min-width:681px) and (max-width:1100px){
+ body.homePage .siteFooter.footerAccordionReady .footerGrid{grid-template-columns:1fr 1fr!important}
+}
