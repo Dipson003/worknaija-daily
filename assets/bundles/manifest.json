@@ -346,8 +346,8 @@
   },
   "index.html": {
     "css": {
-      "name": "css-9f6644781a2c8bad.css",
-      "hash": "9f6644781a2c8bad",
+      "name": "css-118c783e805c5001.css",
+      "hash": "118c783e805c5001",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -400,8 +400,8 @@
         "assets/jobs-unslop.css",
         "assets/homepage-unslop.css"
       ],
-      "bytes": 290288,
-      "sourceBytes": 290238
+      "bytes": 289447,
+      "sourceBytes": 289397
     },
     "js": {
       "name": "js-ba8712646721e826.js",

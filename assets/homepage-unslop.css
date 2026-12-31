@@ -40,7 +40,6 @@ body.homePage .heroText{min-width:0}
 body.homePage .hero h1{font:700 11px ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin:0}
 body.homePage .heroSub{font-family:Fraunces,Georgia,serif;font-size:46px;line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin-top:10px;font-weight:700}
 body.homePage .heroSub em{font-style:normal;color:var(--palm2);border-bottom:4px solid var(--gold)}
-body.homePage .heroLede{font-size:16.5px;line-height:1.6;color:#39443c;margin-top:14px;max-width:34em}
 body.homePage .search{display:flex!important;gap:10px;margin-top:22px;flex-wrap:wrap;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 body.homePage .search #q{flex:1 1 220px;min-width:0;height:50px;background:var(--sheet)!important;border:1px solid var(--line2)!important;border-radius:6px!important;padding:0 14px;font-size:15px;color:var(--ink)}
 body.homePage .search #location{flex:0 1 190px;height:50px;background:var(--sheet)!important;border:1px solid var(--line2)!important;border-radius:6px!important;padding:0 12px;font-size:15px;color:var(--ink)}
@@ -187,7 +186,6 @@ body.homePage .mobileBottomNav a[aria-current],body.homePage .mobileBottomNav a.
  body.homePage .hero{grid-template-columns:minmax(0,1fr);padding:20px 16px!important;gap:0}
  body.homePage .heroVisual{display:none!important}
  body.homePage .heroSub{font-size:31px;margin-top:8px}
- body.homePage .heroLede{font-size:14.5px;line-height:1.5;margin-top:10px}
  body.homePage .search{flex-direction:column;gap:8px;margin-top:16px}
  body.homePage .search #q,body.homePage .search #location,body.homePage .search .btn{flex:none;width:100%;height:46px}
  body.homePage .popularSearches{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-top:12px;scrollbar-width:none}
@@ -260,7 +258,6 @@ body.homePage .brandWord b{color:var(--gold)!important}
 body.homePage .heroText{display:block!important;min-width:0}
 body.homePage .hero h1{color:var(--clay)!important}
 body.homePage .heroSub{font-size:46px!important;color:var(--ink)!important}
-body.homePage .heroLede{color:#39443c!important;font-size:16.5px!important}
 body.homePage .search{display:flex!important}
 body.homePage .todayPanel h2{font:700 11px ui-monospace,Menlo,Consolas,monospace!important;color:var(--clay)!important}
 body.homePage .head h2{color:var(--ink)!important;font-size:31px!important;display:block!important}
@@ -347,15 +344,8 @@ body.homePage .heroClosing{top:auto!important;bottom:12px!important;left:12px!im
  body.homePage .search #location{flex:1 1 140px}
 }
 
-/* Footer: brand + honest newsletter, Jobs / Popular / Tools / Trust columns */
+/* Footer: brand, Jobs / Popular / Tools / Trust columns */
 body.homePage .footerGrid{grid-template-columns:1.5fr 1fr 1.1fr 1fr 1fr}
-body.homePage .footerNews{margin-top:20px;border-top:1px solid rgba(244,238,220,.25);padding-top:16px}
-body.homePage .footerNews h3{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9d;margin:0 0 8px}
-body.homePage .footerNews p{font-size:13.5px;line-height:1.55;color:#d8cdaa;margin:0}
-body.homePage .footerNewsRow{display:flex;gap:8px;margin-top:12px}
-body.homePage .footerNewsRow input{flex:1;min-width:0;height:42px;background:rgba(244,238,220,.12);border:1px solid rgba(244,238,220,.4);border-radius:6px;padding:0 12px;color:#d8cdaa;font-size:14px}
-body.homePage .footerNewsRow input::placeholder{color:#b9ac87}
-body.homePage .footerNewsRow button{height:42px;background:var(--ochre);color:#fff7e8;border:0;border-radius:6px;padding:0 16px;font-weight:800;opacity:.65;cursor:not-allowed;white-space:nowrap}
 body.homePage .footerWhats{display:inline-block;margin-top:14px;font-weight:800;color:#f4eedc!important;border-bottom:2px solid var(--gold);padding-bottom:2px;text-decoration:none}
 @media(max-width:1100px){body.homePage .footerGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){
@@ -365,8 +355,6 @@ body.homePage .footerWhats{display:inline-block;margin-top:14px;font-weight:800;
  body.homePage .footerCol h3{margin:0}
  body.homePage .footerAccordionButton{width:100%;justify-content:space-between;padding:4px 0}
  body.homePage .footerAccordionChevron{display:inline}
- body.homePage .footerNewsRow input{height:40px}
- body.homePage .footerNewsRow button{height:40px;padding:0 12px}
 }
 
 /* Round 5: footer columns across, path card text, closing pill */
@@ -383,4 +371,11 @@ body.homePage #heroClosing .closingDot{background:var(--clay)!important}
 }
 @media(min-width:681px) and (max-width:1100px){
  body.homePage .siteFooter.footerAccordionReady .footerGrid{grid-template-columns:1fr 1fr!important}
+}
+
+/* Mobile hero search: input and button stay on one line */
+@media(max-width:680px){
+ body.homePage .search{flex-direction:row!important;flex-wrap:nowrap!important;gap:8px;margin-top:16px}
+ body.homePage .search #q{flex:1 1 auto!important;width:auto!important;min-width:0;height:46px}
+ body.homePage .search .btn{flex:0 0 auto!important;width:auto!important;height:46px;padding:0 16px!important;white-space:nowrap}
 }
