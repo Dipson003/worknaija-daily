@@ -75,8 +75,8 @@
       "sourceBytes": 200941
     },
     "js": {
-      "name": "js-5e2e61b8dfa79788.js",
-      "hash": "5e2e61b8dfa79788",
+      "name": "js-96f8cfdce75377a1.js",
+      "hash": "96f8cfdce75377a1",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -91,8 +91,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 227382,
-      "sourceBytes": 227348
+      "bytes": 227360,
+      "sourceBytes": 227326
     }
   },
   "cv-studio.html": {
@@ -141,8 +141,8 @@
   },
   "find-jobs.html": {
     "css": {
-      "name": "css-7afa06fcdfa2b243.css",
-      "hash": "7afa06fcdfa2b243",
+      "name": "css-2247705c248b54fb.css",
+      "hash": "2247705c248b54fb",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -184,12 +184,12 @@
         "assets/logo-constant.css",
         "assets/jobs-unslop.css"
       ],
-      "bytes": 217759,
-      "sourceBytes": 217720
+      "bytes": 218471,
+      "sourceBytes": 218432
     },
     "js": {
-      "name": "js-36c940c3c7029b43.js",
-      "hash": "36c940c3c7029b43",
+      "name": "js-b15a9fb7c2398b19.js",
+      "hash": "b15a9fb7c2398b19",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -203,8 +203,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 213611,
-      "sourceBytes": 213580
+      "bytes": 213589,
+      "sourceBytes": 213558
     }
   },
   "government-tracker.html": {
@@ -257,8 +257,8 @@
       "sourceBytes": 206885
     },
     "js": {
-      "name": "js-229fb374b6d01e19.js",
-      "hash": "229fb374b6d01e19",
+      "name": "js-463df8b251a2f346.js",
+      "hash": "463df8b251a2f346",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -273,8 +273,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 220176,
-      "sourceBytes": 220142
+      "bytes": 220154,
+      "sourceBytes": 220120
     }
   },
   "graduate-nysc.html": {
@@ -325,8 +325,8 @@
       "sourceBytes": 195459
     },
     "js": {
-      "name": "js-36c940c3c7029b43.js",
-      "hash": "36c940c3c7029b43",
+      "name": "js-b15a9fb7c2398b19.js",
+      "hash": "b15a9fb7c2398b19",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -340,8 +340,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 213611,
-      "sourceBytes": 213580
+      "bytes": 213589,
+      "sourceBytes": 213558
     }
   },
   "index.html": {
@@ -473,8 +473,8 @@
       "sourceBytes": 190657
     },
     "js": {
-      "name": "js-b853369a21d09b7c.js",
-      "hash": "b853369a21d09b7c",
+      "name": "js-d096a9927a2cfebe.js",
+      "hash": "d096a9927a2cfebe",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -489,14 +489,14 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 215859,
-      "sourceBytes": 215825
+      "bytes": 215837,
+      "sourceBytes": 215803
     }
   },
   "job.html": {
     "css": {
-      "name": "css-3a6e3d65929111a4.css",
-      "hash": "3a6e3d65929111a4",
+      "name": "css-a195ca6de8fcfd8d.css",
+      "hash": "a195ca6de8fcfd8d",
       "files": [
         "assets/styles.css",
         "assets/roadmap.css",
@@ -513,8 +513,8 @@
         "assets/logo-constant.css",
         "assets/jobs-unslop.css"
       ],
-      "bytes": 166451,
-      "sourceBytes": 166437
+      "bytes": 167163,
+      "sourceBytes": 167149
     },
     "js": {
       "name": "js-964bb5aaa1312722.js",
@@ -729,8 +729,8 @@
       "sourceBytes": 193317
     },
     "js": {
-      "name": "js-54832fd4fff30c0e.js",
-      "hash": "54832fd4fff30c0e",
+      "name": "js-cfeb97f296a798d1.js",
+      "hash": "cfeb97f296a798d1",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -745,8 +745,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 221146,
-      "sourceBytes": 221112
+      "bytes": 221124,
+      "sourceBytes": 221090
     }
   },
   "scam-checker.html": {
@@ -797,8 +797,8 @@
       "sourceBytes": 193317
     },
     "js": {
-      "name": "js-a1b8fedcc2fc6a0f.js",
-      "hash": "a1b8fedcc2fc6a0f",
+      "name": "js-974538913379837f.js",
+      "hash": "974538913379837f",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -814,8 +814,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 224255,
-      "sourceBytes": 224218
+      "bytes": 224233,
+      "sourceBytes": 224196
     }
   },
   "verification.html": {
@@ -865,8 +865,8 @@
       "sourceBytes": 190657
     },
     "js": {
-      "name": "js-36c940c3c7029b43.js",
-      "hash": "36c940c3c7029b43",
+      "name": "js-b15a9fb7c2398b19.js",
+      "hash": "b15a9fb7c2398b19",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -880,8 +880,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 213611,
-      "sourceBytes": 213580
+      "bytes": 213589,
+      "sourceBytes": 213558
     }
   },
   "pay.html": {
@@ -988,8 +988,8 @@
       "sourceBytes": 195459
     },
     "js": {
-      "name": "js-9eae0af322ea1d40.js",
-      "hash": "9eae0af322ea1d40",
+      "name": "js-53bec6100deb7e51.js",
+      "hash": "53bec6100deb7e51",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -1004,8 +1004,8 @@
         "assets/editorial.js",
         "assets/categories-page.js"
       ],
-      "bytes": 215260,
-      "sourceBytes": 215226
+      "bytes": 215238,
+      "sourceBytes": 215204
     }
   },
   "tools.html": {
@@ -1056,8 +1056,8 @@
       "sourceBytes": 195459
     },
     "js": {
-      "name": "js-36c940c3c7029b43.js",
-      "hash": "36c940c3c7029b43",
+      "name": "js-b15a9fb7c2398b19.js",
+      "hash": "b15a9fb7c2398b19",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -1071,8 +1071,8 @@
         "assets/bottom-nav.js",
         "assets/editorial.js"
       ],
-      "bytes": 213611,
-      "sourceBytes": 213580
+      "bytes": 213589,
+      "sourceBytes": 213558
     }
   }
 }
