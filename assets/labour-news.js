@@ -94,7 +94,7 @@
   fetch('/api/labour-news', { headers: { Accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
-      stories = ((data && data.stories) || []).slice(0, window.matchMedia && window.matchMedia('(max-width:680px)').matches ? 1 : 4);
+      stories = ((data && data.stories) || []).slice(0, 4);
       index = 0; render(); start();
     })
     .catch(function () { /* static fallback slide in the page stays visible */ });

@@ -379,3 +379,30 @@ body.homePage #heroClosing .closingDot{background:var(--clay)!important}
  body.homePage .search #q{flex:1 1 auto!important;width:auto!important;min-width:0;height:46px}
  body.homePage .search .btn{flex:0 0 auto!important;width:auto!important;height:46px;padding:0 16px!important;white-space:nowrap}
 }
+
+/* Compact cards, moving Labour News, no gap before footer */
+body.homePage .jobGrid .rmJob{min-height:168px;padding:13px}
+body.homePage .rmBrand{margin-top:9px}body.homePage .rmMark{width:32px;height:32px}
+body.homePage #jobGrid .job h3{font-size:17px!important;margin-top:7px!important}
+body.homePage .rmMeta{margin-top:6px;line-height:1.4}
+body.homePage .rmJob .cardStatus{display:none!important}
+body.homePage .rmJob .cardStatus-warn{display:block!important;padding-top:8px}
+body.homePage .rmJobFoot{margin-top:7px;padding-top:8px;gap:8px}
+body.homePage #jobGrid .rmView{padding:8px 11px!important}
+body.homePage main#home{padding-bottom:0!important}
+body.homePage #labour-news{padding-bottom:18px!important;margin-bottom:0!important}
+body.homePage footer.siteFooter{margin-top:0!important}
+@keyframes labourSlideIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+body.homePage .labourSlide.active{animation:labourSlideIn .45s ease both}
+@media(max-width:680px){
+ body.homePage .jobGrid .rmJob{min-height:176px;padding:11px}
+ body.homePage .rmBrand{margin-top:8px}body.homePage .rmMark{width:28px;height:28px}
+ body.homePage #jobGrid .job h3{font-size:15px!important;margin-top:6px!important}
+ body.homePage .rmMeta{font-size:11px;margin-top:5px}
+ body.homePage .rmJobFoot{gap:6px;margin-top:6px;padding-top:7px}
+ body.homePage .rmPay{font-size:13px}body.homePage #jobGrid .rmView{padding:7px 10px!important}
+ body.homePage #labour-news{padding-bottom:14px!important}
+ body.homePage .labourControls{display:flex!important;padding:8px 14px 12px}
+ body.homePage .labourControls button{min-height:34px;padding:5px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){body.homePage .labourSlide.active{animation:none}}

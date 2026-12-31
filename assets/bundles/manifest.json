@@ -141,8 +141,8 @@
   },
   "find-jobs.html": {
     "css": {
-      "name": "css-2247705c248b54fb.css",
-      "hash": "2247705c248b54fb",
+      "name": "css-58744b7cc261f806.css",
+      "hash": "58744b7cc261f806",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -184,8 +184,8 @@
         "assets/logo-constant.css",
         "assets/jobs-unslop.css"
       ],
-      "bytes": 218471,
-      "sourceBytes": 218432
+      "bytes": 219103,
+      "sourceBytes": 219064
     },
     "js": {
       "name": "js-b15a9fb7c2398b19.js",
@@ -346,8 +346,8 @@
   },
   "index.html": {
     "css": {
-      "name": "css-118c783e805c5001.css",
-      "hash": "118c783e805c5001",
+      "name": "css-938886aa5cd0abcd.css",
+      "hash": "938886aa5cd0abcd",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -400,12 +400,12 @@
         "assets/jobs-unslop.css",
         "assets/homepage-unslop.css"
       ],
-      "bytes": 289447,
-      "sourceBytes": 289397
+      "bytes": 291840,
+      "sourceBytes": 291790
     },
     "js": {
-      "name": "js-ba8712646721e826.js",
-      "hash": "ba8712646721e826",
+      "name": "js-3bfbc345ba7d0768.js",
+      "hash": "3bfbc345ba7d0768",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -424,8 +424,8 @@
         "assets/tools-carousel.js",
         "assets/labour-news.js"
       ],
-      "bytes": 249255,
-      "sourceBytes": 249209
+      "bytes": 249181,
+      "sourceBytes": 249135
     }
   },
   "job-match.html": {
@@ -497,8 +497,8 @@
   },
   "job.html": {
     "css": {
-      "name": "css-a195ca6de8fcfd8d.css",
-      "hash": "a195ca6de8fcfd8d",
+      "name": "css-6dc3262c403cdf15.css",
+      "hash": "6dc3262c403cdf15",
       "files": [
         "assets/styles.css",
         "assets/roadmap.css",
@@ -515,8 +515,8 @@
         "assets/logo-constant.css",
         "assets/jobs-unslop.css"
       ],
-      "bytes": 167163,
-      "sourceBytes": 167149
+      "bytes": 167795,
+      "sourceBytes": 167781
     },
     "js": {
       "name": "js-964bb5aaa1312722.js",

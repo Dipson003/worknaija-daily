@@ -257,3 +257,16 @@ body.jobPage .jobHero{align-items:start}
 }
 @media(max-width:900px){body.jobsPage .rmResults{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){body.jobsPage .roadmap{padding:10px 14px 96px}}
+
+/* Compact job cards, owner 31 Dec 2026 */
+.rmJob{min-height:168px;padding:13px}
+.rmBrand{margin-top:9px}.rmMark{width:32px;height:32px}
+.rmJob h3{font-size:17px;margin-top:7px}.rmMeta{margin-top:6px;line-height:1.4}
+.rmJob .cardStatus{padding-top:8px}.rmJobFoot{margin-top:7px;padding-top:8px;gap:8px}
+.rmView{padding:8px 11px}
+@media(max-width:680px){
+ .rmJob{min-height:176px;padding:11px}
+ .rmBrand{margin-top:8px}.rmMark{width:28px;height:28px}
+ .rmJob h3{font-size:15px;margin-top:6px}.rmMeta{font-size:11px;margin-top:5px}
+ .rmJobFoot{gap:6px;margin-top:6px;padding-top:7px}.rmPay{font-size:13px}.rmView{padding:7px 10px}
+}
