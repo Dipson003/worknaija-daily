@@ -4,7 +4,7 @@ const {fetchJobs,renderFindJobs}=require('../api/_lib/seo');
 (async()=>{
  const jobs=await fetchJobs(); const html=renderFindJobs(jobs,{});
  assert(html.includes('Find jobs')&&!html.includes('Welcome to WorkNaija'),'jobs page not homepage');
- assert((html.match(/class="rmJob"/g)||[]).length>=10,'SSR job cards in initial HTML');
+ assert((html.match(/class="rmJob[ "]/g)||[]).length>=10,'SSR job cards in initial HTML');
  assert(html.includes('/jobs/'),'real job links');
  assert(html.includes('Newest checked')&&html.includes('Closing soon')&&html.includes('Salary stated only'),'sort/salary controls');
  const facet=renderFindJobs(jobs,{q:'customer care'});

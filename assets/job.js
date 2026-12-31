@@ -170,6 +170,28 @@ function setMeta(j) {
   document.head.appendChild(script);
 }
 
+const initials=name=>{const w=String(name||'Employer').replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);return ((w[0]?.[0]||'W')+(w[1]?.[0]||w[0]?.[1]||'N')).toUpperCase()};
+const ruleClass=j=>['rule-clay','rule-adire','rule-ochre',''][[...String(j.company||j.category||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%4];
+function heroArt(j){
+ const t=(j.category+' '+j.title).toLowerCase();
+ const kind=/health|nurs|medic|pharma|doctor|hospital/.test(t)?'health':/teach|school|education|tutor|lecturer/.test(t)?'education':/software|data|tech|developer|it |computer|digital|ai /.test(t)?'tech':/driver|logistics|dispatch|transport|fleet|warehouse|store keeper/.test(t)?'road':/sales|marketing|retail|commerce|shop|business development/.test(t)?'shop':/hotel|hospitality|restaurant|food|chef|waiter|cleaner|janitor/.test(t)?'hospitality':/finance|account|bank|audit|payroll/.test(t)?'finance':/government|public service|ngo|development|community/.test(t)?'civic':'office';
+ const scenes={
+ health:'<circle cx="600" cy="150" r="86" fill="#fffcf3"/><path d="M575 92h50v34h34v50h-34v34h-50v-34h-34v-50h34z" fill="#b2492c"/>',
+ education:'<path d="M470 92c48-24 92-24 130 4v128c-38-28-82-28-130-4zM730 92c-48-24-92-24-130 4v128c38-28 82-28 130-4z" fill="#fffcf3"/><path d="M600 96v128" stroke="#274268" stroke-width="8"/>',
+ tech:'<rect x="455" y="82" width="290" height="180" rx="14" fill="#123528"/><rect x="480" y="108" width="240" height="118" fill="#274268"/><path d="M515 145l-28 24 28 24M685 145l28 24-28 24M625 132l-42 86" stroke="#e3a93c" stroke-width="11" fill="none" stroke-linecap="round"/>',
+ road:'<path d="M0 330L520 150h160l520 180z" fill="#274268"/><path d="M600 170v34M600 232v42M600 302v44" stroke="#f4eedc" stroke-width="14"/><rect x="470" y="96" width="260" height="92" rx="18" fill="#b2492c"/><rect x="505" y="116" width="82" height="42" fill="#cfdde8"/><rect x="606" y="116" width="82" height="42" fill="#cfdde8"/><circle cx="525" cy="196" r="24" fill="#18231c"/><circle cx="680" cy="196" r="24" fill="#18231c"/>',
+ shop:'<path d="M430 120h340l-28 64H458z" fill="#b2492c"/><path d="M470 184h260v110H470z" fill="#fffcf3"/><rect x="545" y="222" width="110" height="72" fill="#274268"/><path d="M430 120l42 64M515 120l28 64M600 120v64M685 120l-28 64M770 120l-42 64" stroke="#f4eedc" stroke-width="10"/>',
+ hospitality:'<path d="M430 250a170 105 0 0 1 340 0z" fill="#fffcf3"/><rect x="400" y="258" width="400" height="16" rx="8" fill="#b2492c"/><circle cx="600" cy="132" r="18" fill="#c07f1d"/><path d="M600 150v18" stroke="#18231c" stroke-width="8"/>',
+ finance:'<path d="M455 286V190M555 286V140M655 286V205M755 286V105" stroke="#274268" stroke-width="46"/><path d="M430 205l110-62 92 42 138-92" stroke="#b2492c" stroke-width="13" fill="none"/><path d="M735 88h42v42" stroke="#b2492c" stroke-width="13" fill="none"/>',
+ civic:'<path d="M600 72l190 76H410z" fill="#123528"/><path d="M455 170v112M545 170v112M655 170v112M745 170v112" stroke="#fffcf3" stroke-width="34"/><rect x="410" y="288" width="380" height="18" fill="#b2492c"/>',
+ office:'<rect x="440" y="118" width="320" height="190" rx="18" fill="#274268"/><path d="M530 118v-28a28 28 0 0 1 28-28h84a28 28 0 0 1 28 28v28" fill="none" stroke="#123528" stroke-width="22"/><rect x="440" y="190" width="320" height="18" fill="#c07f1d"/><rect x="565" y="180" width="70" height="42" rx="8" fill="#fffcf3"/>'
+ };
+ return `<svg viewBox="0 0 1200 360" role="img" aria-label="Illustration related to ${esc(j.category)} work"><rect width="1200" height="360" fill="#e7ecdc"/><path d="M0 96C260 40 520 130 1200 58V0H0z" fill="#cfdde8"/><path d="M0 306C300 252 760 336 1200 272v88H0z" fill="#ead9ae"/><g stroke="#fffcf3" stroke-width="16" opacity=".75"><path d="M-20 250H1220"/><path d="M180-20v400M1020-20v400"/></g>${scenes[kind]}</svg>`;
+}
+function mapCard(j){
+ const remote=/remote/i.test(j.workMode+' '+j.location);
+ return `<section class="jobMapCard" aria-label="Job area"><svg viewBox="0 0 360 180" role="img" aria-label="Stylised area map"><rect width="360" height="180" fill="#e7ecdc"/><path d="M0 52C80 38 150 70 360 42V0H0z" fill="#cfdde8"/><path d="M0 142C90 114 210 156 360 124v56H0z" fill="#ead9ae"/><g stroke="#fffcf3" stroke-width="10" stroke-linecap="round"><path d="M-10 90h380"/><path d="M70-10v200"/><path d="M185-10c-10 76 20 134 10 200"/><path d="M300-10v200"/><path d="M-10 152c120-28 240-10 380-52"/></g><g stroke="#b9c6a4" stroke-width="3"><path d="M0 28h360"/><path d="M125 0v180"/><path d="M250 0v180"/></g></svg><div class="jobMapInfo"><b>${esc(j.location)}</b><span>${remote?'Remote role. Confirm where you must live and work from with the employer.':'Place as stated in the advert. No exact pin is shown where the advert gives only an area.'}</span></div></section>`;
+}
 function similarJobs(j) {
   const sameCategory = jobs.filter(x => String(x.id) !== String(j.id) && x.category === j.category && !isExpiredJob(x));
   const fallback = jobs.filter(x => String(x.id) !== String(j.id) && x.category !== j.category && !isExpiredJob(x));
@@ -197,12 +219,13 @@ function render(j) {
 
   main.innerHTML = `
   <a class="backLink" href="/jobs">← Latest jobs</a>
+  <section class="jobDetailHero">${heroArt(j)}<a class="heroCircle heroBack" href="/jobs" aria-label="Back to jobs">←</a><a class="heroCircle heroShare waShare" href="${esc(whatsappShare(j))}" target="_blank" rel="noopener noreferrer" aria-label="Share ${esc(j.title)} on WhatsApp">↗</a><span class="heroCat">${esc(j.category)}</span></section>
 
   <section class="jobHero">
     <div class="jobHeroText">
       <p class="jobCategory"><a href="/category/${encodeURIComponent(String(j.category).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''))}">${esc(j.category)}</a></p>
       <h1>${esc(j.title)}</h1>
-      <p class="jobCompany"><a class="companyLink" href="/employers/${encodeURIComponent(String(j.company||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""))}">${esc(j.company)}</a> <span>• ${esc(j.location)}</span></p>
+      <div class="jobCompanyRow"><span class="jobMark ${ruleClass(j)}" aria-hidden="true">${esc(initials(j.company))}</span><p class="jobCompany"><a class="companyLink" href="/employers/${encodeURIComponent(String(j.company||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""))}">${esc(j.company)}</a> <span>• ${esc(j.location)}</span></p></div>
       <p class="jobSummary">${esc(j.summary)}</p>
       <dl class="jobFacts" aria-label="Job facts">
         <div class="factPay"><dt>Pay</dt><dd>${esc(salaryText(j)).replace(/(₦[\d,]+)/g,'<span class="factMoney">$1</span>')}</dd></div>
@@ -225,7 +248,7 @@ function render(j) {
         <button type="button" id="reportJob">Report scam</button>
       </div>
       <p id="jobActionMsg" class="jobActionMsg" role="status"></p>
-    </aside>${renderReceipt(j,left!==null&&left<0)}</div>
+    </aside>${renderReceipt(j,left!==null&&left<0)}${mapCard(j)}</div>
   </section>
 
   <div class="jobLayout">
@@ -319,11 +342,13 @@ function render(j) {
     <div class="head"><h2>Similar jobs</h2><a class="btn ghost" href="/jobs">View all jobs</a></div>
     <div class="jobGrid">
       ${similarJobs(j).map(x => `
-        <article class="job">
+        <article class="job ${ruleClass(x)}">
+          <p class="simCompany">${esc(x.company)}</p>
           <h3><a href="${detailUrl(x)}">${esc(x.title)}</a></h3>
+          <p class="simPay">${esc(/salary not stated/i.test(x.salaryDisplay||'')?'Pay not stated':x.salaryDisplay)}</p>
           <div class="meta"><span class="jobPlace">${esc(x.location)}</span></div>
           ${cardStatusLine(x)}
-          <a class="btn" href="${detailUrl(x)}">View job →</a>
+          <a class="btn" href="${detailUrl(x)}">View job</a>
         </article>`).join('')}
     </div>
   </section>
