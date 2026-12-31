@@ -211,3 +211,36 @@ body.jobPage .jobFacts>div{grid-column:auto!important;background:transparent!imp
 body.jobPage .jobFacts .factMoney{background:none!important;border:0!important;border-radius:0!important;padding:0!important}
 body.jobPage .jobHero{border-radius:12px!important}
 @media(max-width:680px){body.jobPage .jobFacts>div:nth-child(5){grid-column:span 2!important}}
+
+/* Detail space fix, owner screenshot 31 Dec 2026.
+   901-1100px (tablet, fold, desktop-mode phone) kept the desktop two-column
+   hero, so the short title column left a huge empty space beside the tall
+   Apply rail. Stack hero and layout there; rail sits in two columns. */
+body.jobPage .jobHero{align-items:start}
+@media(min-width:1101px){body.jobPage .jobHeroText{position:sticky;top:96px}}
+@media(max-width:1100px){
+ body.jobsPage .top nav,body.jobPage .top nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--palm);flex-direction:column;align-items:flex-start;padding:16px 22px;gap:14px;border-bottom:4px solid var(--ochre)}
+ body.jobsPage .top nav.open,body.jobPage .top nav.open{display:flex}
+ body.jobsPage #menu,body.jobPage #menu{display:block}
+ body.jobPage .jobHero{grid-template-columns:1fr;margin:-34px 14px 0}
+ body.jobPage .jobRail{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+ body.jobPage .jobMapCard{grid-column:span 2}
+ body.jobPage .jobMapCard svg{height:120px}
+ body.jobPage .jobLayout{grid-template-columns:1fr;margin:18px 14px 0}
+ body.jobPage .jobSide{position:static;grid-template-columns:1fr 1fr;align-items:start}
+ body.jobPage .similarJobs{margin:24px 14px 0}
+ body.jobPage .jobDisclaimer{margin:26px 14px 0}
+ body.jobPage .jobFacts{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ body.jobPage .jobFacts>div{border-left:1px solid var(--line);padding-left:14px}
+ body.jobPage .jobFacts>div:first-child{border-left:0;padding-left:0}
+}
+@media(max-width:680px){
+ body.jobPage .jobRail{grid-template-columns:1fr}
+ body.jobPage .jobMapCard{grid-column:auto}
+ body.jobPage .jobMapCard svg{height:110px}
+ body.jobPage .jobSide{grid-template-columns:1fr}
+ body.jobPage .jobFacts{grid-template-columns:1fr 1fr!important}
+ body.jobPage .jobFacts>div{border-left:0;padding-left:0}
+ body.jobPage .jobFacts>div:nth-child(even){border-left:1px solid var(--line);padding-left:12px}
+ body.jobPage .jobFacts>div:nth-child(5){border-left:0;padding-left:0}
+}

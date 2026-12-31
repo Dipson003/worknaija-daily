@@ -141,8 +141,8 @@
   },
   "find-jobs.html": {
     "css": {
-      "name": "css-3956d30dde2bce0a.css",
-      "hash": "3956d30dde2bce0a",
+      "name": "css-7afa06fcdfa2b243.css",
+      "hash": "7afa06fcdfa2b243",
       "files": [
         "assets/styles.css",
         "assets/landing-v2.css",
@@ -184,8 +184,8 @@
         "assets/logo-constant.css",
         "assets/jobs-unslop.css"
       ],
-      "bytes": 215738,
-      "sourceBytes": 215699
+      "bytes": 217759,
+      "sourceBytes": 217720
     },
     "js": {
       "name": "js-36c940c3c7029b43.js",
@@ -495,8 +495,8 @@
   },
   "job.html": {
     "css": {
-      "name": "css-0ec6010d00938539.css",
-      "hash": "0ec6010d00938539",
+      "name": "css-3a6e3d65929111a4.css",
+      "hash": "3a6e3d65929111a4",
       "files": [
         "assets/styles.css",
         "assets/roadmap.css",
@@ -513,8 +513,8 @@
         "assets/logo-constant.css",
         "assets/jobs-unslop.css"
       ],
-      "bytes": 164430,
-      "sourceBytes": 164416
+      "bytes": 166451,
+      "sourceBytes": 166437
     },
     "js": {
       "name": "js-964bb5aaa1312722.js",
