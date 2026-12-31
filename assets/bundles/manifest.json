@@ -404,8 +404,8 @@
       "sourceBytes": 290238
     },
     "js": {
-      "name": "js-d0d8d0be2857870d.js",
-      "hash": "d0d8d0be2857870d",
+      "name": "js-ba8712646721e826.js",
+      "hash": "ba8712646721e826",
       "files": [
         "assets/experience-level.js",
         "assets/data.js",
@@ -424,8 +424,8 @@
         "assets/tools-carousel.js",
         "assets/labour-news.js"
       ],
-      "bytes": 249431,
-      "sourceBytes": 249385
+      "bytes": 249255,
+      "sourceBytes": 249209
     }
   },
   "job-match.html": {

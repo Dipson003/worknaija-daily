@@ -208,7 +208,7 @@ function renderCategories() {
 }
 
 function filtered() {
-  const q = $('#q').value.toLowerCase(), loc = $('#location').value, cat = $('#categoryFilter').value,
+  const q = $('#q').value.toLowerCase(), loc = '', cat = $('#categoryFilter').value,
         type = $('#typeFilter').value, sal = +$('#salaryFilter').value, lic = $('#licenceFilter').value;
   const F = window.WN_FILTERS || {};
   const out = jobs.filter(j => {
@@ -246,7 +246,7 @@ const homeJobLimit = () => window.matchMedia('(max-width:680px)').matches ? 6 : 
 let visibleJobCount = homeJobLimit();
 let showAllJobs = false;
 const filtersActive = () => { const F = window.WN_FILTERS || {}; return Boolean(
-  $('#q').value.trim() || $('#location').value || $('#categoryFilter').value ||
+  $('#q').value.trim() || $('#categoryFilter').value ||
   $('#typeFilter').value || +$('#salaryFilter').value > 0 || $('#licenceFilter').value ||
   F.industry || F.nature || F.experience || F.posted || F.deadline || F.closingSoon || F.salaryStated || F.savedOnly
 ); };
@@ -283,13 +283,13 @@ function render() {
   </article>`; }).join('') || `<div class="emptyState"><h3>${t?t.noJobs:'No jobs match these filters'}</h3><p>${t?t.noJobsP:''}</p><button type="button" class="btn ghost" onclick="window.WN_CLEAR_FILTERS&&window.WN_CLEAR_FILTERS()">${t?t.clear:'Clear all'}</button> <button type="button" class="btn" onclick="window.WN_OPEN_FILTERS&&window.WN_OPEN_FILTERS()">${t?t.saveAlert:'Save this search'}</button></div>`;
   $$('#jobGrid [data-save]').forEach(b=>b.onclick=()=>{const id=String(b.dataset.save);window.WN_TOGGLE_SAVE&&window.WN_TOGGLE_SAVE(id);});
 }
-['q','location','categoryFilter','typeFilter','salaryFilter','licenceFilter','sort'].forEach(id => $('#' + id).addEventListener('input', render));
+['q','categoryFilter','typeFilter','salaryFilter','licenceFilter','sort'].forEach(id => $('#' + id).addEventListener('input', render));
 const loadMoreBtn = $('#loadMoreJobs');
 if (loadMoreBtn) loadMoreBtn.onclick = () => { visibleJobCount += homeJobLimit(); render(); };
 document.querySelectorAll('[data-salary="0"]').forEach(b => b.addEventListener('click', () => { showAllJobs = true; }));
 $('#searchForm').onsubmit = e => {
   e.preventDefault(); render(); document.querySelector('#jobs').scrollIntoView({behavior:'smooth',block:'start'});
-  if (db) db.trackEvent('search', null, { query: $('#q').value.trim(), location: $('#location').value, results: filtered().length });
+  if (db) db.trackEvent('search', null, { query: $('#q').value.trim(), location: '', results: filtered().length });
 };
 window.WN_RENDER=render; window.WN_FILTERED_COUNT=()=>filtered().length; window.WN_JOBS=()=>jobs;
 renderCategories();
@@ -333,10 +333,10 @@ document.querySelectorAll('[data-search]').forEach(el => {
   el.addEventListener('click', event => {
     event.preventDefault();
     const term = el.dataset.search;
-    $('#q').value = ''; $('#location').value = ''; $('#categoryFilter').value = '';
+    $('#q').value = ''; $('#categoryFilter').value = '';
     $('#typeFilter').value = ''; $('#salaryFilter').value = '0'; $('#licenceFilter').value = ''; const lf=$('#levelFilter'); if(lf){lf.value='';lf.classList.remove('levelActive');}
     if (window.WN_FILTERS) Object.keys(window.WN_FILTERS).forEach(key => { window.WN_FILTERS[key] = typeof window.WN_FILTERS[key] === 'boolean' ? false : ''; });
-    if (term === 'Lagos') $('#location').value = 'Lagos';
+    if (term === 'Lagos') $('#q').value = 'Lagos';
     else if (term === 'Remote') $('#typeFilter').value = 'Remote';
     else if (term === 'Graduate') $('#categoryFilter').value = 'Internships Graduate Trainee';
     else if (term === 'NGO') $('#categoryFilter').value = 'NGO Development';
