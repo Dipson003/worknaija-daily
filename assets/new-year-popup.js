@@ -1,12 +1,11 @@
 (function () {
   'use strict';
-  // Happy New Year popup: 1 January 2027 only, Africa/Lagos, once per visitor.
-  var KEY = 'wnNewYear2027SeenV2';
-  // Lagos is UTC+1 all year: compute manually so mobile Intl/localStorage
-  // quirks can never silently suppress the popup.
+  // Happy New Year popup: 1 January 2027 only, Africa/Lagos, every homepage visit.
+  // Lagos is UTC+1 all year: compute manually so mobile Intl quirks can
+  // never silently suppress the popup. No seen flag: closing hides it for
+  // that visit only, the next homepage load shows it again.
   var lagos = new Date(Date.now() + 60 * 60 * 1000);
   if (!(lagos.getUTCFullYear() === 2027 && lagos.getUTCMonth() === 0 && lagos.getUTCDate() === 1)) return;
-  try { if (window.localStorage && localStorage.getItem(KEY)) return; } catch (e) {}
 
   var css = [
     '.wnNyOverlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:rgba(10,24,18,.62);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,Arial,Helvetica,sans-serif}',
@@ -33,8 +32,6 @@
     '@media(max-width:640px){.wnNyOverlay{padding:10px}.wnNyCard{width:100%;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}.wnNyX{width:44px;height:44px;font-size:26px}.wnNyTop{padding:30px 16px 24px}.wnNyBottom{padding:24px 22px}.wnNyRow{justify-content:center;text-align:center}.wnNyWa{max-width:100%}.wnNyBtns a{min-width:46%;padding:16px 8px;font-size:12px}.wnNyKicker{font-size:12px;letter-spacing:2px}.wnNyWish{font-size:12px;line-height:1.6}}',
     '@media(max-width:380px){.wnNyBtns a{min-width:100%}.wnNyH{font-size:48px}}'
   ].join('');
-
-  function markSeen() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
 
   function show() {
     var style = document.createElement('style');
@@ -66,12 +63,11 @@
         '</div>' +
       '</div>';
 
-    function close() { markSeen(); overlay.remove(); document.removeEventListener('keydown', onKey); }
+    function close() { overlay.remove(); document.removeEventListener('keydown', onKey); }
     function onKey(e) { if (e.key === 'Escape') close(); }
     overlay.querySelector('.wnNyX').addEventListener('click', close);
     overlay.querySelector('.wnNyCont').addEventListener('click', close);
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-    var links = overlay.querySelectorAll('a'); for (var i = 0; i < links.length; i++) links[i].addEventListener('click', markSeen);
     document.addEventListener('keydown', onKey);
     document.body.appendChild(overlay);
     try { overlay.querySelector('.wnNyX').focus(); } catch (e) {}
