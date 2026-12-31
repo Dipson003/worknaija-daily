@@ -1,7 +1,7 @@
 /* WorkNaija homepage in the live jobs design, approved preview 31 Dec 2026.
    Palm ink, clay, adire indigo, ochre, newsprint, sheet. Loaded last on the
    homepage only; data, routes, Admin, analytics and alerts untouched. */
-body.homePage{--paper:#f2ecdd;--sheet:#fffcf3;--ink:#18231c;--palm:#123528;--palm2:#1d4a36;--clay:#b2492c;--ochre:#c07f1d;--gold:#e3a93c;--adire:#274268;--muted:#687064;--line:#d9cfb8;--line2:#c8b995;background:var(--paper)!important;color:var(--ink)}
+body.homePage{--paper:#ffffff;--sheet:#fffcf3;--ink:#18231c;--palm:#123528;--palm2:#1d4a36;--clay:#b2492c;--ochre:#c07f1d;--gold:#e3a93c;--adire:#274268;--muted:#687064;--line:#d9cfb8;--line2:#c8b995;background:var(--paper)!important;color:var(--ink)}
 body.homePage main#home{max-width:1260px;margin:0 auto;background:var(--paper)}
 /* Section order: hero, jobs, how, categories, before-apply, popular, labour */
 body.homePage main#home>.hero{order:1!important}
@@ -406,3 +406,23 @@ body.homePage .labourSlide.active{animation:labourSlideIn .45s ease both}
  body.homePage .labourControls button{min-height:34px;padding:5px 10px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){body.homePage .labourSlide.active{animation:none}}
+
+/* CV and Interview tool cards: white, compact, restrained green */
+body.homePage #paths .pathTrio{gap:12px;margin-top:16px}
+body.homePage main#home #paths .pathTrio .pathCard{background:#ffffff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-top:3px solid var(--palm)!important;border-radius:8px!important;padding:16px!important;min-height:0}
+body.homePage #paths .pathInterview{border-top-color:var(--clay)!important}
+body.homePage #paths .pathEmployer{border-top-color:var(--ochre)!important}
+body.homePage #paths .pathTop{display:flex;align-items:center;gap:9px}
+body.homePage #paths .pathIcon{display:grid!important;place-items:center;width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:6px;color:var(--palm)}
+body.homePage #paths .pathIcon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.homePage #paths .pathCard small{color:var(--clay)!important;font-size:10px}
+body.homePage #paths .pathCard h3{color:var(--ink)!important;font-size:19px;line-height:1.25;margin:12px 0 14px}
+body.homePage #paths .pathCard a{color:var(--palm)!important;border-bottom:2px solid var(--ochre);font-size:14px}
+@media(max-width:680px){
+ body.homePage #paths .pathTrio{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;margin-top:14px}
+ body.homePage main#home #paths .pathTrio .pathCard{padding:13px!important}
+ body.homePage #paths .pathIcon{width:28px;height:28px}
+ body.homePage #paths .pathCard small{font-size:9px;letter-spacing:.1em}
+ body.homePage #paths .pathCard h3{font-size:16px;margin:10px 0 12px}
+ body.homePage #paths .pathCard a{font-size:13px}
+}

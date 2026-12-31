@@ -18,3 +18,11 @@
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){.toolGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Tool cards: white, compact, restrained green */
+.toolGrid{gap:10px}
+.toolCard{background:#ffffff!important;border:1px solid #d9cfb8!important;border-top:3px solid #123528!important;border-radius:8px!important;padding:14px!important;box-shadow:none!important;transform:none!important}
+.toolCard:hover{border-color:#c8b995!important;box-shadow:none!important;transform:none!important}
+.toolCard b{font-size:16px;color:#18231c}.toolCard small{color:#687064}
+.toolCard .toolIcon{color:#123528}.toolCard .toolArrow{color:#b2492c}
+@media(max-width:640px){.toolGrid{gap:9px}.toolCard{padding:12px!important}.toolCard b{font-size:14.5px}.toolCard small{font-size:12px}}

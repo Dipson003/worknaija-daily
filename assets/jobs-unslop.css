@@ -1,6 +1,6 @@
 /* WorkNaija jobs + detail: Nigerian editorial palette, approved 31 Dec 2026.
    Palm ink, clay, adire indigo, ochre, newsprint. Rules, not shadows. */
-body.jobsPage,body.jobPage{--paper:#f2ecdd;--sheet:#fffcf3;--ink:#18231c;--palm:#123528;--palm2:#1d4a36;--clay:#b2492c;--ochre:#c07f1d;--adire:#274268;--muted:#687064;--line:#d9cfb8;--line2:#c8b995;background:var(--paper);color:var(--ink)}
+body.jobsPage,body.jobPage{--paper:#ffffff;--sheet:#fffcf3;--ink:#18231c;--palm:#123528;--palm2:#1d4a36;--clay:#b2492c;--ochre:#c07f1d;--adire:#274268;--muted:#687064;--line:#d9cfb8;--line2:#c8b995;background:var(--paper);color:var(--ink)}
 body.jobsPage .top,body.jobPage .top{background:var(--palm);border-bottom:4px solid var(--ochre);box-shadow:none;backdrop-filter:none;padding:16px 28px}
 body.jobsPage header.top .brand,body.jobPage header.top .brand{color:#f4eedc!important;font-size:27px}
 body.jobsPage header.top .brand b,body.jobPage header.top .brand b{color:#e3a93c!important}
