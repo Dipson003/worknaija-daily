@@ -211,7 +211,7 @@ function renderStory(story, stories, jobs) {
     b.type === 'ul' ? `<ul>${b.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${esc(b.text)}</p>`).join('')}</section>`).join('');
   const related = (jobs || []).filter(j => j && j.slug && j.title).slice(0, 3);
   const more = stories.filter(s => s.slug !== story.slug).slice(0, 3);
-  const shareText = encodeURIComponent(story.title + ' \u2014 ' + storyUrl(story));
+  const shareText = encodeURIComponent(story.title + ' \u2014 ' + storyUrl(story) + '?ref=whatsapp-share');
   const initials = story.author.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'W';
   const body = `<main id="mainContent" class="lnMain lnStoryMain">
   <article class="lnStory">

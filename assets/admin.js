@@ -57,7 +57,7 @@
   const AUDIT_PAGE_SIZE = 10;
   const state = {
     categories: [], employers: [], jobs: [], labourNews: [], cvRequests: [], payments: [],
-    events: [], alertSubscribers: [], analyticsSummary: null, analyticsDays: 30, reports: [], auditLogs: [], profiles: [], auditPage: 1,
+    events: [], alertSubscribers: [], analyticsSummary: null, channelSummary: null, analyticsDays: 30, reports: [], auditLogs: [], profiles: [], auditPage: 1,
     errors: {} // section -> message, so failures are shown honestly instead of as zeros
   };
 
@@ -577,7 +577,11 @@
     if (info.canCv) tasks.push(loadSection("cvRequests", "cv_requests?select=*&order=created_at.desc&limit=500"));
     if (info.canPayments || info.canRevenue) tasks.push(loadSection("payments", "payments?select=*&order=created_at.desc&limit=500"));
     if (info.canAnalytics) tasks.push(loadSection("alertSubscribers", "email_subscribers?select=status,preferences&limit=1000"));
+    // Referral panel counts state.events; it was never loaded, so it always showed 0.
+    if (info.canAnalytics) tasks.push(loadSection("events", "events?select=event_type,job_id,session_id,path,referrer,metadata,created_at&order=created_at.desc&limit=1000"));
     if (info.canAnalytics) tasks.push((async () => { try { state.analyticsSummary = await restRequest("rpc/admin_analytics_summary", { method: "POST", body: { p_days: 30 } }); delete state.errors.analytics; } catch (e) { state.analyticsSummary = null; state.errors.analytics = e.message; } })());
+    // Server channel totals (017). Fallback: aggregate loaded events in renderAnalytics.
+    if (info.canAnalytics) tasks.push((async () => { try { state.channelSummary = await restRequest("rpc/admin_channel_analytics_summary", { method: "POST", body: { p_days: 30 } }); delete state.errors.channels; } catch (e) { state.channelSummary = null; state.errors.channels = e.message; } })());
     if (isOwnerAdmin()) tasks.push(loadSection("reports", "reports?select=*&order=created_at.desc&limit=200"));
     if (info.canAudit) tasks.push(loadSection("auditLogs", "audit_logs?select=*&order=created_at.desc&limit=200"));
     if (info.canViewStaff) tasks.push(loadSection("profiles", "profiles?select=*&order=created_at.asc&limit=500"));
@@ -1791,18 +1795,47 @@
         <h4>Top jobs</h4>${barRows((sum.top_jobs||[]).map((x) => [`${x.title} — ${x.company}`, x.views]))}
         <h4>Referrers</h4>${barRows((sum.top_referrers||[]).map((x) => [x.host, x.views]))}
         </details>`;
-    const sourceOf = (row) => (row.metadata && row.metadata.source) || "direct or older event";
-    const sourceRows = [...new Set(state.events.map(sourceOf))].map((source) => {
-      const rows = state.events.filter((row) => sourceOf(row) === source);
+    const CHANNELS = [["x","X"],["linkedin","LinkedIn"],["whatsapp-channel","WhatsApp Channel"],["whatsapp-status","WhatsApp Status"],["whatsapp-share","WhatsApp Share"],["whatsapp-other","WhatsApp (other)"],["google-search","Google"],["direct","Direct / internal"],["other","Other"]];
+    const channelOf = (row) => {
+      const src = String((row.metadata && row.metadata.source) || "").toLowerCase();
+      if (["x","twitter","t.co"].includes(src)) return "x";
+      if (src === "linkedin") return "linkedin";
+      if (src === "whatsapp-channel") return "whatsapp-channel";
+      if (src === "whatsapp-status") return "whatsapp-status";
+      if (src === "whatsapp-share") return "whatsapp-share";
+      if (src === "whatsapp" || src === "whatsapp-other") return "whatsapp-other";
+      if (src === "google" || src === "google-search") return "google-search";
+      if (!src || src === "direct" || src === "internal") {
+        const r = String(row.referrer || "");
+        if (/t\.co|x\.com|twitter\.com/.test(r)) return "x";
+        if (/linkedin\.com/.test(r)) return "linkedin";
+        if (/whatsapp\.com/.test(r)) return "whatsapp-other";
+        if (/google\./.test(r)) return "google-search";
+        return "direct";
+      }
+      return "other";
+    };
+    const rpcChannels = state.channelSummary && Array.isArray(state.channelSummary.channels) ? state.channelSummary.channels : null;
+    const channelRows = CHANNELS.map(([key, label]) => {
+      if (rpcChannels) {
+        const r = rpcChannels.find((c) => c.channel === key) || {};
+        return [label, r.visitors||0, r.page_views||0, r.job_views||0, r.apply_clicks||0, r.share_clicks||0, r.searches||0];
+      }
+      const rows = state.events.filter((row) => channelOf(row) === key);
       const n = (type) => rows.filter((row) => eventType(row) === type).length;
-      return [source, n("job_view") + n("apply_click") + n("share_click"), n("job_view"), n("apply_click"), n("share_click")];
-    }).sort((a,b)=>b[1]-a[1]).slice(0,12);
+      const visitors = new Set(rows.filter((row) => eventType(row) === "page_view").map((row) => row.session_id)).size;
+      return [label, visitors, n("page_view"), n("job_view"), n("apply_click"), n("share_click"), n("search")];
+    });
+    const dailyRows = state.channelSummary && Array.isArray(state.channelSummary.daily)
+      ? state.channelSummary.daily.slice(0, 40) : [];
     const applyByJob = countBy(state.events.filter((row)=>eventType(row)==="apply_click"), (row)=> (row.metadata && row.metadata.job_title) || row.path || "Job").slice(0,10);
     const appliedIds = new Set(state.events.filter((row)=>eventType(row)==="apply_click").map((row)=>String(row.job_id || (row.metadata && row.metadata.slug) || "")));
     const closingNoApply = state.jobs.filter((job)=>job.status==="published" && job.deadline && new Date(job.deadline) >= new Date(new Date().toDateString()) && new Date(job.deadline) <= new Date(Date.now()+7*864e5) && !appliedIds.has(String(job.id)) && !appliedIds.has(String(job.slug||""))).slice(0,10);
-    const referralHtml = state.errors.events ? "" : `<div class="panel"><div class="panelHead"><div><p class="eyebrow">Referral analytics</p><h3>Where job interest comes from</h3></div><span class="pill">Latest 1,000 events</span></div>
-      <p class="muted">Source is captured from ref or utm_source first, then the referring site. It stays with the visit, so a job view and Apply click keep the same source. Apply click means the Apply button was tapped, not that an application was submitted.</p>
-      ${sourceRows.length ? `<div class="tableWrap"><table><thead><tr><th>Source</th><th>Job views</th><th>Apply clicks</th><th>Share clicks</th></tr></thead><tbody>${sourceRows.map((r)=>`<tr><td>${esc(r[0])}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table></div>` : `<p class="emptyState">No source events yet. Share a job with ?ref=x, ?ref=linkedin, ?ref=whatsapp-channel or ?ref=whatsapp-status.</p>`}
+    const referralHtml = state.errors.events ? "" : `<div class="panel"><div class="panelHead"><div><p class="eyebrow">Referral analytics</p><h3>Where people come from</h3></div><span class="pill">${rpcChannels ? "30 days, server totals" : "Latest 1,000 events"}</span></div>
+      <p class="muted">Visitors are distinct sessions that viewed a page. Source is captured from ref or utm_source first, then the referring site, and stays with the visit. Apply click means the Apply button was tapped, not that an application was submitted.</p>
+      <div class="tableWrap"><table><thead><tr><th>Channel (30 days)</th><th>Visitors</th><th>Page views</th><th>Job views</th><th>Apply clicks</th><th>Share clicks</th><th>Searches</th></tr></thead><tbody>${channelRows.map((r)=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join("")}</tbody></table></div>
+      ${dailyRows.length ? `<h4>Channel visitors by day (Africa/Lagos)</h4><div class="tableWrap"><table><thead><tr><th>Day</th><th>Channel</th><th>Visitors</th><th>Job views</th><th>Apply clicks</th></tr></thead><tbody>${dailyRows.map((r)=>`<tr><td>${esc(r.day)}</td><td>${esc((CHANNELS.find((c)=>c[0]===r.channel)||[])[1] || r.channel)}</td><td>${r.visitors}</td><td>${r.job_views}</td><td>${r.apply_clicks}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Daily channel split needs supabase/017_channel_analytics.sql run once in Supabase. Totals above use the loaded events.</p>`}
+      <p class="muted">WhatsApp sends no reliable referrer. Channel posts must use ?ref=whatsapp-channel, Status ?ref=whatsapp-status, X ?ref=x, LinkedIn ?ref=linkedin.</p>
       <div class="two"><div><h4>Top jobs by Apply clicks</h4>${barRows(applyByJob)}</div><div><h4>Closing in 7 days, no Apply click recorded</h4>${closingNoApply.length ? closingNoApply.map((job)=>`<p><b>${esc(job.title)}</b><br><span class="muted">${esc(job.company || "")} · closes ${esc(job.deadline)}</span></p>`).join("") : `<p class="emptyState">None in the loaded events.</p>`}</div></div></div>`;
     const subs=state.alertSubscribers||[];const topPref=(k)=>countBy(subs.filter(x=>x.status==="active"),x=>(x.preferences&&x.preferences[k])||"All").slice(0,5);
     const alertsHtml=state.errors.alertSubscribers?`<div class="panel"><p class="eyebrow">Job alerts</p><h3>Emails</h3><p class="muted">Run supabase/016_job_alerts.sql once in Supabase.</p></div>`:`<div class="panel"><div class="panelHead"><div><p class="eyebrow">Job alerts</p><h3>Emails</h3></div></div><div class="metrics">${metricCard(subs.filter(x=>x.status==="active").length,"Confirmed")}${metricCard(subs.filter(x=>x.status==="pending").length,"Waiting confirm")}${metricCard(subs.filter(x=>x.status==="unsubscribed").length,"Unsubscribed")}</div><div class="two"><div><h4>Top locations</h4>${barRows(topPref("location"))}</div><div><h4>Top job types</h4>${barRows(topPref("category"))}</div></div></div>`;

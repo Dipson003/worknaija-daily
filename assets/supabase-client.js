@@ -294,22 +294,29 @@
   }
 
   function analyticsSource() {
-    try {
-      var saved = sessionStorage.getItem('worknaijaSource');
-      if (saved) return JSON.parse(saved);
-    } catch (e) {}
     var q = new URLSearchParams(location.search);
     var clean = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60); };
     var ref = clean(q.get('ref'));
     var utm = clean(q.get('utm_source'));
+    var explicit = ref || utm || (q.get('s') ? 'whatsapp-share' : '');
+    // Explicit tagged link always wins. Saved direct/internal must not hide
+    // a later WhatsApp Channel / Status / X / LinkedIn click in this session.
+    if (!explicit) {
+      try {
+        var saved = sessionStorage.getItem('worknaijaSource');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+    }
     var host = '';
     try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
-    var source = ref || utm || '';
-    if (!source && q.get('s')) source = 'whatsapp-share';
+    var source = explicit;
+    if (source === 'twitter' || source === 't.co') source = 'x';
+    if (source === 'google') source = 'google-search';
+    if (source === 'whatsapp') source = 'whatsapp-other';
     if (!source) {
       if (/^(x\.com|twitter\.com|t\.co)$/.test(host)) source = 'x';
       else if (/linkedin\.com$/.test(host)) source = 'linkedin';
-      else if (/whatsapp\.com$/.test(host)) source = 'whatsapp';
+      else if (/whatsapp\.com$/.test(host)) source = 'whatsapp-other';
       else if (/google\./.test(host)) source = 'google-search';
       else if (/bing\.com$/.test(host)) source = 'bing-search';
       else if (host && host !== location.hostname) source = host.slice(0, 60);

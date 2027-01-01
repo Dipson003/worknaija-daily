@@ -37,6 +37,13 @@ assert.match(client, /worknaijaSource/, 'first touch source persists for the vis
 assert.match(client, /ref.*utm_source|utm_source/, 'ref and utm source captured');
 assert.match(client, /whatsapp-share/, 'WhatsApp share source named');
 assert.match(client, /share_click.*whatsapp/, 'share clicks tracked');
-assert.match(read('assets/admin.js'), /Where job interest comes from/, 'Admin referral panel');
+assert.match(read('assets/admin.js'), /Where people come from/, 'Admin referral panel');
 assert.match(read('assets/admin.js'), /Closing in 7 days, no Apply click/, 'closing no apply panel');
 assert.match(read('api/_lib/seo.js'), /ref=whatsapp-share/, 'server share link carries ref');
+
+assert.match(read('assets/admin.js'), /loadSection\("events"/, 'Admin loads events for referral panel');
+assert.match(read('assets/admin.js'), /admin_channel_analytics_summary/, 'channel RPC wired with fallback');
+assert.match(read('assets/admin.js'), /WhatsApp Channel/, 'WhatsApp Channel row exists');
+assert.match(client, /explicit/, 'explicit ref overrides saved direct source');
+assert.match(read('api/_lib/labour-news.js'), /ref=whatsapp-share/, 'Labour News WhatsApp share tagged');
+assert.ok(fs.existsSync('supabase/017_channel_analytics.sql'), '017 SQL in repo');
