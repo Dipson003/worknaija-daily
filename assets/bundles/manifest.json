@@ -1,20 +1,20 @@
 {
   "admin.html": {
     "css": {
-      "name": "css-40b6440cd153c5da.css",
-      "hash": "40b6440cd153c5da",
+      "name": "css-ad4b8da86bdb4ef7.css",
+      "hash": "ad4b8da86bdb4ef7",
       "files": [
         "assets/admin.css",
         "assets/service-pages.css",
         "assets/all-compact.css",
         "assets/logo-constant.css"
       ],
-      "bytes": 41117,
-      "sourceBytes": 41113
+      "bytes": 46190,
+      "sourceBytes": 46186
     },
     "js": {
-      "name": "js-19180421ae87ce3d.js",
-      "hash": "19180421ae87ce3d",
+      "name": "js-64ddc3fe9122145e.js",
+      "hash": "64ddc3fe9122145e",
       "files": [
         "assets/experience-level.js",
         "assets/auth-config.js",
@@ -22,8 +22,8 @@
         "assets/service-pages.js",
         "assets/all-compact.js"
       ],
-      "bytes": 131128,
-      "sourceBytes": 131115
+      "bytes": 140086,
+      "sourceBytes": 140073
     }
   },
   "alerts.html": {

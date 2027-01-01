@@ -271,3 +271,55 @@ footer a{color:#dbeafe}
 .visitorBars small{font-size:11px;color:var(--muted);margin-top:4px}
 .gscStrip{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:14px 0;background:#fff8f0;border:1px solid #f0ddc8;border-radius:14px}
 @media(max-width:700px){.visitorBars{gap:3px;height:96px}}
+
+/* Shared Admin confirmation: replaces native browser popups (1 Jan 2027). */
+body.confirmOpen{overflow:hidden}
+.confirmScrim{position:fixed;inset:0;z-index:200;background:rgba(7,26,51,.56);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;animation:confirmFade .18s ease both}
+.confirmScrim[hidden]{display:none!important}
+.confirmCard{position:relative;width:100%;max-width:460px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 90px rgba(2,12,27,.34);padding:24px;overflow:hidden;animation:confirmRise .22s cubic-bezier(.2,.9,.25,1.15) both}
+.confirmCard::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--emerald-deep)}
+.confirmCard.isDanger::before{background:var(--danger)}
+.confirmClose{position:absolute;top:12px;right:12px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.confirmClose:hover:not(:disabled){color:var(--ink);border-color:#cbd5e1;background:var(--bg)}
+.confirmHead{display:flex;gap:14px;align-items:flex-start;padding-right:38px}
+.confirmIcon{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--emerald-soft);color:var(--emerald-deep);border:1px solid var(--emerald-border)}
+.confirmCard.isDanger .confirmIcon{background:var(--danger-bg);color:var(--danger);border-color:#fecaca}
+.confirmIcon svg{width:23px;height:23px}
+.confirmKicker{margin:2px 0 4px;text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:900;color:var(--emerald-mid)}
+.confirmCard.isDanger .confirmKicker{color:var(--danger)}
+.confirmCard h3{margin:0;font-size:23px;line-height:1.18;letter-spacing:-.02em;color:var(--ink)}
+.confirmDetail{margin:18px 0 0;border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--bg)}
+.confirmDetail>b{display:block;font-size:16px;line-height:1.38;overflow-wrap:anywhere}
+.confirmDetail span{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:3px;overflow-wrap:anywhere}
+.confirmMeta{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.confirmMeta:empty{display:none}
+.confirmPill{display:inline-flex!important;align-items:center;margin:0!important;padding:4px 10px;border-radius:999px;font-size:12px!important;font-weight:850;background:#eef4ff;color:var(--navy2)!important;border:1px solid #dbeafe}
+.confirmPill.danger{background:#fee2e2;color:var(--danger)!important;border-color:#fecaca}
+.confirmPill.warn{background:var(--warn-bg);color:var(--warn)!important;border-color:#fde68a}
+.confirmPill.good{background:#d1fae5;color:var(--emerald-deep)!important;border-color:var(--emerald-border)}
+.confirmPill.plain{background:#fff;color:var(--ink)!important;border-color:var(--line)}
+.confirmWarning{margin:14px 0 0;border-left:4px solid var(--emerald-deep);background:var(--emerald-soft);border-radius:0 12px 12px 0;padding:12px 14px;line-height:1.55;font-weight:650;font-size:15px;color:var(--emerald-deep)}
+.confirmCard.isDanger .confirmWarning{border-left-color:var(--danger);background:var(--danger-bg);color:#991b1b}
+.confirmError{margin:12px 0 0;background:#fff;border:1px solid #fecaca;color:var(--danger);border-radius:12px;padding:11px 13px;line-height:1.5;font-weight:700}
+.confirmActions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:20px}
+.confirmActions .btn{width:100%;min-height:50px;padding:13px 14px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.confirmActions .btn:hover:not(:disabled){transform:none}
+.btn.deleteSolid{background:var(--danger);border-color:var(--danger);color:#fff;box-shadow:0 10px 24px rgba(185,28,28,.22)}
+.btn.deleteSolid:hover:not(:disabled){background:#991b1b;border-color:#991b1b}
+.confirmHint{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.5;text-align:center}
+.confirmSpinner{width:17px;height:17px;flex:0 0 auto;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:confirmSpin .7s linear infinite}
+@keyframes confirmFade{from{opacity:0}to{opacity:1}}
+@keyframes confirmRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes confirmSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+  .confirmScrim{padding:0;align-items:end}
+  .confirmCard{max-width:none;border-radius:22px 22px 0 0;border-bottom:0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:confirmSheet .24s cubic-bezier(.2,.9,.25,1.05) both}
+  .confirmCard::after{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:42px;height:4px;border-radius:999px;background:#cbd5e1}
+  .confirmHead{padding-top:8px}
+  .confirmCard h3{font-size:21px}
+  .confirmActions{grid-template-columns:1fr 1.25fr}
+  @keyframes confirmSheet{from{transform:translateY(36px);opacity:.6}to{transform:none;opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+  .confirmScrim,.confirmCard,.confirmSpinner{animation:none!important}
+}

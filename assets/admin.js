@@ -102,6 +102,124 @@
     el.className = `loginMessage ${type}`.trim();
   }
 
+
+  /* ---------- shared in-page confirmation ---------- */
+  let confirmState = null;
+  function ensureConfirmModal() {
+    let scrim = $("#adminConfirmScrim");
+    if (scrim) return scrim;
+    scrim = document.createElement("div");
+    scrim.id = "adminConfirmScrim";
+    scrim.className = "confirmScrim";
+    scrim.hidden = true;
+    scrim.innerHTML = `
+      <section class="confirmCard" role="alertdialog" aria-modal="true" aria-labelledby="adminConfirmTitle" aria-describedby="adminConfirmWarning">
+        <button class="confirmClose" type="button" data-confirm-cancel aria-label="Cancel and close">×</button>
+        <div class="confirmHead">
+          <span class="confirmIcon" aria-hidden="true"></span>
+          <div>
+            <p class="confirmKicker" id="adminConfirmKicker"></p>
+            <h3 id="adminConfirmTitle"></h3>
+          </div>
+        </div>
+        <div class="confirmDetail">
+          <b id="adminConfirmDetailTitle"></b>
+          <div id="adminConfirmDetailLines"></div>
+          <div class="confirmMeta" id="adminConfirmMeta"></div>
+        </div>
+        <p class="confirmWarning" id="adminConfirmWarning"></p>
+        <p class="confirmError" id="adminConfirmError" role="alert" hidden></p>
+        <div class="confirmActions">
+          <button class="btn ghost" type="button" data-confirm-cancel id="adminConfirmCancel">Cancel</button>
+          <button class="btn confirmGo" type="button" id="adminConfirmGo"></button>
+        </div>
+        <p class="confirmHint" id="adminConfirmHint"></p>
+      </section>`;
+    document.body.appendChild(scrim);
+    scrim.addEventListener("click", (event) => {
+      if (event.target === scrim) closeConfirm(false);
+      if (event.target.closest("[data-confirm-cancel]")) closeConfirm(false);
+    });
+    $("#adminConfirmGo").addEventListener("click", runConfirm);
+    document.addEventListener("keydown", (event) => {
+      if (!confirmState || scrim.hidden) return;
+      if (event.key === "Escape") { event.preventDefault(); closeConfirm(false); }
+      if (event.key === "Tab") {
+        const focusable = [...scrim.querySelectorAll("button:not(:disabled)")];
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    return scrim;
+  }
+  function closeConfirm(result) {
+    if (!confirmState || confirmState.busy) return;
+    const { resolve, returnFocus } = confirmState;
+    confirmState = null;
+    const scrim = $("#adminConfirmScrim");
+    if (scrim) scrim.hidden = true;
+    document.body.classList.remove("confirmOpen");
+    if (returnFocus?.isConnected) returnFocus.focus();
+    resolve(result);
+  }
+  async function runConfirm() {
+    if (!confirmState || confirmState.busy) return;
+    const state = confirmState;
+    const go = $("#adminConfirmGo"), cancel = $("#adminConfirmCancel"), close = $(".confirmClose"), errorBox = $("#adminConfirmError");
+    state.busy = true;
+    go.disabled = true; cancel.disabled = true; close.disabled = true;
+    go.innerHTML = `<span class="confirmSpinner" aria-hidden="true"></span>${esc(state.busyLabel)}`;
+    errorBox.hidden = true; errorBox.textContent = "";
+    try {
+      if (state.onConfirm) await state.onConfirm();
+      state.busy = false;
+      closeConfirm(true);
+    } catch (error) {
+      state.busy = false;
+      go.disabled = false; cancel.disabled = false; close.disabled = false;
+      go.textContent = state.confirmLabel;
+      errorBox.textContent = error.message || "That did not work. Check the details and try again.";
+      errorBox.hidden = false;
+      cancel.focus();
+    }
+  }
+  function confirmAction(options) {
+    const scrim = ensureConfirmModal();
+    const danger = options.danger !== false;
+    $("#adminConfirmKicker").textContent = options.kicker || (danger ? "Permanent delete" : "Please confirm");
+    $("#adminConfirmTitle").textContent = options.title || "Are you sure?";
+    $("#adminConfirmDetailTitle").textContent = options.detailTitle || "";
+    $("#adminConfirmDetailLines").innerHTML = (options.detailLines || []).filter(Boolean)
+      .map((line) => `<span>${esc(line)}</span>`).join("");
+    $("#adminConfirmMeta").innerHTML = (options.meta || []).filter(Boolean)
+      .map((item) => `<span class="confirmPill ${esc(item.tone || "")}">${esc(item.label)}</span>`).join("");
+    $("#adminConfirmWarning").textContent = options.warning || "";
+    $("#adminConfirmWarning").hidden = !options.warning;
+    $("#adminConfirmHint").textContent = options.hint || "Cancel is safe. Nothing changes until you confirm.";
+    const go = $("#adminConfirmGo");
+    go.textContent = options.confirmLabel || "Confirm";
+    go.className = `btn confirmGo ${danger ? "deleteSolid" : "accent"}`;
+    go.disabled = false;
+    $("#adminConfirmCancel").disabled = false;
+    $(".confirmClose").disabled = false;
+    $("#adminConfirmError").hidden = true;
+    scrim.querySelector(".confirmCard").classList.toggle("isDanger", danger);
+    scrim.querySelector(".confirmIcon").innerHTML = danger
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+    scrim.hidden = false;
+    document.body.classList.add("confirmOpen");
+    return new Promise((resolve) => {
+      confirmState = { resolve, busy: false, onConfirm: options.onConfirm,
+        confirmLabel: options.confirmLabel || "Confirm",
+        busyLabel: options.busyLabel || "Working…",
+        returnFocus: document.activeElement };
+      $("#adminConfirmCancel").focus();
+    });
+  }
+
   /* ---------- configuration ---------- */
 
   function normaliseConfig(raw, fallback) {
@@ -483,14 +601,28 @@
     }
     if (!due.length) return 0;
     if (!roleInfo().canExpire || (auto && !isOwnerAdmin())) return 0;
-    if (!auto && !confirm(`Archive ${due.length} expired published job${due.length === 1 ? "" : "s"}? They will stay in Admin as Expired and leave all public listings.`)) return 0;
     let done = 0;
-    for (const job of due) {
-      try {
-        await writeRow("jobs", "PATCH", `?id=eq.${encodeURIComponent(job.id)}`, { status: "expired" });
-        job.status = "expired"; done++;
-        await audit("job_expired", "job", job.id, `${job.title} at ${job.company} archived after deadline ${String(job.deadline).slice(0, 10)}`);
-      } catch (error) { state.errors.jobs = `Expired archive failed for ${job.title}: ${error.message}`; }
+    const archiveDue = async () => {
+      for (const job of due) {
+        try {
+          await writeRow("jobs", "PATCH", `?id=eq.${encodeURIComponent(job.id)}`, { status: "expired" });
+          job.status = "expired"; done++;
+          await audit("job_expired", "job", job.id, `${job.title} at ${job.company} archived after deadline ${String(job.deadline).slice(0, 10)}`);
+        } catch (error) { state.errors.jobs = `Expired archive failed for ${job.title}: ${error.message}`; }
+      }
+    };
+    if (!auto) {
+      const ok = await confirmAction({
+        danger: false, kicker: "Archive expired", title: `Archive ${due.length} expired job${due.length === 1 ? "" : "s"}?`,
+        detailTitle: due.map((job) => job.title).slice(0, 3).join(", ") + (due.length > 3 ? ` and ${due.length - 3} more` : ""),
+        detailLines: ["They stay in Admin as Expired."],
+        meta: [{ label: `${due.length} job${due.length === 1 ? "" : "s"}`, tone: "warn" }],
+        warning: "They will leave all public listings. You can still see them in Admin.",
+        confirmLabel: "Archive expired", busyLabel: "Archiving…", onConfirm: archiveDue
+      });
+      if (!ok) return 0;
+    } else {
+      await archiveDue();
     }
     if (done) setMessage("#jobsMessage", `${done} expired job${done === 1 ? "" : "s"} archived and removed from public listings.`, "success");
     if (button) button.classList.toggle("hidden", !state.jobs.some(needsArchive));
@@ -1046,9 +1178,23 @@
       if (action === "delete") {
         const allowed = info.canDeleteAnyJob || (profile.role === "muse_poster" && job.created_by === profile.id && job.status === "draft");
         if (!allowed) throw new Error("Your role cannot delete this listing.");
-        if (!confirm(`Delete "${job.title}" at ${job.company} permanently? This cannot be undone.`)) return;
-        await restRequest(`jobs?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
-        await audit("job_deleted", "job", id, `${job.title} at ${job.company}`);
+        const ok = await confirmAction({
+          danger: true, kicker: "Permanent delete", title: "Delete this job?",
+          detailTitle: job.title,
+          detailLines: [job.company, job.location].filter(Boolean),
+          meta: [
+            { label: JOB_STATUS_LABELS[job.status] || job.status, tone: job.status === "expired" ? "danger" : "warn" },
+            { label: `Deadline ${fmtDay(job.deadline)}`, tone: "plain" }
+          ],
+          warning: "This removes the job record permanently. It cannot be undone.",
+          hint: "Check the title, company and deadline before you delete.",
+          confirmLabel: "Delete permanently", busyLabel: "Deleting…",
+          onConfirm: async () => {
+            await restRequest(`jobs?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+            await audit("job_deleted", "job", id, `${job.title} at ${job.company}`);
+          }
+        });
+        if (!ok) return;
       } else {
         const transition = transitions[action];
         if (!transition?.allowed) throw new Error("Your role cannot perform that action on this listing.");
@@ -1334,9 +1480,19 @@
     try {
       if (action === "edit") { openLabourForm(story); return; }
       if (action === "delete") {
-        if (!confirm(`Delete Labour News story "${story.title}" permanently?`)) return;
-        await restRequest(`labour_news?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
-        await audit("labour_news_deleted", "labour_news", id, story.title, { slug: story.slug });
+        const ok = await confirmAction({
+          danger: true, kicker: "Permanent delete", title: "Delete this story?",
+          detailTitle: story.title,
+          detailLines: [story.slug ? `/${story.slug}` : ""],
+          meta: [{ label: LABOUR_STATUS_LABELS[story.status] || story.status, tone: "warn" }],
+          warning: "This removes the Labour News story permanently. It cannot be undone.",
+          confirmLabel: "Delete permanently", busyLabel: "Deleting…",
+          onConfirm: async () => {
+            await restRequest(`labour_news?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+            await audit("labour_news_deleted", "labour_news", id, story.title, { slug: story.slug });
+          }
+        });
+        if (!ok) return;
       } else {
         const status = { submit: "pending_review", publish: "published", archive: "archived" }[action];
         if (!status) return;
@@ -1507,10 +1663,22 @@
     const row = state.payments.find((item) => item.id === id);
     if (!row) return;
     const status = action === "approve" ? "approved" : "rejected";
-    if (!confirm(`${action === "approve" ? "Approve" : "Reject"} the ${fmtNaira(paymentKobo(row))} payment (reference ${row.reference || "none"})?`)) return;
     try {
-      await writeRow("payments", "PATCH", `?id=eq.${encodeURIComponent(id)}`, { status });
-      await audit(`payment_${status}`, "payment", id, `${fmtNaira(paymentKobo(row))} via ${row.provider || "unknown provider"}, reference ${row.reference || "none"}`);
+      const ok = await confirmAction({
+        danger: action !== "approve", kicker: "Payment decision",
+        title: `${action === "approve" ? "Approve" : "Reject"} this payment?`,
+        detailTitle: fmtNaira(paymentKobo(row)),
+        detailLines: [`Reference ${row.reference || "none"}`, row.provider || "Provider not recorded"],
+        meta: [{ label: row.status || "pending", tone: "warn" }],
+        warning: action === "approve" ? "Only approve after checking the payment in the provider dashboard." : "The payer will not be marked as paid.",
+        confirmLabel: action === "approve" ? "Approve payment" : "Reject payment",
+        busyLabel: action === "approve" ? "Approving…" : "Rejecting…",
+        onConfirm: async () => {
+          await writeRow("payments", "PATCH", `?id=eq.${encodeURIComponent(id)}`, { status });
+          await audit(`payment_${status}`, "payment", id, `${fmtNaira(paymentKobo(row))} via ${row.provider || "unknown provider"}, reference ${row.reference || "none"}`);
+        }
+      });
+      if (!ok) return;
       await loadAll();
       setMessage("#paymentsMessage", `Payment ${status} and audit logged.`, "success");
     } catch (error) {
@@ -1753,10 +1921,20 @@
       setMessage("#staffMessage", "That profile already has this role.", "error");
       return;
     }
-    if (!confirm(`Change ${target.email || "this profile"} from ${target.role} to ${role}?`)) return;
     try {
-      await writeRow("profiles", "PATCH", `?id=eq.${encodeURIComponent(id)}`, { role });
-      await audit("staff_role_updated", "profile", id, `${target.email || id}: ${target.role} to ${role}`);
+      const ok = await confirmAction({
+        danger: false, kicker: "Staff role", title: "Change this role?",
+        detailTitle: target.email || "This profile",
+        detailLines: [`From ${String(target.role).replaceAll("_", " ")} to ${String(role).replaceAll("_", " ")}`],
+        meta: [{ label: String(role).replaceAll("_", " "), tone: "good" }],
+        warning: "Their Admin access changes as soon as you confirm.",
+        confirmLabel: "Change role", busyLabel: "Changing…",
+        onConfirm: async () => {
+          await writeRow("profiles", "PATCH", `?id=eq.${encodeURIComponent(id)}`, { role });
+          await audit("staff_role_updated", "profile", id, `${target.email || id}: ${target.role} to ${role}`);
+        }
+      });
+      if (!ok) return;
       await loadAll();
       setMessage("#staffMessage", `Role updated for ${target.email || "profile"} and audit logged.`, "success");
     } catch (error) {
