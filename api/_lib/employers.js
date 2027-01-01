@@ -124,5 +124,12 @@ function buildProfiles(jobs, employers, history, isExpired) {
 }
 
 const employerUrl = (site, p) => `${site}/employers/${encodeURIComponent(p.slug)}`;
+// Thin-profile guard: a one-job employer with no website, careers page or
+// description stays reachable but out of the index and sitemap. Warning and
+// recheck profiles stay indexable so people searching the name find them.
+const isIndexableProfile = p => Boolean(p) && (
+  p.profileStatus === 'recheck' || p.profileStatus === 'scam_warning' ||
+  (p.openCount > 0 && (p.openCount >= 2 || Boolean(p.website || p.careersUrl || p.description)))
+);
 
-module.exports = { slugify, hostOf, payStated, normalizeEmployer, fetchEmployers, fetchEmployerForJob, buildProfiles, employerUrl };
+module.exports = { slugify, hostOf, payStated, normalizeEmployer, fetchEmployers, fetchEmployerForJob, buildProfiles, employerUrl, isIndexableProfile };

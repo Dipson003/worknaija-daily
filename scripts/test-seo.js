@@ -20,5 +20,26 @@ const seo=require('../api/_lib/seo');
  assert(!jh.includes('"value":"undefined"'),'schema identifier never undefined');
  const sm=fs.readFileSync(path.join(__dirname,'../api/sitemap.js'),'utf8');
  assert(!sm.includes('lastmod:today'),'sitemap lastmod is real change date, not today');
+ // Salary schema parsing, addressRegion, dedupe, /job redirect, footer hubs
+ assert.deepStrictEqual(seo.parseSalary({salary:0,salaryDisplay:'₦300,000 – ₦500,000+ per month negotiable'}),{min:300000,max:500000,currency:'NGN',unit:'MONTH'});
+ assert.deepStrictEqual(seo.parseSalary({salary:0,salaryDisplay:'₦250k monthly'}),{min:250000,max:250000,currency:'NGN',unit:'MONTH'});
+ assert.strictEqual(seo.parseSalary({salary:0,salaryDisplay:'Salary not stated'}),null);
+ assert.strictEqual(seo.addressRegion('Ibadan, Oyo State'),'Oyo');
+ assert.strictEqual(seo.addressRegion('Sagamu Interchange, Ogun'),'Ogun');
+ assert.strictEqual(seo.addressRegion('Abuja'),'Federal Capital Territory');
+ const schemaJob={...jobs.find(j=>!seo.expired(j)),salary:0,salaryMax:0,salaryDisplay:'₦800,000–₦1,000,000/month',location:'Sagamu, Ogun',summary:'Same opening line.',description:'Same opening line. Full description here.'};
+ const schema=seo.jobSchema(schemaJob);
+ assert.strictEqual(schema.baseSalary.value.minValue,800000,'text salary parsed into schema');
+ assert.strictEqual(schema.jobLocation.address.addressRegion,'Ogun','addressRegion in schema');
+ assert.strictEqual((schema.description.match(/Same opening line/g)||[]).length,1,'schema description deduped');
+ const vercel=JSON.parse(fs.readFileSync(path.join(__dirname,'../vercel.json'),'utf8'));
+ assert(vercel.redirects.some(r=>r.source==='/job'&&r.destination==='/jobs'&&r.permanent),'legacy /job 301 to /jobs');
+ for(const page of fs.readdirSync(path.join(__dirname,'..')).filter(f=>f.endsWith('.html'))){
+   const html=fs.readFileSync(path.join(__dirname,'..',page),'utf8');
+   for(const bad of ['/category/medicine-healthcare-nursing-pharmacy','/category/law-legal','/category/remote-worldwide','/category/relocation-sponsorship'])
+     assert(!html.includes('href="'+bad+'"'),page+' footer links only live hubs, found '+bad);
+ }
+ const landing=seo.renderLanding('category',cat,g);
+ assert(landing.includes('More places to look')&&landing.includes('Pay is stated on'),'hub copy and cross-links');
  console.log('SEO tests passed: 47 jobs, landing index rules, bundles exact order, clean links, PNG OG');
 })().catch(e=>{console.error(e);process.exit(1)});

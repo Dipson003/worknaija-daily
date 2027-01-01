@@ -87,4 +87,14 @@ for (const needle of ['profile_status', 'employer_listing_history', 'guard_job_p
   assert(sql.includes(needle), 'SQL 012 missing: ' + needle);
 }
 
+// Thin-profile index guard
+assert.strictEqual(employers.isIndexableProfile(mikano), true, '2+ open jobs indexable');
+const toasties = profiles.find(p => p.slug === 'toasties-limited');
+assert.strictEqual(employers.isIndexableProfile(toasties), false, 'one-job no-website profile not indexable');
+assert(seo.renderEmployer(toasties).includes('noindex,follow'), 'thin profile renders noindex');
+assert(seo.renderEmployer(mikano).includes('index,follow'), 'strong profile renders index');
+assert.strictEqual(employers.isIndexableProfile({ ...toasties, website: 'https://toasties.example' }), true, 'complete profile indexable');
+assert.strictEqual(employers.isIndexableProfile({ ...toasties, profileStatus: 'scam_warning' }), true, 'warning profile stays indexable');
+const sm = fs.readFileSync(path.join(__dirname, '../api/sitemap.js'), 'utf8');
+assert(sm.includes('isIndexableProfile'), 'sitemap uses thin-profile guard');
 console.log('Employer profile tests passed: backfill grouping, pay history, deadline behaviour, warning state, index, job link, admin gate, SQL');
